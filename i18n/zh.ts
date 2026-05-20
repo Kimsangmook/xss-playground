@@ -20,9 +20,12 @@ export const zh: IDictionary = {
   nav: {
     home: "首页",
     simulator: "模拟器",
+    examples: "Examples",
     learn: "学习笔记",
     forum: "论坛",
     github: "GitHub",
+    openMenu: "打开菜单",
+    closeMenu: "关闭菜单",
   },
   home: {
     aboutHeading: "About",

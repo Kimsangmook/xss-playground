@@ -20,9 +20,12 @@ export const ko: IDictionary = {
   nav: {
     home: "홈",
     simulator: "시뮬레이터",
+    examples: "Examples",
     learn: "학습 노트",
     forum: "포럼",
     github: "GitHub",
+    openMenu: "메뉴 열기",
+    closeMenu: "메뉴 닫기",
   },
   home: {
     aboutHeading: "About",

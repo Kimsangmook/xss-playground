@@ -16,7 +16,7 @@ if grep -q "127\.0\.0\.1.*${LOCAL_DOMAIN}" "${HOSTS_FILE}"; then
 else
   echo "> Adding ${LOCAL_DOMAIN} to ${HOSTS_FILE}"
   sudo -k
-  echo -e "127.0.0.1\t${LOCAL_DOMAIN}" | sudo tee -a "${HOSTS_FILE}" >/dev/null
+  printf '127.0.0.1\t%s\n' "${LOCAL_DOMAIN}" | sudo tee -a "${HOSTS_FILE}" >/dev/null
   echo "> ${LOCAL_DOMAIN} added"
 fi
 

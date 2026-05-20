@@ -20,9 +20,12 @@ export const ja: IDictionary = {
   nav: {
     home: "ホーム",
     simulator: "シミュレーター",
+    examples: "Examples",
     learn: "学習ノート",
     forum: "フォーラム",
     github: "GitHub",
+    openMenu: "メニューを開く",
+    closeMenu: "メニューを閉じる",
   },
   home: {
     aboutHeading: "About",
