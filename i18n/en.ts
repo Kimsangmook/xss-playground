@@ -20,9 +20,12 @@ export const en: IDictionary = {
   nav: {
     home: "Home",
     simulator: "Simulator",
+    examples: "Examples",
     learn: "Learn",
     forum: "Forum",
     github: "GitHub",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
   },
   home: {
     aboutHeading: "About",

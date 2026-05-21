@@ -20,9 +20,12 @@ export interface IDictionary {
   nav: {
     home: string;
     simulator: string;
+    examples: string;
     learn: string;
     forum: string;
     github: string;
+    openMenu: string;
+    closeMenu: string;
   };
   home: {
     aboutHeading: string;
