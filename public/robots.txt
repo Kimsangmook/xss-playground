@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /embed/
-Sitemap: https://xss-playground.com/sitemap.xml
