@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/i18n/types";
+import { copyText } from "@/lib/clientClipboard";
 import styles from "./XssSimulationBoard.module.css";
 import { CodeEditor } from "./CodeEditor";
 
@@ -16,7 +17,7 @@ import { CodeEditor } from "./CodeEditor";
  * 두 번 실행되므로, 활성 layout 측에서만 마운트되도록 isMobile JS 상태로 분기한다.
  * 그 외 본문(CodeMirror 등) 은 두 곳에 마운트되어도 사이드이펙트가 없어 그대로 둔다.
  */
-const SIMULATOR_MIN_WIDTH = 1120;
+const SIMULATOR_MIN_WIDTH = 1366;
 
 import type {
   FilterMode,
@@ -50,6 +51,7 @@ import {
   absolutizeEmbedUrls,
   buildPreviewDocument,
   buildRenderCode,
+  buildStandaloneTestDocument,
   escapeHtml,
   inferPayloadEffect,
   makeRank,
@@ -188,6 +190,7 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
   const [filterMode, setFilterMode] = useState<FilterMode>("none");
   const [pulseEdge, setPulseEdge] = useState<number | null>(null);
   const [lastEvent, setLastEvent] = useState(t.idle);
+  const [copyFeedback, setCopyFeedback] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   /**
    * 모바일 전용: payload deck + render composer 를 묶은 sheet drawer 열림 여부.
@@ -526,6 +529,16 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
     window.location.href = `/${locale}`;
   };
 
+  const copySimulatorValue = async (kind: "payload" | "testPage") => {
+    const value =
+      kind === "payload"
+        ? payload
+        : buildStandaloneTestDocument(payload, t.testPageTitle);
+    const copied = await copyText(value);
+    setCopyFeedback(copied ? t.copied : t.copyFailed);
+    window.setTimeout(() => setCopyFeedback(""), 1800);
+  };
+
   /**
    * @param id 어떤 윈도우 본문을 그릴지
    * @param isLayoutActive 호출 측 layout 이 현재 viewport 에서 active 인지.
@@ -546,6 +559,19 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
             }}
             ariaLabel={t.rawPayload}
           />
+          <div className={cx("sim-copy-actions")}>
+            <button onClick={() => copySimulatorValue("payload")}>
+              {t.copyPayload}
+            </button>
+            <button onClick={() => copySimulatorValue("testPage")}>
+              {t.copyTestPage}
+            </button>
+            {copyFeedback && (
+              <span className={cx("sim-copy-feedback")} aria-live="polite">
+                {copyFeedback}
+              </span>
+            )}
+          </div>
           <button className={cx("sim-submit-button")} onClick={startFlow}>
             {t.submit}
           </button>
@@ -696,6 +722,8 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
           <span>{t.lastEvent}</span>
           <strong>{lastEvent}</strong>
         </div>
+
+        <div className={cx("sim-mobile-guide")}>{t.guide}</div>
 
         <nav className={cx("sim-mobile-tabs")} role="tablist">
           {windowOrder.map(id => {
@@ -854,6 +882,7 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
                     </button>
                   ))}
                 </div>
+                <p className={cx("composer-hint")}>{t.filterHint}</p>
               </div>
             </section>
 
@@ -883,10 +912,14 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
             >
               {t.lastEvent}: {lastEvent}
             </span>
-            <button onClick={startFlow}>{t.run}</button>
             <button onClick={resetLayout}>{t.reset}</button>
           </div>
         </header>
+
+        <div className={cx("simulation-guide")}>
+          <span>{t.guide}</span>
+          <strong>{t.resultRule}</strong>
+        </div>
 
         <aside className={cx("payload-gear-panel")} aria-label={t.payloadDeck}>
           <div className={cx("floating-panel-title")}>{t.payloadDeck}</div>
@@ -973,6 +1006,7 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
                 </button>
               ))}
             </div>
+            <p className={cx("composer-hint")}>{t.filterHint}</p>
           </div>
         </aside>
 

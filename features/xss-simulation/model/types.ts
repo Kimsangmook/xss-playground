@@ -63,6 +63,8 @@ export interface IPoint {
 export interface ISimText {
   title: string;
   subtitle: string;
+  guide: string;
+  resultRule: string;
   run: string;
   reset: string;
   submit: string;
@@ -75,6 +77,7 @@ export interface ISimText {
   toggles: string;
   renderContext: string;
   filterMode: string;
+  filterHint: string;
   lastEvent: string;
   idle: string;
   xssFired: string;
@@ -93,4 +96,9 @@ export interface ISimText {
   commentPreview: string;
   emptyDb: string;
   activePath: string;
+  copyPayload: string;
+  copyTestPage: string;
+  copied: string;
+  copyFailed: string;
+  testPageTitle: string;
 }

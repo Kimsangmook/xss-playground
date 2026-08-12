@@ -28,6 +28,31 @@ export const en: IDictionary = {
     closeMenu: "Close menu",
   },
   home: {
+    quickStartEyebrow: "30-second XSS check",
+    quickStartHeading:
+      "Copy it, paste it into your test page, and inspect the result",
+    quickStartBody:
+      "Copy an HTML payload or iframe snippet with no setup. Paste it into a dev or staging surface you own or are authorized to test, then verify the real browser rendering and blocking policy.",
+    quickStartSteps: [
+      {
+        title: "1. Choose a test",
+        body: "Pick a scenario close to the real input surface: editor, profile, DOM view, or iframe messaging.",
+      },
+      {
+        title: "2. Copy and paste",
+        body: "Copy the payload or iframe snippet from a card and save it in your authorized test page.",
+      },
+      {
+        title: "3. Judge the result",
+        body: "Execution or a browser effect is a warning sign. Safe behavior renders the code as text or blocks it by policy.",
+      },
+    ],
+    browseScenarios: "Browse copy-ready scenarios",
+    openSimulator: "Open the flow simulator",
+    resultRule:
+      "Result rule: execution or browser event = warning · text rendering or policy block = expected",
+    copyReadyLabel: "Copy and test now",
+    openDetails: "Open details and variants",
     aboutHeading: "About",
     aboutBody: [
       "I'm Sangmook Kim, a frontend developer. This site is not a product-specific PoC; it is an open playground for anyone who wants to verify XSS defenses in web services they own or are authorized to test.",
@@ -195,6 +220,9 @@ export const en: IDictionary = {
     ],
     copySnippet: "Copy snippet",
     copied: "Copied!",
+    copyFailed: "Copy failed",
+    unrestrictedSandboxWarning:
+      "The current snippet has no sandbox restrictions. Use it to observe behavior, not as a production default.",
   },
   scenarios: {
     "script-tag-injection": {

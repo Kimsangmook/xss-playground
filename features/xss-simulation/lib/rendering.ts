@@ -54,6 +54,27 @@ export const buildRenderCode = (context: RenderContext, filter: FilterMode) => {
   return `function render(input) {\n${filterLine}\n${returnLine}\n}`;
 };
 
+export const buildStandaloneTestDocument = (
+  rawHtml: string,
+  title: string
+) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; color: #111; }
+    .test-notice { margin-bottom: 18px; padding: 10px 12px; border: 1px solid #d29922; background: #fff8df; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <!-- Run only in a dev/staging environment you own or are authorized to test. -->
+  <div class="test-notice">Authorized XSS rendering test</div>
+  <main id="test-surface">${rawHtml}</main>
+</body>
+</html>`;
+
 export const hasExecutablePayload = (html: string, unsafeSink: boolean) => {
   if (!unsafeSink) return false;
   const normalized = html.toLowerCase();

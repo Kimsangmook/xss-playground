@@ -15,7 +15,7 @@
  * viewport < 1120px 에서는 데스크탑 layout 을 통째로 가린다.
  * (allen-web 의 TabletDesktop styled.div 와 동일 패턴 — display:none 토글)
  */
-@media (max-width: 1119px) {
+@media (max-width: 1365px) {
   .xss-simulation-page {
     display: none;
   }
@@ -105,6 +105,26 @@
   color: #ffb3ad;
 }
 
+.simulation-guide {
+  position: relative;
+  z-index: 205;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-bottom: 1px solid #252a30;
+  background: rgba(9, 13, 17, 0.94);
+  color: #a8b3bf;
+  font-size: 11px;
+}
+
+.simulation-guide strong {
+  color: #d5b572;
+  font-weight: 500;
+}
+
 .payload-gear-panel,
 .render-composer-panel {
   position: fixed;
@@ -116,18 +136,18 @@
 
 .payload-gear-panel {
   left: 14px;
-  top: 72px;
+  top: 108px;
   width: 184px;
-  max-height: calc(100vh - 90px);
+  max-height: calc(100vh - 126px);
   overflow: auto;
   padding: 8px;
 }
 
 .render-composer-panel {
   right: 14px;
-  top: 72px;
+  top: 108px;
   width: 270px;
-  max-height: calc(100vh - 90px);
+  max-height: calc(100vh - 126px);
   overflow: auto;
   padding: 10px;
 }
@@ -168,6 +188,13 @@
   margin-bottom: 6px;
   color: #8b949e;
   font-size: 10px;
+}
+
+.composer-hint {
+  margin: 7px 0 0;
+  color: #d5b572;
+  font-size: 9.5px;
+  line-height: 1.45;
 }
 
 .composer-button-grid {
@@ -474,6 +501,36 @@
   background: #1d2630;
 }
 
+.sim-copy-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+
+.sim-copy-actions button {
+  min-height: 27px;
+  padding: 4px 8px;
+  border: 1px solid #30363d;
+  border-radius: 3px;
+  background: #10151b;
+  color: #b9c5d1;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.sim-copy-actions button:hover {
+  border-color: #58a6ff;
+  color: #e6edf3;
+}
+
+.sim-copy-feedback {
+  color: #75c991;
+  font-size: 10px;
+}
+
 .sim-render-editor {
   /* 서버 패널 안에서 render 함수 코드 블록은 고정 높이로 분량을 보장 */
   flex: 0 0 auto;
@@ -690,7 +747,7 @@
  * (allen-web 의 Mobile styled.div 와 동일 패턴 — display:none 토글)
  * 두 layout 이 항상 SSR 마크업으로 들어가므로 모바일 진입 시 데스크탑 layout flash 가 없다.
  */
-@media (min-width: 1120px) {
+@media (min-width: 1366px) {
   .xss-simulation-mobile {
     display: none;
   }
@@ -783,6 +840,15 @@
 
 .sim-mobile-event-danger strong {
   color: #ffb3ad;
+}
+
+.sim-mobile-guide {
+  padding: 6px 12px;
+  border-bottom: 1px solid #1f2329;
+  background: #11161d;
+  color: #a8b3bf;
+  font-size: 10px;
+  line-height: 1.4;
 }
 
 /*
@@ -978,6 +1044,10 @@
 .sim-mobile-pane-body > .sim-panel-body {
   flex: 1;
   min-height: 0;
+}
+
+.sim-mobile-pane-body .sim-submit-button {
+  display: none;
 }
 
 /* sheet drawer */

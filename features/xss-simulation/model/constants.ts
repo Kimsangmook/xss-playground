@@ -21,7 +21,9 @@ const label = (ko: string, en: string, ja: string, zh: string) => ({
 
 const KO_TEXT: ISimText = {
   title: "XSS Simulation Board",
-  subtitle: "stored, reflected, DOM 흐름을 한 화면에서 조합",
+  subtitle: "입력부터 브라우저 결과까지 한 번에 확인",
+  guide: "① 페이로드 선택·편집 → ② 전송 → ③ 브라우저 결과 확인",
+  resultRule: "실행·이벤트 발생 = 위험 신호 · 텍스트 표시 = 기대 결과",
   run: "흐름 실행",
   reset: "배치 초기화",
   submit: "전송",
@@ -33,7 +35,8 @@ const KO_TEXT: ISimText = {
   flowPresets: "흐름",
   toggles: "토글",
   renderContext: "템플릿",
-  filterMode: "필터",
+  filterMode: "필터 실험",
+  filterHint: "문자열 제거는 취약한 예시이며 안전한 방어가 아닙니다.",
   lastEvent: "이벤트",
   idle: "idle",
   xssFired: "alert 실행",
@@ -52,11 +55,18 @@ const KO_TEXT: ISimText = {
   commentPreview: "댓글 미리보기",
   emptyDb: "DB 저장 생략",
   activePath: "흐름 실행 중",
+  copyPayload: "페이로드 복사",
+  copyTestPage: "테스트 HTML 복사",
+  copied: "복사됨",
+  copyFailed: "복사 실패",
+  testPageTitle: "XSS Playground 로컬 테스트 페이지",
 };
 
 const EN_TEXT: ISimText = {
   title: "XSS Simulation Board",
-  subtitle: "Compose stored, reflected, and DOM flows in one surface",
+  subtitle: "Trace input through to the browser result",
+  guide: "① Choose or edit a payload → ② Submit → ③ Inspect the browser result",
+  resultRule: "execution or event = warning · text rendering = expected",
   run: "Run flow",
   reset: "Reset layout",
   submit: "Submit",
@@ -68,7 +78,8 @@ const EN_TEXT: ISimText = {
   flowPresets: "Flow",
   toggles: "Toggles",
   renderContext: "Template",
-  filterMode: "Filter",
+  filterMode: "Filter experiment",
+  filterHint: "String removal is a weak example, not a safe defense.",
   lastEvent: "Event",
   idle: "idle",
   xssFired: "simulated alert fired",
@@ -87,11 +98,18 @@ const EN_TEXT: ISimText = {
   commentPreview: "Comment preview",
   emptyDb: "DB bypassed",
   activePath: "active path",
+  copyPayload: "Copy payload",
+  copyTestPage: "Copy test HTML",
+  copied: "Copied",
+  copyFailed: "Copy failed",
+  testPageTitle: "XSS Playground local test page",
 };
 
 const JA_TEXT: ISimText = {
   ...EN_TEXT,
-  subtitle: "stored / reflected / DOM の流れを一画面で組み合わせる",
+  subtitle: "入力からブラウザ結果まで一度に確認",
+  guide: "① Payload を選択・編集 → ② 送信 → ③ ブラウザ結果を確認",
+  resultRule: "実行・イベント発生 = 危険信号 · テキスト表示 = 期待結果",
   run: "フロー実行",
   reset: "配置リセット",
   submit: "送信",
@@ -101,7 +119,8 @@ const JA_TEXT: ISimText = {
   flowPresets: "Flow",
   toggles: "Toggles",
   renderContext: "Template",
-  filterMode: "Filter",
+  filterMode: "Filter 実験",
+  filterHint: "文字列除去は脆弱な例であり、安全な防御ではありません。",
   lastEvent: "Event",
   close: "閉じる",
   attackInput: "攻撃者 input",
@@ -112,11 +131,18 @@ const JA_TEXT: ISimText = {
   clientDocument: "被害者ページ",
   commentPreview: "コメントプレビュー",
   activePath: "フロー実行中",
+  copyPayload: "Payload をコピー",
+  copyTestPage: "テスト HTML をコピー",
+  copied: "コピー済み",
+  copyFailed: "コピー失敗",
+  testPageTitle: "XSS Playground ローカルテストページ",
 };
 
 const ZH_TEXT: ISimText = {
   ...EN_TEXT,
-  subtitle: "在一个界面组合 stored、reflected、DOM 流程",
+  subtitle: "从输入到浏览器结果一次完成检查",
+  guide: "① 选择或编辑 Payload → ② 提交 → ③ 检查浏览器结果",
+  resultRule: "执行或触发事件 = 风险信号 · 显示为文本 = 预期结果",
   run: "运行流程",
   reset: "重置布局",
   submit: "提交",
@@ -124,6 +150,8 @@ const ZH_TEXT: ISimText = {
   openSidebar: "打开侧边栏",
   closeSidebar: "关闭侧边栏",
   close: "关闭",
+  filterMode: "过滤实验",
+  filterHint: "字符串删除只是薄弱示例，不是安全防护。",
   attackInput: "攻击者 input",
   database: "DB 服务器",
   serverRender: "前端服务器 render",
@@ -132,6 +160,11 @@ const ZH_TEXT: ISimText = {
   clientDocument: "受害者页面",
   commentPreview: "评论预览",
   activePath: "流程运行中",
+  copyPayload: "复制 Payload",
+  copyTestPage: "复制测试 HTML",
+  copied: "已复制",
+  copyFailed: "复制失败",
+  testPageTitle: "XSS Playground 本地测试页面",
 };
 
 export const SIM_TEXT: Record<Locale, ISimText> = {
@@ -174,12 +207,17 @@ export const FILTER_LABELS: Record<FilterMode, Record<Locale, string>> = {
   none: label("없음", "none", "none", "无"),
   escapeHtml: label("HTML escape", "escapeHtml", "escapeHtml", "HTML 转义"),
   stripScript: label(
-    "script 제거",
-    "strip script",
-    "script 除去",
-    "移除 script"
+    "script 제거 (취약)",
+    "strip script (weak)",
+    "script 除去 (脆弱)",
+    "移除 script（薄弱）"
   ),
-  stripParens: label("괄호 제거", "strip parens", "括弧除去", "移除括号"),
+  stripParens: label(
+    "괄호 제거 (취약)",
+    "strip parens (weak)",
+    "括弧除去 (脆弱)",
+    "移除括号（薄弱）"
+  ),
 };
 
 export const initialWindows = (): Record<WindowId, ISimWindow> => ({
@@ -187,7 +225,7 @@ export const initialWindows = (): Record<WindowId, ISimWindow> => ({
     id: "attacker",
     title: KO_TEXT.attackInput,
     caption: "code editor",
-    x: 142,
+    x: 150,
     y: 86,
     width: 340,
     height: 262,
@@ -207,7 +245,7 @@ export const initialWindows = (): Record<WindowId, ISimWindow> => ({
     id: "server",
     title: KO_TEXT.serverRender,
     caption: "render(input)",
-    x: 318,
+    x: 250,
     y: 410,
     width: 420,
     height: 324,
@@ -217,9 +255,9 @@ export const initialWindows = (): Record<WindowId, ISimWindow> => ({
     id: "client",
     title: KO_TEXT.frontClient,
     caption: "browser preview",
-    x: 820,
+    x: 700,
     y: 336,
-    width: 374,
+    width: 330,
     height: 336,
     rank: "m:000004",
   },
