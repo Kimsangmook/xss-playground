@@ -28,6 +28,30 @@ export const zh: IDictionary = {
     closeMenu: "关闭菜单",
   },
   home: {
+    quickStartEyebrow: "30 秒 XSS 检查",
+    quickStartHeading: "复制后粘贴到自己的测试页面，直接检查结果",
+    quickStartBody:
+      "无需安装即可复制 HTML payload 或 iframe 代码。将其粘贴到您管理或获准测试的 dev / staging 页面，检查真实浏览器渲染和阻止策略。",
+    quickStartSteps: [
+      {
+        title: "1. 选择测试",
+        body: "选择接近真实输入位置的场景，例如编辑器、个人资料、DOM 页面或 iframe 消息通信。",
+      },
+      {
+        title: "2. 复制并粘贴",
+        body: "从卡片复制 payload 或 iframe 代码，并保存到获准测试的页面中。",
+      },
+      {
+        title: "3. 判断结果",
+        body: "若发生执行或浏览器行为，就是风险信号。代码显示为文本或被策略阻止才是预期结果。",
+      },
+    ],
+    browseScenarios: "查看可直接复制的场景",
+    openSimulator: "打开流程模拟器",
+    resultRule:
+      "判断标准：执行或触发浏览器事件 = 风险信号 · 文本显示或策略阻止 = 预期结果",
+    copyReadyLabel: "立即复制测试",
+    openDetails: "查看详情与变体",
     aboutHeading: "About",
     aboutBody: [
       "我是前端开发者 Sangmook Kim。本站不是某个产品专用的 PoC，而是供所有人验证自有或被授权服务的 XSS 防护的公开 playground。",
@@ -194,6 +218,9 @@ export const zh: IDictionary = {
     ],
     copySnippet: "复制",
     copied: "已复制",
+    copyFailed: "复制失败",
+    unrestrictedSandboxWarning:
+      "当前代码没有 sandbox 限制，仅用于观察行为，不应作为生产环境默认配置。",
   },
   scenarios: {},
   categories: {

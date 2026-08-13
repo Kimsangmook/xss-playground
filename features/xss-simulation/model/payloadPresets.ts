@@ -27,6 +27,94 @@ const domFlow: IFlowToggles = {
   unsafeSink: true,
 };
 
+const presetLabels: Record<string, LocalizedText> = {
+  "script-tag-injection": text(
+    "script 태그 alert",
+    "script tag alert",
+    "script タグ alert",
+    "script 标签 alert"
+  ),
+  "event-handler-attribute": text(
+    "이미지 onerror",
+    "image onerror",
+    "画像 onerror",
+    "图片 onerror"
+  ),
+  "svg-onload": text("SVG onload", "SVG onload", "SVG onload", "SVG onload"),
+  "dom-innerhtml-sink": text(
+    "DOM innerHTML onerror",
+    "DOM innerHTML onerror",
+    "DOM innerHTML onerror",
+    "DOM innerHTML onerror"
+  ),
+  "javascript-url": text(
+    "javascript: 링크",
+    "javascript: link",
+    "javascript: リンク",
+    "javascript: 链接"
+  ),
+  "data-url-wrapper": text(
+    "data: iframe 문서",
+    "data: iframe document",
+    "data: iframe 文書",
+    "data: iframe 文档"
+  ),
+  "top-redirect": text(
+    "iframe 최상위 이동",
+    "iframe top navigation",
+    "iframe トップ移動",
+    "iframe 顶层跳转"
+  ),
+  "post-message": text(
+    "iframe postMessage 위조",
+    "iframe postMessage spoof",
+    "iframe postMessage 偽装",
+    "iframe postMessage 伪造"
+  ),
+  "form-auto-submit": text(
+    "iframe 폼 자동 전송",
+    "iframe auto-submit form",
+    "iframe フォーム自動送信",
+    "iframe 表单自动提交"
+  ),
+  "beacon-exfil": text(
+    "iframe 네트워크 전송",
+    "iframe network exfiltration",
+    "iframe ネットワーク送信",
+    "iframe 网络外传"
+  ),
+  "csrf-image": text(
+    "iframe 이미지 GET 요청",
+    "iframe image GET request",
+    "iframe 画像 GET リクエスト",
+    "iframe 图片 GET 请求"
+  ),
+  "token-exfil": text(
+    "iframe 토큰 접근 시도",
+    "iframe token access probe",
+    "iframe トークンアクセス試行",
+    "iframe 令牌访问探测"
+  ),
+  "phishing-form": text(
+    "iframe 가짜 로그인",
+    "iframe fake login",
+    "iframe 偽ログイン",
+    "iframe 虚假登录"
+  ),
+  "delayed-attack": text(
+    "iframe 지연 실행",
+    "iframe delayed execution",
+    "iframe 遅延実行",
+    "iframe 延迟执行"
+  ),
+  "chained-attack": text(
+    "iframe 연속 공격 흐름",
+    "iframe chained flow",
+    "iframe 連鎖フロー",
+    "iframe 链式流程"
+  ),
+};
+
 const effectResults: Record<PayloadEffect, LocalizedText> = {
   alert: text("alert 실행", "alert fired", "alert 実行", "alert 已执行"),
   interaction: text(
@@ -117,7 +205,7 @@ const scenarioPayloadPreset = ({
   }
 
   return {
-    label: text(payload.label, scenario.slug),
+    label: presetLabels[slug] ?? text(payload.label, scenario.slug),
     hotkey,
     payload: payload.value,
     toggles,
@@ -144,7 +232,9 @@ const embedScenarioPreset = (slug: string, hotkey: string): IPayloadPreset => {
   const scenario = findScenario(slug);
 
   return {
-    label: text(`iframe ${scenario.title}`, `iframe ${scenario.slug}`),
+    label:
+      presetLabels[slug] ??
+      text(`iframe ${scenario.title}`, `iframe ${scenario.slug}`),
     hotkey,
     payload: `<iframe src="/embed/${scenario.slug}"></iframe>`,
     toggles: defaultFlow,

@@ -28,6 +28,15 @@ export interface IDictionary {
     closeMenu: string;
   };
   home: {
+    quickStartEyebrow: string;
+    quickStartHeading: string;
+    quickStartBody: string;
+    quickStartSteps: { title: string; body: string }[];
+    browseScenarios: string;
+    openSimulator: string;
+    resultRule: string;
+    copyReadyLabel: string;
+    openDetails: string;
     aboutHeading: string;
     aboutBody: string[];
     contact: string;
@@ -75,6 +84,8 @@ export interface IDictionary {
     sandboxPresetLabels: [string, string, string, string, string, string];
     copySnippet: string;
     copied: string;
+    copyFailed: string;
+    unrestrictedSandboxWarning: string;
   };
   scenarios: Record<
     string,

@@ -28,6 +28,30 @@ export const ja: IDictionary = {
     closeMenu: "メニューを閉じる",
   },
   home: {
+    quickStartEyebrow: "30秒 XSS チェック",
+    quickStartHeading: "コピーして自分のテストページに貼り付け、結果を確認",
+    quickStartBody:
+      "セットアップなしで HTML payload または iframe スニペットをコピーできます。自分が管理する、またはテスト権限のある dev / staging 画面に貼り付け、実際のブラウザ描画とブロックポリシーを確認してください。",
+    quickStartSteps: [
+      {
+        title: "1. テストを選ぶ",
+        body: "エディタ、プロフィール、DOM 画面、iframe messaging など実際の入力箇所に近いシナリオを選びます。",
+      },
+      {
+        title: "2. コピーして貼る",
+        body: "カードの payload または iframe スニペットをコピーし、権限のあるテストページに保存します。",
+      },
+      {
+        title: "3. 結果を判定",
+        body: "実行やブラウザ効果が発生すれば危険信号です。コードが文字列として表示されるか、ポリシーでブロックされれば期待どおりです。",
+      },
+    ],
+    browseScenarios: "コピーできるシナリオを見る",
+    openSimulator: "フローシミュレーターを開く",
+    resultRule:
+      "判定基準: 実行・イベント発生 = 危険信号 · テキスト表示またはポリシーブロック = 期待結果",
+    copyReadyLabel: "すぐコピーしてテスト",
+    openDetails: "詳細とバリエーションを見る",
     aboutHeading: "About",
     aboutBody: [
       "フロントエンド開発者の Sangmook Kim です。このサイトは特定サービス専用の PoC ではなく、自分が権限を持つ Web サービスの XSS 対策を確認するための公開プレイグラウンドです。",
@@ -195,6 +219,9 @@ export const ja: IDictionary = {
     ],
     copySnippet: "コピー",
     copied: "コピー済み",
+    copyFailed: "コピーできませんでした",
+    unrestrictedSandboxWarning:
+      "現在のスニペットには sandbox 制限がありません。挙動確認用であり、実サービスのデフォルト設定には使用しないでください。",
   },
   // 시나리오/카테고리는 영어 dictionary 를 fallback 으로 사용
   scenarios: {},

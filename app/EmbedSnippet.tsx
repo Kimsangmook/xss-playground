@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { getDictionary } from "@/i18n";
 import { DEFAULT_LOCALE, type Locale, LOCALES } from "@/i18n/types";
 import { getScenarioI18n } from "@/app/[locale]/scenarios/i18nRegistry";
+import { copyText } from "@/lib/clientClipboard";
 
 interface IEmbedSnippetProps {
   slug: string;
@@ -36,7 +37,9 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
 
   const [origin, setOrigin] = useState<string>(SITE_URL);
   const [sandboxIdx, setSandboxIdx] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle"
+  );
   const scenario = findScenario(slug);
   const title = getScenarioI18n(locale, slug)?.title ?? scenario?.title ?? slug;
 
@@ -55,11 +58,18 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
       : ` sandbox="${sandbox}"`;
   const snippet = `<iframe src="${url}" title="XSS Playground - ${title}"${sandboxAttr} width="600" height="420" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(snippet);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+  const handleCopy = async () => {
+    const copied = await copyText(snippet);
+    setCopyState(copied ? "copied" : "failed");
+    window.setTimeout(() => setCopyState("idle"), 1800);
   };
+
+  const copyLabel =
+    copyState === "copied"
+      ? sp.copied
+      : copyState === "failed"
+      ? sp.copyFailed
+      : sp.copySnippet;
 
   return (
     <div className="card" data-only-standalone>
@@ -82,10 +92,15 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
           </button>
         ))}
       </div>
+      {sandbox === null && (
+        <div className="callout danger" style={{ marginBottom: 10 }}>
+          {sp.unrestrictedSandboxWarning}
+        </div>
+      )}
       <pre>{snippet}</pre>
       <div className="actions">
-        <button onClick={handleCopy}>
-          {copied ? sp.copied : sp.copySnippet}
+        <button onClick={handleCopy} aria-live="polite">
+          {copyLabel}
         </button>
       </div>
     </div>

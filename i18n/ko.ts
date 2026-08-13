@@ -28,6 +28,31 @@ export const ko: IDictionary = {
     closeMenu: "메뉴 닫기",
   },
   home: {
+    quickStartEyebrow: "30초 XSS 점검",
+    quickStartHeading:
+      "복사하고, 내 테스트 페이지에 붙여 넣고, 결과를 확인하세요",
+    quickStartBody:
+      "설치 없이 HTML payload 또는 iframe 코드를 복사할 수 있습니다. 본인이 관리하거나 테스트 권한을 받은 dev/staging 화면에 붙여 넣어 실제 브라우저의 렌더링과 차단 정책을 확인하세요.",
+    quickStartSteps: [
+      {
+        title: "1. 테스트 선택",
+        body: "에디터·프로필·DOM 화면 또는 iframe 통신처럼 실제 입력 위치와 가까운 시나리오를 고릅니다.",
+      },
+      {
+        title: "2. 복사해 붙여넣기",
+        body: "카드의 payload나 iframe 스니펫을 복사해 권한 있는 테스트 페이지에 저장합니다.",
+      },
+      {
+        title: "3. 결과 판정",
+        body: "실행되거나 브라우저 효과가 발생하면 위험 신호입니다. 코드가 텍스트로 보이거나 정책에 의해 막혀야 안전합니다.",
+      },
+    ],
+    browseScenarios: "바로 복사할 시나리오 보기",
+    openSimulator: "흐름 시뮬레이터 열기",
+    resultRule:
+      "판정 기준: 실행·이벤트 발생 = 위험 신호 · 텍스트 표시 또는 정책 차단 = 기대 결과",
+    copyReadyLabel: "바로 복사해 테스트",
+    openDetails: "상세 설명과 변형 보기",
     aboutHeading: "About",
     aboutBody: [
       "프론트엔드 개발자 김상묵입니다. 이 사이트는 특정 서비스 전용 PoC 가 아니라, 누구나 본인이 권한을 가진 웹 서비스에서 XSS 대응을 빠르게 확인할 수 있도록 만든 공개 플레이그라운드입니다.",
@@ -195,6 +220,9 @@ export const ko: IDictionary = {
     ],
     copySnippet: "스니펫 복사",
     copied: "복사됨!",
+    copyFailed: "복사하지 못했습니다",
+    unrestrictedSandboxWarning:
+      "현재 설정은 sandbox 제한이 없습니다. 동작 확인용이며, 실제 서비스의 기본 정책으로 사용하지 마세요.",
   },
   scenarios: {
     "script-tag-injection": {

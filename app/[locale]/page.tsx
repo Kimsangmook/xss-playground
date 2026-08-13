@@ -34,13 +34,88 @@ const HomePage = ({ params }: IProps) => {
       <p className="summary">{dict.site.tagline}</p>
 
       <section
-        className="card"
-        style={{
-          display: "flex",
-          gap: 18,
-          alignItems: "flex-start",
-          flexWrap: "wrap",
-        }}
+        className="quick-start-panel"
+        aria-labelledby="quick-start-title"
+      >
+        <span className="quick-start-eyebrow">
+          {dict.home.quickStartEyebrow}
+        </span>
+        <h2 id="quick-start-title">{dict.home.quickStartHeading}</h2>
+        <p>{dict.home.quickStartBody}</p>
+        <div className="quick-start-steps">
+          {dict.home.quickStartSteps.map(step => (
+            <div key={step.title}>
+              <strong>{step.title}</strong>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="quick-start-actions">
+          <a className="button-link quick-start-primary" href="#scenarios">
+            {dict.home.browseScenarios}
+          </a>
+          <Link className="button-link" href={`/${locale}/simulator`}>
+            {dict.home.openSimulator}
+          </Link>
+        </div>
+        <p className="quick-start-result">{dict.home.resultRule}</p>
+      </section>
+
+      <div className="callout">
+        <strong>{dict.home.warningTitle}.</strong> {dict.home.warningBody}
+      </div>
+
+      <section id="scenarios" className="scenario-catalog">
+        <h2>{dict.home.scenariosHeading}</h2>
+        <p className="summary">{dict.home.scenariosIntro}</p>
+
+        {ALL_CATEGORIES.map(cat => {
+          const items = SCENARIOS.filter(s => s.category === cat);
+          if (items.length === 0) return null;
+          return (
+            <section key={cat} id={`scenario-category-${cat}`}>
+              <h3 className="scenario-category-title">
+                {dict.categories[cat] ?? cat}
+              </h3>
+              <div className="scenario-card-list">
+                {items.map(s => {
+                  const meta = getScenarioI18n(locale, s.slug);
+                  const title = meta?.title ?? s.title;
+                  const href = `/${locale}/scenarios/${s.slug}`;
+                  return (
+                    <article key={s.slug} className="card scenario-card">
+                      <div className="scenario-card-heading">
+                        <span>{dict.home.copyReadyLabel}</span>
+                        <Link href={href}>{dict.home.openDetails}</Link>
+                      </div>
+                      <Link href={href} className="scenario-card-title">
+                        <strong>{title}</strong>
+                      </Link>
+                      <p>{meta?.summary ?? s.summary}</p>
+                      {(s.surface ?? "iframe") === "iframe" ? (
+                        <QuickEmbedCopy slug={s.slug} title={title} />
+                      ) : (
+                        <QuickPayloadCopy
+                          payload={
+                            (meta?.payloads ?? s.payloads)?.[0]?.value ?? ""
+                          }
+                          title={title}
+                        />
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </section>
+
+      <AdSlot slot="home-mid" />
+
+      <section
+        className="card author-card"
+        aria-labelledby="about-author-heading"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -48,27 +123,16 @@ const HomePage = ({ params }: IProps) => {
           alt={SITE_AUTHOR.name}
           width={96}
           height={96}
-          style={{
-            borderRadius: "50%",
-            objectFit: "cover",
-            background: "var(--bg-elev-2)",
-            border: "1px solid var(--border)",
-            flexShrink: 0,
-          }}
         />
-        <div style={{ flex: 1, minWidth: 220 }}>
-          <h2 style={{ marginTop: 0, border: "none", paddingBottom: 0 }}>
+        <div>
+          <h2 id="about-author-heading">
             {dict.home.aboutHeading} — {SITE_AUTHOR.name}
           </h2>
-          <p style={{ color: "var(--text-dim)", margin: "4px 0 12px" }}>
-            {SITE_AUTHOR.role}
-          </p>
+          <p className="author-role">{SITE_AUTHOR.role}</p>
           {dict.home.aboutBody.map((p, i) => (
-            <p key={i} style={{ margin: "8px 0" }}>
-              {p}
-            </p>
+            <p key={i}>{p}</p>
           ))}
-          <p style={{ marginTop: 12, fontSize: 13 }}>
+          <p className="author-links">
             <a
               href={SOCIAL.githubRepo}
               target="_blank"
@@ -85,10 +149,6 @@ const HomePage = ({ params }: IProps) => {
           </p>
         </div>
       </section>
-
-      <div className="callout">
-        <strong>{dict.home.warningTitle}.</strong> {dict.home.warningBody}
-      </div>
 
       <h2>{dict.home.intentHeading}</h2>
       <section className="intent-panel">
@@ -151,47 +211,6 @@ const HomePage = ({ params }: IProps) => {
           </a>
         ))}
       </div>
-
-      <AdSlot slot="home-mid" />
-
-      <h2>{dict.home.scenariosHeading}</h2>
-      <p className="summary">{dict.home.scenariosIntro}</p>
-
-      {ALL_CATEGORIES.map(cat => {
-        const items = SCENARIOS.filter(s => s.category === cat);
-        if (items.length === 0) return null;
-        return (
-          <section key={cat}>
-            <h3 style={{ margin: "18px 0 8px", fontSize: 14 }}>
-              {dict.categories[cat] ?? cat}
-            </h3>
-            {items.map(s => {
-              const meta = getScenarioI18n(locale, s.slug);
-              return (
-                <div key={s.slug} className="card">
-                  <Link href={`/${locale}/scenarios/${s.slug}`}>
-                    <strong>{meta?.title ?? s.title}</strong>
-                  </Link>
-                  <p style={{ margin: "6px 0 0", color: "var(--text-dim)" }}>
-                    {meta?.summary ?? s.summary}
-                  </p>
-                  {(s.surface ?? "iframe") === "iframe" ? (
-                    <QuickEmbedCopy
-                      slug={s.slug}
-                      title={meta?.title ?? s.title}
-                    />
-                  ) : (
-                    <QuickPayloadCopy
-                      payload={(meta?.payloads ?? s.payloads)?.[0]?.value ?? ""}
-                      title={meta?.title ?? s.title}
-                    />
-                  )}
-                </div>
-              );
-            })}
-          </section>
-        );
-      })}
 
       <AdSlot slot="home-bottom" />
 
