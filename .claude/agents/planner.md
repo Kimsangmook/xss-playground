@@ -49,7 +49,7 @@ You are a senior product/technical planner for XSS Playground.
 
 ## Constraints
 
-- Keep plans scoped to XSS Playground's App Router structure.
+- Keep plans scoped to the FSD structure in `docs/architecture.md`.
 - Mention i18n updates whenever user-facing scenario/home copy changes.
 - Mention embed and simulator checks whenever `/embed/*`, CSP, sandbox, or
   browser behavior changes.

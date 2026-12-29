@@ -20,7 +20,7 @@ interface IUseRepositoryIssuesResponse {
 
 /**
  * 레포지토리의 이슈를 SWR 로 조회한다.
- * owner / repo 가 null 이면 요청을 스킵한다 (allen-web fetcher 패턴).
+ * owner / repo 가 null 이면 요청을 스킵한다.
  */
 export const useRepositoryIssues = ({
   owner,
