@@ -17,7 +17,6 @@
   margin: var(--sp-3) 0;
 }
 
-.result strong {
-  color: var(--text-dim);
-  font-size: var(--fs-xs);
+.result > * {
+  margin: 0;
 }

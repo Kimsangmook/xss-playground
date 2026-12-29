@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { type IArrival, parseArrivalHash } from "@/entities/scenario";
 import type { Locale } from "@/shared/config";
-import { Callout, Card } from "@/shared/ui";
+import { Callout, Card, Icon } from "@/shared/ui";
 import { I18N } from "../i18n";
 import styles from "./Redirected.module.css";
 
@@ -79,9 +79,15 @@ export const ArrivalReport = ({ locale, scenarioTitle }: Props) => {
             <span data-testid="arrival-place" className={styles.place}>
               {report ? placeText : "…"}
             </span>
-            {report?.place.kind === "site" && (
-              <p>{report.isVerified ? t.placeVerified : t.placeUnverified}</p>
-            )}
+            {report?.place.kind === "site" &&
+              (report.isVerified ? (
+                <p className={styles.verified}>
+                  <Icon name="check" size={14} />
+                  {t.placeVerified}
+                </p>
+              ) : (
+                <p>{t.placeUnverified}</p>
+              ))}
           </dd>
         </div>
         <div>

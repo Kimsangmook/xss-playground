@@ -4,7 +4,7 @@ import { useState } from "react";
 import { embedCode, getScenarioI18n } from "@/entities/scenario";
 import { getDictionary, useLocale } from "@/shared/i18n";
 import { useSiteOrigin } from "@/shared/lib";
-import { Button, Callout, Card, CodeBlock, CopyButton } from "@/shared/ui";
+import { Callout, Card, CodeBlock, SegmentedControl } from "@/shared/ui";
 import styles from "./CopyCode.module.css";
 
 interface IEmbedSnippetProps {
@@ -44,8 +44,6 @@ const TEXT = {
   },
 } as const;
 
-const SANDBOX_VALUES = ["allow-scripts", ""] as const;
-
 export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   const locale = useLocale();
   const dict = getDictionary(locale);
@@ -53,8 +51,7 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   const t = TEXT[locale];
 
   const origin = useSiteOrigin();
-  const [sandbox, setSandbox] =
-    useState<(typeof SANDBOX_VALUES)[number]>("allow-scripts");
+  const [sandbox, setSandbox] = useState<"allow-scripts" | "">("allow-scripts");
   const title = getScenarioI18n(locale, slug)?.title ?? slug;
 
   const snippet = embedCode(origin, slug, locale, title, { sandbox });
@@ -62,22 +59,23 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   return (
     <Card title={sp.embedSnippet} data-only-standalone>
       <p>{t.description}</p>
-      <div className={styles.modes} role="group" aria-label={t.modes}>
-        {SANDBOX_VALUES.map(value => (
-          <Button
-            key={value}
-            aria-pressed={sandbox === value}
-            onClick={() => setSandbox(value)}
-          >
-            {value === "" ? t.locked : t.scripts}
-          </Button>
-        ))}
+      <div className={styles.modes}>
+        <SegmentedControl
+          label={t.modes}
+          value={sandbox === "" ? "locked" : "scripts"}
+          onChange={next =>
+            setSandbox(next === "locked" ? "" : "allow-scripts")
+          }
+          options={[
+            { value: "scripts", label: t.scripts },
+            { value: "locked", label: t.locked },
+          ]}
+        />
       </div>
       {sandbox === "" && <Callout>{t.lockedNote}</Callout>}
-      <CodeBlock>{snippet}</CodeBlock>
-      <div className={styles.actions}>
-        <CopyButton value={snippet} label={sp.copySnippet} />
-      </div>
+      <CodeBlock label="HTML" copyLabel={sp.copySnippet}>
+        {snippet}
+      </CodeBlock>
     </Card>
   );
 };

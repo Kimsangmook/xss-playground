@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import { escapeHtml } from "@/shared/lib";
-import { Button, CodeBlock } from "@/shared/ui";
+import { Button, CodeBlock, SegmentedControl } from "@/shared/ui";
 import styles from "./PayloadLab.module.css";
 
 /** 완성된 문서가 아니라 innerHTML로 넣은 조각으로 설명하는 시나리오 */
@@ -45,6 +45,7 @@ const TEXT = {
   ko: {
     title: "입력 미리보기",
     input: "예시 입력",
+    sampleLabel: "예시 고르기",
     scenarioSample: "시나리오 예시",
     textSample: "특수문자 예시",
     sampleNote: "시나리오에 맞춘 코드의 모양을 텍스트로 비교합니다.",
@@ -65,6 +66,7 @@ const TEXT = {
   en: {
     title: "Input preview",
     input: "Example input",
+    sampleLabel: "Choose a sample",
     scenarioSample: "Scenario sample",
     textSample: "Special characters",
     sampleNote: "Compare the scenario’s input format as text.",
@@ -85,6 +87,7 @@ const TEXT = {
   ja: {
     title: "入力プレビュー",
     input: "入力例",
+    sampleLabel: "例を選ぶ",
     scenarioSample: "シナリオ例",
     textSample: "特殊文字の例",
     sampleNote: "シナリオに合わせた入力形式をテキストで確認します。",
@@ -105,6 +108,7 @@ const TEXT = {
   zh: {
     title: "输入预览",
     input: "示例输入",
+    sampleLabel: "选择示例",
     scenarioSample: "场景示例",
     textSample: "特殊字符示例",
     sampleNote: "以文本比较该场景的输入格式。",
@@ -139,24 +143,20 @@ export const PayloadLab = ({ slug }: Props) => {
           ? t.fragmentParsing
           : t.documentParsing}
       </p>
-      <div className="actions">
-        {[
-          { label: t.scenarioSample, value: scenarioSample },
-          { label: t.textSample, value: TEXT_SAMPLE },
-        ].map(sample => (
-          <Button
-            key={sample.label}
-            aria-pressed={selectedSample === sample.value}
-            onClick={() => {
-              setSelectedSample(sample.value);
-              setInput(sample.value);
-              setPreview(null);
-            }}
-          >
-            {sample.label}
-          </Button>
-        ))}
-      </div>
+      <SegmentedControl
+        label={t.sampleLabel}
+        value={selectedSample === TEXT_SAMPLE ? "text" : "scenario"}
+        onChange={next => {
+          const sample = next === "text" ? TEXT_SAMPLE : scenarioSample;
+          setSelectedSample(sample);
+          setInput(sample);
+          setPreview(null);
+        }}
+        options={[
+          { value: "scenario", label: t.scenarioSample },
+          { value: "text", label: t.textSample },
+        ]}
+      />
       <p className={styles.note}>{t.sampleNote}</p>
       <label className={styles.field}>
         {t.input}
@@ -186,14 +186,8 @@ export const PayloadLab = ({ slug }: Props) => {
       </div>
       {preview !== null && (
         <div className={styles.result}>
-          <div>
-            <strong>{t.observed}</strong>
-            <CodeBlock>{preview}</CodeBlock>
-          </div>
-          <div>
-            <strong>{t.defense}</strong>
-            <CodeBlock>{escapeHtml(preview)}</CodeBlock>
-          </div>
+          <CodeBlock label={t.observed}>{preview}</CodeBlock>
+          <CodeBlock label={t.defense}>{escapeHtml(preview)}</CodeBlock>
         </div>
       )}
       <p className={styles.note}>{t.guidance}</p>

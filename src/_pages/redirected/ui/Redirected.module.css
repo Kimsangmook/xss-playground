@@ -98,6 +98,18 @@
   font-size: var(--fs-sm);
 }
 
+/* 브라우저 정보와 맞은 주소는 표시와 색으로 구분한다. */
+.report .facts .verified {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--ok);
+}
+
+.verified svg {
+  flex: none;
+}
+
 .report > p {
   margin: 0 var(--sp-6) var(--sp-5);
 }

@@ -47,7 +47,7 @@
   color: var(--text-dim);
 }
 
-/* 지나온 단계는 채운 점, 지금 단계는 굵은 글자와 밑줄로 알린다. */
+/* 지나온 단계는 채운 점과 이어진 선, 지금 단계는 굵은 글자와 고리로 알린다. */
 .sim-board .sim-flow-progress {
   display: flex;
   flex-wrap: wrap;
@@ -82,16 +82,26 @@
   background: currentColor;
 }
 
-.sim-flow-progress li + li {
-  padding-left: var(--sp-2);
-  border-left: 1px solid var(--border-strong);
+.sim-flow-progress li:not(:last-child)::after {
+  width: 20px;
+  height: 1.5px;
+  margin-left: 2px;
+  background: var(--border-strong);
+  content: "";
+}
+
+.sim-flow-progress li.reached:has(+ li.reached)::after {
+  background: var(--text);
 }
 
 .sim-flow-progress li[aria-current="step"] {
   color: var(--accent);
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+}
+
+.sim-flow-progress li[aria-current="step"]::before {
+  background: currentColor;
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .sim-board .sim-status {
@@ -191,58 +201,78 @@
   grid-column: 1 / -1;
 }
 
-.sim-button-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
+/* 설정 목록처럼 이름은 왼쪽, 손잡이는 오른쪽에 둔다. 상태는 손잡이 위치와 채움으로 알린다. */
 .sim-toggle-list {
   display: grid;
-  gap: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
 }
 
-/* 켜고 끄는 단추는 손잡이 위치로 상태를 보여 준다. */
-.sim-toggle {
-  justify-content: flex-start;
+.sim-board .sim-toggle {
+  justify-content: space-between;
   width: 100%;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.sim-board .sim-toggle + .sim-toggle {
+  border-top: 1px solid var(--border);
 }
 
 .sim-toggle span {
   position: relative;
   flex: none;
-  width: 26px;
-  height: 14px;
+  width: 32px;
+  height: 18px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-pill);
-  background: var(--bg-inset);
+  background: var(--bg-elev-2);
+  transition: background-color var(--motion-hover),
+    border-color var(--motion-hover);
 }
 
 .sim-toggle span::after {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--text-dim);
   content: "";
-  transition: transform var(--ease);
+  transition: transform var(--motion-hover);
 }
 
-.sim-toggle[aria-checked="true"] {
-  border-color: var(--accent);
-  font-weight: 700;
+.sim-board .sim-toggle[aria-checked="true"] {
+  color: var(--text);
+  font-weight: 650;
 }
 
 .sim-toggle[aria-checked="true"] span {
   border-color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--accent);
 }
 
 .sim-toggle[aria-checked="true"] span::after {
-  background: var(--accent);
-  transform: translateX(12px);
+  background: var(--text-on-accent);
+  transform: translateX(14px);
+}
+
+@media (hover: hover) {
+  .sim-board .sim-toggle:hover {
+    background: var(--bg-elev);
+    color: var(--text);
+  }
+}
+
+.sim-board .sim-toggle:focus-visible {
+  outline-offset: -2px;
 }
 
 .sim-board .sim-hint {

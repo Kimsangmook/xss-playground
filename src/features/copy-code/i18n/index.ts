@@ -5,6 +5,7 @@ interface ITestCodeI18n {
   title: string;
   intro: string;
   copy: string;
+  codeLabel: string;
   quickCopy: string;
   download: string;
   downloadHint: string;
@@ -25,6 +26,7 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     intro:
       "코드를 복사해 권한이 있는 개발 환경에 넣어 보세요. 실행되면 XSS Playground의 확인 화면으로 이어집니다.",
     copy: "테스트 코드 복사",
+    codeLabel: "넣을 코드",
     quickCopy: "코드 복사",
     download: "테스트 파일 받기",
     downloadHint:
@@ -72,6 +74,7 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     intro:
       "Copy the code into a development environment you are authorized to test. If it runs, it leads you to the XSS Playground confirmation page.",
     copy: "Copy test code",
+    codeLabel: "Code to insert",
     quickCopy: "Copy code",
     download: "Download test file",
     downloadHint:
@@ -121,6 +124,7 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     intro:
       "コードをコピーして、テストの権限がある開発環境に入れてください。実行されると XSS Playground の確認ページにつながります。",
     copy: "テストコードをコピー",
+    codeLabel: "入れるコード",
     quickCopy: "コードをコピー",
     download: "テストファイルを保存",
     downloadHint:
@@ -169,6 +173,7 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     intro:
       "复制代码，放入您有权测试的开发环境。代码运行后会带您进入 XSS Playground 的确认页面。",
     copy: "复制测试代码",
+    codeLabel: "要放入的代码",
     quickCopy: "复制代码",
     download: "下载测试文件",
     downloadHint:

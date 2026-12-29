@@ -74,11 +74,17 @@ button,
   font-weight: 500;
   line-height: 1.3;
   cursor: pointer;
-  transition: background-color var(--ease), border-color var(--ease);
+  transition: background-color var(--motion-hover),
+    border-color var(--motion-hover);
 }
-button:hover,
+/* hover는 마우스가 있는 기기에서만 준다. 터치에서는 눌린 뒤 색이 남기 때문이다. */
+@media (hover: hover) {
+  button:hover,
+  .button-link:hover {
+    border-color: var(--accent);
+  }
+}
 .button-link:hover {
-  border-color: var(--accent);
   text-decoration: none;
 }
 button:disabled {
@@ -236,7 +242,13 @@ textarea.payload-editor {
   margin: var(--sp-5) 0;
 }
 
-/* 일본어 제목이 단어 중간에서 끊기지 않게 한다. */
-:lang(ja) :is(h1, h2, h3) {
+/* 일본어 제목과 단추 글자가 단어 중간에서 끊기지 않게 한다. */
+:lang(ja) :is(h1, h2, h3, button) {
   word-break: auto-phrase;
+}
+
+/* 검색 창이 열린 동안 뒤 화면은 스크롤하지 않는다. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }

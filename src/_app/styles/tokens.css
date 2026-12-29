@@ -82,7 +82,10 @@
   --z-dropdown: 310;
   --z-drawer: 340;
 
-  --ease: 0.15s ease;
+  /* 움직임. hover와 색은 짧게, 패널은 조금 길게. transform과 opacity만 움직인다. */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --motion-hover: 160ms var(--ease-out);
+  --motion-panel: 240ms var(--ease-out);
 }
 
 @media (max-width: 640px) {

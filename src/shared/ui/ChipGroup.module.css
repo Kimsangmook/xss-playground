@@ -1,0 +1,55 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.root .chip {
+  gap: 5px;
+  min-height: 30px;
+  padding: 3px 13px;
+  border-color: var(--border);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--motion-hover),
+    border-color var(--motion-hover), color var(--motion-hover);
+}
+
+/* 체크가 들어간 만큼 양옆 여백을 줄여, 고를 때 옆 칩이 밀리지 않는다. */
+.root .chip[aria-pressed="true"] {
+  padding-inline: 5px 4px;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.root .chip[aria-pressed="true"]::before {
+  content: none;
+}
+
+.chip svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.count {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .root .chip:not(:disabled):hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .root .chip[aria-pressed="true"]:hover {
+    border-color: var(--accent);
+  }
+}

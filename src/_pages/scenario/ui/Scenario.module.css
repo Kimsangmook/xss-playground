@@ -129,7 +129,7 @@
 
 .variants {
   display: grid;
-  gap: var(--sp-4);
+  gap: var(--sp-3);
   list-style: none;
 }
 
@@ -143,15 +143,8 @@
 }
 
 .variants li p {
-  margin: var(--sp-1) 0 0;
+  margin: 0;
   font-size: var(--fs-sm);
-}
-
-.variantHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
 }
 
 .pager {

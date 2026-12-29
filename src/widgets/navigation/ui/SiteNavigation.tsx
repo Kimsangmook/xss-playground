@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   ALL_CATEGORIES,
@@ -12,6 +19,9 @@ import {
 } from "@/entities/scenario";
 import { type Locale, LOCALE_LABEL, LOCALES } from "@/shared/config";
 import type { IDictionary } from "@/shared/i18n";
+import { Icon, Kbd } from "@/shared/ui";
+import { SEARCH_I18N } from "../i18n";
+import { ScenarioSearch } from "./ScenarioSearch";
 
 interface IProps {
   locale: Locale;
@@ -94,6 +104,9 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
   const pathname = usePathname();
   const [examplesOpen, setExamplesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
   const examplesButton = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
   const mobileClose = useRef<HTMLButtonElement>(null);
@@ -136,6 +149,7 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
   useEffect(() => {
     setExamplesOpen(false);
     setMobileOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -199,6 +213,17 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
             </button>
           </div>
 
+          <button
+            type="button"
+            className="site-search-button"
+            aria-keyshortcuts="/"
+            onClick={openSearch}
+          >
+            <Icon name="search" />
+            <span>{SEARCH_I18N[locale].open}</span>
+            <Kbd>/</Kbd>
+          </button>
+
           <div
             className="site-language"
             role="group"
@@ -256,6 +281,14 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
           <span className="site-brand-title">{dict.site.name}</span>
           <span className="site-brand-subtitle">{dict.site.tagline}</span>
         </Link>
+        <button
+          type="button"
+          className="mobile-search-button"
+          aria-label={SEARCH_I18N[locale].open}
+          onClick={openSearch}
+        >
+          <Icon name="search" size={18} />
+        </button>
         <button
           ref={mobileButton}
           type="button"
@@ -356,6 +389,14 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
           </aside>
         </>
       )}
+
+      <ScenarioSearch
+        locale={locale}
+        dict={dict}
+        open={searchOpen}
+        onOpen={openSearch}
+        onClose={closeSearch}
+      />
     </nav>
   );
 };

@@ -9,10 +9,12 @@ interface IHomeCopy {
   catalogIntro: string;
   search: string;
   searchPlaceholder: string;
+  clearSearch: string;
   category: string;
   all: string;
   resultCount: string;
   empty: string;
+  emptyHint: string;
   reset: string;
   defenseTitle: string;
   defenseIntro: string;
@@ -47,11 +49,13 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       "카드에서 바로 코드를 복사하거나, 시나리오를 열어 넣을 곳과 방어 방법을 확인합니다.",
     search: "시나리오 검색",
     searchPlaceholder: "예: innerHTML, 리다이렉트, postMessage",
+    clearSearch: "검색어 지우기",
     category: "분류",
     all: "전체",
     resultCount: "{count}개 시나리오",
     empty: "조건에 맞는 시나리오가 없습니다.",
-    reset: "검색과 분류 초기화",
+    emptyHint: "다른 낱말로 찾거나 분류를 바꿔 보세요.",
+    reset: "초기화",
     defenseTitle: "출력 자리별 방어 점검",
     defenseIntro: "입력이 출력되는 자리마다 확인할 동작입니다.",
   },
@@ -83,11 +87,13 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       "Copy the code straight from a card, or open a scenario to see where to put it and how to defend.",
     search: "Search scenarios",
     searchPlaceholder: "e.g. innerHTML, redirect, postMessage",
+    clearSearch: "Clear search",
     category: "Category",
     all: "All",
     resultCount: "{count} scenarios",
     empty: "No scenarios match your search.",
-    reset: "Clear search and category",
+    emptyHint: "Try another word or a different category.",
+    reset: "Reset",
     defenseTitle: "Defense checks by output position",
     defenseIntro: "What to verify at each place where input is output.",
   },
@@ -119,11 +125,13 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       "カードからそのままコードをコピーするか、シナリオを開いて入れる場所と防御方法を確認します。",
     search: "シナリオを検索",
     searchPlaceholder: "例: innerHTML、リダイレクト、postMessage",
+    clearSearch: "検索語を消す",
     category: "分類",
     all: "すべて",
     resultCount: "{count} 件のシナリオ",
     empty: "条件に合うシナリオがありません。",
-    reset: "検索と分類をリセット",
+    emptyHint: "別の言葉で探すか、分類を変えてみてください。",
+    reset: "リセット",
     defenseTitle: "出力場所ごとの防御チェック",
     defenseIntro: "入力が出力される場所ごとに確認する動作です。",
   },
@@ -142,11 +150,13 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     catalogIntro: "可直接从卡片复制代码，或打开场景查看放置位置和防护方法。",
     search: "搜索场景",
     searchPlaceholder: "例如：innerHTML、重定向、postMessage",
+    clearSearch: "清除搜索词",
     category: "分类",
     all: "全部",
     resultCount: "{count} 个场景",
     empty: "没有符合条件的场景。",
-    reset: "清除搜索和分类",
+    emptyHint: "请换一个词，或切换分类。",
+    reset: "重置",
     defenseTitle: "按输出位置检查防护",
     defenseIntro: "在每个输出输入内容的位置应确认的行为。",
   },

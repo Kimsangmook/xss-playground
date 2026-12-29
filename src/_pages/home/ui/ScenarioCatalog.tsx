@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { QuickTestCode } from "@/features/copy-code";
 import type { Locale } from "@/shared/config";
-import { Badge, Button } from "@/shared/ui";
+import { createTextMatcher } from "@/shared/lib";
+import { Badge, Button, ChipGroup, SearchField } from "@/shared/ui";
 import { homeCopy } from "../i18n/homeCopy";
 import styles from "./Home.module.css";
 
@@ -28,18 +29,13 @@ export const ScenarioCatalog = ({ locale, items, categories }: Props) => {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
 
-  const normalize = (value: string) =>
-    value.normalize("NFKC").toLocaleLowerCase(locale);
   const labels = Object.fromEntries(
     categories.map(({ key, label }) => [key, label])
   );
-  const terms = normalize(query.trim()).split(/\s+/);
-  const matched = items.filter(item => {
-    const text = normalize(
-      [item.title, item.summary, item.slug, labels[item.category]].join(" ")
-    );
-    return terms.every(term => text.includes(term));
-  });
+  const matches = createTextMatcher(query, locale);
+  const matched = items.filter(item =>
+    matches(item.title, item.summary, item.slug, labels[item.category])
+  );
   const results = matched.filter(
     item => !category || item.category === category
   );
@@ -55,53 +51,53 @@ export const ScenarioCatalog = ({ locale, items, categories }: Props) => {
   return (
     <>
       <div className={styles.filters}>
-        <label className={styles.search}>
-          <span>{copy.search}</span>
-          <input
+        <div className={styles.searchRow}>
+          <SearchField
             ref={searchInput}
-            type="search"
+            className={styles.search}
             value={query}
+            onValueChange={setQuery}
+            aria-label={copy.search}
             placeholder={copy.searchPlaceholder}
-            onChange={event => setQuery(event.target.value)}
+            clearLabel={copy.clearSearch}
           />
-        </label>
-        <div className={styles.chips} role="group" aria-label={copy.category}>
-          <Button
-            size="sm"
-            aria-pressed={category === ""}
-            onClick={() => setCategory("")}
-          >
-            {copy.all} <span className={styles.count}>{matched.length}</span>
-          </Button>
-          {categories.map(({ key, label }) => (
-            <Button
-              key={key}
-              size="sm"
-              aria-pressed={category === key}
-              disabled={countOf(key) === 0 && category !== key}
-              onClick={() => setCategory(category === key ? "" : key)}
-            >
-              {label} <span className={styles.count}>{countOf(key)}</span>
+          <p role="status">
+            {results.length
+              ? copy.resultCount.replace(
+                  "{count}",
+                  new Intl.NumberFormat(locale).format(results.length)
+                )
+              : copy.empty}
+          </p>
+          {(query || category) && (
+            <Button variant="quiet" size="sm" onClick={reset}>
+              {copy.reset}
             </Button>
-          ))}
+          )}
         </div>
+        <ChipGroup
+          label={copy.category}
+          value={category}
+          // 고른 분류를 다시 누르면 전체로 돌아간다.
+          onChange={key => setCategory(key === category ? "" : key)}
+          options={[
+            { value: "", label: copy.all, count: matched.length },
+            ...categories.map(({ key, label }) => ({
+              value: key,
+              label,
+              count: countOf(key),
+              disabled: countOf(key) === 0 && category !== key,
+            })),
+          ]}
+        />
       </div>
 
-      <div className={styles.resultBar}>
-        <p role="status">
-          {results.length
-            ? copy.resultCount.replace(
-                "{count}",
-                new Intl.NumberFormat(locale).format(results.length)
-              )
-            : copy.empty}
-        </p>
-        {(query || category) && (
-          <Button variant="quiet" size="sm" onClick={reset}>
-            {copy.reset}
-          </Button>
-        )}
-      </div>
+      {results.length === 0 && (
+        <div className={styles.empty}>
+          <p>{copy.emptyHint}</p>
+          <Button onClick={reset}>{copy.reset}</Button>
+        </div>
+      )}
 
       <ul className={styles.scenarioList}>
         {results.map(item => (

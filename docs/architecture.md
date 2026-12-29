@@ -10,7 +10,7 @@
 | ---------- | --------------------------------------------- | ------------------------------------------------------------------------ |
 | `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                             |
 | `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `learn`, `scenario`, `simulator`, `redirected`, `forum`, `embed` |
-| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation`                                                             |
+| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창)                                    |
 | `features` | 사용자가 하는 동작                            | `copy-code`, `preview-input`, `xss-simulation`                           |
 | `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                           |
 | `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                     |
@@ -62,6 +62,12 @@
 
 - 색, 글자 크기, 간격, 모서리는 `_app/styles/tokens.css`의 변수를 씁니다. 가짜 브라우저나 피싱 화면처럼 일부러 다른 모습을 흉내 내는 곳만 예외입니다.
 - 버튼, 카드, 배지, 안내, 코드 상자, 화면 머리는 `shared/ui` 부품을 씁니다.
+- 고르는 부품은 쓰임에 맞춥니다. 2~5개 가운데 하나는 `SegmentedControl`, 목록을 거르는 분류는 `ChipGroup`, 바로 거르는 검색은 `SearchField`를 씁니다. 묶음은 Tab 한 번으로 들어와 화살표 키로 옮깁니다.
+- 코드는 `CodeBlock`으로 보여 줍니다. 머리줄에 이름과 복사 단추를 두고, 긴 코드는 `maxLines`로 접습니다. `CopyButton`은 세 상태의 폭을 미리 잡아 옆 요소를 밀지 않습니다.
+- 움직임은 `--motion-hover`(160ms)와 `--motion-panel`(240ms)만 쓰고, transform과 opacity만 움직입니다. 장식을 위한 움직임은 넣지 않습니다. hover는 `@media (hover: hover)` 안에 둡니다.
+- 그림자는 검색 창, 메뉴처럼 내용 위에 뜨는 층에만 씁니다.
+- 상태는 색만으로 알리지 않습니다. 체크, 손잡이 위치, 막대 같은 모양을 함께 씁니다.
+- 시나리오 검색 창은 `/` 키로 엽니다. 브라우저가 쓰는 Ctrl+K, ⌘K는 가로채지 않습니다.
 - PC(1366, 1440, 1920px)를 먼저 맞추고 모바일에서 가로로 넘치지 않는지 확인합니다.
 
 ## 다국어

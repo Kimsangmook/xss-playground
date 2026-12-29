@@ -94,6 +94,24 @@
   transform: rotate(45deg) translateY(-2px);
 }
 
+/* 검색 칸처럼 보이는 단추. 누르거나 / 키로 검색 창을 연다. */
+.site-search-button {
+  flex: none;
+  gap: var(--sp-2);
+  min-width: 190px;
+  min-height: 34px;
+  padding: 0 var(--sp-2) 0 10px;
+  border-color: var(--border);
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.site-search-button span {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
 .site-language {
   display: flex;
   flex: none;
@@ -200,6 +218,17 @@
   justify-content: space-between;
   min-height: var(--nav-height);
   padding: 0 var(--gutter);
+}
+
+.site-nav-mobile .site-brand {
+  margin-right: auto;
+}
+
+.mobile-search-button {
+  width: 40px;
+  height: 40px;
+  margin-right: var(--sp-2);
+  padding: 0;
 }
 
 .mobile-menu-button {

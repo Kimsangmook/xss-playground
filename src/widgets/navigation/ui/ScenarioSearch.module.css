@@ -1,0 +1,142 @@
+/* 내용 위에 뜨는 층이라 그림자를 쓴다. */
+.dialog {
+  width: min(640px, calc(100vw - 2 * var(--gutter)));
+  max-height: none;
+  margin: 12vh auto 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+}
+
+.dialog[open] {
+  animation: dialog-in var(--motion-panel);
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(560px, 76vh);
+}
+
+.field {
+  flex: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.field input {
+  border-color: transparent;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: transparent;
+}
+
+.field input:focus-visible {
+  outline-offset: -2px;
+}
+
+.list {
+  min-height: 0;
+  padding: var(--sp-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list:empty {
+  display: none;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--text);
+}
+
+.option:hover {
+  text-decoration: none;
+}
+
+/* 고른 줄은 바탕과 함께 왼쪽 막대로도 알린다. */
+.option[aria-selected="true"] {
+  background: var(--bg-elev-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.title {
+  font-weight: 650;
+}
+
+.category {
+  align-self: center;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.summary {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.empty strong {
+  color: var(--text);
+  font-size: var(--fs-md);
+}
+
+.panel .keys {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* 키보드가 없는 좁은 화면에서는 키 안내를 숨긴다. */
+@media (max-width: 640px) {
+  .dialog {
+    margin-top: var(--sp-4);
+  }
+
+  .panel .keys {
+    display: none;
+  }
+}

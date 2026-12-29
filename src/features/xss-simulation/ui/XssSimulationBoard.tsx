@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Locale } from "@/shared/config";
 import { escapeHtml } from "@/shared/lib";
+import { SegmentedControl } from "@/shared/ui";
 import styles from "./XssSimulationBoard.module.css";
 import { CodeEditor } from "./CodeEditor";
 import type {
@@ -642,19 +643,27 @@ export const XssSimulationBoard = ({ locale }: Props) => {
 
           <div className={cx("sim-composer-section")}>
             <h3>{t.flowPresets}</h3>
-            <div className={cx("sim-button-grid")}>
-              {SCENARIO_PRESETS.map(preset => (
-                <button
-                  key={preset.label.en}
-                  aria-pressed={
+            <SegmentedControl
+              fill
+              columns={2}
+              label={t.flowPresets}
+              value={
+                SCENARIO_PRESETS.find(
+                  preset =>
                     JSON.stringify(preset.toggles) === JSON.stringify(toggles)
-                  }
-                  onClick={() => updateToggles(preset.toggles)}
-                >
-                  {preset.label[locale]}
-                </button>
-              ))}
-            </div>
+                )?.label.en ?? null
+              }
+              onChange={next => {
+                const preset = SCENARIO_PRESETS.find(
+                  item => item.label.en === next
+                );
+                if (preset) updateToggles(preset.toggles);
+              }}
+              options={SCENARIO_PRESETS.map(preset => ({
+                value: preset.label.en,
+                label: preset.label[locale],
+              }))}
+            />
           </div>
 
           <div className={cx("sim-composer-section")}>
@@ -670,8 +679,8 @@ export const XssSimulationBoard = ({ locale }: Props) => {
                     updateToggles({ ...toggles, [key]: !toggles[key] })
                   }
                 >
-                  <span aria-hidden="true" />
                   {label[locale]}
+                  <span aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -679,34 +688,33 @@ export const XssSimulationBoard = ({ locale }: Props) => {
 
           <div className={cx("sim-composer-section")}>
             <h3>{t.renderContext}</h3>
-            <div className={cx("sim-button-grid")}>
-              {(Object.keys(RENDER_CONTEXT_LABELS) as RenderContext[]).map(
-                context => (
-                  <button
-                    key={context}
-                    aria-pressed={renderContext === context}
-                    onClick={() => updateContext(context)}
-                  >
-                    {RENDER_CONTEXT_LABELS[context][locale]}
-                  </button>
-                )
-              )}
-            </div>
+            <SegmentedControl
+              fill
+              columns={2}
+              label={t.renderContext}
+              value={renderContext}
+              onChange={updateContext}
+              options={(
+                Object.keys(RENDER_CONTEXT_LABELS) as RenderContext[]
+              ).map(context => ({
+                value: context,
+                label: RENDER_CONTEXT_LABELS[context][locale],
+              }))}
+            />
           </div>
 
           <div className={cx("sim-composer-section")}>
             <h3>{t.filterMode}</h3>
-            <div className={cx("sim-button-grid")}>
-              {(Object.keys(FILTER_LABELS) as FilterMode[]).map(mode => (
-                <button
-                  key={mode}
-                  aria-pressed={filterMode === mode}
-                  onClick={() => updateFilter(mode)}
-                >
-                  {FILTER_LABELS[mode][locale]}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              fill
+              columns={2}
+              label={t.filterMode}
+              value={filterMode}
+              onChange={updateFilter}
+              options={(Object.keys(FILTER_LABELS) as FilterMode[]).map(
+                mode => ({ value: mode, label: FILTER_LABELS[mode][locale] })
+              )}
+            />
             <p className={cx("sim-hint")}>{t.filterHint}</p>
           </div>
         </aside>

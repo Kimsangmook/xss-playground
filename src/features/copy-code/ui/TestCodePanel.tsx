@@ -9,9 +9,19 @@ import {
 } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { useSiteOrigin } from "@/shared/lib";
-import { Button, Callout, Card, CodeBlock, CopyButton } from "@/shared/ui";
+import {
+  Button,
+  Callout,
+  Card,
+  CodeBlock,
+  CopyButton,
+  SegmentedControl,
+} from "@/shared/ui";
 import { TEST_CODE_I18N } from "../i18n";
 import styles from "./CopyCode.module.css";
+
+/** 이보다 긴 코드는 접어, 복사 단추와 안내가 한 화면에 들어오게 한다. */
+const MAX_LINES = 12;
 
 /** 취약한 코드 예시에서 입력값이 들어갈 자리 */
 const INPUT_MARK = "{{ input }}";
@@ -51,23 +61,30 @@ export const TestCodePanel = ({ slug }: Props) => {
       <p>{t.intro}</p>
 
       {variants.length > 1 && (
-        <div className={styles.modes} role="group" aria-label={t.variantLabel}>
-          {variants.map((variant, index) => (
-            <Button
-              key={variant.mode}
-              aria-pressed={index === selected}
-              onClick={() => setSelected(index)}
-            >
-              {t.modes[variant.mode].name}
-            </Button>
-          ))}
+        <div className={styles.modes}>
+          <SegmentedControl
+            label={t.variantLabel}
+            value={mode}
+            onChange={next =>
+              setSelected(variants.findIndex(item => item.mode === next))
+            }
+            options={variants.map(variant => ({
+              value: variant.mode,
+              label: t.modes[variant.mode].name,
+            }))}
+          />
         </div>
       )}
       <p className={styles.mode}>
         <strong>{t.modes[mode].name}</strong> — {t.modes[mode].description}
       </p>
 
-      <CodeBlock className={styles.code} data-testid="test-code">
+      <CodeBlock
+        className={styles.code}
+        data-testid="test-code"
+        label={isFile ? createTestFile(placement, code).name : t.codeLabel}
+        maxLines={MAX_LINES}
+      >
         {code}
       </CodeBlock>
       <div className={styles.actions}>

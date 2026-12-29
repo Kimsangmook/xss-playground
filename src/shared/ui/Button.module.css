@@ -5,9 +5,11 @@
   color: var(--text-on-accent);
   font-weight: 700;
 }
-.primary:hover {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
+@media (hover: hover) {
+  .primary:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+  }
 }
 
 .quiet {
@@ -15,9 +17,11 @@
   background: transparent;
   color: var(--accent);
 }
-.quiet:hover {
-  border-color: transparent;
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .quiet:hover {
+    border-color: transparent;
+    background: var(--accent-soft);
+  }
 }
 
 .sm {

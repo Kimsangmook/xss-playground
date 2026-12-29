@@ -3,7 +3,7 @@
 import type { IPayloadExample } from "@/entities/scenario";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
-import { Card, CodeBlock, CopyButton } from "@/shared/ui";
+import { Card, CodeBlock } from "@/shared/ui";
 import styles from "./Scenario.module.css";
 
 const TEXT: Record<Locale, { title: string; intro: string; copy: string }> = {
@@ -46,12 +46,10 @@ export const PayloadVariants = ({ payloads }: Props) => {
       <ul className={styles.variants}>
         {payloads.map(payload => (
           <li key={payload.value}>
-            <div className={styles.variantHead}>
-              <strong>{payload.label}</strong>
-              <CopyButton value={payload.value} label={t.copy} size="sm" />
-            </div>
+            <CodeBlock label={payload.label} copyLabel={t.copy}>
+              {payload.value}
+            </CodeBlock>
             {payload.note && <p>{payload.note}</p>}
-            <CodeBlock>{payload.value}</CodeBlock>
           </li>
         ))}
       </ul>

@@ -1,7 +1,4 @@
 .modes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
   margin: var(--sp-4) 0 var(--sp-2);
 }
 
@@ -15,14 +12,13 @@
 }
 
 .code {
-  margin: var(--sp-3) 0;
   padding: var(--sp-4);
-  border-color: var(--border-strong);
   font-size: var(--fs-md);
 }
 
 .actions {
   display: flex;
+  margin-top: var(--sp-3);
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2) var(--sp-3);

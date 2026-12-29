@@ -1,0 +1,67 @@
+/* 칸의 폭을 모두 같게 두어, 고른 표시를 칸 번호만큼 옮기면 된다. */
+.root {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}
+
+.fill {
+  display: grid;
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--columns));
+  height: calc((100% - 6px) / var(--rows));
+  border: 1px solid var(--accent-line);
+  border-radius: calc(var(--r-md) - 2px);
+  background: var(--bg-elev-2);
+  transform: translate(calc(var(--column) * 100%), calc(var(--row) * 100%));
+  transition: transform var(--motion-panel);
+}
+
+.root .segment {
+  position: relative;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px var(--sp-3);
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-dim);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-align: center;
+  justify-content: center;
+  transition: color var(--motion-hover);
+}
+
+.root .segment[aria-pressed="true"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* 고른 표시는 미끄러지는 칸이 맡는다. */
+.root .segment[aria-pressed="true"]::before {
+  content: none;
+}
+
+@media (hover: hover) {
+  .root .segment:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
+}
+
+.root .segment:focus-visible {
+  outline-offset: -2px;
+}

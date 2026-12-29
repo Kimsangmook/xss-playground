@@ -111,53 +111,42 @@
 
 .filters {
   display: grid;
-  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
-  align-items: end;
-  gap: var(--sp-4) var(--sp-6);
-  margin-top: var(--sp-4);
-  padding: var(--sp-4);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--bg-elev);
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+}
+
+/* 검색 칸 옆에 결과 수와 초기화를 두어, 거른 결과를 바로 읽는다. */
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
 }
 
 .search {
-  display: grid;
-  gap: var(--sp-1);
-  font-size: var(--fs-sm);
-  font-weight: 650;
+  flex: 0 1 420px;
 }
 
-.search input {
-  min-height: 40px;
-  font-size: var(--fs-md);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.count {
-  color: var(--text-dim);
-  font-variant-numeric: tabular-nums;
-  font-weight: 400;
-}
-
-.resultBar {
-  display: flex;
-  min-height: 46px;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2) var(--sp-3);
-}
-
-.resultBar p {
+.searchRow p {
   margin: 0;
   color: var(--text-dim);
   font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-10) var(--sp-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
 }
 
 .section .scenarioList {
@@ -180,7 +169,7 @@
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   background: var(--bg-elev);
-  transition: border-color var(--ease);
+  transition: border-color var(--motion-hover);
 }
 
 .scenario:hover {
@@ -304,7 +293,7 @@
     font-size: var(--fs-2xl);
   }
 
-  .filters {
-    grid-template-columns: 1fr;
+  .search {
+    flex-basis: 100%;
   }
 }
