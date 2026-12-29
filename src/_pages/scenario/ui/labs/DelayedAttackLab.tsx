@@ -10,7 +10,7 @@ import {
 import { SITE_URL } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 
 type Action = "top-redirect" | "post-message" | "form-submit" | "open-popup";
 
@@ -97,14 +97,6 @@ export const DelayedAttackLab = () => {
               setAction(e.target.value as Action);
               setShowTarget(false);
             }}
-            style={{
-              background: "var(--bg-elev-2)",
-              color: "var(--text)",
-              border: "1px solid var(--border)",
-              padding: "8px 10px",
-              borderRadius: 6,
-              width: "100%",
-            }}
           >
             {actions.map(a => (
               <option key={a.key} value={a.key}>
@@ -133,22 +125,18 @@ export const DelayedAttackLab = () => {
         </div>
       </div>
       <div className="actions">
-        <button
-          className="danger"
-          onClick={start}
-          disabled={remaining !== null}
-        >
+        <Button onClick={start} disabled={remaining !== null}>
           {remaining === null
             ? t.buttons?.start
             : formatMessage(t.buttons?.remaining, { n: remaining })}
-        </button>
-        <button onClick={cancel} disabled={remaining === null}>
+        </Button>
+        <Button onClick={cancel} disabled={remaining === null}>
           {t.buttons?.cancel}
-        </button>
-        <button onClick={preview} disabled={remaining !== null}>
+        </Button>
+        <Button onClick={preview} disabled={remaining !== null}>
           {t.buttons?.fireNow}
-        </button>
-        <button onClick={clear}>{t.buttons?.clearLog}</button>
+        </Button>
+        <Button onClick={clear}>{t.buttons?.clearLog}</Button>
       </div>
       {showTarget && <RedirectPreview locale={locale} target={target} />}
       <Log lines={lines} />

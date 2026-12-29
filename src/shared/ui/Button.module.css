@@ -1,0 +1,33 @@
+/* 기본 모양은 전역 button 규칙(base.css)에서 온다. 여기서는 종류와 크기만 정한다. */
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+}
+.primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+.quiet:hover {
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+
+.sm {
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: var(--fs-xs);
+}
+
+.lg {
+  min-height: 44px;
+  padding: 8px 20px;
+  font-size: var(--fs-md);
+}

@@ -37,22 +37,37 @@ export const getInactiveWindows = (toggles: IFlowToggles): Set<WindowId> => {
   return inactive;
 };
 
-export const getAnchor = (win: ISimWindow, target: ISimWindow): IPoint => {
+/** 화살표가 창의 옆면에서 나가는지, 위아래 면에서 나가는지 */
+export type TEdgeAxis = "horizontal" | "vertical";
+
+/** 나란히 놓인 창은 옆으로, 위아래나 대각선에 놓인 창은 위아래로 잇는다. */
+export const getEdgeAxis = (from: ISimWindow, to: ISimWindow): TEdgeAxis => {
+  const dy = Math.abs(to.y + to.height / 2 - (from.y + from.height / 2));
+  return dy < (from.height + to.height) / 4 ? "horizontal" : "vertical";
+};
+
+export const getAnchor = (
+  win: ISimWindow,
+  target: ISimWindow,
+  axis: TEdgeAxis
+): IPoint => {
   const cx = win.x + win.width / 2;
   const cy = win.y + win.height / 2;
   const tx = target.x + target.width / 2;
   const ty = target.y + target.height / 2;
-  const dx = tx - cx;
-  const dy = ty - cy;
 
-  if (Math.abs(dx) > Math.abs(dy)) {
-    return { x: dx > 0 ? win.x + win.width : win.x, y: cy };
+  if (axis === "horizontal") {
+    return { x: tx > cx ? win.x + win.width : win.x, y: cy };
   }
 
-  return { x: cx, y: dy > 0 ? win.y + win.height : win.y };
+  return { x: cx, y: ty > cy ? win.y + win.height : win.y };
 };
 
-export const buildPath = (from: IPoint, to: IPoint) => {
+export const buildPath = (from: IPoint, to: IPoint, axis: TEdgeAxis) => {
+  if (axis === "vertical") {
+    const midY = (from.y + to.y) / 2;
+    return `M ${from.x} ${from.y} C ${from.x} ${midY}, ${to.x} ${midY}, ${to.x} ${to.y}`;
+  }
   const midX = (from.x + to.x) / 2;
   return `M ${from.x} ${from.y} C ${midX} ${from.y}, ${midX} ${to.y}, ${to.x} ${to.y}`;
 };

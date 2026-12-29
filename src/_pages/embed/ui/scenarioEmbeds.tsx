@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { buildRedirectTarget, RedirectPreview } from "@/entities/scenario";
+import { Card } from "@/shared/ui";
 import { EmbedShell, type IEmbedAction } from "./EmbedShell";
 import { useEmbedContext } from "../model/EmbedContext";
 import {
@@ -250,7 +251,7 @@ const SignInPreview = ({ kind }: { kind: "form" | "overlay" | "chain" }) => {
   return (
     <EmbedShell title={t.sample} actions={actions}>
       {step === "preview" && (
-        <section className="card">
+        <Card compact>
           <strong>{t.sample}</strong>
           <div className="kv">
             <div className="k">{t.sampleEmail}</div>
@@ -258,7 +259,7 @@ const SignInPreview = ({ kind }: { kind: "form" | "overlay" | "chain" }) => {
             <div className="k">{t.samplePassword}</div>
             <code>••••••••</code>
           </div>
-        </section>
+        </Card>
       )}
       {step === "done" && kind === "chain" && (
         <RedirectPreview locale={locale} target={target} />

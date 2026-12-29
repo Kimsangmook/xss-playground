@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { type IArrival, parseArrivalHash } from "@/entities/scenario";
 import type { Locale } from "@/shared/config";
+import { Callout, Card } from "@/shared/ui";
 import { I18N } from "../i18n";
+import styles from "./Redirected.module.css";
+
+/** 코드가 통했으면 위험, 막혔으면 안전으로 표시한다. */
+const TONE = { arrived: "warn", worked: "danger", blocked: "ok" } as const;
 
 interface IReport extends IArrival {
   isVerified: boolean;
@@ -47,29 +52,39 @@ export const ArrivalReport = ({ locale, scenarioTitle }: Props) => {
     unknown: t.placeUnknown,
   }[report?.place.kind ?? "unknown"];
 
+  const tone = TONE[report?.result ?? "arrived"];
+
   return (
-    <section className="card" aria-live="polite">
-      <dl className="kv">
-        <dt className="k">{t.scenario}</dt>
-        <dd data-testid="arrival-scenario">{scenarioTitle}</dd>
-        <dt className="k">{t.place}</dt>
-        <dd>
-          <span data-testid="arrival-place">{report ? placeText : "…"}</span>
-          {report?.place.kind === "site" && (
-            <p>{report.isVerified ? t.placeVerified : t.placeUnverified}</p>
-          )}
-        </dd>
-        <dt className="k">{t.result}</dt>
-        <dd>
-          <strong data-testid="arrival-result">
-            {report ? result.name : "…"}
-          </strong>
-          {report && <p>{result.body}</p>}
-        </dd>
-        <dt className="k">{t.arrivedAt}</dt>
-        <dd>{report?.time ?? "…"}</dd>
+    <Card aria-live="polite" className={styles.report}>
+      <div className={`${styles.result} ${styles[tone]}`}>
+        <span className={styles.resultLabel}>{t.result}</span>
+        <strong data-testid="arrival-result">
+          {report ? result.name : "…"}
+        </strong>
+        {report && <p>{result.body}</p>}
+      </div>
+      <dl className={styles.facts}>
+        <div>
+          <dt>{t.scenario}</dt>
+          <dd data-testid="arrival-scenario">{scenarioTitle}</dd>
+        </div>
+        <div>
+          <dt>{t.place}</dt>
+          <dd>
+            <span data-testid="arrival-place" className={styles.place}>
+              {report ? placeText : "…"}
+            </span>
+            {report?.place.kind === "site" && (
+              <p>{report.isVerified ? t.placeVerified : t.placeUnverified}</p>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t.arrivedAt}</dt>
+          <dd>{report?.time ?? "…"}</dd>
+        </div>
       </dl>
-      {report?.isInFrame && <p className="callout">{t.inFrame}</p>}
-    </section>
+      {report?.isInFrame && <Callout as="p">{t.inFrame}</Callout>}
+    </Card>
   );
 };

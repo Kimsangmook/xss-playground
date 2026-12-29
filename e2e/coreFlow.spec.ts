@@ -176,14 +176,13 @@ test("sandbox iframe 안에서 도착하면 바깥 이동이 막혔다고 알린
 test("홈에서 바로 복사할 수 있다", async ({ page, context, baseURL }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/ko");
-  const button = page
-    .getByRole("button", { name: "코드 복사", includeHidden: true })
-    .first();
-  await button.evaluate(element => {
-    const details = element.closest("details");
-    if (details) details.open = true;
-  });
-  await button.click();
+  const catalog = page.locator("#scenarios");
+  await expect(catalog.getByRole("listitem")).toHaveCount(SCENARIOS.length);
+  await catalog.getByRole("searchbox").fill("innerHTML");
+  await expect(
+    catalog.getByRole("link", { name: "DOM innerHTML sink" })
+  ).toBeVisible();
+  await catalog.getByRole("button", { name: "코드 복사" }).first().click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
     `${baseURL}/ko/redirected?from=`
   );

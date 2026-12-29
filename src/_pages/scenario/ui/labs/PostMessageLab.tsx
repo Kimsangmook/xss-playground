@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 const PRESET_PAYLOADS: { key: string; data: unknown }[] = [
@@ -48,11 +48,11 @@ export const PostMessageLab = () => {
       </div>
       <div className="actions">
         {PRESET_PAYLOADS.map(p => (
-          <button key={p.key} className="danger" onClick={() => send(p.data)}>
+          <Button key={p.key} onClick={() => send(p.data)}>
             {actions(p.key)}
-          </button>
+          </Button>
         ))}
-        <button onClick={clear}>{actions("clearLog")}</button>
+        <Button onClick={clear}>{actions("clearLog")}</Button>
       </div>
       <Log lines={lines} />
     </>

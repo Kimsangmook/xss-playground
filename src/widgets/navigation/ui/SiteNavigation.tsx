@@ -297,7 +297,7 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
                 aria-label={dict.nav.closeMenu}
                 onClick={closeMobile}
               >
-                x
+                <span aria-hidden="true">×</span>
               </button>
             </div>
 

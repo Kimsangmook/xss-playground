@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { buildRedirectTarget, RedirectPreview } from "@/entities/scenario";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Card, Log, useLog } from "@/shared/ui";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 type Step = "idle" | "overlay" | "captured" | "redirected";
@@ -47,14 +47,14 @@ export const ChainedAttackLab = () => {
     <>
       <h2>{scenarioPage.actions}</h2>
       <div className="actions">
-        <button onClick={start} disabled={step !== "idle"}>
+        <Button onClick={start} disabled={step !== "idle"}>
           {actions("start")}
-        </button>
-        <button onClick={reset}>{actions("reset")}</button>
+        </Button>
+        <Button onClick={reset}>{actions("reset")}</Button>
       </div>
 
       {step === "overlay" && (
-        <section className="card">
+        <Card>
           <strong>{text("overlayTitle")}</strong>
           <p>{text("overlayBody")}</p>
           <div className="kv">
@@ -63,8 +63,8 @@ export const ChainedAttackLab = () => {
             <div className="k">{text("passwordLabel")}</div>
             <code>••••••••</code>
           </div>
-          <button onClick={submitSample}>{actions("login")}</button>
-        </section>
+          <Button onClick={submitSample}>{actions("login")}</Button>
+        </Card>
       )}
       {step === "captured" && <p role="status">{text("pending")}</p>}
       {step === "redirected" && (

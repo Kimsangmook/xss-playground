@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { parseGithubRepoUrl } from "@/entities/repository-issue";
 import { isLocale, SOCIAL } from "@/shared/config";
-import { JsonLdScript } from "@/shared/ui";
+import { ButtonLink, JsonLdScript, Page } from "@/shared/ui";
 import { createForumJsonLd, createForumSeoMetadata } from "../seo";
+import styles from "./Forum.module.css";
 import { IssueList } from "./IssueList";
 import { I18N } from "../i18n";
 
@@ -26,36 +27,31 @@ export const ForumPage = ({ params }: IProps) => {
   const repoInfo = parseGithubRepoUrl(SOCIAL.githubRepo);
 
   return (
-    <>
+    <Page width="prose">
       <JsonLdScript data={createForumJsonLd(locale)} />
       <h1>{t.title}</h1>
       <p className="summary">{t.summary}</p>
 
       <div className="actions">
-        <a
-          className="button-link"
+        <ButtonLink
+          variant="primary"
+          external
           href={`${SOCIAL.githubRepo}/issues/new/choose`}
-          target="_blank"
-          rel="noreferrer"
         >
           {t.actions.newDiscussion}
-        </a>
-        <a
-          className="button-link"
+        </ButtonLink>
+        <ButtonLink
+          external
           href={`${SOCIAL.githubRepo}/issues?q=is%3Aissue+label%3Abest-practice`}
-          target="_blank"
-          rel="noreferrer"
         >
           {t.actions.bestPractices}
-        </a>
-        <a
-          className="button-link"
+        </ButtonLink>
+        <ButtonLink
+          external
           href={`${SOCIAL.githubRepo}/issues?q=is%3Aissue+is%3Aopen+label%3A${FORUM_ISSUE_LABEL}`}
-          target="_blank"
-          rel="noreferrer"
         >
           {t.actions.openIssues}
-        </a>
+        </ButtonLink>
       </div>
 
       <h2>{t.howTitle}</h2>
@@ -81,7 +77,7 @@ export const ForumPage = ({ params }: IProps) => {
           }}
         />
       ) : (
-        <p style={{ color: "var(--text-dim)" }}>{t.issues.error}</p>
+        <p className={styles.status}>{t.issues.error}</p>
       )}
 
       <h2>{t.guidelinesTitle}</h2>
@@ -90,6 +86,6 @@ export const ForumPage = ({ params }: IProps) => {
           <li key={item}>{item}</li>
         ))}
       </ul>
-    </>
+    </Page>
   );
 };

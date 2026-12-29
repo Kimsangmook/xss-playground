@@ -10,7 +10,7 @@ interface Props {
   slug: string;
 }
 
-/** 목록에서 바로 복사하는 버튼. 기본 확인 방법의 코드를 복사한다. */
+/** 목록에서 바로 복사하는 단추. 기본 확인 방법의 코드를 복사한다. */
 export const QuickTestCode = ({ slug }: Props) => {
   const locale = useLocale();
   const testCode = createTestCode(slug, useSiteOrigin(), locale);
@@ -19,9 +19,9 @@ export const QuickTestCode = ({ slug }: Props) => {
 
   const { mode, code } = testCode.variants[0];
   return (
-    <div className="quick-copy">
-      <span className="quick-copy-caution">{t.modes[mode].name}</span>
-      <CopyButton value={code} label={t.quickCopy} />
-    </div>
+    <>
+      <span>{t.modes[mode].name}</span>
+      <CopyButton value={code} label={t.quickCopy} size="sm" />
+    </>
   );
 };

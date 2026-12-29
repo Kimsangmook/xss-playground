@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 
 export const CsrfImageLab = () => {
   const { lines, push, clear } = useLog();
@@ -23,15 +23,14 @@ export const CsrfImageLab = () => {
       <label>
         <input
           type="checkbox"
-          style={{ width: "auto" }}
           checked={restrictImageSource}
           onChange={event => setRestrictImageSource(event.target.checked)}
         />{" "}
         {t.text.restrictSource}
       </label>
       <div className="actions">
-        <button onClick={previewImage}>{t.buttons.fire}</button>
-        <button onClick={clear}>{t.buttons.clearLog}</button>
+        <Button onClick={previewImage}>{t.buttons.fire}</Button>
+        <Button onClick={clear}>{t.buttons.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>

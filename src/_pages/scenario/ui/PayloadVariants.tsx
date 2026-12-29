@@ -3,7 +3,8 @@
 import type { IPayloadExample } from "@/entities/scenario";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
-import { CopyButton } from "@/shared/ui";
+import { Card, CodeBlock, CopyButton } from "@/shared/ui";
+import styles from "./Scenario.module.css";
 
 const TEXT: Record<Locale, { title: string; intro: string; copy: string }> = {
   ko: {
@@ -40,17 +41,20 @@ export const PayloadVariants = ({ payloads }: Props) => {
   const t = TEXT[useLocale()];
 
   return (
-    <section className="card">
-      <h2>{t.title}</h2>
+    <Card title={t.title}>
       <p>{t.intro}</p>
-      {payloads.map(payload => (
-        <div key={payload.value}>
-          <strong>{payload.label}</strong>
-          {payload.note && <p>{payload.note}</p>}
-          <pre>{payload.value}</pre>
-          <CopyButton value={payload.value} label={t.copy} />
-        </div>
-      ))}
-    </section>
+      <ul className={styles.variants}>
+        {payloads.map(payload => (
+          <li key={payload.value}>
+            <div className={styles.variantHead}>
+              <strong>{payload.label}</strong>
+              <CopyButton value={payload.value} label={t.copy} size="sm" />
+            </div>
+            {payload.note && <p>{payload.note}</p>}
+            <CodeBlock>{payload.value}</CodeBlock>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 };

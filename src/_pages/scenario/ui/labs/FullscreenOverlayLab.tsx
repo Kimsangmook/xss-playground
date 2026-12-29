@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Callout, Log, useLog } from "@/shared/ui";
+import styles from "./Labs.module.css";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 export const FullscreenOverlayLab = () => {
@@ -23,108 +24,35 @@ export const FullscreenOverlayLab = () => {
   return (
     <>
       <h2>{scenarioPage.actions}</h2>
-      <div className="callout">{text("callout")}</div>
+      <Callout>{text("callout")}</Callout>
       <div className="actions">
-        <button className="danger" onClick={() => setShowOverlay(true)}>
+        <Button onClick={() => setShowOverlay(true)}>
           {actions("showOverlay")}
-        </button>
-        <button className="danger" onClick={tryRealFullscreen}>
-          {actions("tryRealFs")}
-        </button>
-        <button onClick={clear}>{actions("clearLog")}</button>
+        </Button>
+        <Button onClick={tryRealFullscreen}>{actions("tryRealFs")}</Button>
+        <Button onClick={clear}>{actions("clearLog")}</Button>
       </div>
       <Log lines={lines} />
 
       {showOverlay && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "#fff",
-            color: "#111",
-            zIndex: 99999,
-            padding: 40,
-            fontFamily: "system-ui",
-          }}
-        >
-          <h1 style={{ fontSize: 28, marginTop: 0 }}>{text("overlayTitle")}</h1>
-          <p style={{ fontSize: 15, color: "#555" }}>{text("overlayBody")}</p>
-          <div
-            style={{
-              maxWidth: 360,
-              marginTop: 24,
-              padding: 24,
-              border: "1px solid #ddd",
-              borderRadius: 8,
-            }}
-          >
-            <div style={{ marginBottom: 10 }}>
-              <label style={{ fontSize: 12, color: "#555" }}>
-                {text("emailLabel")}
-              </label>
-              <input
-                value="demo@example.invalid"
-                readOnly
-                style={{
-                  display: "block",
-                  width: "100%",
-                  marginTop: 4,
-                  padding: 10,
-                  border: "1px solid #ccc",
-                  borderRadius: 6,
-                  background: "#fff",
-                  color: "#111",
-                }}
-              />
-            </div>
-            <div style={{ marginBottom: 14 }}>
-              <label style={{ fontSize: 12, color: "#555" }}>
-                {text("passwordLabel")}
-              </label>
-              <input
-                type="password"
-                value="sample-only"
-                readOnly
-                style={{
-                  display: "block",
-                  width: "100%",
-                  marginTop: 4,
-                  padding: 10,
-                  border: "1px solid #ccc",
-                  borderRadius: 6,
-                  background: "#fff",
-                  color: "#111",
-                }}
-              />
-            </div>
-            <button
-              style={{
-                width: "100%",
-                padding: 12,
-                background: "#4493f8",
-                color: "#fff",
-                border: "none",
-                borderRadius: 6,
-                cursor: "pointer",
-              }}
-              onClick={() => setShowOverlay(false)}
-            >
+        <div className={styles.overlay}>
+          <h2>{text("overlayTitle")}</h2>
+          <p>{text("overlayBody")}</p>
+          <div className={styles.overlayBox}>
+            <label>
+              {text("emailLabel")}
+              <input value="demo@example.invalid" readOnly />
+            </label>
+            <label>
+              {text("passwordLabel")}
+              <input type="password" value="sample-only" readOnly />
+            </label>
+            <Button onClick={() => setShowOverlay(false)}>
               {actions("login")}
-            </button>
-            <button
-              style={{
-                marginTop: 8,
-                width: "100%",
-                padding: 8,
-                background: "transparent",
-                color: "#888",
-                border: "none",
-                cursor: "pointer",
-              }}
-              onClick={() => setShowOverlay(false)}
-            >
+            </Button>
+            <Button onClick={() => setShowOverlay(false)}>
               {actions("closePoc")}
-            </button>
+            </Button>
           </div>
         </div>
       )}

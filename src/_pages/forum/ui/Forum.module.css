@@ -1,0 +1,7 @@
+.status {
+  color: var(--text-dim);
+}
+
+.meta {
+  font-size: var(--fs-sm);
+}

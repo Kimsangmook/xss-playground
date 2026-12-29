@@ -1,0 +1,92 @@
+/* 디자인 토큰. 색은 용도별 이름으로 쓰고, 화면에서는 값 대신 변수를 쓴다. */
+:root {
+  color-scheme: dark;
+
+  /* 바탕과 경계 */
+  --bg: #0e1116;
+  --bg-elev: #161a21;
+  --bg-elev-2: #1e242d;
+  --bg-inset: #090b0f;
+  --border: #2b323d;
+  --border-strong: #5d6878;
+
+  /* 글자 */
+  --text: #e8edf3;
+  --text-dim: #a3adb9;
+  --text-on-accent: #071a30;
+
+  /* 강조와 상태 */
+  --accent: #79b8ff;
+  --accent-hover: #a5d0ff;
+  --accent-soft: rgba(121, 184, 255, 0.14);
+  --accent-line: rgba(121, 184, 255, 0.5);
+  --ok: #5ccb7a;
+  --ok-soft: rgba(92, 203, 122, 0.12);
+  --warn: #e6b450;
+  --warn-soft: rgba(230, 180, 80, 0.12);
+  --danger: #ff8a80;
+  --danger-soft: rgba(255, 138, 128, 0.12);
+  --focus: #cfe5ff;
+  --scrim: rgba(0, 0, 0, 0.5);
+
+  /* 글꼴 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro", "Segoe UI", Roboto,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC",
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  /* 글자 크기 */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
+  --lh-tight: 1.25;
+  --lh-body: 1.6;
+
+  /* 간격 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* 모서리 */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* 폭 */
+  --w-prose: 880px;
+  --w-page: 1200px;
+  --w-wide: 1480px;
+  --gutter: 32px;
+  --nav-height: 56px;
+
+  /* 그림자 */
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-window: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* 층 */
+  --z-stage: 20;
+  --z-panel: 200;
+  --z-nav: 300;
+  --z-dropdown: 310;
+  --z-drawer: 340;
+
+  --ease: 0.15s ease;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}

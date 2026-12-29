@@ -11,25 +11,10 @@ type Topic = {
 };
 
 type HomeDefenseCopy = {
-  title: string;
-  intro: string;
   simulator: string;
   learn: string;
-  browse: string;
-  flowTitle: string;
-  flowSteps: { title: string; body: string }[];
-  expectedResult: string;
   scopeTitle: string;
   scopeBody: string;
-  catalogTitle: string;
-  catalogIntro: string;
-  search: string;
-  category: string;
-  surface: string;
-  all: string;
-  resultCount: string;
-  empty: string;
-  reset: string;
   categories: Record<Category, string>;
   surfaces: Record<Surface, string>;
   topics: Topic[];
@@ -37,34 +22,11 @@ type HomeDefenseCopy = {
 
 export const homeDefense: Record<Locale, HomeDefenseCopy> = {
   ko: {
-    title: "입력에서 렌더링까지, XSS 흐름을 따라가세요",
-    intro:
-      "사용자 데이터가 브라우저에서 해석되는 지점을 찾고, 출력 맥락에 맞는 방어를 확인하세요.",
     simulator: "흐름 시뮬레이터 열기",
     learn: "XSS 학습 노트",
-    browse: "방어 시나리오 보기",
-    flowTitle: "저장형 XSS의 데이터 흐름",
-    flowSteps: [
-      { title: "입력", body: "사용자가 댓글에 텍스트를 입력합니다." },
-      { title: "저장", body: "앱이 입력을 데이터로 저장합니다." },
-      { title: "렌더링", body: "다른 사용자가 댓글을 조회합니다." },
-      { title: "결과", body: "브라우저가 댓글을 텍스트로 표시합니다." },
-    ],
-    expectedResult:
-      "일반 텍스트 필드에서는 태그처럼 보이는 문자도 그대로 표시되어야 합니다.",
     scopeTitle: "테스트 권한과 범위",
     scopeBody:
       "직접 관리하거나 명시적으로 허가받은 환경에서만 테스트하세요. 격리된 개발 환경에서 테스트 계정과 가상 데이터를 사용하세요.",
-    catalogTitle: "방어 시나리오",
-    catalogIntro:
-      "렌더링 위치와 방어 방식으로 필터링하고, 각 위치에서 기대하는 동작을 확인하세요.",
-    search: "방어 시나리오 검색",
-    category: "방어 방식",
-    surface: "렌더링 위치",
-    all: "전체",
-    resultCount: "{count}개 결과",
-    empty: "조건에 맞는 방어 시나리오가 없습니다.",
-    reset: "검색과 필터 초기화",
     categories: {
       encoding: "출력 처리",
       validation: "입력 검증",
@@ -117,34 +79,11 @@ export const homeDefense: Record<Locale, HomeDefenseCopy> = {
     ],
   },
   en: {
-    title: "Trace XSS from input to rendering",
-    intro:
-      "Follow user data through your app to see where the browser interprets it and which defenses fit that context.",
     simulator: "Open the flow simulator",
     learn: "Read the learning notes",
-    browse: "Browse defense scenarios",
-    flowTitle: "How data moves in stored XSS",
-    flowSteps: [
-      { title: "Input", body: "A user enters text in a comment." },
-      { title: "Storage", body: "The app stores the input as data." },
-      { title: "Rendering", body: "Another user opens the comment." },
-      { title: "Outcome", body: "The browser displays the comment as text." },
-    ],
-    expectedResult:
-      "In a plain-text field, even characters that resemble tags should appear as text.",
     scopeTitle: "Test authorization and scope",
     scopeBody:
       "Test only systems you control or have explicit permission to test. Use test accounts and synthetic data in an isolated development environment.",
-    catalogTitle: "Defense scenarios",
-    catalogIntro:
-      "Filter by browser surface or defense to find the behavior you should verify.",
-    search: "Search defense scenarios",
-    category: "Defense",
-    surface: "Surface",
-    all: "All",
-    resultCount: "{count} results",
-    empty: "No defense scenarios match your filters.",
-    reset: "Clear search and filters",
     categories: {
       encoding: "Output handling",
       validation: "Input validation",
@@ -197,36 +136,11 @@ export const homeDefense: Record<Locale, HomeDefenseCopy> = {
     ],
   },
   ja: {
-    title: "入力から描画まで、XSS の流れをたどる",
-    intro:
-      "ユーザーデータがブラウザーで解釈される箇所を見つけ、出力コンテキストに合った対策を確認できます。",
     simulator: "フローシミュレーターを開く",
     learn: "学習ノートを読む",
-    browse: "対策シナリオを見る",
-    flowTitle: "蓄積型 XSS でのデータの流れ",
-    flowSteps: [
-      { title: "入力", body: "ユーザーがコメント欄に文字を入力します。" },
-      { title: "保存", body: "アプリが入力をデータとして保存します。" },
-      { title: "描画", body: "別のユーザーがコメントを開きます。" },
-      {
-        title: "結果",
-        body: "ブラウザーがコメントをテキストとして表示します。",
-      },
-    ],
-    expectedResult:
-      "プレーンテキスト欄では、タグのような文字列もそのまま表示されることが期待されます。",
     scopeTitle: "テストの許可と範囲",
     scopeBody:
       "自分が管理する環境、または明示的に許可された環境だけでテストしてください。隔離された開発環境でテスト用アカウントと架空のデータを使用してください。",
-    catalogTitle: "対策シナリオ",
-    catalogIntro: "描画箇所や対策で絞り込み、確認すべき動作を見つけましょう。",
-    search: "対策シナリオを検索",
-    category: "対策",
-    surface: "描画箇所",
-    all: "すべて",
-    resultCount: "{count} 件",
-    empty: "条件に一致する対策シナリオがありません。",
-    reset: "検索とフィルターをリセット",
     categories: {
       encoding: "出力処理",
       validation: "入力検証",
@@ -279,31 +193,11 @@ export const homeDefense: Record<Locale, HomeDefenseCopy> = {
     ],
   },
   zh: {
-    title: "从输入到渲染，追踪 XSS 的数据流",
-    intro: "了解浏览器在哪里解析用户数据，以及各个输出上下文适合采用哪些防护。",
     simulator: "打开流程模拟器",
     learn: "阅读学习笔记",
-    browse: "浏览防护场景",
-    flowTitle: "存储型 XSS 的数据流",
-    flowSteps: [
-      { title: "输入", body: "用户在评论框中输入文本。" },
-      { title: "存储", body: "应用将输入存为数据。" },
-      { title: "渲染", body: "另一位用户打开这条评论。" },
-      { title: "结果", body: "浏览器将评论显示为文本。" },
-    ],
-    expectedResult: "在纯文本字段中，看似标签的字符也应原样显示。",
     scopeTitle: "测试授权与范围",
     scopeBody:
       "仅测试您管理或已获得明确授权的系统。请在隔离的开发环境中使用测试账号和模拟数据。",
-    catalogTitle: "防护场景",
-    catalogIntro: "按渲染位置或防护方式筛选，了解每个场景应验证的行为。",
-    search: "搜索防护场景",
-    category: "防护方式",
-    surface: "渲染位置",
-    all: "全部",
-    resultCount: "{count} 条结果",
-    empty: "没有符合筛选条件的防护场景。",
-    reset: "清除搜索和筛选",
     categories: {
       encoding: "输出处理",
       validation: "输入验证",

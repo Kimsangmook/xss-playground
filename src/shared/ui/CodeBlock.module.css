@@ -1,0 +1,17 @@
+.code {
+  max-width: 100%;
+  margin: var(--sp-2) 0;
+  tab-size: 2;
+}
+
+/* 긴 한 줄도 잘리지 않게 접어 보여 준다. */
+.wrap {
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.scroll {
+  max-height: 320px;
+  overflow-y: auto;
+}

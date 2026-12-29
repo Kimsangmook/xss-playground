@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/shared/config";
-import { JsonLdScript } from "@/shared/ui";
+import { Card, CardGrid, JsonLdScript, Page } from "@/shared/ui";
 import { createLearnJsonLd, createLearnSeoMetadata } from "../seo";
 import { I18N } from "../i18n";
+import styles from "./Learn.module.css";
 
 interface IProps {
   params: { locale: string };
@@ -20,58 +21,71 @@ export const LearnPage = ({ params }: IProps) => {
   const t = I18N[locale];
 
   return (
-    <>
+    <Page>
       <JsonLdScript data={createLearnJsonLd(locale)} />
       <h1>{t.title}</h1>
       <p className="summary">{t.summary}</p>
 
-      <h2>{t.methodologyTitle}</h2>
-      <ol>
-        {t.methodology.map(item => (
-          <li key={item}>{item}</li>
-        ))}
-      </ol>
-
-      <h2>{t.surfacesTitle}</h2>
-      <div className="threat-grid">
-        {t.surfaces.map(surface => (
-          <section className="threat-card" key={surface.title}>
-            <strong>{surface.title}</strong>
-            <p>{surface.body}</p>
-          </section>
-        ))}
+      <div className={styles.columns}>
+        <Card title={t.methodologyTitle}>
+          <ol>
+            {t.methodology.map(item => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </Card>
+        <Card title={t.defensesTitle}>
+          <ul>
+            {t.defenses.map(item => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Card>
       </div>
 
-      <h2>{t.defensesTitle}</h2>
-      <ul>
-        {t.defenses.map(item => (
-          <li key={item}>{item}</li>
+      <h2>{t.surfacesTitle}</h2>
+      <CardGrid minWidth={320}>
+        {t.surfaces.map(surface => (
+          <Card
+            key={surface.title}
+            as="article"
+            compact
+            title={surface.title}
+            headingLevel="h3"
+          >
+            <p>{surface.body}</p>
+          </Card>
         ))}
-      </ul>
+      </CardGrid>
 
       <h2>{t.storiesTitle}</h2>
-      {t.stories.map(story => (
-        <section className="card" key={story.title}>
-          <strong>{story.title}</strong>
-          <p style={{ color: "var(--text-dim)", marginBottom: 0 }}>
-            {story.body}
-          </p>
-        </section>
-      ))}
+      <CardGrid minWidth={420}>
+        {t.stories.map(story => (
+          <Card
+            key={story.title}
+            as="article"
+            compact
+            title={story.title}
+            headingLevel="h3"
+          >
+            <p>{story.body}</p>
+          </Card>
+        ))}
+      </CardGrid>
 
-      <div className="reference-links">
+      <p className={styles.links}>
         <strong>{t.referencesTitle}</strong>
         {t.references.map(source => (
           <a
             key={source.href}
             href={source.href}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             {source.label}
           </a>
         ))}
-      </div>
-    </>
+      </p>
+    </Page>
   );
 };

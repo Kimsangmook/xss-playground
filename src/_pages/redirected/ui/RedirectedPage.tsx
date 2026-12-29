@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRedirectedContext, getScenarioI18n } from "@/entities/scenario";
 import { isLocale } from "@/shared/config";
+import { ButtonLink, Card, Page } from "@/shared/ui";
 import { I18N } from "../i18n";
 import { createRedirectedSeoMetadata } from "../seo";
 import { ArrivalReport } from "./ArrivalReport";
+import styles from "./Redirected.module.css";
 
 interface Props {
   params: { locale: string };
@@ -28,41 +29,48 @@ export const RedirectedPage = ({ params, searchParams = {} }: Props) => {
 
   if (!scenario) {
     return (
-      <>
+      <Page width="prose">
         <h1>{t.emptyTitle}</h1>
         <p className="summary">{t.emptySummary}</p>
-        <Link className="button-link" href={`/${locale}#scenarios`}>
+        <ButtonLink variant="primary" size="lg" href={`/${locale}#scenarios`}>
           {t.backHome}
-        </Link>
-      </>
+        </ButtonLink>
+      </Page>
     );
   }
 
   return (
-    <>
+    <Page>
       <h1>{t.title}</h1>
       <p className="summary">{t.summary}</p>
 
-      <ArrivalReport
-        locale={locale}
-        scenarioTitle={getScenarioI18n(locale, scenario)?.title ?? scenario}
-      />
+      <div className={styles.layout}>
+        <ArrivalReport
+          locale={locale}
+          scenarioTitle={getScenarioI18n(locale, scenario)?.title ?? scenario}
+        />
 
-      <h2>{t.nextHeading}</h2>
-      <ol>
-        {t.nextSteps.map(step => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
-      <div className="actions">
-        <Link className="button-link" href={`/${locale}/scenarios/${scenario}`}>
-          {t.backScenario}
-        </Link>
-        <Link className="button-link" href={`/${locale}#scenarios`}>
-          {t.backHome}
-        </Link>
+        <Card title={t.nextHeading} className={styles.next}>
+          <ol>
+            {t.nextSteps.map(step => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <div className={styles.actions}>
+            <ButtonLink
+              variant="primary"
+              size="lg"
+              href={`/${locale}/scenarios/${scenario}`}
+            >
+              {t.backScenario}
+            </ButtonLink>
+            <ButtonLink size="lg" href={`/${locale}#scenarios`}>
+              {t.backHome}
+            </ButtonLink>
+          </div>
+        </Card>
       </div>
-      <p className="summary">{t.privacy}</p>
-    </>
+      <p className={styles.privacy}>{t.privacy}</p>
+    </Page>
   );
 };

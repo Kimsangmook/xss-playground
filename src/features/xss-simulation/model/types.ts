@@ -54,9 +54,6 @@ export interface ISimText {
   resultRule: string;
   reset: string;
   submit: string;
-  back: string;
-  openSidebar: string;
-  closeSidebar: string;
   payloadDeck: string;
   renderComposer: string;
   flowPresets: string;
@@ -76,7 +73,6 @@ export interface ISimText {
   lastEvent: string;
   idle: string;
   safeRender: string;
-  close: string;
   attackInput: string;
   database: string;
   serverRender: string;

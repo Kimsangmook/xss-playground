@@ -1,0 +1,37 @@
+.card {
+  min-width: 0;
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+}
+
+:where(.card + .card) {
+  margin-top: var(--sp-3);
+}
+
+.compact {
+  padding: var(--sp-4);
+}
+
+/* 카드 안의 제목은 구분선 없이 바로 시작한다. */
+.card > :is(h2, h3):first-child,
+.title {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  line-height: var(--lh-tight);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card p {
+  color: var(--text-dim);
+}
+
+:global(html.embed) .card,
+:global(body.embed-route) .card {
+  padding: var(--sp-3);
+}

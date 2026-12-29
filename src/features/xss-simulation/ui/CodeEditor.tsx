@@ -6,7 +6,7 @@ import { javascript } from "@codemirror/lang-javascript";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { EditorView } from "@codemirror/view";
 import type { Extension } from "@codemirror/state";
-import type { CSSProperties } from "react";
+import styles from "./XssSimulationBoard.module.css";
 
 /**
  * CodeMirror 6 의 react 바인딩은 내부적으로 ResizeObserver / DOM 측정에 의존하므로
@@ -15,7 +15,7 @@ import type { CSSProperties } from "react";
  */
 const ReactCodeMirror = dynamic(() => import("@uiw/react-codemirror"), {
   ssr: false,
-  loading: () => <div className="sim-code-editor-loading">…</div>,
+  loading: () => <div className={styles["sim-code-editor-loading"]}>…</div>,
 });
 
 export type CodeEditorLanguage = "html" | "javascript";
@@ -31,8 +31,6 @@ interface ICodeEditorProps {
   wrap?: boolean;
   /** 최소 높이를 강제. flex 컨테이너 안에서 자랄 때 0이 되지 않게. */
   minHeight?: string;
-  /** 외곽 wrapper 에 적용할 inline style. flex 안에서 채우기 등에 사용. */
-  style?: CSSProperties;
   className?: string;
   ariaLabel?: string;
 }
@@ -49,7 +47,6 @@ export const CodeEditor = ({
   readOnly = false,
   wrap = true,
   minHeight = "0",
-  style,
   className,
   ariaLabel,
 }: ICodeEditorProps) => {
@@ -57,16 +54,7 @@ export const CodeEditor = ({
   if (wrap) extensions.push(EditorView.lineWrapping);
 
   return (
-    <div
-      className={className}
-      style={{
-        display: "flex",
-        flex: "1 1 auto",
-        minHeight: 0,
-        minWidth: 0,
-        ...style,
-      }}
-    >
+    <div className={className}>
       <ReactCodeMirror
         value={value}
         height="100%"
@@ -86,16 +74,7 @@ export const CodeEditor = ({
         }}
         onChange={onChange}
         aria-label={ariaLabel}
-        // react-codemirror 가 만드는 wrapper div(.cm-theme) 자체를 flex 컨테이너
-        // 로 만들어, 부모 윈도우가 리사이즈될 때 .cm-editor 도 같이 늘어/줄어든다.
-        style={{
-          flex: "1 1 auto",
-          minHeight: 0,
-          minWidth: 0,
-          display: "flex",
-          width: "100%",
-          height: "100%",
-        }}
+        className={styles["sim-code-mirror"]}
       />
     </div>
   );

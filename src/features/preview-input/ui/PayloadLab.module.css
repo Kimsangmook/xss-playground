@@ -1,0 +1,23 @@
+.note {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+
+.field {
+  display: grid;
+  gap: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-3) 0;
+}
+
+.result strong {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}

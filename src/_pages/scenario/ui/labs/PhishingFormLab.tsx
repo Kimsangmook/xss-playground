@@ -1,6 +1,7 @@
 "use client";
 
-import { Log, useLog } from "@/shared/ui";
+import { Button, Callout, Log, useLog } from "@/shared/ui";
+import styles from "./Labs.module.css";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 export const PhishingFormLab = () => {
@@ -17,39 +18,28 @@ export const PhishingFormLab = () => {
 
   return (
     <>
-      <div className="callout danger">{text("callout")}</div>
+      <Callout tone="danger">{text("callout")}</Callout>
 
       <h2>{text("formHeading")}</h2>
       <form
+        className={styles.signIn}
         onSubmit={handleSubmit}
-        className="card"
-        style={{ maxWidth: 360 }}
         autoComplete="off"
       >
-        <div style={{ marginBottom: 8 }}>
-          <div
-            style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 4 }}
-          >
-            {text("emailLabel")}
-          </div>
+        <label className={styles.field}>
+          {text("emailLabel")}
           <input type="email" value="demo@example.invalid" readOnly />
-        </div>
-        <div style={{ marginBottom: 12 }}>
-          <div
-            style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 4 }}
-          >
-            {text("passwordLabel")}
-          </div>
+        </label>
+        <label className={styles.field}>
+          {text("passwordLabel")}
           <input type="password" value="sample-only" readOnly />
-        </div>
-        <button className="danger" type="submit">
-          {actions("submit")}
-        </button>
+        </label>
+        <Button type="submit">{actions("submit")}</Button>
       </form>
 
       <h2>{text("logsHeading")}</h2>
       <div className="actions">
-        <button onClick={clear}>{actions("clearLog")}</button>
+        <Button onClick={clear}>{actions("clearLog")}</Button>
       </div>
       <Log lines={lines} />
     </>

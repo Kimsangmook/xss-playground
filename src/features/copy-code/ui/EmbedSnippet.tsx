@@ -4,7 +4,8 @@ import { useState } from "react";
 import { embedCode, getScenarioI18n } from "@/entities/scenario";
 import { getDictionary, useLocale } from "@/shared/i18n";
 import { useSiteOrigin } from "@/shared/lib";
-import { CopyButton } from "@/shared/ui";
+import { Button, Callout, Card, CodeBlock, CopyButton } from "@/shared/ui";
+import styles from "./CopyCode.module.css";
 
 interface IEmbedSnippetProps {
   slug: string;
@@ -55,36 +56,24 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   const snippet = embedCode(origin, slug, locale, title, { sandbox });
 
   return (
-    <div className="card" data-only-standalone>
-      <strong>{sp.embedSnippet}</strong>
-      <p style={{ color: "var(--text-dim)", margin: "6px 0 0" }}>
-        {t.description}
-      </p>
-      <div className="actions" style={{ marginTop: 10 }}>
+    <Card title={sp.embedSnippet} data-only-standalone>
+      <p>{t.description}</p>
+      <div className={styles.modes} role="group" aria-label="sandbox">
         {SANDBOX_VALUES.map(value => (
-          <button
+          <Button
             key={value}
             aria-pressed={sandbox === value}
             onClick={() => setSandbox(value)}
-            style={
-              sandbox === value
-                ? { borderColor: "var(--accent)", color: "var(--accent)" }
-                : undefined
-            }
           >
             {value === "" ? t.locked : t.scripts}
-          </button>
+          </Button>
         ))}
       </div>
-      {sandbox === "" && (
-        <div className="callout" style={{ marginBottom: 10 }}>
-          {t.lockedNote}
-        </div>
-      )}
-      <pre>{snippet}</pre>
-      <div className="actions">
+      {sandbox === "" && <Callout>{t.lockedNote}</Callout>}
+      <CodeBlock>{snippet}</CodeBlock>
+      <div className={styles.actions}>
         <CopyButton value={snippet} label={sp.copySnippet} />
       </div>
-    </div>
+    </Card>
   );
 };

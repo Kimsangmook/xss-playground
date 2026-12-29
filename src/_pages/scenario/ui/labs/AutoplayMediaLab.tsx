@@ -4,7 +4,8 @@ import { useRef } from "react";
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
+import styles from "./Labs.module.css";
 
 export const AutoplayMediaLab = () => {
   const { lines, push, clear } = useLog();
@@ -69,21 +70,15 @@ export const AutoplayMediaLab = () => {
         src="/media/sample.webm"
         controls
         playsInline
-        style={{ width: 320, marginBottom: 8 }}
+        className={styles.video}
       />
       <audio ref={audioRef} src="/media/sample.webm" controls />
       <div className="actions">
-        <button onClick={tryAutoplayVideo}>{t.buttons?.mutedVideo}</button>
-        <button className="danger" onClick={tryAutoplayWithSound}>
-          {t.buttons?.soundVideo}
-        </button>
-        <button className="danger" onClick={tryAudio}>
-          {t.buttons?.audio}
-        </button>
-        <button className="danger" onClick={tryFullscreen}>
-          {t.buttons?.fullscreen}
-        </button>
-        <button onClick={clear}>{t.buttons?.clearLog}</button>
+        <Button onClick={tryAutoplayVideo}>{t.buttons?.mutedVideo}</Button>
+        <Button onClick={tryAutoplayWithSound}>{t.buttons?.soundVideo}</Button>
+        <Button onClick={tryAudio}>{t.buttons?.audio}</Button>
+        <Button onClick={tryFullscreen}>{t.buttons?.fullscreen}</Button>
+        <Button onClick={clear}>{t.buttons?.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>

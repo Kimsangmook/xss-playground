@@ -2,7 +2,7 @@
 
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 
 export const AutoDownloadLab = () => {
   const { lines, push, clear } = useLog();
@@ -44,14 +44,10 @@ export const AutoDownloadLab = () => {
     <>
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
-        <button className="danger" onClick={tryBlobDownload}>
-          {t.buttons.blob}
-        </button>
-        <button className="danger" onClick={tryDataUrl}>
-          {t.buttons.dataUrl}
-        </button>
-        <button onClick={tryLocationDownload}>{t.buttons.locationInfo}</button>
-        <button onClick={clear}>{t.buttons.clearLog}</button>
+        <Button onClick={tryBlobDownload}>{t.buttons.blob}</Button>
+        <Button onClick={tryDataUrl}>{t.buttons.dataUrl}</Button>
+        <Button onClick={tryLocationDownload}>{t.buttons.locationInfo}</Button>
+        <Button onClick={clear}>{t.buttons.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>

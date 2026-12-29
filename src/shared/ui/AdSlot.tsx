@@ -36,8 +36,7 @@ export const AdSlot = ({
   return (
     <ins
       ref={ref}
-      className="adsbygoogle"
-      style={{ display: "block", margin: "20px 0" }}
+      className="adsbygoogle ad-slot"
       data-ad-client={GOOGLE.adsense}
       data-ad-slot={slot}
       data-ad-format={format}

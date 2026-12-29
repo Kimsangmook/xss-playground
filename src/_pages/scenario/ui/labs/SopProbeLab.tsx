@@ -3,7 +3,7 @@
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Callout, Log, useLog } from "@/shared/ui";
 
 export const SopProbeLab = () => {
   const { lines, push, clear } = useLog();
@@ -66,24 +66,24 @@ export const SopProbeLab = () => {
 
   return (
     <>
-      <div className="callout">{t.text?.callout}</div>
+      <Callout>{t.text?.callout}</Callout>
 
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
-        <button onClick={probeParentDocument}>
+        <Button onClick={probeParentDocument}>
           {t.buttons?.parentDocument}
-        </button>
-        <button onClick={probeParentLocation}>
+        </Button>
+        <Button onClick={probeParentLocation}>
           {t.buttons?.parentLocation}
-        </button>
-        <button onClick={probeParentLocationWrite}>
+        </Button>
+        <Button onClick={probeParentLocationWrite}>
           {t.buttons?.parentLocationWrite}
-        </button>
-        <button onClick={probeParentCookies}>{t.buttons?.parentCookie}</button>
-        <button onClick={probeLocalStorage}>{t.buttons?.localStorage}</button>
-        <button onClick={probeFetchSameOrigin}>{t.buttons?.fetchSelf}</button>
-        <button onClick={probeFetchParent}>{t.buttons?.fetchParent}</button>
-        <button onClick={clear}>{t.buttons?.clearLog}</button>
+        </Button>
+        <Button onClick={probeParentCookies}>{t.buttons?.parentCookie}</Button>
+        <Button onClick={probeLocalStorage}>{t.buttons?.localStorage}</Button>
+        <Button onClick={probeFetchSameOrigin}>{t.buttons?.fetchSelf}</Button>
+        <Button onClick={probeFetchParent}>{t.buttons?.fetchParent}</Button>
+        <Button onClick={clear}>{t.buttons?.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>

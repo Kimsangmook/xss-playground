@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import { copyText } from "@/shared/lib";
+import { Button } from "./Button";
 
 const RESET_DELAY = 1800;
 
@@ -17,10 +18,11 @@ const TEXT: Record<Locale, { copied: string; failed: string }> = {
 interface Props {
   value: string;
   label: string;
-  className?: string;
+  variant?: "primary" | "secondary" | "quiet";
+  size?: "sm" | "md" | "lg";
 }
 
-export const CopyButton = ({ value, label, className }: Props) => {
+export const CopyButton = ({ value, label, variant, size }: Props) => {
   const t = TEXT[useLocale()];
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number>();
@@ -34,8 +36,8 @@ export const CopyButton = ({ value, label, className }: Props) => {
   };
 
   return (
-    <button type="button" className={className} onClick={handleCopy}>
+    <Button variant={variant} size={size} onClick={handleCopy}>
       <span aria-live="polite">{state === "idle" ? label : t[state]}</span>
-    </button>
+    </Button>
   );
 };

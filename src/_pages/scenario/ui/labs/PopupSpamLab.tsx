@@ -3,7 +3,7 @@
 import { buildRedirectTarget, SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 
 export const PopupSpamLab = () => {
   const locale = useLocale();
@@ -52,17 +52,11 @@ export const PopupSpamLab = () => {
     <>
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
-        <button className="danger" onClick={openSelf}>
-          {t.buttons.self}
-        </button>
-        <button className="danger" onClick={openExternal}>
-          {t.buttons.external}
-        </button>
-        <button className="danger" onClick={tryFlood}>
-          {t.buttons.flood}
-        </button>
-        <button onClick={tryOpenerTakeover}>{t.buttons.tabnab}</button>
-        <button onClick={clear}>{t.buttons.clearLog}</button>
+        <Button onClick={openSelf}>{t.buttons.self}</Button>
+        <Button onClick={openExternal}>{t.buttons.external}</Button>
+        <Button onClick={tryFlood}>{t.buttons.flood}</Button>
+        <Button onClick={tryOpenerTakeover}>{t.buttons.tabnab}</Button>
+        <Button onClick={clear}>{t.buttons.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>

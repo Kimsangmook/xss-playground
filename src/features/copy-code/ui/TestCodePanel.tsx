@@ -9,8 +9,9 @@ import {
 } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { useSiteOrigin } from "@/shared/lib";
-import { CopyButton } from "@/shared/ui";
+import { Button, Callout, Card, CodeBlock, CopyButton } from "@/shared/ui";
 import { TEST_CODE_I18N } from "../i18n";
+import styles from "./CopyCode.module.css";
 
 /** 취약한 코드 예시에서 입력값이 들어갈 자리 */
 const INPUT_MARK = "{{ input }}";
@@ -45,58 +46,66 @@ export const TestCodePanel = ({ slug }: Props) => {
   };
 
   return (
-    <section
-      className="card"
-      aria-labelledby="test-code-title"
-      data-only-standalone
-    >
+    <Card aria-labelledby="test-code-title" data-only-standalone>
       <h2 id="test-code-title">{t.title}</h2>
       <p>{t.intro}</p>
 
       {variants.length > 1 && (
-        <div className="actions" role="group" aria-label={t.variantLabel}>
+        <div className={styles.modes} role="group" aria-label={t.variantLabel}>
           {variants.map((variant, index) => (
-            <button
+            <Button
               key={variant.mode}
-              type="button"
               aria-pressed={index === selected}
               onClick={() => setSelected(index)}
             >
               {t.modes[variant.mode].name}
-            </button>
+            </Button>
           ))}
         </div>
       )}
-      <p>
+      <p className={styles.mode}>
         <strong>{t.modes[mode].name}</strong> — {t.modes[mode].description}
       </p>
 
-      <pre data-testid="test-code">{code}</pre>
-      <div className="actions">
-        <CopyButton value={code} label={t.copy} />
-        <button type="button" onClick={handleDownload}>
+      <CodeBlock className={styles.code} data-testid="test-code">
+        {code}
+      </CodeBlock>
+      <div className={styles.actions}>
+        <CopyButton value={code} label={t.copy} variant="primary" size="lg" />
+        <Button size="lg" onClick={handleDownload}>
           {t.download}
-        </button>
+        </Button>
+        {!isFile && <p>{t.downloadHint}</p>}
       </div>
-      {!isFile && <p>{t.downloadHint}</p>}
       {variants.length > 1 && mode === "move" && (
-        <p className="callout">{t.sharedWarning}</p>
+        <Callout as="p">{t.sharedWarning}</Callout>
       )}
 
-      <h3>{t.placementHeading}</h3>
-      <p>{t.placements[placement]}</p>
-      {!isFile && placement !== "html" && (
-        <details>
-          <summary>{t.sampleHeading}</summary>
-          <pre>{getPlacementSample(placement, INPUT_MARK)}</pre>
-        </details>
-      )}
-
-      <h3>{t.expectedHeading}</h3>
-      <p>{guide.expected}</p>
-      <h3>{t.blockedHeading}</h3>
-      <p>{guide.blocked}</p>
-      <p>{t.safety}</p>
-    </section>
+      <dl className={styles.guide}>
+        <div>
+          <dt>{t.placementHeading}</dt>
+          <dd>
+            {t.placements[placement]}
+            {!isFile && placement !== "html" && (
+              <details>
+                <summary>{t.sampleHeading}</summary>
+                <CodeBlock>
+                  {getPlacementSample(placement, INPUT_MARK)}
+                </CodeBlock>
+              </details>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t.expectedHeading}</dt>
+          <dd>{guide.expected}</dd>
+        </div>
+        <div>
+          <dt>{t.blockedHeading}</dt>
+          <dd>{guide.blocked}</dd>
+        </div>
+      </dl>
+      <p className={styles.safety}>{t.safety}</p>
+    </Card>
   );
 };

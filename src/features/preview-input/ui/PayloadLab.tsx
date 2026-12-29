@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import { escapeHtml } from "@/shared/lib";
+import { Button, CodeBlock } from "@/shared/ui";
+import styles from "./PayloadLab.module.css";
 
 /** 완성된 문서가 아니라 innerHTML로 넣은 조각으로 설명하는 시나리오 */
 const FRAGMENT_SCENARIOS = [
@@ -131,74 +133,70 @@ export const PayloadLab = ({ slug }: Props) => {
   return (
     <>
       <h2>{t.title}</h2>
-      <section className="card">
-        <p>{t.scope}</p>
-        <p>
-          {FRAGMENT_SCENARIOS.includes(slug)
-            ? t.fragmentParsing
-            : t.documentParsing}
-        </p>
-        <div className="actions">
-          {[
-            { label: t.scenarioSample, value: scenarioSample },
-            { label: t.textSample, value: TEXT_SAMPLE },
-          ].map(sample => (
-            <button
-              key={sample.label}
-              aria-pressed={selectedSample === sample.value}
-              onClick={() => {
-                setSelectedSample(sample.value);
-                setInput(sample.value);
-                setPreview(null);
-              }}
-            >
-              {sample.label}
-            </button>
-          ))}
-        </div>
-        <p>{t.sampleNote}</p>
-        <label>
-          {t.input}
-          <textarea
-            className="payload-editor"
-            value={input}
-            onChange={event => {
-              setInput(event.target.value);
-              setPreview(null);
-            }}
-            spellCheck={false}
-          />
-        </label>
-        <div className="actions">
-          <button onClick={() => setPreview(input)}>{t.preview}</button>
-          <button
+      <p>{t.scope}</p>
+      <p>
+        {FRAGMENT_SCENARIOS.includes(slug)
+          ? t.fragmentParsing
+          : t.documentParsing}
+      </p>
+      <div className="actions">
+        {[
+          { label: t.scenarioSample, value: scenarioSample },
+          { label: t.textSample, value: TEXT_SAMPLE },
+        ].map(sample => (
+          <Button
+            key={sample.label}
+            aria-pressed={selectedSample === sample.value}
             onClick={() => {
-              setInput(selectedSample);
+              setSelectedSample(sample.value);
+              setInput(sample.value);
               setPreview(null);
             }}
           >
-            {t.reset}
-          </button>
-          <span role="status">{preview !== null && t.completed}</span>
-        </div>
-        {preview !== null && (
-          <div className="test-brief">
-            <div>
-              <strong>{t.observed}</strong>
-              <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                {preview}
-              </pre>
-            </div>
-            <div>
-              <strong>{t.defense}</strong>
-              <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                {escapeHtml(preview)}
-              </pre>
-            </div>
+            {sample.label}
+          </Button>
+        ))}
+      </div>
+      <p className={styles.note}>{t.sampleNote}</p>
+      <label className={styles.field}>
+        {t.input}
+        <textarea
+          className="payload-editor"
+          value={input}
+          onChange={event => {
+            setInput(event.target.value);
+            setPreview(null);
+          }}
+          spellCheck={false}
+        />
+      </label>
+      <div className="actions">
+        <Button variant="primary" onClick={() => setPreview(input)}>
+          {t.preview}
+        </Button>
+        <Button
+          onClick={() => {
+            setInput(selectedSample);
+            setPreview(null);
+          }}
+        >
+          {t.reset}
+        </Button>
+        <span role="status">{preview !== null && t.completed}</span>
+      </div>
+      {preview !== null && (
+        <div className={styles.result}>
+          <div>
+            <strong>{t.observed}</strong>
+            <CodeBlock>{preview}</CodeBlock>
           </div>
-        )}
-        <p>{t.guidance}</p>
-      </section>
+          <div>
+            <strong>{t.defense}</strong>
+            <CodeBlock>{escapeHtml(preview)}</CodeBlock>
+          </div>
+        </div>
+      )}
+      <p className={styles.note}>{t.guidance}</p>
     </>
   );
 };

@@ -8,7 +8,10 @@ import {
   SITE_URL,
 } from "@/shared/config";
 import { Analytics } from "../analytics/Analytics";
-import "../styles/globals.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/navigation.css";
+import "../styles/embed.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

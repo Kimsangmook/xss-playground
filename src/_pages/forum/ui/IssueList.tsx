@@ -4,6 +4,8 @@ import {
   type IGitHubIssue,
   useRepositoryIssues,
 } from "@/entities/repository-issue";
+import { ButtonLink, Card } from "@/shared/ui";
+import styles from "./Forum.module.css";
 
 interface IIssueListLabels {
   loading: string;
@@ -47,15 +49,15 @@ export const IssueList = ({
   });
 
   if (isLoading) {
-    return <p style={{ color: "var(--text-dim)" }}>{labels.loading}</p>;
+    return <p className={styles.status}>{labels.loading}</p>;
   }
 
   if (isError) {
-    return <p style={{ color: "var(--text-dim)" }}>{labels.error}</p>;
+    return <p className={styles.status}>{labels.error}</p>;
   }
 
   if (!issues || issues.length === 0) {
-    return <p style={{ color: "var(--text-dim)" }}>{labels.empty}</p>;
+    return <p className={styles.status}>{labels.empty}</p>;
   }
 
   return (
@@ -73,14 +75,14 @@ interface IIssueCardProps {
 }
 
 const IssueCard = ({ issue, labels }: IIssueCardProps) => (
-  <section className="card">
-    <strong>
-      #{issue.number} {issue.title}
-    </strong>
-    {issue.body ? (
-      <p style={{ color: "var(--text-dim)" }}>{truncate(issue.body, 280)}</p>
-    ) : null}
-    <p style={{ color: "var(--text-dim)", fontSize: "0.85rem" }}>
+  <Card
+    as="article"
+    compact
+    title={`#${issue.number} ${issue.title}`}
+    headingLevel="h3"
+  >
+    {issue.body ? <p>{truncate(issue.body, 280)}</p> : null}
+    <p className={styles.meta}>
       {formatComments(issue.comments, labels.comments)}
       {issue.labels.length > 0 ? (
         <>
@@ -89,15 +91,10 @@ const IssueCard = ({ issue, labels }: IIssueCardProps) => (
         </>
       ) : null}
     </p>
-    <a
-      className="button-link"
-      href={issue.html_url}
-      target="_blank"
-      rel="noreferrer"
-    >
+    <ButtonLink size="sm" external href={issue.html_url}>
       {labels.joinDiscussion}
-    </a>
-  </section>
+    </ButtonLink>
+  </Card>
 );
 
 const truncate = (text: string, max: number) => {

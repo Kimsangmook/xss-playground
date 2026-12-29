@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 
 export const FormAutoSubmitLab = () => {
   const { lines, push, clear } = useLog();
@@ -23,16 +23,15 @@ export const FormAutoSubmitLab = () => {
       <label>
         <input
           type="checkbox"
-          style={{ width: "auto" }}
           checked={allowForms}
           onChange={event => setAllowForms(event.target.checked)}
         />{" "}
         {t.text.allowForms}
       </label>
       <div className="actions">
-        <button onClick={() => previewSubmit("POST")}>{t.buttons.post}</button>
-        <button onClick={() => previewSubmit("GET")}>{t.buttons.get}</button>
-        <button onClick={clear}>{t.buttons.clearLog}</button>
+        <Button onClick={() => previewSubmit("POST")}>{t.buttons.post}</Button>
+        <Button onClick={() => previewSubmit("GET")}>{t.buttons.get}</Button>
+        <Button onClick={clear}>{t.buttons.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>

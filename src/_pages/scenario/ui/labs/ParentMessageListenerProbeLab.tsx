@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 
 const PAYLOADS: Array<{ label: string; data: unknown }> = [
   { label: "string ping", data: "ping" },
@@ -98,18 +98,12 @@ export const ParentMessageListenerProbeLab = () => {
       </div>
       <div className="actions">
         {PAYLOADS.map((p, i) => (
-          <button
-            key={i}
-            className="danger"
-            onClick={() => fire(p.data, p.label)}
-          >
+          <Button key={i} onClick={() => fire(p.data, p.label)}>
             {p.label}
-          </button>
+          </Button>
         ))}
-        <button className="danger" onClick={fireAll}>
-          {t.buttons?.fireAll}
-        </button>
-        <button onClick={clearAll}>{t.buttons?.clearLog}</button>
+        <Button onClick={fireAll}>{t.buttons?.fireAll}</Button>
+        <Button onClick={clearAll}>{t.buttons?.clearLog}</Button>
       </div>
       <Log lines={lines} />
 

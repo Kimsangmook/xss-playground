@@ -1,4 +1,5 @@
 import type { Locale } from "@/shared/config";
+import { Card } from "@/shared/ui";
 
 const TEXT = {
   ko: {
@@ -28,12 +29,12 @@ export const RedirectPreview = ({
 }) => {
   const t = TEXT[locale];
   return (
-    <section className="card" aria-live="polite">
+    <Card compact aria-live="polite">
       <strong>{t.heading}</strong>
       <div className="kv">
         <div className="k">{t.destination}</div>
         <code>{target}</code>
       </div>
-    </section>
+    </Card>
   );
 };

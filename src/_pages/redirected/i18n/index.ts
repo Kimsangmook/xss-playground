@@ -34,7 +34,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
       "XSS Playground의 테스트 코드가 실행되면 도착하는 안전한 확인 화면입니다. 어떤 시나리오가 어디서 실행됐는지 보여 줍니다.",
     title: "테스트 코드가 실행됐습니다",
     summary:
-      "이 화면이 보인다면 넣은 코드가 글자가 아니라 코드로 처리된 것입니다. 실제 공격자였다면 사용자를 원하는 곳으로 보낼 수 있었습니다.",
+      "이 화면이 보인다면 넣은 코드가 글자가 아니라 코드로 처리된 것입니다. 같은 자리에 다른 코드를 넣어도 실행될 수 있습니다.",
     emptyTitle: "확인할 테스트가 없습니다",
     emptySummary:
       "이곳은 테스트 코드가 실행되면 도착하는 화면입니다. 시나리오를 골라 테스트 코드를 복사해 보세요.",
@@ -80,7 +80,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
       "The safe page you reach when XSS Playground test code runs. It shows which scenario ran and where.",
     title: "Your test code ran",
     summary:
-      "If you see this page, the input was treated as code, not text. A real attacker could have sent your users anywhere.",
+      "If you see this page, the input was treated as code, not text. Other code placed there could run too.",
     emptyTitle: "No test to confirm",
     emptySummary:
       "You reach this page when test code runs. Choose a scenario and copy its test code to begin.",
@@ -126,7 +126,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
       "XSS Playground のテストコードが実行されると到着する安全な確認ページです。どのシナリオがどこで実行されたかを表示します。",
     title: "テストコードが実行されました",
     summary:
-      "このページが見えているなら、入力は文字ではなくコードとして処理されています。実際の攻撃者なら、利用者を好きな場所へ移動させることができました。",
+      "このページが見えているなら、入力は文字ではなくコードとして処理されています。同じ場所に別のコードを入れても実行される可能性があります。",
     emptyTitle: "確認するテストがありません",
     emptySummary:
       "ここはテストコードが実行されると到着するページです。シナリオを選び、テストコードをコピーしてください。",
@@ -172,7 +172,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
       "XSS Playground 测试代码运行后到达的安全确认页面，显示哪个场景在哪里运行。",
     title: "测试代码已运行",
     summary:
-      "看到此页面，说明输入被当作代码而不是文字处理。真正的攻击者可以借此把用户带到任何地方。",
+      "看到此页面，说明输入被当作代码而不是文字处理。在同一位置放入其他代码也可能会运行。",
     emptyTitle: "没有可确认的测试",
     emptySummary: "测试代码运行后会到达此页面。请选择一个场景并复制测试代码。",
     scenario: "场景",

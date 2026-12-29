@@ -1,0 +1,87 @@
+.video {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  margin-bottom: var(--sp-2);
+}
+
+.signIn {
+  max-width: 360px;
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.field {
+  display: grid;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-3);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+/*
+ * 화면을 덮는 가짜 로그인 화면. 사이트 화면과 달라 보여야 하므로
+ * 일부러 사이트 토큰을 쓰지 않고 밝은 색을 따로 쓴다.
+ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  padding: 40px;
+  overflow: auto;
+  background: #fff;
+  color: #111;
+  font-family: system-ui;
+}
+
+.overlay h2 {
+  margin: 0 0 12px;
+  border: 0;
+  padding: 0;
+  font-size: 28px;
+}
+
+.overlay > p {
+  color: #555;
+}
+
+.overlayBox {
+  max-width: 360px;
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.overlayBox label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 12px;
+}
+
+.overlayBox input {
+  padding: 10px;
+  border: 1px solid #767676;
+  background: #fff;
+  color: #111;
+}
+
+.overlayBox button {
+  width: 100%;
+  min-height: 44px;
+  border-color: #0b57d0;
+  background: #0b57d0;
+  color: #fff;
+}
+
+.overlayBox button + button {
+  margin-top: 8px;
+  border-color: transparent;
+  background: transparent;
+  color: #555;
+}

@@ -1,0 +1,86 @@
+/*
+ * 임베드 모드: iframe 안에서 열렸을 때(html.embed)와 /embed/* 주소(body.embed-route).
+ * 메뉴를 숨기고 좁은 틀에 맞춘다.
+ */
+html.embed .site-nav,
+body.embed-route .site-nav {
+  display: none;
+}
+html.embed .layout,
+body.embed-route .layout {
+  display: block;
+}
+html.embed .main,
+body.embed-route .main {
+  max-width: 100%;
+  padding: var(--sp-4) var(--sp-4) var(--sp-10);
+  font-size: var(--fs-sm);
+}
+html.embed .main h1,
+body.embed-route .main h1 {
+  font-size: var(--fs-lg);
+}
+html.embed .main h2,
+body.embed-route .main h2 {
+  margin: var(--sp-5) 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+html.embed .summary,
+body.embed-route .summary {
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-sm);
+}
+/* 임베드 안에서는 복사용 코드와 길 안내가 필요 없다. */
+html.embed [data-only-standalone],
+body.embed-route [data-only-standalone] {
+  display: none;
+}
+
+/* /embed/[slug] 전용 화면 */
+.embed-page {
+  padding: var(--sp-3) var(--sp-3) var(--sp-5);
+  font-size: var(--fs-sm);
+}
+.embed-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-md);
+}
+.embed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0;
+}
+.embed-actions button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: var(--fs-xs);
+}
+.embed-extra {
+  margin: var(--sp-2) 0;
+}
+.embed-log {
+  min-height: 80px;
+  max-height: 220px;
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+}
+/* iframe 안에서만 보이는 표시 */
+.embed-badge {
+  display: none;
+}
+html.embed .embed-badge,
+.embed-header .embed-badge {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  vertical-align: middle;
+}

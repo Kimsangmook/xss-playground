@@ -3,7 +3,7 @@
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Card, Log, useLog } from "@/shared/ui";
 
 export const ClipboardHijackLab = () => {
   const { lines, push, clear } = useLog();
@@ -20,11 +20,11 @@ export const ClipboardHijackLab = () => {
   return (
     <>
       <h2>{t.actionsHeading}</h2>
-      <div className="card">{t.text.victim}</div>
+      <Card as="div">{t.text.victim}</Card>
       <div className="actions">
-        <button onClick={previewCopy}>{t.buttons.previewCopy}</button>
-        <button onClick={previewWrite}>{t.buttons.writeText}</button>
-        <button onClick={clear}>{t.buttons.clearLog}</button>
+        <Button onClick={previewCopy}>{t.buttons.previewCopy}</Button>
+        <Button onClick={previewWrite}>{t.buttons.writeText}</Button>
+        <Button onClick={clear}>{t.buttons.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { buildRedirectTarget } from "@/entities/scenario";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 export const TopRedirectLab = () => {
@@ -74,20 +74,14 @@ export const TopRedirectLab = () => {
     <>
       <h2>{scenarioPage.actions}</h2>
       <div className="actions">
-        <button className="danger" onClick={tryTopLocation}>
-          {actions("tryTop")}
-        </button>
-        <button className="danger" onClick={tryTopLocationAssign}>
-          {actions("tryAssign")}
-        </button>
-        <button className="danger" onClick={tryAnchorTargetTop}>
-          {actions("tryAnchor")}
-        </button>
-        <button onClick={tryMetaRefresh}>{actions("tryMetaRefresh")}</button>
-        <button onClick={scheduleAuto}>
+        <Button onClick={tryTopLocation}>{actions("tryTop")}</Button>
+        <Button onClick={tryTopLocationAssign}>{actions("tryAssign")}</Button>
+        <Button onClick={tryAnchorTargetTop}>{actions("tryAnchor")}</Button>
+        <Button onClick={tryMetaRefresh}>{actions("tryMetaRefresh")}</Button>
+        <Button onClick={scheduleAuto}>
           {actions("scheduleAuto").replace("{n}", String(autoFireSec))}
-        </button>
-        <button onClick={clear}>{actions("clearLog")}</button>
+        </Button>
+        <Button onClick={clear}>{actions("clearLog")}</Button>
       </div>
       <Log lines={lines} />
     </>

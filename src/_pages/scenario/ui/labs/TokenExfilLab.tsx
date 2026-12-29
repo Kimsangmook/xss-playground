@@ -3,7 +3,7 @@
 import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
-import { Log, useLog } from "@/shared/ui";
+import { Button, Log, useLog } from "@/shared/ui";
 
 export const TokenExfilLab = () => {
   const { lines, push, clear } = useLog();
@@ -70,17 +70,17 @@ export const TokenExfilLab = () => {
     <>
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
-        <button onClick={runAll}>{t.buttons?.runAll}</button>
-        <button onClick={previewReferrer}>{t.buttons?.referrer}</button>
-        <button onClick={previewAncestors}>{t.buttons?.ancestorOrigins}</button>
-        <button onClick={previewStorage}>{t.buttons?.myStorage}</button>
-        <button onClick={previewParentStorage}>
+        <Button onClick={runAll}>{t.buttons?.runAll}</Button>
+        <Button onClick={previewReferrer}>{t.buttons?.referrer}</Button>
+        <Button onClick={previewAncestors}>{t.buttons?.ancestorOrigins}</Button>
+        <Button onClick={previewStorage}>{t.buttons?.myStorage}</Button>
+        <Button onClick={previewParentStorage}>
           {t.buttons?.parentStorage}
-        </button>
-        <button onClick={previewMessage}>{t.buttons?.askParent}</button>
-        <button onClick={previewHook}>{t.buttons?.hookXhr}</button>
-        <button onClick={previewFetch}>{t.buttons?.ownFetch}</button>
-        <button onClick={clear}>{t.buttons?.clearLog}</button>
+        </Button>
+        <Button onClick={previewMessage}>{t.buttons?.askParent}</Button>
+        <Button onClick={previewHook}>{t.buttons?.hookXhr}</Button>
+        <Button onClick={previewFetch}>{t.buttons?.ownFetch}</Button>
+        <Button onClick={clear}>{t.buttons?.clearLog}</Button>
       </div>
       <Log lines={lines} />
     </>
