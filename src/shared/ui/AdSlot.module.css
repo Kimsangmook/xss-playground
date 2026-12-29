@@ -1,33 +1,35 @@
-/* 광고가 늦게 떠도 화면이 밀리지 않게 높이를 먼저 잡는다. */
+/*
+ * 광고가 채워지기 전에는 높이를 0으로 둔다. 비었거나 막혀도 칸이 깜박이지 않는다.
+ * 구글이 칸 크기를 재야 해서 display: none은 쓰지 않는다.
+ */
 .root {
   display: grid;
+  height: 0;
   justify-items: center;
   align-content: start;
   gap: var(--sp-1);
+  overflow: hidden;
 }
 
-.side {
-  min-height: 274px;
+.root:has([data-ad-status]:not([data-ad-status="unfilled"])) {
+  height: auto;
+}
+
+.side:has([data-ad-status]:not([data-ad-status="unfilled"])) {
   margin-top: var(--sp-8);
 }
 
 /* 위 목록의 복사 단추와 떨어뜨려 잘못 누르지 않게 한다. */
-.wide {
-  min-height: 114px;
+.wide:has([data-ad-status]:not([data-ad-status="unfilled"])) {
   margin: var(--sp-6) 0;
 }
 
 .label {
   color: var(--text-dim);
   font-size: var(--fs-xs);
-  visibility: hidden;
 }
 
-.root:has([data-ad-status]) .label {
-  visibility: visible;
-}
-
-/* 보여 줄 광고가 없으면 자리를 접는다. */
+/* 빈 광고 틀에 키보드 초점이 가지 않게 뺀다. */
 .root:has([data-ad-status="unfilled"]) {
   display: none;
 }
@@ -53,25 +55,17 @@
     max-width: 320px;
     height: 100px;
   }
-
-  .wide {
-    min-height: 124px;
-  }
 }
 
 /* 한 단으로 바뀌면 바로 아래에 이전·다음 링크가 온다. */
 @media (max-width: 1080px) {
-  .side {
+  .side:has([data-ad-status]:not([data-ad-status="unfilled"])) {
     margin-bottom: var(--sp-12);
   }
 }
 
 /* 넓은 화면에서는 큰 광고(970×250)도 들어오게 한다. */
 @media (min-width: 1100px) {
-  .wide {
-    min-height: 274px;
-  }
-
   .wide .slot {
     height: 250px;
   }
