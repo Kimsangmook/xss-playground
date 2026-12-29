@@ -42,7 +42,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       },
       {
         title: "서식 있는 글 / Markdown",
-        body: "ProseMirror, Markdown, MDX 렌더러는 저장 형식과 최종 HTML이 다릅니다. 마지막에 출력되는 HTML을 기준으로 정화해야 합니다.",
+        body: "ProseMirror, Markdown, MDX 렌더러는 저장 형식과 최종 HTML이 다릅니다. 마지막에 출력되는 HTML을 기준으로 sanitize해야 합니다.",
       },
       {
         title: "iframe 임베드",
@@ -50,7 +50,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       },
       {
         title: "파일 / Blind XSS",
-        body: "SVG/HTML 업로드와 관리자 검수 화면은 나중에 실행되는 저장형 XSS 의 대표적인 지점입니다.",
+        body: "SVG/HTML 업로드와 관리자 검수 화면은 나중에 실행되는 저장형 XSS의 대표적인 지점입니다.",
       },
     ],
     defensesTitle: "방어 체크리스트",
@@ -60,7 +60,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       "위험한 DOM 조작은 textContent, setAttribute, createElement 같은 안전한 API로 바꿉니다.",
       "DOMPurify를 쓴다면 허용할 태그, 속성, URL 정책을 기능별로 문서화하고 테스트합니다.",
       "iframe은 필요한 호스트만 허용하고 sandbox는 가장 엄격한 값에서 시작합니다.",
-      "CSP는 보조 안전망입니다. HTML 정화를 대신하는 유일한 방어선으로 쓰지 않습니다.",
+      "CSP는 보조 안전망입니다. HTML sanitize를 대신하는 유일한 방어선으로 쓰지 않습니다.",
     ],
     storiesTitle: "함께 이야기하고 싶은 고민",
     stories: [

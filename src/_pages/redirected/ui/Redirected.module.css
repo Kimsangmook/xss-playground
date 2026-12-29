@@ -1,7 +1,6 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: start;
   gap: var(--sp-4);
 }
 
@@ -126,7 +125,8 @@
 }
 
 .layout + .privacy {
-  max-width: 88ch;
+  max-width: 960px;
+  text-wrap: balance;
   margin-top: var(--sp-5);
   color: var(--text-dim);
   font-size: var(--fs-sm);

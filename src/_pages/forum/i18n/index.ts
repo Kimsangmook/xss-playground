@@ -31,7 +31,7 @@ export const I18N: Record<Locale, IForumI18n> = {
   ko: {
     title: "XSS 방어 포럼",
     summary:
-      "XSS를 막은 경험, HTML 정화 정책, iframe 허용 목록처럼 실제 서비스에서 겪은 문제를 함께 이야기하는 곳입니다. 글은 GitHub Issues에 저장됩니다.",
+      "XSS를 막은 경험, HTML sanitize 정책, iframe 허용 목록처럼 실제 서비스에서 겪은 문제를 함께 이야기하는 곳입니다. 글은 GitHub Issues에 저장됩니다.",
     actions: {
       newDiscussion: "새 토론 열기",
       joinDiscussion: "토론 참여하기",

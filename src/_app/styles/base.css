@@ -91,16 +91,17 @@ button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
-/* 고른 단추는 색과 함께 표시와 굵기로도 알린다. */
+/* 고른 단추는 밝기를 뒤집어 알린다. 크기와 글자 자리는 그대로라 흔들리지 않는다. */
 button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--text);
-  font-weight: 700;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
-button[aria-pressed="true"]::before {
-  content: "✓" / "";
-  color: var(--accent);
+/* 고대비 모드는 배경색을 지우므로 시스템 색으로 다시 알린다. */
+@media (forced-colors: active) {
+  button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
 }
 
 input,
@@ -175,8 +176,10 @@ textarea.payload-editor {
 }
 
 /* 실습과 임베드가 함께 쓰는 배치 도우미 */
+/* ch는 영문 폭 기준이라 한글이 일찍 끊긴다. 폭은 px로 정하고 줄 길이를 고르게 나눈다. */
 .summary {
-  max-width: 72ch;
+  max-width: 960px;
+  text-wrap: balance;
   margin: 0 0 var(--sp-6);
   color: var(--text-dim);
   font-size: var(--fs-lg);

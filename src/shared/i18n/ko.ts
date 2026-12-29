@@ -63,14 +63,14 @@ export const ko: IDictionary = {
       },
       {
         title: "계정 권한 악용",
-        body: "XSS 가 실행되면 사용자의 권한으로 요청을 보내거나 화면을 조작하고, 접근 가능한 데이터와 세션 상태를 악용할 수 있습니다.",
+        body: "XSS가 실행되면 사용자의 권한으로 요청을 보내거나 화면을 조작하고, 접근 가능한 데이터와 세션 상태를 악용할 수 있습니다.",
       },
       {
         title: "피싱 / 정보 유출",
         body: "iframe, 오버레이, 알림, 클립보드, postMessage를 이용해 로그인 정보를 입력하도록 속이거나, 볼 수 있는 정보를 외부로 보낼 수 있습니다.",
       },
     ],
-    sanitizationHeading: "HTML 정화 실무 가이드",
+    sanitizationHeading: "HTML sanitize 실무 가이드",
     sanitizationIntro:
       "사용자가 HTML을 쓸 수 있어야 한다면 문자열 치환이나 차단 목록에 기대지 마세요. 출력 위치에 맞는 인코딩과 검증된 sanitizer를 함께 써야 합니다.",
     sanitizationCards: [
@@ -84,10 +84,10 @@ export const ko: IDictionary = {
       },
       {
         title: "정책 문서화",
-        body: "허용할 태그, 속성, URL 프로토콜과 호스트, iframe sandbox, CSP를 기능별로 기록하세요. 정화한 HTML을 다른 렌더러가 다시 바꾸면 방어가 깨질 수 있습니다.",
+        body: "허용할 태그, 속성, URL 프로토콜과 호스트, iframe sandbox, CSP를 기능별로 기록하세요. sanitize한 HTML을 다른 렌더러가 다시 바꾸면 방어가 깨질 수 있습니다.",
       },
     ],
-    sanitizationLinksHeading: "DOMPurify와 HTML 정화 자료",
+    sanitizationLinksHeading: "DOMPurify와 HTML sanitize 자료",
     sanitizationLinks: [
       {
         label: "DOMPurify GitHub",

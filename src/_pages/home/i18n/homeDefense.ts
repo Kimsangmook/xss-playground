@@ -46,7 +46,7 @@ export const homeDefense: Record<Locale, HomeDefenseCopy> = {
         surface: "html",
         title: "서식 있는 글",
         check:
-          "편집기에서 생성한 최종 HTML에 검증된 세정기를 적용하고, 허용한 서식만 남는지 확인하세요.",
+          "편집기에서 생성한 최종 HTML에 검증된 sanitizer를 적용하고, 허용한 서식만 남는지 확인하세요.",
       },
       {
         category: "encoding",

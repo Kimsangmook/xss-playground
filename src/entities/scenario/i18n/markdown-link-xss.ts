@@ -18,7 +18,7 @@ const ko: IScenarioPageI18n = {
   summary:
     "Markdown, MDX, 에디터 렌더러가 링크 URL, 원본 HTML, 이미지 URL을 안전하게 정규화하고 정리하는지 확인합니다.",
   checks: [
-    "Markdown 렌더링 후 최종 HTML을 다시 정화하는지 확인",
+    "Markdown 렌더링 후 최종 HTML을 다시 sanitize하는지 확인",
     "링크 URL은 프로토콜 허용 목록으로 검증하는지 확인",
     "원본 HTML을 허용하는 옵션이 켜져 있는지 확인",
   ],
@@ -37,7 +37,7 @@ const ko: IScenarioPageI18n = {
   explanationHeading: "해설",
   explanation: [
     "Markdown은 안전한 텍스트 포맷처럼 보이지만, 렌더링 결과는 결국 HTML입니다. 링크와 이미지 URL 정책이 약하면 <code>javascript:</code> 같은 스킴이 살아남을 수 있습니다.",
-    "ProseMirror, Markdown, MDX, 서식 있는 글 렌더러는 저장 형식과 출력 형식이 다를 수 있습니다. 저장 전 정화만 믿지 말고 최종 출력 HTML 기준으로도 검증하세요.",
+    "ProseMirror, Markdown, MDX, 서식 있는 글 렌더러는 저장 형식과 출력 형식이 다를 수 있습니다. 저장 전 sanitize만 믿지 말고 최종 출력 HTML 기준으로도 검증하세요.",
     "원본 HTML 허용, 커스텀 노드 렌더러, 임베드 확장 기능은 각각 별도의 공격면입니다. 플러그인마다 허용 태그와 URL 정책을 적어 두세요.",
   ],
 };

@@ -105,7 +105,8 @@
 }
 
 .sectionIntro {
-  max-width: 80ch;
+  max-width: 960px;
+  text-wrap: balance;
   color: var(--text-dim);
 }
 
@@ -250,7 +251,6 @@
 .about {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  align-items: start;
   gap: var(--sp-3);
 }
 
