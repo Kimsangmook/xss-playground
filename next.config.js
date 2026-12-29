@@ -1,3 +1,7 @@
+// 애드센스 사이트 심사가 끝나면 true로 바꾼다.
+// 그 전에는 채워질 광고가 없어 광고 칸과 스크립트를 아예 내보내지 않는다.
+const ADSENSE_APPROVED = false;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -6,7 +10,7 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_ADSENSE_ID:
       process.env.NEXT_PUBLIC_ADSENSE_ID ??
-      (process.env.VERCEL_ENV === "production"
+      (ADSENSE_APPROVED && process.env.VERCEL_ENV === "production"
         ? "ca-pub-1661067141345301"
         : ""),
   },
