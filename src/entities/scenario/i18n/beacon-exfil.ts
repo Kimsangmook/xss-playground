@@ -51,7 +51,10 @@ const ko: IPageText = {
   explanation: [
     "iframe 안의 클릭과 키 입력은 iframe이 자유롭게 모을 수 있습니다. 가짜 입력칸을 두면 사용자가 입력한 비밀번호도 공격자 서버로 보낼 수 있습니다.",
     "<code>document.referrer</code>로 부모 페이지의 origin이나 경로를 알 수 있습니다(Referrer-Policy에 따라 다릅니다). 어떤 문서나 게시글, 대시보드에 임베드됐는지 추적할 수 있습니다.",
+  ],
+  defense: [
     '실제 데이터 유출에 가장 가까운 시나리오입니다. <code>sandbox=""</code>로 JS를 막거나, 허용 목록으로 신뢰하는 도메인만 여세요.',
+    'iframe에 <code>referrerpolicy="no-referrer"</code>를 붙이면 임베드된 문서가 부모 페이지의 주소를 알 수 없습니다. 비밀번호 같은 값은 임베드 안에서 입력받지 않는다는 점을 서비스 화면에서 알리세요.',
   ],
 };
 
@@ -82,7 +85,10 @@ const en: IPageText = {
   explanation: [
     "Clicks and keystrokes happening inside the iframe belong to its own origin, so they can be captured freely. A fake input field can harvest the user's typed password and ship it out.",
     "<code>document.referrer</code> exposes the parent page's origin / path (subject to Referrer-Policy). You can tell exactly which document, post, or dashboard the iframe is embedded in.",
+  ],
+  defense: [
     'This is the closest thing to actual data exfiltration. Mitigations: <code>sandbox=""</code> blocks JS entirely, or restrict iframe src to a trusted host allowlist.',
+    'Adding <code>referrerpolicy="no-referrer"</code> to the iframe keeps the embedded document from learning the parent page\'s address. Tell users on your own page that values such as passwords are never requested inside an embed.',
   ],
 };
 
@@ -113,7 +119,10 @@ const ja: IPageText = {
   explanation: [
     "iframe 内のクリックやキー入力は、その iframe が自由に収集できます。偽の入力欄を置けば、入力されたパスワードも攻撃者のサーバーに送れます。",
     "<code>document.referrer</code> から親ページのオリジンやパスが分かります（Referrer-Policy によって異なります）。どの文書、投稿、ダッシュボードに埋め込まれたかを追跡できます。",
+  ],
+  defense: [
     '実際の情報流出に最も近いシナリオです。<code>sandbox=""</code> で JS を止めるか、許可リストで信頼するドメインだけを開いてください。',
+    'iframe に <code>referrerpolicy="no-referrer"</code> を付けると、埋め込まれた文書は親ページのアドレスを知ることができません。パスワードなどの値を埋め込みの中で入力させることはないと、サービスの画面で知らせてください。',
   ],
 };
 
@@ -144,7 +153,10 @@ const zh: IPageText = {
   explanation: [
     "iframe 可以自由收集自身内部的点击和按键。如果放置假输入框，用户输入的密码也可能被发送到攻击者的服务器。",
     "通过 <code>document.referrer</code> 可以得知父页面的源或路径（取决于 Referrer-Policy），从而追踪 iframe 被嵌入到哪个文档、帖子或仪表盘。",
+  ],
+  defense: [
     '这是最接近真实数据泄露的场景。请用 <code>sandbox=""</code> 阻止 JS，或用允许列表只开放可信域名。',
+    '给 iframe 加上 <code>referrerpolicy="no-referrer"</code>，嵌入的文档就无法得知父页面的地址。请在服务页面上告知用户：嵌入内容中不会要求输入密码等信息。',
   ],
 };
 

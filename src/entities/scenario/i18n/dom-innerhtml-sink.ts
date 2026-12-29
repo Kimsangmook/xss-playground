@@ -37,7 +37,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "서버 응답이 안전해도, 클라이언트 코드가 신뢰할 수 없는 값(source)을 위험한 출력 지점(sink)에 넣으면 DOM 기반 XSS가 생깁니다.",
     "대표 source는 <code>location.search</code>, <code>location.hash</code>, <code>postMessage</code>, 저장소의 값이고, 대표 sink는 <code>innerHTML</code>, <code>outerHTML</code>, <code>insertAdjacentHTML</code>입니다.",
+  ],
+  defense: [
     "가능한 경우 <code>textContent</code> 나 DOM API로 렌더링하고, HTML이 필요할 때만 HTML 필터를 통과시키세요.",
+    "Trusted Types(CSP <code>require-trusted-types-for 'script'</code>)를 켜면 문자열을 <code>innerHTML</code> 같은 sink에 바로 넣는 코드가 예외를 던져, 놓친 경로를 찾기 쉽습니다. 브라우저 지원 범위를 확인하고 쓰세요.",
   ],
 };
 
@@ -64,7 +67,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     "DOM-based XSS can happen even when the server response is safe. The client code itself passes an untrusted source into an unsafe sink.",
     "Typical sources are <code>location.search</code>, <code>location.hash</code>, <code>postMessage</code>, and storage values. Typical sinks are <code>innerHTML</code>, <code>outerHTML</code>, and <code>insertAdjacentHTML</code>.",
+  ],
+  defense: [
     "Render via <code>textContent</code> or DOM APIs whenever possible, and route real HTML only through a trusted HTML filter.",
+    "With Trusted Types (CSP <code>require-trusted-types-for 'script'</code>), code that passes a plain string to a sink such as <code>innerHTML</code> throws, which makes missed paths easy to find. Check browser support before relying on it.",
   ],
 };
 
@@ -92,7 +98,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "サーバーの応答が安全でも、クライアントのコードが信頼できない値（source）を危険な出力先（sink）に渡すと、DOM ベースの XSS が発生します。",
     "代表的な source は <code>location.search</code>、<code>location.hash</code>、<code>postMessage</code>、ストレージの値です。代表的な sink は <code>innerHTML</code>、<code>outerHTML</code>、<code>insertAdjacentHTML</code> です。",
+  ],
+  defense: [
     "可能なら <code>textContent</code> や DOM API で描画し、HTML が必要な場合だけ信頼できる HTML フィルターを通してください。",
+    "Trusted Types（CSP の <code>require-trusted-types-for 'script'</code>）を有効にすると、文字列を <code>innerHTML</code> などの sink に直接渡すコードが例外を投げるため、見落とした経路を見つけやすくなります。ブラウザーの対応状況を確認して使ってください。",
   ],
 };
 
@@ -117,7 +126,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "即使服务器响应安全，客户端代码把不可信的值（source）传给危险的输出位置（sink）时，也会产生 DOM 型 XSS。",
     "典型的 source 有 <code>location.search</code>、<code>location.hash</code>、<code>postMessage</code> 和存储中的值；典型的 sink 有 <code>innerHTML</code>、<code>outerHTML</code>、<code>insertAdjacentHTML</code>。",
+  ],
+  defense: [
     "尽可能使用 <code>textContent</code> 或 DOM API 渲染；只有确实需要 HTML 时，才通过可信 HTML 过滤器。",
+    "启用 Trusted Types（CSP <code>require-trusted-types-for 'script'</code>）后，把字符串直接传给 <code>innerHTML</code> 等 sink 的代码会抛出异常，便于找出遗漏的路径。使用前请确认浏览器支持情况。",
   ],
 };
 

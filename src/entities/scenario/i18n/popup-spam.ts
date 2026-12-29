@@ -59,8 +59,11 @@ const ko: IPageText = {
   },
   explanation: [
     "브라우저는 사용자 동작 없는 window.open을 막지만, 사용자가 iframe 영역을 누른 직후에는 보통 허용합니다.",
-    "<code>sandbox</code>에 <code>allow-popups</code>가 없으면 차단됩니다. 임의의 호스트를 iframe으로 허용한다면 이 키워드는 빼세요.",
     "새 창이 부모와 같은 origin이면 opener로 부모를 직접 조작할 수 있습니다. 다른 origin이어도 <code>opener.location</code> 변경은 허용된다는 점에 주의하세요.",
+  ],
+  defense: [
+    "<code>sandbox</code>에 <code>allow-popups</code>가 없으면 차단됩니다. 임의의 호스트를 iframe으로 허용한다면 이 키워드는 빼세요.",
+    "<code>allow-popups</code>가 필요하다면 <code>allow-popups-to-escape-sandbox</code>는 주지 마세요. 이 값이 없으면 새 창도 같은 sandbox 제한을 물려받습니다.",
   ],
 };
 
@@ -96,8 +99,11 @@ const en: IPageText = {
   },
   explanation: [
     "Browsers block window.open without a user gesture, but right after the user clicks anything in the iframe it typically goes through.",
-    "Without <code>allow-popups</code> in <code>sandbox</code>, popups are blocked. If you allow arbitrary-host iframes, drop this keyword.",
     "If the popup is same-origin with its opener, opener-based tabnabbing is possible. Cross-origin parents are largely safe — but <code>opener.location</code> writes are allowed even cross-origin.",
+  ],
+  defense: [
+    "Without <code>allow-popups</code> in <code>sandbox</code>, popups are blocked. If you allow arbitrary-host iframes, drop this keyword.",
+    "If you need <code>allow-popups</code>, do not also grant <code>allow-popups-to-escape-sandbox</code>. Without it, the new window inherits the same sandbox restrictions.",
   ],
 };
 
@@ -132,8 +138,11 @@ const ja: IPageText = {
   },
   explanation: [
     "ブラウザーはユーザー操作のない window.open をブロックしますが、ユーザーが iframe をクリックした直後は許可されることがよくあります。",
-    "<code>sandbox</code> に <code>allow-popups</code> がなければブロックされます。任意のホストを iframe で許可するなら、このキーワードは外してください。",
     "新しいウィンドウが親と同じオリジンなら、opener を通じて親を直接操作できます。異なるオリジンでも <code>opener.location</code> の変更は許可される点に注意してください。",
+  ],
+  defense: [
+    "<code>sandbox</code> に <code>allow-popups</code> がなければブロックされます。任意のホストを iframe で許可するなら、このキーワードは外してください。",
+    "<code>allow-popups</code> が必要な場合でも、<code>allow-popups-to-escape-sandbox</code> は付けないでください。この値がなければ、新しいウィンドウにも同じ sandbox の制限が引き継がれます。",
   ],
 };
 
@@ -167,8 +176,11 @@ const zh: IPageText = {
   },
   explanation: [
     "浏览器会阻止没有用户操作的 window.open，但用户刚点击过 iframe 区域时通常会允许。",
-    "<code>sandbox</code> 中没有 <code>allow-popups</code> 时会被拦截。如果允许任意主机的 iframe，请去掉该关键字。",
     "如果新窗口与父页面同源，就能通过 opener 直接操作父页面。请注意，即使跨源，也允许修改 <code>opener.location</code>。",
+  ],
+  defense: [
+    "<code>sandbox</code> 中没有 <code>allow-popups</code> 时会被拦截。如果允许任意主机的 iframe，请去掉该关键字。",
+    "如果需要 <code>allow-popups</code>，也不要授予 <code>allow-popups-to-escape-sandbox</code>。没有该值时，新窗口会继承相同的 sandbox 限制。",
   ],
 };
 

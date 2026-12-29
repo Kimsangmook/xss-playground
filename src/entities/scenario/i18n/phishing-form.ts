@@ -26,7 +26,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "iframe 안의 폼은 자기 origin의 페이지이므로 어떤 화면이든 그릴 수 있고, 입력값을 자기 서버로 보낼 수 있습니다. SOP로는 막을 수 없습니다.",
     '<code>sandbox="allow-scripts"</code>만 줘도 폼 제출은 막히지만, JS로 값을 모아 fetch로 보낼 수는 있습니다. <code>sandbox=""</code>이어야 JS도 막힙니다.',
+  ],
+  defense: [
     "가장 확실한 방법은 iframe으로 열 수 있는 호스트를 허용 목록으로 제한하는 것입니다.",
+    "사용자가 넣은 임베드는 크기를 제한하고 테두리나 출처 표시로 외부 콘텐츠임을 알리세요. 서비스의 로그인 화면처럼 보이기 어렵습니다.",
   ],
 };
 
@@ -56,7 +59,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     "The form inside the iframe is just a page on its own origin, so it can render any UI and submit values to its own server. SOP is irrelevant here.",
     'Even <code>sandbox="allow-scripts"</code> blocks native form submit, but JS can still collect the values and fetch them out. Only <code>sandbox=""</code> blocks JS too.',
+  ],
+  defense: [
     "The strongest mitigation is a host allowlist for iframe src.",
+    "Limit the size of user-inserted embeds and mark them as external content with a border or a source label. That makes them hard to pass off as your sign-in screen.",
   ],
 };
 
@@ -84,7 +90,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "iframe 内のフォームは独自のオリジンのページなので、どのような画面も表示でき、入力値を自分のサーバーに送れます。SOP では防げません。",
     '<code>sandbox="allow-scripts"</code> だけでもフォーム送信は止まりますが、JS で値を集めて fetch で送ることはできます。<code>sandbox=""</code> なら JS も止まります。',
+  ],
+  defense: [
     "最も確実な対策は、iframe で開けるホストを許可リストで制限することです。",
+    "ユーザーが入れた埋め込みはサイズを制限し、枠線や提供元の表示で外部コンテンツだと分かるようにしてください。サービスのログイン画面に見せかけにくくなります。",
   ],
 };
 
@@ -111,7 +120,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "iframe 中的表单属于它自己的源，因此可以绘制任何界面，并把输入发送到自己的服务器。SOP 无法阻止这一点。",
     '仅使用 <code>sandbox="allow-scripts"</code> 会阻止表单提交，但 JS 仍可收集输入并通过 fetch 发送。设为 <code>sandbox=""</code> 才能同时阻止 JS。',
+  ],
+  defense: [
     "最可靠的做法是用允许列表限制 iframe 可以打开的主机。",
+    "限制用户插入的嵌入内容的尺寸，并用边框或来源标识表明它是外部内容，这样就很难伪装成服务的登录页面。",
   ],
 };
 

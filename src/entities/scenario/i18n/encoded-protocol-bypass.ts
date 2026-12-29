@@ -38,8 +38,11 @@ const ko: IScenarioPageI18n = {
   explanationHeading: "해설",
   explanation: [
     'URL 필터가 <code>href.startsWith("javascript:")</code> 같은 문자열 검사만 하면 HTML 엔티티 나 제어문자 변형을 놓칠 수 있습니다.',
+  ],
+  defense: [
     "검증 순서는 정규화가 먼저입니다. 브라우저가 해석하는 형태와 같은 기준으로 디코딩하고, 허용할 프로토콜만 통과시켜야 합니다.",
     "Markdown, 링크 미리보기, 임베드 카드처럼 링크를 만드는 모든 렌더러가 같은 URL 정책을 쓰는지 확인하세요.",
+    "디코딩 규칙을 직접 만들지 말고 브라우저의 URL 파서(<code>new URL()</code>)에 맡긴 뒤 결과의 <code>protocol</code>만 비교하세요. 탭과 줄바꿈 같은 문자는 파서가 브라우저와 같은 방식으로 지웁니다.",
   ],
 };
 
@@ -65,8 +68,11 @@ const en: IScenarioPageI18n = {
   explanationHeading: "Explanation",
   explanation: [
     'A URL filter based only on <code>href.startsWith("javascript:")</code> can miss entity-encoded or control-character variants.',
+  ],
+  defense: [
     "Normalization must happen first. Validate the same form the browser will interpret, then allow only approved protocols.",
     "Reuse the same URL policy across Markdown renderers, link previews, embed cards, and profile fields.",
+    "Do not write your own decoding rules. Let the browser's URL parser (<code>new URL()</code>) do it, then compare only the resulting <code>protocol</code>. The parser strips characters such as tabs and newlines the same way the browser does.",
   ],
 };
 
@@ -94,8 +100,11 @@ const ja: IScenarioPageI18n = {
   explanationHeading: "解説",
   explanation: [
     '<code>href.startsWith("javascript:")</code> のような文字列の比較だけでは、HTML エンティティや制御文字による変形を見逃すことがあります。',
+  ],
+  defense: [
     "検証の前に正規化が必要です。ブラウザーの解釈と同じ基準でデコードし、許可したプロトコルだけを通してください。",
     "Markdown、リンクのプレビュー、埋め込みカードなど、リンクを作るすべてのレンダラーが同じ URL ポリシーを使っているか確認してください。",
+    "デコードの規則を自作せず、ブラウザーの URL パーサー（<code>new URL()</code>）に任せて、結果の <code>protocol</code> だけを比較してください。タブや改行などの文字は、パーサーがブラウザーと同じ方法で取り除きます。",
   ],
 };
 
@@ -123,8 +132,11 @@ const zh: IScenarioPageI18n = {
   explanationHeading: "说明",
   explanation: [
     '只做 <code>href.startsWith("javascript:")</code> 这样的字符串检查，可能漏掉 HTML 实体或控制字符的变体。',
+  ],
+  defense: [
     "必须先规范化。按与浏览器相同的规则解码，然后只放行允许的协议。",
     "请确认 Markdown、链接预览、嵌入卡片等所有生成链接的渲染器都使用同一套 URL 策略。",
+    "不要自己编写解码规则，交给浏览器的 URL 解析器（<code>new URL()</code>），再只比较结果中的 <code>protocol</code>。制表符、换行等字符会由解析器按与浏览器相同的方式去除。",
   ],
 };
 

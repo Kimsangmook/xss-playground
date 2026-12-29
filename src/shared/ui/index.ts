@@ -8,6 +8,7 @@ export { ChipGroup } from "./ChipGroup";
 export { CodeBlock } from "./CodeBlock";
 export { CodeText } from "./CodeText";
 export { CopyButton } from "./CopyButton";
+export { Disclosure } from "./Disclosure";
 export { Icon } from "./Icon";
 export { JsonLdScript, type TJsonLd } from "./JsonLdScript";
 export { Kbd } from "./Kbd";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ALL_CATEGORIES,
@@ -9,15 +10,13 @@ import { isLocale, SITE_AUTHOR, SOCIAL } from "@/shared/config";
 import { getDictionary } from "@/shared/i18n";
 import {
   AdSlot,
-  Badge,
   ButtonLink,
   Callout,
-  Card,
-  CardGrid,
+  Disclosure,
+  Icon,
   JsonLdScript,
 } from "@/shared/ui";
 import { homeCopy } from "../i18n/homeCopy";
-import { homeDefense } from "../i18n/homeDefense";
 import { createHomeJsonLd, createHomeSeoMetadata } from "../seo";
 import styles from "./Home.module.css";
 import { ScenarioCatalog } from "./ScenarioCatalog";
@@ -27,13 +26,11 @@ interface Props {
 }
 
 interface ILinkListProps {
-  title?: string;
   links: { label: string; href: string }[];
 }
 
-const LinkList = ({ title, links }: ILinkListProps) => (
+const LinkList = ({ links }: ILinkListProps) => (
   <p className={styles.links}>
-    {title && <strong>{title}</strong>}
     {links.map(link => (
       <a
         key={link.href}
@@ -57,7 +54,6 @@ export const HomePage = ({ params }: Props) => {
   const locale = params.locale;
   const dict = getDictionary(locale);
   const copy = homeCopy[locale];
-  const defense = homeDefense[locale];
 
   // 같은 분류끼리 모아 보여 준다.
   const items = [...SCENARIOS]
@@ -74,6 +70,7 @@ export const HomePage = ({ params }: Props) => {
         summary: meta?.summary ?? "",
       };
     });
+  const [about, ...aboutRest] = dict.home.aboutBody;
   const categories = ALL_CATEGORIES.filter(key =>
     SCENARIOS.some(scenario => scenario.category === key)
   ).map(key => ({ key, label: dict.categories[key] ?? key }));
@@ -91,10 +88,7 @@ export const HomePage = ({ params }: Props) => {
               {copy.pick}
             </ButtonLink>
             <ButtonLink size="lg" href={`/${locale}/simulator`}>
-              {defense.simulator}
-            </ButtonLink>
-            <ButtonLink variant="quiet" size="lg" href={`/${locale}/learn`}>
-              {defense.learn}
+              {copy.simulator}
             </ButtonLink>
           </div>
         </div>
@@ -111,8 +105,8 @@ export const HomePage = ({ params }: Props) => {
         </div>
       </section>
 
-      <Callout as="aside" tone="warn" title={defense.scopeTitle}>
-        {defense.scopeBody}
+      <Callout as="aside" tone="warn" title={copy.scopeTitle}>
+        {copy.scopeBody}
       </Callout>
 
       <section
@@ -131,6 +125,7 @@ export const HomePage = ({ params }: Props) => {
 
       <AdSlot name="homeMid" shape="wide" />
 
+      {/* 방어 정리는 학습 노트로 옮겼다. 예전 주소의 #defense-scenarios는 여기로 온다. */}
       <section
         id="defense-scenarios"
         className={styles.section}
@@ -138,121 +133,65 @@ export const HomePage = ({ params }: Props) => {
       >
         <h2 id="defense-title">{copy.defenseTitle}</h2>
         <p className={styles.sectionIntro}>{copy.defenseIntro}</p>
-        <CardGrid minWidth={320}>
-          {defense.topics.map(topic => (
-            <Card
-              key={topic.title}
-              as="article"
-              compact
-              title={topic.title}
-              headingLevel="h3"
-            >
-              <p className={styles.topicMeta}>
-                <Badge tone="accent">{defense.surfaces[topic.surface]}</Badge>
-                <Badge>{defense.categories[topic.category]}</Badge>
-              </p>
-              <p>{topic.check}</p>
-            </Card>
+        <ul className={styles.defenseLinks}>
+          {copy.defenseLinks.map(link => (
+            <li key={link.hash}>
+              <Link href={`/${locale}/learn#${link.hash}`}>
+                {link.label}
+                <Icon name="chevron" />
+              </Link>
+            </li>
           ))}
-        </CardGrid>
+        </ul>
       </section>
 
-      <section className={styles.section} aria-labelledby="threats-title">
-        <h2 id="threats-title">{dict.home.threatsHeading}</h2>
-        <p className={styles.sectionIntro}>{dict.home.threatsIntro}</p>
-        <CardGrid minWidth={320}>
-          {dict.home.threats.map(item => (
-            <Card
-              key={item.title}
-              as="article"
-              compact
-              title={item.title}
-              headingLevel="h3"
-            >
-              <p>{item.body}</p>
-            </Card>
-          ))}
-        </CardGrid>
-        <LinkList
-          title={dict.home.referencesHeading}
-          links={dict.home.references}
-        />
-      </section>
-
-      <section className={styles.section} aria-labelledby="sanitize-title">
-        <h2 id="sanitize-title">{dict.home.sanitizationHeading}</h2>
-        <p className={styles.sectionIntro}>{dict.home.sanitizationIntro}</p>
-        <CardGrid minWidth={320}>
-          {dict.home.sanitizationCards.map(item => (
-            <Card
-              key={item.title}
-              as="article"
-              compact
-              title={item.title}
-              headingLevel="h3"
-            >
-              <p>{item.body}</p>
-            </Card>
-          ))}
-        </CardGrid>
-        <LinkList
-          title={dict.home.sanitizationLinksHeading}
-          links={dict.home.sanitizationLinks}
-        />
-      </section>
-
-      <div className={`${styles.section} ${styles.about}`}>
-        <Card aria-labelledby="about-author-heading">
-          <div className={styles.author}>
-            <img
-              src={SITE_AUTHOR.profileImage}
-              alt={SITE_AUTHOR.name}
-              width={72}
-              height={72}
-            />
-            <div>
-              <h2 id="about-author-heading">
-                {dict.home.aboutHeading} — {SITE_AUTHOR.name}
-              </h2>
-              <p>{SITE_AUTHOR.role}</p>
-            </div>
+      <section
+        className={`${styles.section} ${styles.about}`}
+        aria-labelledby="about-author-heading"
+      >
+        <div className={styles.author}>
+          <img
+            src={SITE_AUTHOR.profileImage}
+            alt={SITE_AUTHOR.name}
+            width={56}
+            height={56}
+          />
+          <div>
+            <h2 id="about-author-heading">
+              {dict.home.aboutHeading} — {SITE_AUTHOR.name}
+            </h2>
+            <p className={styles.role}>{SITE_AUTHOR.role}</p>
+            <p>{about}</p>
+            <p className={styles.links}>
+              <a
+                href={SOCIAL.githubRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {dict.nav.github}
+              </a>
+              {SITE_AUTHOR.email && (
+                <a href={`mailto:${SITE_AUTHOR.email}`}>{dict.home.contact}</a>
+              )}
+            </p>
           </div>
-          {dict.home.aboutBody.map(text => (
-            <p key={text}>{text}</p>
-          ))}
-          <p className={styles.links}>
-            <a
-              href={SOCIAL.githubRepo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {dict.nav.github}
-            </a>
-            {SITE_AUTHOR.email && (
-              <a href={`mailto:${SITE_AUTHOR.email}`}>{dict.home.contact}</a>
-            )}
-          </p>
-        </Card>
+        </div>
 
-        <Card title={dict.home.intentHeading}>
-          {dict.home.intentBody.map(text => (
-            <p key={text}>{text}</p>
-          ))}
-          <h3>{dict.home.howToUseHeading}</h3>
-          <ol>
-            {dict.home.howToUseSteps.map(step => (
-              <li key={step}>{step}</li>
+        {/* 고르는 데 필요 없는 소개는 접어 둔다. 글은 서버 HTML에 남는다. */}
+        <div className={styles.aboutMore}>
+          <Disclosure id="intent" title={dict.home.intentHeading}>
+            {[...aboutRest, ...dict.home.intentBody].map(text => (
+              <p key={text}>{text}</p>
             ))}
-          </ol>
-        </Card>
-
-        <Card title={dict.home.contributingHeading}>
-          {dict.home.contributingBody.map(text => (
-            <p key={text}>{text}</p>
-          ))}
-          <LinkList links={dict.home.contributingLinks} />
-        </Card>
-      </div>
+          </Disclosure>
+          <Disclosure id="contributing" title={dict.home.contributingHeading}>
+            {dict.home.contributingBody.map(text => (
+              <p key={text}>{text}</p>
+            ))}
+            <LinkList links={dict.home.contributingLinks} />
+          </Disclosure>
+        </div>
+      </section>
     </>
   );
 };

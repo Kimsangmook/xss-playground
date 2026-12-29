@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getScenarioI18n, type IScenario } from "@/entities/scenario";
 import { getDictionary, useLocale } from "@/shared/i18n";
 import { Badge } from "@/shared/ui";
-import { NAV_I18N } from "../i18n";
+import { SCENARIO_TEXT } from "../i18n";
 import styles from "./Scenario.module.css";
 
 interface Props {
@@ -21,7 +21,7 @@ export const ScenarioHeader = ({ scenario }: Props) => {
     <header className={styles.header}>
       <nav
         className={styles.breadcrumb}
-        aria-label={NAV_I18N[locale].breadcrumb}
+        aria-label={SCENARIO_TEXT[locale].breadcrumb}
         data-only-standalone
       >
         <ol>
