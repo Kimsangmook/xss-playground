@@ -60,3 +60,10 @@
 .root .segment:focus-visible {
   outline-offset: -2px;
 }
+
+/* 손가락으로 누르는 기기에서는 누르기 쉬운 높이로 키운다. */
+@media (pointer: coarse) {
+  .root .segment {
+    min-height: 40px;
+  }
+}

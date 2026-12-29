@@ -28,6 +28,7 @@ export const en: IDictionary = {
     github: "GitHub",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    skipToContent: "Skip to content",
   },
   home: {
     aboutHeading: "About",

@@ -29,8 +29,13 @@ export const LocaleLayout = ({ children, params }: ILayoutProps) => {
 
   return (
     <div className="layout">
+      <a className="skip-link" href="#main">
+        {dict.nav.skipToContent}
+      </a>
       <SiteNavigation locale={locale} dict={dict} />
-      <main className="main">{children}</main>
+      <main id="main" className="main" tabIndex={-1}>
+        {children}
+      </main>
       <SiteFooter locale={locale} />
     </div>
   );

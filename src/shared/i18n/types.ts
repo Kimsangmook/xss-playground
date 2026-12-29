@@ -16,6 +16,7 @@ export interface IDictionary {
     github: string;
     openMenu: string;
     closeMenu: string;
+    skipToContent: string;
   };
   home: {
     aboutHeading: string;

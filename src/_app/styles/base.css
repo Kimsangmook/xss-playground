@@ -132,6 +132,26 @@ textarea.payload-editor {
   min-height: 100vh;
 }
 
+/* 키보드로 들어오면 메뉴를 건너뛰고 본문으로 갈 수 있다. 포커스를 받을 때만 보인다. */
+.skip-link {
+  position: fixed;
+  top: var(--sp-2);
+  left: var(--sp-2);
+  z-index: calc(var(--z-drawer) + 10);
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+main:focus {
+  outline: none;
+}
+
 .main {
   width: 100%;
   max-width: var(--w-wide);
@@ -249,4 +269,23 @@ textarea.payload-editor {
 html:has(dialog[open]) {
   overflow: hidden;
   scrollbar-gutter: stable;
+}
+
+/* 손가락으로 누르는 기기. 단추와 입력 칸을 누르기 쉬운 크기로 키우고,
+   입력 글자는 16px로 맞춰 iOS가 포커스 때 화면을 확대하지 않게 한다. */
+@media (pointer: coarse) {
+  button,
+  .button-link {
+    min-height: 44px;
+  }
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 0;
+  }
 }

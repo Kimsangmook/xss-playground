@@ -28,6 +28,7 @@ export const ko: IDictionary = {
     github: "GitHub",
     openMenu: "메뉴 열기",
     closeMenu: "메뉴 닫기",
+    skipToContent: "본문으로 건너뛰기",
   },
   home: {
     aboutHeading: "만든 사람",
