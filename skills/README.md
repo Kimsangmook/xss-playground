@@ -1,19 +1,21 @@
 # XSS 점검 스킬 / XSS check skill
 
 AI 코딩 도구(Claude Code, Codex, Cursor 등)에게 XSS 점검 방법을 알려 주는
-파일입니다. 복사해서 자기 프로젝트에 넣어 씁니다.
+파일입니다. 파일 두 개를 자기 프로젝트에 넣어 씁니다. 사이트에서 보기:
+<https://xss-playground.com/ko/skills>
 
 Instructions that teach an AI coding tool (Claude Code, Codex, Cursor, and
-others) how to check a project for XSS. Copy them into your own project.
+others) how to check a project for XSS. Put the two files in your own project.
+On the site: <https://xss-playground.com/en/skills>
 
 ## 들어 있는 것 / What is here
 
-| 경로                     | 내용                                                                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `xss-check/`             | [Agent Skills](https://agentskills.io) 규격의 스킬. 이 폴더만 복사하면 됩니다. / The skill. This folder is all you need. |
-| `agents/xss-reviewer.md` | Claude Code용 읽기 전용 하위 에이전트(선택). / Optional read-only subagent for Claude Code.                              |
-| `evals/xss-check/`       | 스킬을 평가할 때 쓰는 예제와 채점 기준. / Cases and scoring for evaluating the skill.                                    |
-| `LICENSE`                | 이 폴더에만 적용되는 MIT 라이선스. / MIT, for this folder only.                                                          |
+| 경로                     | 내용                                                                                                                                |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `xss-check/SKILL.md`     | [Agent Skills](https://agentskills.io) 규격의 스킬. 이 파일 하나로 동작합니다. / The skill. This one file is all it needs.          |
+| `agents/xss-reviewer.md` | Claude Code용 읽기 전용 하위 에이전트. 스킬을 불러와 씁니다. / Read-only subagent for Claude Code. It loads the skill.              |
+| `evals/xss-check/`       | 스킬을 평가할 때 쓰는 예제와 채점 기준. 설치할 필요는 없습니다. / Cases and scoring for evaluating the skill. Not needed to use it. |
+| `LICENSE`                | 이 폴더에만 적용되는 MIT 라이선스. / MIT, for this folder only.                                                                     |
 
 ## 하는 일 / What it does
 
@@ -23,47 +25,52 @@ others) how to check a project for XSS. Copy them into your own project.
 4. 반대 입장에서 따져 오탐을 거릅니다.
 5. 허가받은 로컬·개발 환경이 있으면 [XSS Playground](https://xss-playground.com)의
    무해한 테스트 코드를 넣어 결과를 **실행됨 / 글자로 표시됨 / 막힘 / 확인 못 함**
-   으로 나눕니다.
-6. 위치, 경로, 피해 대상, 확인 상태, 심각도, 최소 수정, 재확인 방법을
-   보고합니다. 보고서는 요청한 사람의 언어로 씁니다.
+   으로 나눕니다. 코드가 실행되면 XSS Playground의 도착 화면이 열립니다.
+6. 위치, 경로, 피해 대상, 확인 상태, 심각도, 넣어 볼 테스트 코드, 막는 법이
+   있는 시나리오 주소, 최소 수정, 재확인 방법을 보고합니다. 보고서와 주소는
+   요청한 사람의 언어(ko, en, ja, zh)에 맞춥니다.
 7. 요청받았을 때만 고치고 같은 코드로 다시 확인합니다.
 
 The skill scopes the check, lists sinks and sources, traces each sink back to
 its input, argues against each candidate to drop false positives, optionally
 confirms in an authorized local or dev build with harmless XSS Playground test
 codes (**executed / rendered as text / blocked / not verified**), and reports
-in the user's language. It fixes code only when asked.
+in the user's language. Each finding comes with the test code to paste and a
+link to the matching XSS Playground scenario, where the fix is explained. It
+fixes code only when asked.
 
 ## 설치 / Install
 
-```bash
-git clone --depth 1 https://github.com/Kimsangmook/xss-playground.git /tmp/xss-playground
-```
+파일 두 개를 받으면 끝입니다. / Two files are all you need.
 
 **Claude Code**
 
 ```bash
 # 이 프로젝트에서만 / this project only
-mkdir -p .claude/skills .claude/agents
-cp -R /tmp/xss-playground/skills/xss-check .claude/skills/
-cp /tmp/xss-playground/skills/agents/xss-reviewer.md .claude/agents/   # 선택 / optional
-
-# 내 모든 프로젝트에서 / all your projects
-mkdir -p ~/.claude/skills
-cp -R /tmp/xss-playground/skills/xss-check ~/.claude/skills/
+mkdir -p .claude/skills/xss-check .claude/agents
+curl -fsSL https://xss-playground.com/skills/xss-check/SKILL.md -o .claude/skills/xss-check/SKILL.md
+curl -fsSL https://xss-playground.com/skills/agents/xss-reviewer.md -o .claude/agents/xss-reviewer.md
 ```
+
+내 모든 프로젝트에서 쓰려면 `.claude`를 `~/.claude`로 바꿉니다. 저장소에서
+직접 복사해도 같습니다(`skills/xss-check/SKILL.md`,
+`skills/agents/xss-reviewer.md`).
+
+For all your projects, use `~/.claude` in place of `.claude`. Copying the same
+two files from this repository works too.
 
 **다른 도구 / Other tools**
 
-Agent Skills를 지원하는 도구는 `xss-check/` 폴더를 그 도구의 스킬 폴더에
-복사합니다. 폴더 위치는 도구마다 다르므로 각 도구의 문서를 확인하세요. 스킬을
-지원하지 않는 도구에서는 폴더를 프로젝트에 두고 "`xss-check/SKILL.md`를 읽고
-따라 줘"라고 요청하면 됩니다.
+Agent Skills를 지원하는 도구는 `SKILL.md`를 그 도구의 스킬 폴더 아래
+`xss-check/SKILL.md`로 둡니다. 폴더 위치는 도구마다 다르므로 각 도구의 문서를
+확인하세요. 스킬을 지원하지 않는 도구에서는 파일을 프로젝트에 두고
+"`SKILL.md`를 읽고 따라 줘"라고 요청하면 됩니다. 에이전트 파일은 Claude Code
+전용입니다.
 
-For a tool that supports Agent Skills, copy `xss-check/` into that tool's
-skills directory (check its documentation for the path). For a tool that does
-not, keep the folder in your project and ask the agent to read
-`xss-check/SKILL.md` and follow it.
+For a tool that supports Agent Skills, save `SKILL.md` as `xss-check/SKILL.md`
+in that tool's skills directory (check its documentation for the path). For a
+tool that does not, keep the file in your project and ask the agent to read
+`SKILL.md` and follow it. The agent file is for Claude Code only.
 
 ## 쓰는 예 / Examples
 
@@ -84,6 +91,7 @@ Use the xss-reviewer agent on the files changed in this branch.
 테스트 코드는 쿠키, 저장소, 입력값을 읽거나 보내지 않습니다. 실행되면
 xss-playground.com의 도착 화면으로 이동하거나 그곳으로 가는 링크를 남기고,
 도착 화면은 시나리오 이름, 실행된 곳의 origin, 결과만 받아 글자로 보여 줍니다.
+점검한 소스 코드와 발견 내용은 어디로도 보내지 않습니다.
 
 다만 도착 화면을 열면 브라우저가 xss-playground.com에 요청을 보냅니다. 이때
 테스트한 곳의 주소(예: `http://localhost:3000`, 사내 개발 서버 주소)가
@@ -92,8 +100,9 @@ xss-playground.com의 도착 화면으로 이동하거나 그곳으로 가는 �
 보내지 않습니다.
 
 Test codes never read or send cookies, storage, or input. When one runs, it
-opens (or links to) the arrival page on xss-playground.com, which receives only
-the scenario name, the origin where it ran, and the result. Opening that page
+opens (or links to) the confirmation page on xss-playground.com, which receives
+only the scenario name, the origin where it ran, and the result. Source code
+and findings are not sent anywhere. Opening that page
 is a normal web request, so your dev origin (for example
 `http://localhost:3000` or an internal hostname) can reach the site in the
 `Referer` header. If you do not want that, ask for the fully local `LOCAL`
@@ -140,7 +149,7 @@ The text and code are original. These projects informed the approach.
 [Claude Code skills](https://code.claude.com/docs/en/skills),
 [Claude Code subagents](https://code.claude.com/docs/en/sub-agents).
 프레임워크별 공식 문서 링크는
-[xss-check/references/frameworks.md](xss-check/references/frameworks.md)에
+[xss-check/SKILL.md](xss-check/SKILL.md)의 "Frameworks and libraries"에
 있습니다.
 
 ## 라이선스 / License
