@@ -27,6 +27,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         body: [
           "회원가입이 없고 이름이나 이메일을 받지 않습니다. 시뮬레이터에 적은 코드는 브라우저 안의 격리된 iframe에서만 실행되고, 입력 미리보기에 적은 내용과 함께 서버로 보내지 않습니다.",
           "사이트를 여는 과정에서 호스팅 서비스가 IP 주소, 브라우저 종류, 이전 페이지 주소 같은 접속 기록을 처리할 수 있습니다.",
+          "언어를 바꾸면 고른 언어를 기억하려고 브라우저에 쿠키 하나(lang)를 1년 동안 저장합니다. 이 쿠키에는 언어 코드만 들어 있습니다.",
         ],
       },
       {
@@ -80,6 +81,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         body: [
           "There are no accounts, and we do not ask for your name or email. Code you enter in the simulator runs only inside an isolated iframe in your browser, and neither it nor text in the input previews is sent to our server.",
           "When you open the site, our hosting provider may process access logs such as your IP address, browser type, and the previous page’s address.",
+          "When you switch languages, we store one cookie (lang) in your browser for a year to remember your choice. It holds only the language code.",
         ],
       },
       {
@@ -133,6 +135,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         body: [
           "会員登録はなく、名前やメールアドレスは求めません。シミュレーターに書いたコードはブラウザー内の隔離された iframe でのみ実行され、入力プレビューの内容とともにサーバーには送信しません。",
           "サイトを開くとき、ホスティングサービスが IP アドレス、ブラウザーの種類、直前のページのアドレスなどのアクセス記録を処理することがあります。",
+          "言語を切り替えると、選んだ言語を覚えるために Cookie を 1 つ（lang）ブラウザーに 1 年間保存します。この Cookie に入るのは言語コードだけです。",
         ],
       },
       {
@@ -185,6 +188,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         body: [
           "本站无需注册，也不会询问您的姓名或邮箱。您在模拟器中填写的代码只会在浏览器内隔离的 iframe 中执行，它和输入预览中的内容都不会发送到服务器。",
           "打开网站时，托管服务可能会处理 IP 地址、浏览器类型、上一页地址等访问记录。",
+          "切换语言时，我们会在浏览器中保存一个 Cookie（lang）一年，用来记住您选择的语言。其中只包含语言代码。",
         ],
       },
       {

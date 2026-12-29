@@ -17,7 +17,13 @@ import {
   parseArrivalHash,
   SCENARIOS,
 } from "@/entities/scenario";
-import { type Locale, LOCALE_LABEL, LOCALES } from "@/shared/config";
+import {
+  type Locale,
+  LOCALE_COOKIE,
+  LOCALE_COOKIE_MAX_AGE,
+  LOCALE_LABEL,
+  LOCALES,
+} from "@/shared/config";
 import type { IDictionary } from "@/shared/i18n";
 import { Icon, Kbd } from "@/shared/ui";
 import { SEARCH_I18N } from "../i18n";
@@ -32,6 +38,12 @@ interface ILanguageLinksProps {
   locale: Locale;
   pathname: string;
 }
+
+/** 고른 언어를 기억해 둔다. 미들웨어가 이 값과 주소의 언어를 맞춘다. */
+const rememberLocale = (locale: Locale) => {
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+};
 
 function LanguageLinks({
   locale,
@@ -54,6 +66,9 @@ function LanguageLinks({
             : "site-language-link"
         }
         aria-current={nextLocale === locale ? "true" : undefined}
+        // 미리 받아 두면 고르기 전의 언어로 보내진 결과가 남는다.
+        prefetch={false}
+        onClick={() => rememberLocale(nextLocale)}
       >
         {LOCALE_LABEL[nextLocale]}
       </Link>
