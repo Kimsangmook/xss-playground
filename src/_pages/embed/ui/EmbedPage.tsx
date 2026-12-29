@@ -19,8 +19,7 @@ export const generateMetadata = ({ params }: IProps): Metadata =>
   createEmbedSeoMetadata(params.slug);
 
 export const EmbedPage = ({ params }: IProps) => {
-  const scenario = findScenario(params.slug);
-  if (!scenario || (scenario.surface ?? "iframe") !== "iframe") notFound();
+  if (!findScenario(params.slug)) notFound();
   const requestedLocale = headers().get("x-locale") as Locale | null;
   const locale =
     requestedLocale && LOCALES.includes(requestedLocale)

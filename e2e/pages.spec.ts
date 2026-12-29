@@ -70,13 +70,15 @@ for (const { slug, surface = "iframe" } of SCENARIOS) {
     expect(problems).toEqual([]);
 
     const response = await page.goto(`/embed/${slug}?lang=en`);
-    if (surface !== "iframe") {
-      expect(response?.status()).toBe(404);
-      return;
-    }
+    expect(response?.status()).toBe(200);
     expect(response?.headers()["content-security-policy"]).toContain(
       "frame-ancestors 'self' *"
     );
+    if (surface !== "iframe")
+      await expect(page.locator(".embed-page a")).toHaveAttribute(
+        "href",
+        `/en/scenarios/${slug}`
+      );
     const count = await page.locator(".embed-actions button").count();
     for (let i = 0; i < count; i += 1)
       await page.locator(".embed-actions button").nth(i).click();
