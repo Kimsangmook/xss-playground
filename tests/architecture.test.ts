@@ -87,6 +87,18 @@ const checkImport = (file: string, specifier: string): string | null => {
   return null;
 };
 
+describe("광고", () => {
+  it("홈과 시나리오 상세에만 둔다", () => {
+    const users = listFiles(SRC)
+      .filter(file => readFileSync(file, "utf8").includes("<AdSlot"))
+      .map(file => path.relative(SRC, file));
+    expect(users.sort()).toEqual([
+      "_pages/home/ui/HomePage.tsx",
+      "_pages/scenario/ui/ScenarioContent.tsx",
+    ]);
+  });
+});
+
 describe("FSD 폴더 규칙", () => {
   it("src 바로 아래에는 정한 층만 둔다", () => {
     expect(readdirSync(SRC).filter(name => !name.startsWith("."))).toSatisfy(

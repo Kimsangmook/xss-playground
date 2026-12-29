@@ -51,6 +51,14 @@ test("# 뒤가 바뀌면 도착 정보도 바뀐다", async ({ page }) => {
   await expect(page.getByTestId("arrival-result")).toHaveText("차단됨");
 });
 
+test("ads.txt와 개인정보 안내가 열린다", async ({ page, request }) => {
+  const adsTxt = await request.get("/ads.txt");
+  expect(await adsTxt.text()).toMatch(/^google\.com, pub-\d+, DIRECT, \w+\n$/);
+  await page.goto("/ko");
+  await page.getByRole("link", { name: "개인정보 안내" }).click();
+  await expect(page.locator("h1")).toHaveText("개인정보 안내");
+});
+
 test("없는 시나리오는 404 안내를 보여 준다", async ({ page }) => {
   const response = await page.goto("/ko/scenarios/nope");
   expect(response?.status()).toBe(404);

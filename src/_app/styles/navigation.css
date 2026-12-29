@@ -332,7 +332,7 @@
   padding: 0 var(--sp-3);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1040px) {
   .site-nav-desktop {
     display: block;
   }
@@ -341,10 +341,25 @@
   }
 }
 
+/* 영어 메뉴가 검색 칸과 겹치지 않게 좁은 PC 화면에서는 부제를 숨긴다. */
+@media (max-width: 1199px) {
+  .site-nav-desktop .site-brand-subtitle {
+    display: none;
+  }
+  .site-nav-desktop .site-nav-bar {
+    gap: var(--sp-3);
+  }
+}
+
 /* 시뮬레이터: 메뉴 아래 남은 높이를 무대가 모두 쓴다. */
 body.simulation-route .main {
   max-width: none;
   padding: 0;
+}
+
+/* 시뮬레이터는 화면을 끝까지 쓴다. */
+body.simulation-route .site-footer {
+  display: none;
 }
 
 @media (min-width: 1100px) {

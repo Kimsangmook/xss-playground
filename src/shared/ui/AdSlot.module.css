@@ -1,0 +1,78 @@
+/* 광고가 늦게 떠도 화면이 밀리지 않게 높이를 먼저 잡는다. */
+.root {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-1);
+}
+
+.side {
+  min-height: 274px;
+  margin-top: var(--sp-8);
+}
+
+/* 위 목록의 복사 단추와 떨어뜨려 잘못 누르지 않게 한다. */
+.wide {
+  min-height: 114px;
+  margin: var(--sp-6) 0;
+}
+
+.label {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  visibility: hidden;
+}
+
+.root:has([data-ad-status]) .label {
+  visibility: visible;
+}
+
+/* 보여 줄 광고가 없으면 자리를 접는다. */
+.root:has([data-ad-status="unfilled"]) {
+  display: none;
+}
+
+.slot {
+  display: inline-block;
+}
+
+.side .slot {
+  width: 300px;
+  height: 250px;
+}
+
+.wide .slot {
+  width: 100%;
+  max-width: 970px;
+  height: 90px;
+}
+
+/* 728×90이 들어가지 않는 폭부터 작은 광고를 쓴다. */
+@media (max-width: 791px) {
+  .wide .slot {
+    max-width: 320px;
+    height: 100px;
+  }
+
+  .wide {
+    min-height: 124px;
+  }
+}
+
+/* 한 단으로 바뀌면 바로 아래에 이전·다음 링크가 온다. */
+@media (max-width: 1080px) {
+  .side {
+    margin-bottom: var(--sp-12);
+  }
+}
+
+/* 넓은 화면에서는 큰 광고(970×250)도 들어오게 한다. */
+@media (min-width: 1100px) {
+  .wide {
+    min-height: 274px;
+  }
+
+  .wide .slot {
+    height: 250px;
+  }
+}

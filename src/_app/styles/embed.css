@@ -3,7 +3,8 @@
  * 메뉴를 숨기고 좁은 틀에 맞춘다.
  */
 html.embed .site-nav,
-body.embed-route .site-nav {
+body.embed-route .site-nav,
+html.embed .site-footer {
   display: none;
 }
 html.embed .layout,
