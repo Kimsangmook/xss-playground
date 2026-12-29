@@ -122,7 +122,8 @@ export const ScenarioContent = ({ slug }: Props) => {
           {Lab && <EmbedSnippet slug={slug} />}
         </div>
 
-        <aside className={styles.aside} data-only-standalone>
+        {/* 광고가 스크롤을 따라다니지 않게 이 단은 고정하지 않는다. */}
+        <aside data-only-standalone>
           <ScenarioFacts scenario={scenario} />
           <AdSlot key={slug} name="scenarioSide" shape="side" />
         </aside>

@@ -20,6 +20,9 @@ const LABEL: Record<Locale, string> = {
   zh: "广告",
 };
 
+/** 이 시간 안에 광고 스크립트가 답하지 않으면 막힌 것으로 본다. */
+const BLOCKED_AFTER_MS = 4000;
+
 interface Props {
   name: keyof typeof GOOGLE.adSlots;
   /** side: 본문 옆 300×250, wide: 본문 사이 가로로 긴 자리 */
@@ -34,6 +37,7 @@ export const AdSlot = ({ name, shape }: Props) => {
   const label = LABEL[useLocale()];
   const slot = useRef<HTMLModElement>(null);
   const [enabled, setEnabled] = useState(false);
+  const [blocked, setBlocked] = useState(false);
 
   // 다른 사이트의 iframe 안에서는 광고를 띄우지 않는다.
   useEffect(() => {
@@ -50,7 +54,17 @@ export const AdSlot = ({ name, shape }: Props) => {
     }
   }, [enabled]);
 
-  if (!GOOGLE.adsense) return null;
+  // 광고 차단기를 쓰면 빈자리를 남기지 않고 접는다.
+  useEffect(() => {
+    if (!enabled) return;
+    const timer = setTimeout(() => {
+      const answered = slot.current?.dataset.adsbygoogleStatus;
+      if (!answered || !slot.current?.offsetWidth) setBlocked(true);
+    }, BLOCKED_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [enabled]);
+
+  if (!GOOGLE.adsense || blocked) return null;
 
   return (
     <div className={`${styles.root} ${styles[shape]}`} data-ad={name}>

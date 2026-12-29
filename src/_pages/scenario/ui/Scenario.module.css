@@ -59,11 +59,6 @@
   margin: 0;
 }
 
-.aside {
-  position: sticky;
-  top: calc(var(--nav-height) + var(--sp-4));
-}
-
 .lab,
 .explanation {
   padding: var(--sp-5);
@@ -181,10 +176,6 @@
 @media (max-width: 1080px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .aside {
-    position: static;
   }
 }
 

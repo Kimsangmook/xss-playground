@@ -332,12 +332,22 @@
   padding: 0 var(--sp-3);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1040px) {
   .site-nav-desktop {
     display: block;
   }
   .site-nav-mobile {
     display: none;
+  }
+}
+
+/* 영어 메뉴가 검색 칸과 겹치지 않게 좁은 PC 화면에서는 부제를 숨긴다. */
+@media (max-width: 1199px) {
+  .site-nav-desktop .site-brand-subtitle {
+    display: none;
+  }
+  .site-nav-desktop .site-nav-bar {
+    gap: var(--sp-3);
   }
 }
 
