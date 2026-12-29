@@ -64,3 +64,14 @@
     margin-bottom: var(--sp-8);
   }
 }
+
+/* 넓은 화면에서는 큰 광고(970×250)도 들어오게 한다. */
+@media (min-width: 1100px) {
+  .wide {
+    min-height: 274px;
+  }
+
+  .wide .slot {
+    height: 250px;
+  }
+}
