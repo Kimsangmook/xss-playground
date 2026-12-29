@@ -14,7 +14,7 @@
 /* 위 목록의 복사 단추와 떨어뜨려 잘못 누르지 않게 한다. */
 .wide {
   min-height: 114px;
-  margin: var(--sp-12) 0;
+  margin: var(--sp-6) 0;
 }
 
 .label {
