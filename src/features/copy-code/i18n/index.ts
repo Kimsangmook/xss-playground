@@ -65,7 +65,7 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     sharedWarning:
       "저장되는 화면에 넣으면 그 화면을 여는 다른 사람도 함께 이동합니다. 여럿이 쓰는 환경에서는 ‘링크만 남기기’를 고르세요.",
     safety:
-      "쿠키, 저장소 값, 입력값은 읽지 않습니다. 시나리오 이름, 실행된 사이트 주소, 결과만 확인 화면에 전달합니다. 사이트 주소는 서버로 가지 않는 # 뒤에 둡니다. 다만 다른 링크를 누를 때처럼 브라우저가 이전 페이지 주소(Referer)를 보낼 수 있습니다.",
+      "쿠키, 저장소 값, 입력값은 읽지 않습니다. 시나리오 이름, 실행된 사이트 주소, 결과만 확인 화면에 전달합니다.",
   },
   en: {
     title: "Test it in your project",
@@ -114,7 +114,7 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     sharedWarning:
       "If the code is saved, everyone who opens that screen is navigated too. In a shared environment, choose “Leave a link”.",
     safety:
-      "It never reads cookies, stored values, or user input. It passes on only the scenario name, the site address, and the result. The address stays after the #, which is not sent to our server. As with any link, your browser may still send the previous page’s address (Referer).",
+      "It never reads cookies, stored values, or user input. It passes on only the scenario name, the site address, and the result.",
   },
   ja: {
     title: "自分のプロジェクトで試す",
@@ -162,7 +162,7 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     sharedWarning:
       "保存される画面に入れると、その画面を開いたほかの人も移動します。複数人で使う環境では「リンクを残す」を選んでください。",
     safety:
-      "Cookie、ストレージの値、入力内容は読みません。渡すのはシナリオ名、実行されたサイトのアドレス、結果だけです。アドレスはサーバーに送信されない # の後ろに置きます。ただし通常のリンクと同じく、ブラウザーが直前のページのアドレス（Referer）を送ることがあります。",
+      "Cookie、ストレージの値、入力内容は読みません。渡すのはシナリオ名、実行されたサイトのアドレス、結果だけです。",
   },
   zh: {
     title: "在您的项目中测试",
@@ -204,6 +204,6 @@ export const TEST_CODE_I18N: Record<Locale, ITestCodeI18n> = {
     sharedWarning:
       "如果代码会被保存，打开该页面的其他人也会跳转。在多人共用的环境中，请选择“只留下链接”。",
     safety:
-      "不会读取 Cookie、存储的值或用户输入。只传递场景名称、运行所在的网站地址和结果。地址放在不会发送到服务器的 # 之后。不过与点击普通链接一样，浏览器可能会发送上一页的地址（Referer）。",
+      "不会读取 Cookie、存储的值或用户输入。只传递场景名称、运行所在的网站地址和结果。",
   },
 };
