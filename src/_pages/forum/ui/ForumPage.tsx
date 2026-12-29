@@ -54,13 +54,6 @@ export const ForumPage = ({ params }: IProps) => {
         </ButtonLink>
       </div>
 
-      <h2>{t.howTitle}</h2>
-      <ol>
-        {t.how.map(item => (
-          <li key={item}>{item}</li>
-        ))}
-      </ol>
-
       <h2>{t.discussionsTitle}</h2>
       {repoInfo ? (
         <IssueList
@@ -80,9 +73,9 @@ export const ForumPage = ({ params }: IProps) => {
         <p className={styles.status}>{t.issues.error}</p>
       )}
 
-      <h2>{t.guidelinesTitle}</h2>
+      <h2 id="before-writing">{t.beforeWritingTitle}</h2>
       <ul>
-        {t.guidelines.map(item => (
+        {[...t.how, ...t.guidelines].map(item => (
           <li key={item}>{item}</li>
         ))}
       </ul>

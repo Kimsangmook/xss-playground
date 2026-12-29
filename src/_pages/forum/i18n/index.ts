@@ -9,7 +9,8 @@ export interface IForumI18n {
     bestPractices: string;
     openIssues: string;
   };
-  howTitle: string;
+  /** 토론 목록 아래에 한 번만 보여 주는 안내. how와 guidelines를 이어 붙인다. */
+  beforeWritingTitle: string;
   how: string[];
   discussionsTitle: string;
   issues: {
@@ -23,7 +24,6 @@ export interface IForumI18n {
      */
     comments: { one: string; other: string };
   };
-  guidelinesTitle: string;
   guidelines: string[];
 }
 
@@ -38,7 +38,7 @@ export const I18N: Record<Locale, IForumI18n> = {
       bestPractices: "모범 사례 보기",
       openIssues: "열린 이슈 보기",
     },
-    howTitle: "운영 방식",
+    beforeWritingTitle: "글 쓰기 전에",
     how: [
       "GitHub 이슈 하나를 글 하나처럼 사용합니다.",
       "재현할 수 있는 코드, 출력 위치, 기대한 방어, 실제 브라우저 결과를 함께 적습니다.",
@@ -51,7 +51,6 @@ export const I18N: Record<Locale, IForumI18n> = {
       empty: "아직 열린 토론이 없습니다. 첫 토론을 시작해 보세요.",
       comments: { one: "댓글 {count}개", other: "댓글 {count}개" },
     },
-    guidelinesTitle: "좋은 토론 글의 기준",
     guidelines: [
       "테스트 권한이 있는 서비스나 로컬 재현 환경만 다룹니다.",
       "실제 토큰, 쿠키, 개인정보, 내부 URL은 지우고 구조만 공유합니다.",
@@ -69,7 +68,7 @@ export const I18N: Record<Locale, IForumI18n> = {
       bestPractices: "View best practices",
       openIssues: "Open issues",
     },
-    howTitle: "How It Works",
+    beforeWritingTitle: "Before you post",
     how: [
       "One GitHub Issue works like one forum post.",
       "Include reproducible payloads, render surfaces, expected policy, and actual browser behavior.",
@@ -82,7 +81,6 @@ export const I18N: Record<Locale, IForumI18n> = {
       empty: "No open discussions yet. Be the first to start one.",
       comments: { one: "{count} comment", other: "{count} comments" },
     },
-    guidelinesTitle: "Good Discussion Standards",
     guidelines: [
       "Write only about services you own, maintain, or are authorized to test.",
       "Remove real tokens, cookies, personal data, and internal URLs before sharing.",
@@ -100,7 +98,7 @@ export const I18N: Record<Locale, IForumI18n> = {
       bestPractices: "ベストプラクティスを見る",
       openIssues: "オープン中の Issue を見る",
     },
-    howTitle: "運用方法",
+    beforeWritingTitle: "投稿する前に",
     how: [
       "GitHub の Issue 一つを、投稿一つとして使います。",
       "再現できるコード、出力位置、期待した防御、実際のブラウザーでの結果を書きます。",
@@ -114,7 +112,6 @@ export const I18N: Record<Locale, IForumI18n> = {
       empty: "進行中の議論はまだありません。最初の議論を始めてみてください。",
       comments: { one: "コメント {count}件", other: "コメント {count}件" },
     },
-    guidelinesTitle: "よい投稿の基準",
     guidelines: [
       "テストの権限があるサービスか、ローカルの再現環境だけを扱います。",
       "本物のトークン、Cookie、個人情報、内部 URL は削除し、構造だけを共有します。",
@@ -132,7 +129,7 @@ export const I18N: Record<Locale, IForumI18n> = {
       bestPractices: "查看最佳实践",
       openIssues: "查看进行中的 Issue",
     },
-    howTitle: "运作方式",
+    beforeWritingTitle: "发帖之前",
     how: [
       "一个 GitHub Issue 对应一个论坛帖子。",
       "写明可复现的代码、输出位置、预期的防护和浏览器中的实际结果。",
@@ -145,7 +142,6 @@ export const I18N: Record<Locale, IForumI18n> = {
       empty: "还没有进行中的讨论，来发起第一个吧。",
       comments: { one: "{count} 条评论", other: "{count} 条评论" },
     },
-    guidelinesTitle: "讨论规范",
     guidelines: [
       "仅讨论您有权测试的服务或本地复现环境。",
       "分享前请移除真实的令牌、Cookie、个人信息和内部 URL，只保留结构。",

@@ -5,6 +5,7 @@ import {
   useRepositoryIssues,
 } from "@/entities/repository-issue";
 import { ButtonLink, Card } from "@/shared/ui";
+import { cleanIssueTitle, summarizeMarkdown } from "../lib/plainText";
 import styles from "./Forum.module.css";
 
 interface IIssueListLabels {
@@ -78,10 +79,11 @@ const IssueCard = ({ issue, labels }: IIssueCardProps) => (
   <Card
     as="article"
     compact
-    title={`#${issue.number} ${issue.title}`}
+    title={`#${issue.number} ${cleanIssueTitle(issue.title)}`}
     headingLevel="h3"
   >
-    {issue.body ? <p>{truncate(issue.body, 280)}</p> : null}
+    {/* 외부 글은 기호만 걷어 내고 글자로만 보여 준다. */}
+    {issue.body ? <p>{summarizeMarkdown(issue.body, 280)}</p> : null}
     <p className={styles.meta}>
       {formatComments(issue.comments, labels.comments)}
       {issue.labels.length > 0 ? (
@@ -96,8 +98,3 @@ const IssueCard = ({ issue, labels }: IIssueCardProps) => (
     </ButtonLink>
   </Card>
 );
-
-const truncate = (text: string, max: number) => {
-  const trimmed = text.replace(/\s+/g, " ").trim();
-  return trimmed.length > max ? `${trimmed.slice(0, max)}…` : trimmed;
-};
