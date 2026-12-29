@@ -33,7 +33,7 @@ export const zh: IDictionary = {
     aboutHeading: "关于作者",
     aboutBody: [
       "我是前端开发者 Sangmook Kim。我创建这个平台是为了帮助开发者理解 XSS 数据流和渲染防护。",
-      "在流程模拟器中，可以跟踪输入经过存储到渲染的过程，并比较文本预览与预期结果。",
+      "在模拟器中，攻击代码会在隔离的 iframe 中真实执行，您可以更换输出位置和防御方式来比较结果。",
     ],
     contact: "联系",
     intentHeading: "项目意图",
@@ -128,7 +128,7 @@ export const zh: IDictionary = {
     scenariosHeading: "场景",
     howToUseHeading: "使用方法",
     howToUseSteps: [
-      "在流程模拟器中选择示例，比较输入和预期渲染结果。",
+      "在模拟器中运行示例，比较启用转义或 CSP 后结果的变化。",
       "打开场景查看防护措施。如果场景提供嵌入式模拟，可以选择操作查看模拟日志。",
       "在隔离的开发环境中嵌入演示时，请使用 iframe 的默认沙盒设置。",
     ],

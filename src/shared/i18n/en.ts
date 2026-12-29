@@ -33,7 +33,7 @@ export const en: IDictionary = {
     aboutHeading: "About",
     aboutBody: [
       "I’m Sangmook Kim, a frontend developer. I built this playground to help developers trace XSS data flows and study rendering defenses.",
-      "In the flow simulator, follow input through storage and rendering, then compare the text preview with the expected outcome.",
+      "In the simulator, attack code really runs inside an isolated iframe, and you can change the output position and defense to compare the results.",
     ],
     contact: "Contact",
     intentHeading: "Project intent",
@@ -128,7 +128,7 @@ export const en: IDictionary = {
     scenariosHeading: "Scenarios",
     howToUseHeading: "How to use",
     howToUseSteps: [
-      "Pick an example in the flow simulator and compare its input with the expected rendering outcome.",
+      "Run an example in the simulator and compare how the result changes when escaping or CSP is turned on.",
       "Open a scenario to review its defenses. If it offers an embed simulation, select an action to view a simulated log.",
       "When embedding a demo in an isolated development environment, use the iframe’s default sandbox settings.",
     ],

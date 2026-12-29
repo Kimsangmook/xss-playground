@@ -15,3 +15,4 @@ export { Log, useLog } from "./Log";
 export { Page } from "./Page";
 export { SearchField } from "./SearchField";
 export { SegmentedControl } from "./SegmentedControl";
+export { moveFocus } from "./moveFocus";

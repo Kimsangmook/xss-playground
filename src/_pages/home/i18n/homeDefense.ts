@@ -22,7 +22,7 @@ type HomeDefenseCopy = {
 
 export const homeDefense: Record<Locale, HomeDefenseCopy> = {
   ko: {
-    simulator: "흐름 시뮬레이터 열기",
+    simulator: "시뮬레이터에서 실행해 보기",
     learn: "XSS 학습 노트",
     scopeTitle: "테스트 권한과 범위",
     scopeBody:
@@ -79,7 +79,7 @@ export const homeDefense: Record<Locale, HomeDefenseCopy> = {
     ],
   },
   en: {
-    simulator: "Open the flow simulator",
+    simulator: "Run it in the simulator",
     learn: "Read the learning notes",
     scopeTitle: "Test authorization and scope",
     scopeBody:
@@ -136,7 +136,7 @@ export const homeDefense: Record<Locale, HomeDefenseCopy> = {
     ],
   },
   ja: {
-    simulator: "フローシミュレーターを開く",
+    simulator: "シミュレーターで実行する",
     learn: "学習ノートを読む",
     scopeTitle: "テストの許可と範囲",
     scopeBody:
@@ -193,7 +193,7 @@ export const homeDefense: Record<Locale, HomeDefenseCopy> = {
     ],
   },
   zh: {
-    simulator: "打开流程模拟器",
+    simulator: "在模拟器中运行",
     learn: "阅读学习笔记",
     scopeTitle: "测试授权与范围",
     scopeBody:

@@ -1,0 +1,765 @@
+/* 시뮬레이터: 예시 | 코드와 설정 | 실행 결과. PC에서는 메뉴 아래 높이를 모두 쓴다. */
+.board {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 본문용 문단, 목록 여백(.main p, .main ul)을 이 화면에서는 쓰지 않는다. */
+.board.board :is(p, ul, ol) {
+  margin: 0;
+}
+
+.board.board :is(ul, ol) {
+  padding-left: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar h1 {
+  flex: none;
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+}
+
+.toolbar p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.workspace {
+  display: grid;
+  flex: 1;
+  grid-template:
+    "examples settings settings" auto "examples compose result" minmax(0, 1fr)
+    / 228px minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--sp-3);
+  min-height: 0;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+/* 비교할 때는 결과 두 칸이 들어가게 가운데를 줄인다. */
+.comparing .workspace {
+  grid-template-columns: 228px minmax(0, 4fr) minmax(0, 7fr);
+}
+
+.board h2,
+.board h3 {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+}
+
+.board h3 {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.panel,
+.examples,
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+}
+
+/* 예시 */
+.examples {
+  grid-area: examples;
+  padding: var(--sp-3) var(--sp-2);
+}
+
+.examples h2 {
+  padding: 0 var(--sp-2) var(--sp-2);
+}
+
+.board .examples ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.board .example {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px var(--sp-2) 6px var(--sp-3);
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-dim);
+  text-align: left;
+}
+
+.example span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.example small {
+  flex: none;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* 고른 예시는 색과 함께 왼쪽 막대로 알린다. */
+.example::before {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 3px;
+  width: 3px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  content: "";
+  opacity: 0;
+}
+
+.board .example[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.example[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+.board .example:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .board .example:hover {
+    border-color: transparent;
+    background: var(--bg-elev-2);
+    color: var(--text);
+  }
+}
+
+/* 가운데: 코드, 설정, 소스 */
+.compose {
+  display: flex;
+  grid-area: compose;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.compose > .panel:first-child {
+  flex: 4 1 0;
+  min-height: 140px;
+}
+
+.panelHead,
+.resultHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3);
+}
+
+.panelHead h2 {
+  margin-right: auto;
+}
+
+.panelHead kbd {
+  border-color: transparent;
+  background: rgba(7, 26, 48, 0.16);
+  color: inherit;
+}
+
+/* 자리는 늘 잡아 두어 나타날 때 옆 단추가 밀리지 않는다. */
+.modified {
+  color: var(--warn);
+  font-size: var(--fs-xs);
+  visibility: hidden;
+}
+
+.modified[data-on="true"] {
+  visibility: visible;
+}
+
+.modified::before {
+  margin-right: var(--sp-1);
+  content: "●";
+}
+
+.editorWrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+
+.editor,
+.editorLoading {
+  height: 100%;
+  font-size: var(--fs-sm);
+}
+
+.editorLoading {
+  padding: var(--sp-3);
+  background: #282c34;
+  color: var(--text-dim);
+}
+
+.editor :global(.cm-editor) {
+  height: 100%;
+}
+
+.editor :global(.cm-scroller) {
+  font-family: var(--font-mono);
+  line-height: 1.55;
+}
+
+/* 설정: 세 묶음을 한 줄에 두고, 아래 줄에 고른 값이 하는 일을 적는다. */
+.settings {
+  display: grid;
+  grid-area: settings;
+  grid-template-columns: minmax(0, 4.1fr) minmax(0, 4fr) minmax(0, 3.9fr);
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-3);
+}
+
+.setting {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.settings .setting button {
+  padding: 4px;
+  font-size: var(--fs-xs);
+  overflow-wrap: normal;
+}
+
+/* 고른 경로가 거치는 단계 */
+.board .path {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1;
+  align-items: baseline;
+  gap: 2px var(--sp-1);
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  line-height: 18px;
+  list-style: none;
+}
+
+.board li {
+  margin: 0;
+}
+
+.path li + li::before {
+  margin-right: var(--sp-1);
+  color: var(--border-strong);
+  content: "→";
+}
+
+.path li:last-child {
+  color: var(--text);
+}
+
+.hint {
+  grid-column: 2 / -1;
+  min-height: 18px;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  line-height: 18px;
+  text-align: right;
+}
+
+.source {
+  flex: 3 1 0;
+  min-height: 120px;
+}
+
+.source pre {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: var(--sp-3);
+  overflow: auto;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 입력이 들어간 자리: 색과 밑줄로 함께 알린다. */
+.source mark {
+  border-bottom: 2px solid var(--warn);
+  border-radius: 2px;
+  background: var(--warn-soft);
+  color: var(--text);
+}
+
+/* 오른쪽: 실행 결과 */
+.result {
+  display: flex;
+  grid-area: result;
+  scroll-margin-top: calc(var(--nav-height) + var(--sp-2));
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.resultHead {
+  min-height: 32px;
+  padding: 0 0 var(--sp-2) var(--sp-1);
+}
+
+.resultHead h2 {
+  margin-right: auto;
+}
+
+.board .switch {
+  min-height: 28px;
+  padding: 2px var(--sp-1);
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.switch span {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+}
+
+.switch span::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  content: "";
+  transition: transform var(--motion-hover);
+}
+
+.switch[aria-checked="true"] {
+  color: var(--text);
+}
+
+.switch[aria-checked="true"] span {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.switch[aria-checked="true"] span::after {
+  background: var(--accent);
+  transform: translateX(12px);
+}
+
+.panes {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--sp-3);
+  min-height: 0;
+}
+
+.pane {
+  overflow: hidden;
+  border-color: var(--border-strong);
+}
+
+.board .paneName {
+  flex: none;
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.chrome {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--bg-elev-2);
+}
+
+.dots {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.address {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+}
+
+/* 결과 띠: 높이를 고정해 결과가 바뀌어도 화면이 움직이지 않는다. */
+.verdict {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 64px;
+  padding: 0 var(--sp-2) 0 var(--sp-3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 4px solid var(--tone);
+  background: var(--tone-soft);
+}
+
+.verdict p {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.verdict svg {
+  grid-row: span 2;
+  color: var(--tone);
+}
+
+.verdict strong {
+  color: var(--tone);
+  font-size: var(--fs-md);
+}
+
+/* 설명은 두 줄까지 보여 준다. */
+.verdict span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.toneNeutral {
+  --tone: var(--text-dim);
+  --tone-soft: transparent;
+}
+
+.toneDanger {
+  --tone: var(--danger);
+  --tone-soft: var(--danger-soft);
+}
+
+.toneOk {
+  --tone: var(--ok);
+  --tone-soft: var(--ok-soft);
+}
+
+.toneWarn {
+  --tone: var(--warn);
+  --tone-soft: var(--warn-soft);
+}
+
+/* 가짜 페이지는 밝은 바탕이라 어두운 화면에서 결과 칸이 먼저 보인다. */
+.viewport {
+  position: relative;
+  flex: 1;
+  min-height: 160px;
+  background: #fff;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.placeholder {
+  display: grid;
+  height: 100%;
+  margin: 0;
+  padding: var(--sp-6);
+  place-items: center;
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.moveNotice,
+.dialog {
+  position: absolute;
+  right: var(--sp-3);
+  left: var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-elev-2);
+  box-shadow: var(--shadow-window);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.moveNotice {
+  top: var(--sp-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.dialog {
+  bottom: var(--sp-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  padding: var(--sp-3);
+}
+
+.dialog small {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.dialog code,
+.moveNotice code {
+  min-width: 0;
+  max-height: 60px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.log {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: 168px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-inset);
+}
+
+.log h3 {
+  flex: none;
+  padding: var(--sp-2) var(--sp-3) var(--sp-1);
+}
+
+.board .log ol {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--sp-3) var(--sp-2);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.log li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: 3px 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+.log li code {
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.log li small {
+  flex: none;
+  color: var(--text-dim);
+}
+
+.log .logEmpty {
+  color: var(--text-dim);
+}
+
+.kind {
+  flex: none;
+  min-width: 68px;
+  font-weight: 600;
+}
+
+.kind-danger {
+  color: var(--danger);
+}
+
+.kind-ok {
+  color: var(--ok);
+}
+
+.kind-warn {
+  color: var(--warn);
+}
+
+.kind-neutral {
+  color: var(--text-dim);
+}
+
+/* 낮은 화면에서는 로그를 줄여 실행 화면을 넓힌다. */
+@media (max-height: 800px) {
+  .log {
+    height: 128px;
+  }
+}
+
+/* 좁은 화면: 한 줄로 쌓고 페이지가 스크롤된다. */
+@media (max-width: 1099px) {
+  .board {
+    min-height: calc(100dvh - var(--nav-height));
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-3);
+  }
+
+  .toolbar h1 {
+    flex: 1;
+  }
+
+  .toolbar p {
+    flex: none;
+    order: 3;
+    width: 100%;
+  }
+
+  .workspace,
+  .comparing .workspace {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-3) var(--gutter) var(--sp-6);
+  }
+
+  .settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path,
+  .hint {
+    grid-column: 1;
+    text-align: left;
+  }
+
+  /* 예시는 옆으로 넘기는 한 줄 */
+  .examples {
+    padding: var(--sp-3);
+  }
+
+  .examples h2 {
+    padding: 0 0 var(--sp-2);
+  }
+
+  .board .examples ul {
+    display: flex;
+    gap: var(--sp-2);
+    padding-bottom: var(--sp-1);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .examples li {
+    flex: none;
+  }
+
+  .board .example {
+    gap: var(--sp-2);
+    border-color: var(--border);
+    white-space: nowrap;
+  }
+
+  .compose > .panel:first-child {
+    flex: none;
+    height: 220px;
+  }
+
+  .source {
+    flex: none;
+    max-height: 320px;
+  }
+
+  .viewport {
+    flex: none;
+    height: 300px;
+  }
+
+  .verdict {
+    height: auto;
+    min-height: 64px;
+    padding-top: var(--sp-2);
+    padding-bottom: var(--sp-2);
+  }
+
+  .verdict span {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .panes {
+    grid-auto-flow: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch span::after {
+    transition: none;
+  }
+}
