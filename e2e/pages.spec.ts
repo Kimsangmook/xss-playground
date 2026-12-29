@@ -29,7 +29,7 @@ test("언어를 바꿔도 도착 정보가 남는다", async ({ page }) => {
   await expect(page.getByTestId("arrival-result")).toHaveText("Blocked");
 });
 
-test("실행한 곳의 주소를 서버로 보내지 않는다", async ({ page }) => {
+test("코드가 넘긴 실행 위치를 어떤 요청에도 담지 않는다", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", request =>
     requests.push(`${request.url()} ${request.postData() ?? ""}`)
@@ -40,7 +40,15 @@ test("실행한 곳의 주소를 서버로 보내지 않는다", async ({ page }
   );
   await page.waitForLoadState("networkidle");
   expect(requests.filter(line => line.includes("private.test"))).toEqual([]);
-  expect(requests.filter(line => /google/.test(line))).toEqual([]);
+});
+
+test("# 뒤가 바뀌면 도착 정보도 바뀐다", async ({ page }) => {
+  await page.goto("/ko/redirected?from=sop-probe#at=null&result=worked");
+  await expect(page.getByTestId("arrival-result")).toHaveText("동작함");
+  await page.evaluate(() => {
+    window.location.hash = "at=null&result=blocked";
+  });
+  await expect(page.getByTestId("arrival-result")).toHaveText("차단됨");
 });
 
 test("없는 시나리오는 404 안내를 보여 준다", async ({ page }) => {

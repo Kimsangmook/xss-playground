@@ -4,6 +4,16 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { SCENARIO_I18N, SCENARIOS } from "@/entities/scenario";
 import { LOCALES } from "@/shared/config";
+import {
+  FILTER_LABELS,
+  FLOW_LABELS,
+  RENDER_CONTEXT_LABELS,
+  SCENARIO_PRESETS,
+  SIM_TEXT,
+  toggleLabels,
+  WINDOW_CAPTIONS,
+} from "@/features/xss-simulation/model/constants";
+import { PAYLOAD_PRESETS } from "@/features/xss-simulation/model/payloadPresets";
 import { DICTIONARIES } from "@/shared/i18n";
 
 const SRC = path.resolve(__dirname, "../src");
@@ -106,6 +116,42 @@ const inlineTables = (file: string) => {
   );
 };
 
+type TTable = [string, Record<string, unknown>];
+
+/** 함수나 변수로 조립해 파일만 읽어서는 볼 수 없는 표. 값을 직접 가져와 검사한다. */
+const ASSEMBLED: Record<string, TTable[]> = {
+  "features/xss-simulation/model/constants.ts": [
+    ["SIM_TEXT", { ...SIM_TEXT }],
+    ...SCENARIO_PRESETS.map(({ label }): TTable => ["preset", label]),
+    ...toggleLabels.map(([key, label]): TTable => [key, label]),
+    ...[
+      RENDER_CONTEXT_LABELS,
+      FILTER_LABELS,
+      WINDOW_CAPTIONS,
+      FLOW_LABELS,
+    ].flatMap(labels => Object.entries(labels)),
+  ],
+  "features/xss-simulation/model/payloadPresets.ts": PAYLOAD_PRESETS.flatMap(
+    ({ id, label, result }): TTable[] => [
+      [id, label],
+      ...(result ? [[`${id}.result`, result] as TTable] : []),
+    ]
+  ),
+  "shared/i18n/getDictionary.ts": [["dictionary", { ...DICTIONARIES }]],
+};
+const isAssembled = ([, table]: TTable) =>
+  Object.values(table).some(value => value === "·");
+
+const allTables = (): TTable[] => [
+  ...Object.values(ASSEMBLED).flat(),
+  ...Object.entries(SCENARIO_I18N).map(
+    ([slug, table]): TTable => [slug, { ...table }]
+  ),
+  ...listFiles(SRC)
+    .flatMap(inlineTables)
+    .filter(table => !isAssembled(table)),
+];
+
 describe("다국어 문구", () => {
   it("공용 사전의 키와 자리표시자가 네 언어에서 같다", () => {
     expect(compare("dictionary", DICTIONARIES)).toEqual([]);
@@ -123,17 +169,22 @@ describe("다국어 문구", () => {
   });
 
   it("화면 파일에 적은 문구 표도 네 언어가 같다", () => {
-    const tables = listFiles(SRC).flatMap(inlineTables);
-    expect(tables.length).toBeGreaterThan(10);
+    const tables = allTables();
+    expect(tables.length).toBeGreaterThan(SCENARIOS.length + 10);
     expect(tables.flatMap(([at, table]) => compare(at, table))).toEqual([]);
   });
 
+  it("파일만 읽어서 볼 수 없는 표는 모두 직접 검사한다", () => {
+    // 시나리오 문구는 SCENARIO_I18N으로 검사한다.
+    const files = listFiles(SRC)
+      .filter(file => inlineTables(file).some(isAssembled))
+      .map(file => path.relative(SRC, file))
+      .filter(file => !file.startsWith("entities/scenario/i18n/"));
+    expect(files.sort()).toEqual(Object.keys(ASSEMBLED).sort());
+  });
+
   it("영어·일본어·중국어 문구에 한글이 남아 있지 않다", () => {
-    const tables: [string, Record<string, unknown>][] = [
-      ["dictionary", DICTIONARIES as unknown as Record<string, unknown>],
-      ...Object.entries(SCENARIO_I18N),
-      ...listFiles(SRC).flatMap(inlineTables),
-    ];
+    const tables = allTables();
     const leftovers = tables.flatMap(([name, table]) =>
       LOCALES.filter(locale => locale !== "ko").flatMap(locale =>
         [...flatten(table[locale])]
@@ -145,11 +196,7 @@ describe("다국어 문구", () => {
   });
 
   it("일본어·중국어 문구에 번역하지 않은 영어 문장이 없다", () => {
-    const tables: [string, Record<string, unknown>][] = [
-      ["dictionary", DICTIONARIES as unknown as Record<string, unknown>],
-      ...Object.entries(SCENARIO_I18N),
-      ...listFiles(SRC).flatMap(inlineTables),
-    ];
+    const tables = allTables();
     // 코드, 주소, 문서 제목, 고유명사는 원문 그대로 쓴다.
     const isOriginal = (key: string, text: string) =>
       /payloads|references|links|code|keywords/i.test(key) ||

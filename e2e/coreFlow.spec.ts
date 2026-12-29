@@ -130,19 +130,23 @@ test("이스케이프한 페이지에서는 코드가 글자로 남고 이동하
   await expect(page.locator("p")).toHaveText(code);
 });
 
-test("CSP가 요청을 막으면 차단됨으로 보여 준다", async ({
+test("CSP가 요청을 실제로 막을 때만 차단됨으로 보여 준다", async ({
   page,
   context,
   baseURL,
 }) => {
   const csp = "default-src 'none'; script-src 'unsafe-inline'";
-  for (const slug of ["beacon-exfil", "csrf-image"]) {
+  const cases = ["beacon-exfil", "csrf-image"].flatMap(slug => [
+    { slug, policy: { csp }, expected: "차단됨" },
+    { slug, policy: { reportOnly: csp }, expected: "동작함" },
+  ]);
+  for (const { slug, policy, expected } of cases) {
     const { code } = createTestCode(slug, baseURL!, "ko")!.variants[0];
-    await page.goto(site.publish(code, { csp }));
+    await page.goto(site.publish(code, policy));
     const popup = context.waitForEvent("page");
     await page.locator("a").click();
     await expect((await popup).getByTestId("arrival-result")).toHaveText(
-      "차단됨"
+      expected
     );
   }
 });

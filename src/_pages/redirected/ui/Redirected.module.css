@@ -29,11 +29,6 @@
   --tone-soft: var(--danger-soft);
 }
 
-.ok {
-  --tone: var(--ok);
-  --tone-soft: var(--ok-soft);
-}
-
 .resultLabel {
   display: block;
   color: var(--text-dim);
@@ -59,10 +54,6 @@
 
 .warn strong::before {
   transform: rotate(45deg);
-}
-
-.ok strong::before {
-  border-radius: 50%;
 }
 
 .report .result p {

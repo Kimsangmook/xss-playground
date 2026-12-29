@@ -8,6 +8,7 @@ import {
   SITE_URL,
 } from "@/shared/config";
 import { Analytics } from "../analytics/Analytics";
+import { isTracked } from "../analytics/isTracked";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/navigation.css";
@@ -55,10 +56,7 @@ export const RootLayout = ({ children }: { children: React.ReactNode }) => {
   // middleware 에서 주입한 x-locale 헤더로 SSR 시점부터 html lang 을 정확히 잡는다.
   const requestHeaders = headers();
   const headerLocale = requestHeaders.get("x-locale") as Locale | null;
-  const pathname = requestHeaders.get("x-pathname");
-  const isEmbed = pathname === "/embed" || pathname?.startsWith("/embed/");
-  // 도착 화면 주소의 # 뒤에는 테스트한 사이트 주소가 있어 분석 도구에 넘기지 않는다.
-  const isArrival = /^\/[a-z]{2}\/redirected\/?$/.test(pathname ?? "");
+  const pathname = requestHeaders.get("x-pathname") ?? "";
   const lang =
     headerLocale && LOCALES.includes(headerLocale)
       ? headerLocale
@@ -71,7 +69,7 @@ export const RootLayout = ({ children }: { children: React.ReactNode }) => {
       </head>
       <body>
         {children}
-        {!isEmbed && !isArrival && <Analytics />}
+        {isTracked(pathname) && <Analytics />}
       </body>
     </html>
   );

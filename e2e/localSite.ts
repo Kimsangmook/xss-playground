@@ -6,7 +6,7 @@ export interface ILocalSite {
   /** 내용을 올리고 주소를 돌려준다. */
   publish: (
     content: string,
-    options?: { type?: string; csp?: string }
+    options?: { type?: string; csp?: string; reportOnly?: string }
   ) => string;
   close: () => void;
 }
@@ -15,7 +15,7 @@ export interface ILocalSite {
 export const startLocalSite = async (): Promise<ILocalSite> => {
   const pages = new Map<
     string,
-    { content: string; type: string; csp?: string }
+    { content: string; type: string; csp?: string; reportOnly?: string }
   >();
   const server: Server = createServer((request, response) => {
     const page = pages.get(request.url ?? "");
@@ -23,6 +23,9 @@ export const startLocalSite = async (): Promise<ILocalSite> => {
     response.writeHead(200, {
       "Content-Type": `${page.type}; charset=utf-8`,
       ...(page.csp ? { "Content-Security-Policy": page.csp } : {}),
+      ...(page.reportOnly
+        ? { "Content-Security-Policy-Report-Only": page.reportOnly }
+        : {}),
     });
     return response.end(page.content);
   });
@@ -33,9 +36,9 @@ export const startLocalSite = async (): Promise<ILocalSite> => {
 
   return {
     origin,
-    publish: (content, { type = "text/html", csp } = {}) => {
+    publish: (content, { type = "text/html", csp, reportOnly } = {}) => {
       const path = `/${pages.size + 1}`;
-      pages.set(path, { content, type, csp });
+      pages.set(path, { content, type, csp, reportOnly });
       return `${origin}${path}`;
     },
     close: () => server.close(),

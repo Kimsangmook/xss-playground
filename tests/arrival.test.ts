@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isTracked } from "@/_app/analytics/isTracked";
 import {
   getRedirectedContext,
   parseArrivalHash,
@@ -6,6 +7,20 @@ import {
 } from "@/entities/scenario";
 
 const at = (value: string) => `#at=${encodeURIComponent(value)}`;
+
+describe("분석과 광고", () => {
+  it("도착 화면과 임베드에서는 켜지 않는다", () => {
+    const off = [
+      "/ko/redirected",
+      "/zh/redirected/",
+      "/embed",
+      "/embed/sop-probe",
+    ];
+    const on = ["/ko", "/en/scenarios/sop-probe", "/ja/embed-notes"];
+    expect(off.filter(isTracked)).toEqual([]);
+    expect(on.filter(isTracked)).toEqual(on);
+  });
+});
 
 describe("도착 화면이 읽는 값", () => {
   it("실행된 곳의 origin과 결과를 읽는다", () => {

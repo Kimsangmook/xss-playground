@@ -7,8 +7,8 @@ import { Callout, Card } from "@/shared/ui";
 import { I18N } from "../i18n";
 import styles from "./Redirected.module.css";
 
-/** 코드가 통했으면 위험, 막혔으면 안전으로 표시한다. */
-const TONE = { arrived: "warn", worked: "danger", blocked: "ok" } as const;
+/** 동작이 막혔어도 코드 자체는 실행된 것이라 안전으로 표시하지 않는다. */
+const TONE = { arrived: "warn", worked: "danger", blocked: "warn" } as const;
 
 interface IReport extends IArrival {
   isVerified: boolean;
@@ -43,7 +43,12 @@ export const ArrivalReport = ({ locale, scenarioTitle }: Props) => {
   const [report, setReport] = useState<IReport | null>(null);
 
   // 위치는 주소의 # 뒤에만 있어 브라우저에서 읽는다.
-  useEffect(() => setReport(readReport(locale)), [locale]);
+  useEffect(() => {
+    const update = () => setReport(readReport(locale));
+    update();
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, [locale]);
 
   const result = t.results[report?.result ?? "arrived"];
   const placeText = {

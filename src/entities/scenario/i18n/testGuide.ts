@@ -679,25 +679,25 @@ export const TEST_GUIDE: Record<string, Record<Locale, ITestGuide>> = {
       expected:
         "격리된 iframe이 바깥 문서에 접근해 보고 결과를 남깁니다. '차단됨'이 정상입니다. 문서 내용은 읽지 않습니다.",
       blocked:
-        "'차단됨'이면 동일 출처 정책이 지키고 있는 것입니다. '동작함'이면 iframe에 allow-same-origin이 붙었는지 확인하세요.",
+        "'차단됨'이면 동일 출처 정책이 지키고 있는 것입니다. 이 코드는 격리된 iframe을 직접 만들어 정책을 보여 주므로 결과가 프로젝트 설정에 따라 바뀌지 않습니다. 실제로 쓰는 iframe에 allow-same-origin이 붙었는지는 따로 확인하세요.",
     },
     en: {
       expected:
         "An isolated iframe tries to reach the outer document and leaves the result. “Blocked” is the correct outcome. It does not read any content.",
       blocked:
-        "“Blocked” means the same-origin policy is working. If it says “worked”, check whether the iframe received allow-same-origin.",
+        "“Blocked” means the same-origin policy is working. This code creates its own isolated iframe to show the policy, so your project’s settings do not change the result. Check separately whether the iframes you use have allow-same-origin.",
     },
     ja: {
       expected:
         "隔離した iframe が外側の文書へのアクセスを試し、結果を残します。「ブロックされた」が正常です。内容は読みません。",
       blocked:
-        "「ブロックされた」なら同一オリジンポリシーが機能しています。「動作した」なら、iframe に allow-same-origin が付いていないか確認してください。",
+        "「ブロックされた」なら同一オリジンポリシーが機能しています。このコードは隔離した iframe を自分で作ってポリシーを示すため、結果はプロジェクトの設定では変わりません。実際に使う iframe に allow-same-origin が付いていないかは別に確認してください。",
     },
     zh: {
       expected:
         "隔离的 iframe 会尝试访问外层文档并留下结果。“已拦截”才是正常结果。不会读取内容。",
       blocked:
-        "“已拦截”说明同源策略正常工作。若为“已生效”，请检查 iframe 是否带有 allow-same-origin。",
+        "“已拦截”说明同源策略正常工作。此代码会自行创建隔离的 iframe 来演示该策略，因此结果不受项目设置影响。请另行检查实际使用的 iframe 是否带有 allow-same-origin。",
     },
   },
   "beacon-exfil": {
@@ -756,25 +756,25 @@ export const TEST_GUIDE: Record<string, Record<Locale, ITestGuide>> = {
       expected:
         "격리된 iframe이 바깥 페이지의 저장소에 접근할 수 있는지만 봅니다. '차단됨'이 정상이며 저장된 값은 읽지 않습니다.",
       blocked:
-        "'차단됨'이면 iframe에서는 토큰을 꺼낼 수 없습니다. 다만 같은 페이지에서 실행된 XSS는 저장소를 읽을 수 있으니 토큰은 HttpOnly 쿠키에 두세요.",
+        "격리된 iframe은 언제나 '차단됨'이 나옵니다. 다만 같은 페이지에서 실행된 XSS는 저장소를 읽을 수 있으니 토큰은 HttpOnly 쿠키에 두세요.",
     },
     en: {
       expected:
         "An isolated iframe checks only whether it can reach the outer page’s storage. “Blocked” is correct, and no stored value is read.",
       blocked:
-        "“Blocked” means an iframe cannot take tokens. XSS running in the page itself still can, so keep tokens in HttpOnly cookies.",
+        "An isolated iframe always gets “Blocked”. XSS running in the page itself still can, so keep tokens in HttpOnly cookies.",
     },
     ja: {
       expected:
         "隔離した iframe が外側のページのストレージに触れられるかだけを調べます。「ブロックされた」が正常で、保存された値は読みません。",
       blocked:
-        "「ブロックされた」なら iframe からトークンは取り出せません。ただし同じページで動く XSS はストレージを読めるため、トークンは HttpOnly Cookie に置いてください。",
+        "隔離した iframe では必ず「ブロックされた」になります。ただし同じページで動く XSS はストレージを読めるため、トークンは HttpOnly Cookie に置いてください。",
     },
     zh: {
       expected:
         "隔离的 iframe 只检查能否访问外层页面的存储。“已拦截”才正常，且不会读取任何存储的值。",
       blocked:
-        "“已拦截”表示 iframe 无法取走令牌。但在同一页面中运行的 XSS 仍可读取存储，因此请把令牌放在 HttpOnly Cookie 中。",
+        "隔离的 iframe 始终会显示“已拦截”。但在同一页面中运行的 XSS 仍可读取存储，因此请把令牌放在 HttpOnly Cookie 中。",
     },
   },
 };
