@@ -28,6 +28,7 @@ export const ja: IDictionary = {
     github: "GitHub",
     openMenu: "メニューを開く",
     closeMenu: "メニューを閉じる",
+    skipToContent: "本文へスキップ",
   },
   home: {
     aboutHeading: "作者について",

@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { DEFAULT_LOCALE, type Locale, LOCALES } from "@/shared/config";
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  type Locale,
+  LOCALE_COOKIE,
+  LOCALE_COOKIE_MAX_AGE,
+  LOCALES,
+} from "@/shared/config";
 
 const LOCALE_RE = new RegExp(`^/(${LOCALES.join("|")})(/|$)`);
 
@@ -17,6 +24,31 @@ const extractLocaleFromPath = (pathname: string): Locale | null => {
   if (!m) return null;
   const candidate = m[1].toLowerCase() as Locale;
   return LOCALES.includes(candidate) ? candidate : null;
+};
+
+const getSavedLocale = (req: NextRequest): Locale | null => {
+  const value = req.cookies.get(LOCALE_COOKIE)?.value;
+  return isLocale(value) ? value : null;
+};
+
+/**
+ * 주소창이나 링크로 문서를 여는 요청인지. Next가 화면을 바꾸거나 링크를 미리 받는
+ * 요청은 fetch라서 여기에 해당하지 않는다.
+ */
+const isDocumentNavigation = (req: NextRequest): boolean =>
+  req.headers.get("sec-fetch-mode") === "navigate";
+
+/** 우리 사이트의 어느 언어 화면에서 넘어왔는지. 다른 사이트에서 왔으면 null. */
+const getRefererLocale = (req: NextRequest): Locale | null => {
+  const referer = req.headers.get("referer");
+  if (!referer) return null;
+  try {
+    const url = new URL(referer);
+    if (url.host !== req.headers.get("host")) return null;
+    return extractLocaleFromPath(url.pathname);
+  } catch {
+    return null;
+  }
 };
 
 export function middleware(req: NextRequest) {
@@ -39,14 +71,39 @@ export function middleware(req: NextRequest) {
   // locale prefix 가 이미 있는 경우 → 헤더만 주입해서 통과
   if (LOCALE_RE.test(pathname)) {
     const locale = extractLocaleFromPath(pathname) ?? DEFAULT_LOCALE;
+    const savedLocale = getSavedLocale(req);
     const reqHeaders = new Headers(req.headers);
     reqHeaders.set("x-pathname", pathname);
     reqHeaders.set("x-locale", locale);
-    return NextResponse.next({ request: { headers: reqHeaders } });
+    const pass = () => NextResponse.next({ request: { headers: reqHeaders } });
+
+    if (!savedLocale || savedLocale === locale) return pass();
+
+    // 사이트 안의 다른 언어 화면에서 넘어왔다면 언어 전환 링크를 누른 것이다.
+    // 새 탭으로 열거나 스크립트가 꺼져 있어도 고른 언어를 기억한다.
+    // 미리 받는 요청이 쿠키를 바꾸지 않도록 문서를 여는 요청에서만 본다.
+    const refererLocale = isDocumentNavigation(req)
+      ? getRefererLocale(req)
+      : null;
+    if (refererLocale && refererLocale !== locale) {
+      const res = pass();
+      res.cookies.set(LOCALE_COOKIE, locale, {
+        path: "/",
+        maxAge: LOCALE_COOKIE_MAX_AGE,
+        sameSite: "lax",
+        secure: req.nextUrl.protocol === "https:",
+      });
+      return res;
+    }
+
+    // 고른 언어와 주소의 언어가 다르면 고른 언어의 같은 화면으로 보낸다.
+    const url = req.nextUrl.clone();
+    url.pathname = pathname.replace(LOCALE_RE, `/${savedLocale}$2`);
+    return NextResponse.redirect(url);
   }
 
-  // locale prefix 가 없으면 redirect
-  const locale = detectLocaleFromAcceptLanguage(req);
+  // locale prefix 가 없으면 redirect. 고른 언어가 있으면 그 언어로 보낸다.
+  const locale = getSavedLocale(req) ?? detectLocaleFromAcceptLanguage(req);
   const url = req.nextUrl.clone();
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);

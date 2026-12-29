@@ -10,6 +10,10 @@ export const LOCALE_LABEL: Record<Locale, string> = {
   zh: "中文",
 };
 
+/** 사용자가 고른 언어를 기억하는 쿠키. 미들웨어가 읽어 주소의 언어를 맞춘다. */
+export const LOCALE_COOKIE = "lang";
+export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
 export const isLocale = (value: unknown): value is Locale =>
   typeof value === "string" && LOCALES.includes(value as Locale);
 

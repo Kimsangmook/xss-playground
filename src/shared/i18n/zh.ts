@@ -28,6 +28,7 @@ export const zh: IDictionary = {
     github: "GitHub",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
+    skipToContent: "跳到正文",
   },
   home: {
     aboutHeading: "关于作者",

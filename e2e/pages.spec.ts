@@ -102,3 +102,46 @@ for (const { slug, surface = "iframe" } of SCENARIOS) {
     expect(problems).toEqual([]);
   });
 }
+
+test("고른 언어를 기억하고, 주소의 언어가 다르면 고른 언어로 보낸다", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  // 고른 적이 없으면 주소의 언어를 그대로 보여 준다.
+  await page.goto("/ja/learn");
+  await expect(page).toHaveURL(/\/ja\/learn$/);
+
+  await page.goto("/ko/scenarios/top-redirect");
+  await page.locator(".site-language").getByText("English").click();
+  await expect(page).toHaveURL(/\/en\/scenarios\/top-redirect$/);
+  const saved = (await context.cookies()).find(
+    cookie => cookie.name === "lang"
+  );
+  expect(saved?.value).toBe("en");
+
+  // 다른 언어 주소로 직접 들어오면 고른 언어의 같은 화면으로 간다.
+  await page.goto("/ko/redirected?from=sop-probe#at=null&result=worked");
+  await expect(page).toHaveURL(
+    /\/en\/redirected\?from=sop-probe#at=null&result=worked$/
+  );
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/en$/);
+
+  // 스크립트 없이 언어 링크를 따라가도 그 언어를 기억한다.
+  const response = await context.request.get("/ja/learn", {
+    headers: {
+      referer: `${baseURL}/en/learn`,
+      "sec-fetch-mode": "navigate",
+    },
+    maxRedirects: 0,
+  });
+  expect(response.status()).toBe(200);
+  await page.goto("/ko/learn");
+  await expect(page).toHaveURL(/\/ja\/learn$/);
+
+  // 알 수 없는 값은 무시한다.
+  await context.addCookies([{ name: "lang", value: "xx", url: baseURL! }]);
+  await page.goto("/ko/learn");
+  await expect(page).toHaveURL(/\/ko\/learn$/);
+});
