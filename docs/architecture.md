@@ -6,14 +6,14 @@
 
 위층만 아래층을 가져올 수 있습니다.
 
-| 층         | 두는 것                                       | 현재 조각                                                                |
-| ---------- | --------------------------------------------- | ------------------------------------------------------------------------ |
-| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                             |
-| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `learn`, `scenario`, `simulator`, `redirected`, `forum`, `embed` |
-| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창)                                    |
-| `features` | 사용자가 하는 동작                            | `copy-code`, `preview-input`, `xss-simulation`                           |
-| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                           |
-| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                     |
+| 층         | 두는 것                                       | 현재 조각                                                                           |
+| ---------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                        |
+| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `learn`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
+| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                     |
+| `features` | 사용자가 하는 동작                            | `copy-code`, `preview-input`, `xss-simulation`                                      |
+| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                      |
+| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                |
 
 `_app`과 `_pages`에 밑줄이 붙은 이유는 Next.js가 `src/app`, `src/pages`를 라우터 폴더로 읽기 때문입니다.
 
@@ -69,6 +69,12 @@
 - 상태는 색만으로 알리지 않습니다. 체크, 손잡이 위치, 막대 같은 모양을 함께 씁니다.
 - 시나리오 검색 창은 `/` 키로 엽니다. 브라우저가 쓰는 Ctrl+K, ⌘K는 가로채지 않습니다.
 - PC(1366, 1440, 1920px)를 먼저 맞추고 모바일에서 가로로 넘치지 않는지 확인합니다.
+
+## 광고
+
+- 광고는 홈 중간과 시나리오 상세의 오른쪽, 두 곳에만 `AdSlot`으로 둡니다. 복사 단추나 메뉴와 붙이지 않습니다.
+- 애드센스 스크립트는 `AdSlot`이 불러옵니다. 도착 화면, `/embed`, 시뮬레이터에는 `AdSlot`을 넣지 않습니다.
+- 계정 ID는 Vercel 운영 배포에서만 채워져 로컬과 미리보기에는 광고가 나오지 않습니다. 광고를 확인하려고 직접 누르지 않습니다.
 
 ## 다국어
 

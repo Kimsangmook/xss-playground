@@ -237,11 +237,6 @@ textarea.payload-editor {
   }
 }
 
-.ad-slot {
-  display: block;
-  margin: var(--sp-5) 0;
-}
-
 /* 일본어 제목과 단추 글자가 단어 중간에서 끊기지 않게 한다. */
 :lang(ja) :is(h1, h2, h3, button) {
   word-break: auto-phrase;

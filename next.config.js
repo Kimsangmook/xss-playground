@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // 미리보기와 로컬에서는 광고를 띄우지 않아 잘못된 노출이 쌓이지 않게 한다.
+  // 광고 계정 ID는 ads.txt에도 공개되는 값이다.
+  env: {
+    NEXT_PUBLIC_ADSENSE_ID:
+      process.env.NEXT_PUBLIC_ADSENSE_ID ??
+      (process.env.VERCEL_ENV === "production"
+        ? "ca-pub-1661067141345301"
+        : ""),
+  },
   // /embed/* 페이지는 사용자가 자기 서비스에 iframe 으로 붙여 넣어야 테스트가 가능하다.
   // frame-ancestors 를 열어 임베드 가능한 테스트 페이로드로 유지한다.
   //

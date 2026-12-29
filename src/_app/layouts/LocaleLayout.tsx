@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, LOCALES } from "@/shared/config";
 import { getDictionary } from "@/shared/i18n";
 import { createLocaleBaseMetadata } from "@/shared/seo";
+import { SiteFooter } from "@/widgets/footer";
 import { SiteNavigation } from "@/widgets/navigation";
 
 export const generateLocaleParams = () => LOCALES.map(locale => ({ locale }));
@@ -30,6 +31,7 @@ export const LocaleLayout = ({ children, params }: ILayoutProps) => {
     <div className="layout">
       <SiteNavigation locale={locale} dict={dict} />
       <main className="main">{children}</main>
+      <SiteFooter locale={locale} />
     </div>
   );
 };

@@ -7,7 +7,7 @@ import { findScenario, getScenarioI18n, SCENARIOS } from "@/entities/scenario";
 import { EmbedSnippet, TestCodePanel } from "@/features/copy-code";
 import { PayloadLab } from "@/features/preview-input";
 import { getDictionary, useLocale } from "@/shared/i18n";
-import { CodeText, Page } from "@/shared/ui";
+import { AdSlot, CodeText, Page } from "@/shared/ui";
 import { NAV_I18N } from "../i18n";
 import { PayloadVariants } from "./PayloadVariants";
 import styles from "./Scenario.module.css";
@@ -124,6 +124,7 @@ export const ScenarioContent = ({ slug }: Props) => {
 
         <aside className={styles.aside} data-only-standalone>
           <ScenarioFacts scenario={scenario} />
+          <AdSlot key={slug} name="scenarioSide" shape="side" />
         </aside>
       </div>
 

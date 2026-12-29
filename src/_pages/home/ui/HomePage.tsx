@@ -129,7 +129,7 @@ export const HomePage = ({ params }: Props) => {
         />
       </section>
 
-      <AdSlot slot="home-mid" />
+      <AdSlot name="homeMid" shape="wide" />
 
       <section
         id="defense-scenarios"
@@ -200,8 +200,6 @@ export const HomePage = ({ params }: Props) => {
           links={dict.home.sanitizationLinks}
         />
       </section>
-
-      <AdSlot slot="home-bottom" />
 
       <div className={`${styles.section} ${styles.about}`}>
         <Card aria-labelledby="about-author-heading">

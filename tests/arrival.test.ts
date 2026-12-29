@@ -8,7 +8,7 @@ import {
 
 const at = (value: string) => `#at=${encodeURIComponent(value)}`;
 
-describe("분석과 광고", () => {
+describe("방문 분석", () => {
   it("도착 화면과 임베드에서는 켜지 않는다", () => {
     const off = [
       "/ko/redirected",

@@ -1,0 +1,16 @@
+.root {
+  display: flex;
+  gap: var(--sp-5);
+  max-width: var(--w-wide);
+  margin: 0 auto;
+  padding: var(--sp-5) var(--gutter) var(--sp-8);
+  font-size: var(--fs-sm);
+}
+
+.root a {
+  color: var(--text-dim);
+}
+
+.root a:hover {
+  color: var(--text);
+}

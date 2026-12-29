@@ -347,6 +347,11 @@ body.simulation-route .main {
   padding: 0;
 }
 
+/* 시뮬레이터는 화면을 끝까지 쓴다. */
+body.simulation-route .site-footer {
+  display: none;
+}
+
 @media (min-width: 1100px) {
   body.simulation-route {
     overflow: hidden;
