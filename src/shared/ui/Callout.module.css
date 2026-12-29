@@ -9,6 +9,12 @@
   font-size: var(--fs-sm);
 }
 
+/* 본문 문단 규칙(.main p)이 위 여백을 지우지 않게 한다. */
+p.callout.callout {
+  margin: var(--sp-3) 0;
+  color: var(--text);
+}
+
 .callout > :last-child {
   margin-bottom: 0;
 }

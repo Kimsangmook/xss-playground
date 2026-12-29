@@ -36,8 +36,11 @@ const ko: IScenarioPageI18n = {
   explanationHeading: "해설",
   explanation: [
     "SVG / MathML은 HTML과 다른 네임스페이스를 쓰기 때문에 느슨한 필터가 태그 구조나 이벤트 속성을 놓치는 경우가 있습니다.",
+  ],
+  defense: [
     "실제 서비스에서 SVG가 꼭 필요하지 않다면 제거하는 편이 단순하고 안전합니다.",
     "허용해야 한다면 태그, 속성, URL 속성을 모두 구조적으로 검증하세요.",
+    "사용자가 올린 SVG를 보여 줘야 한다면 문서에 인라인으로 넣지 말고 <code>&lt;img src&gt;</code>로 불러오세요. 이미지로 불러온 SVG 안의 스크립트는 실행되지 않습니다.",
   ],
 };
 
@@ -63,8 +66,11 @@ const en: IScenarioPageI18n = {
   explanationHeading: "Explanation",
   explanation: [
     "SVG / MathML use namespaces different from HTML, so weak filters can miss their structure and event attributes.",
+  ],
+  defense: [
     "If your service does not actually need SVG, the simplest and safest option is to remove it.",
     "If you must allow it, validate tags, attributes, and URL attributes structurally.",
+    "If you must show user-uploaded SVG, load it with <code>&lt;img src&gt;</code> instead of inlining it in the document. Scripts inside an SVG loaded as an image do not run.",
   ],
 };
 
@@ -90,8 +96,11 @@ const ja: IScenarioPageI18n = {
   explanationHeading: "解説",
   explanation: [
     "SVG / MathML は HTML と異なる名前空間を使うため、弱いフィルターがタグ構造やイベント属性を見落とすことがあります。",
+  ],
+  defense: [
     "実サービスで SVG が不要なら、除去するのが単純で安全です。",
     "許可する必要がある場合は、タグ、属性、URL 属性をすべて構造的に検証してください。",
+    "ユーザーがアップロードした SVG を表示する必要があるなら、文書にインラインで入れず <code>&lt;img src&gt;</code> で読み込んでください。画像として読み込んだ SVG の中のスクリプトは実行されません。",
   ],
 };
 
@@ -117,8 +126,11 @@ const zh: IScenarioPageI18n = {
   explanationHeading: "说明",
   explanation: [
     "SVG / MathML 使用与 HTML 不同的命名空间，弱过滤器可能遗漏其结构和事件属性。",
+  ],
+  defense: [
     "如果服务实际上不需要 SVG，最简单安全的做法是移除它。",
     "如果必须允许，请对标签、属性和 URL 属性进行结构化校验。",
+    "如果必须显示用户上传的 SVG，不要内联到文档中，而是用 <code>&lt;img src&gt;</code> 加载。作为图片加载的 SVG 中的脚本不会执行。",
   ],
 };
 

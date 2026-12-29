@@ -44,7 +44,10 @@ const ko: IPageText = {
   },
   explanation: [
     "최신 브라우저는 사용자 동작 없이 반복되는 다운로드를 막지만, 첫 번째는 보통 허용합니다. 믿고 쓰던 화면에서 모르는 파일이 받아지는 것만으로도 피싱에 이용될 수 있습니다.",
+  ],
+  defense: [
     '<code>sandbox="allow-scripts"</code>에서는 a.click()이 동작해도 <code>a.download</code> 다운로드는 보통 차단됩니다. 허용하려면 <code>allow-downloads</code>가 필요합니다.',
+    "임의의 호스트를 여는 iframe에는 sandbox를 붙이고 <code>allow-downloads</code>를 주지 마세요. sandbox가 없는 iframe의 다운로드는 부모 페이지가 막을 수 없습니다.",
   ],
 };
 
@@ -71,7 +74,10 @@ const en: IPageText = {
   },
   explanation: [
     "Modern browsers limit repeated downloads without a user gesture, but the first one usually passes. A surprise file dropping inside a trusted-looking page is enough to start a phishing flow.",
+  ],
+  defense: [
     'With <code>sandbox="allow-scripts"</code>, a.click() works but <code>a.download</code>-driven downloads tend to be blocked unless <code>allow-downloads</code> is also granted.',
+    "Add sandbox to any iframe that opens arbitrary hosts and do not grant <code>allow-downloads</code>. The parent page cannot stop downloads from an iframe that has no sandbox.",
   ],
 };
 
@@ -98,7 +104,10 @@ const ja: IPageText = {
   },
   explanation: [
     "最近のブラウザーはユーザー操作のない連続ダウンロードを制限しますが、最初の 1 回は許可されることがよくあります。信頼している画面で見覚えのないファイルが保存されるだけでも、フィッシングに悪用されます。",
+  ],
+  defense: [
     '<code>sandbox="allow-scripts"</code> では a.click() が動いても、<code>a.download</code> によるダウンロードは通常ブロックされます。許可するには <code>allow-downloads</code> が必要です。',
+    "任意のホストを開く iframe には sandbox を付け、<code>allow-downloads</code> は付けないでください。sandbox のない iframe のダウンロードを親ページから止めることはできません。",
   ],
 };
 
@@ -125,7 +134,10 @@ const zh: IPageText = {
   },
   explanation: [
     "现代浏览器会限制没有用户操作的连续下载，但第一次通常会被允许。在信任的页面中突然下载陌生文件，本身就可能被用于钓鱼。",
+  ],
+  defense: [
     '在 <code>sandbox="allow-scripts"</code> 下，a.click() 可以运行，但 <code>a.download</code> 下载通常会被拦截。需要 <code>allow-downloads</code> 才能放行。',
+    "给可打开任意主机的 iframe 加上 sandbox，并且不要授予 <code>allow-downloads</code>。没有 sandbox 的 iframe 发起的下载，父页面无法阻止。",
   ],
 };
 

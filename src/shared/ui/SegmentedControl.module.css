@@ -43,16 +43,11 @@
   transition: color var(--motion-hover);
 }
 
+/* 고른 표시는 미끄러지는 칸이 맡는다. */
 .root .segment[aria-pressed="true"] {
   border-color: transparent;
   background: transparent;
   color: var(--text);
-  font-weight: 650;
-}
-
-/* 고른 표시는 미끄러지는 칸이 맡는다. */
-.root .segment[aria-pressed="true"]::before {
-  content: none;
 }
 
 @media (hover: hover) {

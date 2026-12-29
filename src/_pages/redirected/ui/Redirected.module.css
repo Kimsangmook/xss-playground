@@ -1,7 +1,6 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: start;
   gap: var(--sp-4);
 }
 
@@ -126,7 +125,8 @@
 }
 
 .layout + .privacy {
-  max-width: 88ch;
+  max-width: 960px;
+  text-wrap: balance;
   margin-top: var(--sp-5);
   color: var(--text-dim);
   font-size: var(--fs-sm);
@@ -139,5 +139,20 @@
 
   .result strong {
     font-size: var(--fs-2xl);
+  }
+
+  /* 좁은 화면에서는 단추를 할 일 목록 위로 올려 결과 가까이에 둔다. */
+  .next {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .next > h2 {
+    order: -2;
+  }
+
+  .next .actions {
+    order: -1;
+    margin: var(--sp-1) 0 var(--sp-4);
   }
 }

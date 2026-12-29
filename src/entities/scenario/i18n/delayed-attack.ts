@@ -36,7 +36,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "저장형 XSS나 임베드 공격은 페이지를 연 직후보다 사용자가 안심한 뒤 실행될 때 더 위험합니다.",
     "지연 실행은 보안 리뷰에서 놓치기 쉽습니다. 저장 후 즉시 확인만 하지 말고 몇 초 뒤, 상호작용 뒤, 재방문 뒤 실행도 확인해야 합니다.",
+  ],
+  defense: [
     "출력할 때 위험한 코드를 제거하거나, CSP, sandbox, 메시지 검증으로 실행 경로를 막았는지 확인합니다.",
+    "지연 실행은 실행 시점만 다를 뿐 막는 자리는 같습니다. 저장할 때가 아니라 출력할 때 인코딩하고 sanitize하면 과거에 저장된 값도 함께 막힙니다.",
   ],
 };
 
@@ -75,7 +78,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     "Stored XSS and embedded attacks are often more dangerous when they run after the user has developed trust, not immediately at page load.",
     "Delayed execution is easy to miss in review. Test a few seconds later, after interaction, and on revisit instead of only checking the first render.",
+  ],
+  defense: [
     "Defenses are validated either by removing the payload at render time or by closing execution surfaces with CSP, sandbox, and message validation.",
+    "Delayed execution differs only in timing; the place to stop it is the same. Encoding and sanitizing at output time rather than at save time also covers values stored in the past.",
   ],
 };
 
@@ -114,7 +120,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "蓄積型 XSS や埋め込みによる攻撃は、ページを開いた直後よりも、ユーザーが安心した後に実行されるほうが危険です。",
     "遅れて実行されるコードはレビューで見落としがちです。保存直後だけでなく、数秒後、操作後、再訪問後も確認してください。",
+  ],
+  defense: [
     "出力時に危険なコードを取り除くか、CSP、sandbox、メッセージの検証で実行経路をふさいだかを確認します。",
+    "遅延実行は実行の時点が違うだけで、止める場所は同じです。保存時ではなく出力時にエンコードとサニタイズを行えば、過去に保存された値も一緒に防げます。",
   ],
 };
 
@@ -151,7 +160,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "存储型 XSS 和嵌入式攻击如果不是在打开页面后立即运行，而是等用户放松警惕后才运行，会更加危险。",
     "延迟执行很容易在审查中漏掉。不要只检查首次渲染，还要检查几秒后、交互后和再次访问时的行为。",
+  ],
+  defense: [
     "确认是否在输出时移除了危险代码，或用 CSP、sandbox、消息校验封住了运行途径。",
+    "延迟执行只是运行时间不同，防护的位置是一样的。在输出时而不是保存时进行编码和净化，过去保存的值也能一并拦住。",
   ],
 };
 

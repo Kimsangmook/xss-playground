@@ -1,0 +1,10 @@
+<%- include("head", { title: user.displayName }) %>
+<style>
+  .banner { background: <%= user.accentColor %>; }
+</style>
+<header class="banner">
+  <h1><%= user.displayName %></h1>
+</header>
+<p class="bio"><%= user.bio %></p>
+</body>
+</html>

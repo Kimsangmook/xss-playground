@@ -25,6 +25,8 @@ The following actions are explicitly permitted:
   b. Submitting Issues and Pull Requests on the canonical repository.
   c. Running the project locally for the sole purpose of reviewing or
      developing a contribution that will be submitted as a Pull Request.
+  d. Files under the skills/ directory are licensed separately under the
+     MIT License; see skills/LICENSE.
 
 By submitting a Pull Request, you grant the copyright holder an
 unrestricted, perpetual, irrevocable license to incorporate your

@@ -39,7 +39,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "<code>data:text/html</code>은 URL처럼 보이지만, 브라우저는 이를 새 HTML 문서로 엽니다.",
     "DOMPurify 같은 sanitizer에서 태그는 허용하면서 URL 스킴을 넓게 열어두면 iframe/object/embed 조합이 위험해질 수 있습니다.",
+  ],
+  defense: [
     "임베드 기능은 태그 허용 목록만으로 부족합니다. URL 프로토콜, 호스트 허용 목록, sandbox, referrer 정책을 함께 설계하세요.",
+    "최상위 창을 <code>data:</code> URL로 이동시키는 것은 최신 브라우저가 막지만, iframe, object, embed 안의 <code>data:</code> 문서는 여전히 열릴 수 있습니다. <code>data:</code>는 이미지 MIME 타입만 허용하고, 사용자가 넣는 iframe에는 sandbox를 붙이세요.",
   ],
 };
 
@@ -66,7 +69,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     "<code>data:text/html</code> looks like a URL, but the browser can treat it as a fresh HTML document.",
     "A sanitizer can allow a tag while accidentally leaving its URL policy too broad, making iframe/object/embed combinations dangerous.",
+  ],
+  defense: [
     "Embed features need URL protocol policy, host allowlists, sandbox, and referrer policy in addition to tag allowlists.",
+    "Modern browsers block navigating the top-level window to a <code>data:</code> URL, but a <code>data:</code> document inside an iframe, object, or embed can still load. Allow <code>data:</code> only for image MIME types, and add sandbox to any iframe a user can insert.",
   ],
 };
 
@@ -95,7 +101,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "<code>data:text/html</code> は URL に見えますが、ブラウザーは新しい HTML 文書として開きます。",
     "DOMPurify などのサニタイザーでタグを許可したまま URL のスキームを広く認めると、iframe、object、embed が危険になります。",
+  ],
+  defense: [
     "埋め込み機能はタグの許可リストだけでは不十分です。URL のプロトコル、ホストの許可リスト、sandbox、リファラーポリシーを合わせて設計してください。",
+    "最上位のウィンドウを <code>data:</code> URL に移動させることは最近のブラウザーが止めますが、iframe、object、embed 内の <code>data:</code> 文書は今も開かれることがあります。<code>data:</code> は画像の MIME タイプだけを許可し、ユーザーが入れる iframe には sandbox を付けてください。",
   ],
 };
 
@@ -124,7 +133,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "<code>data:text/html</code> 看起来像 URL，但浏览器会把它作为新的 HTML 文档打开。",
     "DOMPurify 等净化器如果允许标签，却对 URL 协议限制过宽，iframe、object、embed 就会变得危险。",
+  ],
+  defense: [
     "嵌入功能只有标签允许列表是不够的，还要一并设计 URL 协议、主机允许列表、sandbox 和 referrer 策略。",
+    "现代浏览器会阻止把顶层窗口跳转到 <code>data:</code> URL，但 iframe、object、embed 中的 <code>data:</code> 文档仍可能打开。<code>data:</code> 只允许图片 MIME 类型，并给用户插入的 iframe 加上 sandbox。",
   ],
 };
 

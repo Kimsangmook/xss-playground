@@ -1,0 +1,10 @@
+<%- include("head", { title: initialState.note.title }) %>
+<div id="notice" hidden></div>
+<div id="root" data-page-size="<%= pageSize %>"></div>
+<script id="viewer" type="application/json"><%- JSON.stringify(viewer).replace(/</g, "\\u003c") %></script>
+<script>
+  window.__STATE__ = <%- JSON.stringify(initialState) %>;
+</script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

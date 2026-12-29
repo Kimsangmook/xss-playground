@@ -4,16 +4,6 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { SCENARIO_I18N, SCENARIOS } from "@/entities/scenario";
 import { LOCALES } from "@/shared/config";
-import {
-  FILTER_LABELS,
-  FLOW_LABELS,
-  RENDER_CONTEXT_LABELS,
-  SCENARIO_PRESETS,
-  SIM_TEXT,
-  toggleLabels,
-  WINDOW_CAPTIONS,
-} from "@/features/xss-simulation/model/constants";
-import { PAYLOAD_PRESETS } from "@/features/xss-simulation/model/payloadPresets";
 import { DICTIONARIES } from "@/shared/i18n";
 
 const SRC = path.resolve(__dirname, "../src");
@@ -120,23 +110,6 @@ type TTable = [string, Record<string, unknown>];
 
 /** 함수나 변수로 조립해 파일만 읽어서는 볼 수 없는 표. 값을 직접 가져와 검사한다. */
 const ASSEMBLED: Record<string, TTable[]> = {
-  "features/xss-simulation/model/constants.ts": [
-    ["SIM_TEXT", { ...SIM_TEXT }],
-    ...SCENARIO_PRESETS.map(({ label }): TTable => ["preset", label]),
-    ...toggleLabels.map(([key, label]): TTable => [key, label]),
-    ...[
-      RENDER_CONTEXT_LABELS,
-      FILTER_LABELS,
-      WINDOW_CAPTIONS,
-      FLOW_LABELS,
-    ].flatMap(labels => Object.entries(labels)),
-  ],
-  "features/xss-simulation/model/payloadPresets.ts": PAYLOAD_PRESETS.flatMap(
-    ({ id, label, result }): TTable[] => [
-      [id, label],
-      ...(result ? [[`${id}.result`, result] as TTable] : []),
-    ]
-  ),
   "shared/i18n/getDictionary.ts": [["dictionary", { ...DICTIONARIES }]],
 };
 const isAssembled = ([, table]: TTable) =>

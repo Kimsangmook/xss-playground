@@ -49,6 +49,11 @@ const ko: IScenarioPageI18n = {
     "반면 <code>parent.location</code> 쓰기, <code>parent.postMessage</code>, 폼 제출, fetch 요청 자체는 다른 origin이어도 허용될 수 있습니다.",
     "그래서 다른 origin의 iframe은 부모 데이터를 직접 훔치기보다 사용자를 속이거나, 메시지 처리를 악용하거나, 요청을 몰래 보내는 쪽이 더 위험합니다.",
   ],
+  defense: [
+    "SOP는 origin이 다를 때만 보호합니다. 사용자 콘텐츠와 업로드 파일은 서비스와 다른 origin(별도 도메인)에서 제공하세요.",
+    "같은 origin의 콘텐츠에 <code>allow-scripts</code>와 <code>allow-same-origin</code>을 함께 주지 마세요. 프레임 안의 코드가 sandbox 속성을 스스로 지울 수 있습니다.",
+    "CORS에서 요청의 <code>Origin</code>을 그대로 허용하거나 <code>document.domain</code>을 느슨하게 설정하면 이 보호를 스스로 푸는 셈입니다.",
+  ],
 };
 
 const en: IScenarioPageI18n = {
@@ -98,6 +103,11 @@ const en: IScenarioPageI18n = {
     "A cross-origin iframe cannot directly read the parent's DOM, storage, or cookies. This is the area SOP truly protects.",
     "By contrast, <code>parent.location</code> writes, <code>parent.postMessage</code>, form submit, and sending fetch requests may still be allowed cross-origin.",
     "The risk surface of cross-origin iframes is often user deception, message-handler abuse, and automatic requests rather than direct parent-data theft.",
+  ],
+  defense: [
+    "SOP protects only across different origins. Serve user content and uploaded files from an origin (a separate domain) other than your service.",
+    "Do not grant <code>allow-scripts</code> and <code>allow-same-origin</code> together to same-origin content. Code in the frame can then remove the sandbox attribute itself.",
+    "Echoing the request <code>Origin</code> in CORS or relaxing <code>document.domain</code> switches this protection off yourself.",
   ],
 };
 
@@ -149,6 +159,11 @@ const ja: IScenarioPageI18n = {
     "一方、<code>parent.location</code> への書き込み、<code>parent.postMessage</code>、フォーム送信、fetch の送信自体は、異なるオリジンでも許可されることがあります。",
     "そのため異なるオリジンの iframe では、親のデータを直接盗むことよりも、ユーザーをだます、メッセージ処理を悪用する、ひそかにリクエストを送るといった危険のほうが大きくなります。",
   ],
+  defense: [
+    "SOP が守るのはオリジンが異なる場合だけです。ユーザーのコンテンツとアップロードされたファイルは、サービスとは別のオリジン（別ドメイン）から提供してください。",
+    "同じオリジンのコンテンツに <code>allow-scripts</code> と <code>allow-same-origin</code> を同時に付けないでください。フレーム内のコードが sandbox 属性を自分で取り除けてしまいます。",
+    "CORS でリクエストの <code>Origin</code> をそのまま許可したり、<code>document.domain</code> を緩く設定したりすると、この保護を自分で外すことになります。",
+  ],
 };
 
 const zh: IScenarioPageI18n = {
@@ -197,6 +212,11 @@ const zh: IScenarioPageI18n = {
     "跨源 iframe 不能直接读取父页面的 DOM、存储或 Cookie。这正是 SOP 保护的范围。",
     "相反，写入 <code>parent.location</code>、调用 <code>parent.postMessage</code>、提交表单和发送 fetch 请求，即使跨源也可能被允许。",
     "因此，跨源 iframe 的主要风险不是直接窃取父页面数据，而是欺骗用户、滥用消息处理或偷偷发送请求。",
+  ],
+  defense: [
+    "SOP 只在源不同时提供保护。用户内容和上传的文件应放在与服务不同的源（独立域名）下提供。",
+    "不要给同源内容同时授予 <code>allow-scripts</code> 和 <code>allow-same-origin</code>，否则框架内的代码可以自行移除 sandbox 属性。",
+    "在 CORS 中原样允许请求的 <code>Origin</code>，或宽松地设置 <code>document.domain</code>，等于自己解除了这层保护。",
   ],
 };
 

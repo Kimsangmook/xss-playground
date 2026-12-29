@@ -1,0 +1,21 @@
+<%- include("head", { title: "Search" }) %>
+<form action="/search" class="search">
+  <input type="search" name="q" value="<%= query %>" aria-label="Search notes">
+  <button>Search</button>
+</form>
+<% if (notes.length === 0) { %>
+  <p class="empty">No notes match <strong><%- query %></strong>.</p>
+  <form action="/search" class="retry">
+    <input name=q class=retry-input value=<%= query %>>
+    <button>Try again</button>
+  </form>
+<% } else { %>
+  <h2>Results for “<%= query %>”</h2>
+  <ul>
+    <% notes.forEach(note => { %>
+      <li><a href="/notes/<%= note.id %>"><%= note.title %></a></li>
+    <% }) %>
+  </ul>
+<% } %>
+</body>
+</html>

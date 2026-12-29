@@ -1,0 +1,90 @@
+/* 접힌 줄은 카드보다 가볍게 보여, 핵심 박스와 무게가 구분된다. */
+.disclosure {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  scroll-margin-top: calc(var(--nav-height) + var(--sp-4));
+}
+
+:where(.disclosure + .disclosure) {
+  margin-top: var(--sp-2);
+}
+
+/* 펼쳐도 제목 줄의 높이와 자리는 그대로다. */
+.disclosure > summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) {
+  .disclosure > summary:hover {
+    background: var(--bg-elev);
+  }
+}
+
+.marker {
+  flex: none;
+  color: var(--text-dim);
+  transform: rotate(-90deg);
+  transition: transform var(--motion-hover);
+}
+
+.disclosure[open] > summary .marker {
+  transform: none;
+}
+
+.disclosure > summary .title {
+  flex: none;
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 650;
+  line-height: var(--lh-tight);
+}
+
+.hint {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  padding: var(--sp-2) var(--sp-4) var(--sp-4);
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .disclosure > summary {
+    flex-wrap: wrap;
+    gap: 0 var(--sp-2);
+  }
+
+  .disclosure > summary .title {
+    flex: 1;
+  }
+
+  /* 좁은 화면에서는 설명을 제목 아래 한 줄로 내린다. */
+  .hint {
+    flex-basis: 100%;
+    padding-left: calc(16px + var(--sp-2));
+  }
+}

@@ -16,8 +16,13 @@ interface IHomeCopy {
   empty: string;
   emptyHint: string;
   reset: string;
+  simulator: string;
+  scopeTitle: string;
+  scopeBody: string;
   defenseTitle: string;
   defenseIntro: string;
+  /** 학습 노트의 해당 구역으로 가는 링크. hash는 학습 노트의 id와 같다. */
+  defenseLinks: { hash: string; label: string }[];
 }
 
 export const homeCopy: Record<Locale, IHomeCopy> = {
@@ -56,8 +61,18 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     empty: "조건에 맞는 시나리오가 없습니다.",
     emptyHint: "다른 낱말로 찾거나 분류를 바꿔 보세요.",
     reset: "초기화",
-    defenseTitle: "출력 자리별 방어 점검",
-    defenseIntro: "입력이 출력되는 자리마다 확인할 동작입니다.",
+    simulator: "시뮬레이터 열기",
+    scopeTitle: "테스트 권한과 범위",
+    scopeBody:
+      "직접 관리하거나 명시적으로 허가받은 환경에서만 테스트하세요. 격리된 개발 환경에서 테스트 계정과 가상 데이터를 사용하세요.",
+    defenseTitle: "막는 법",
+    defenseIntro:
+      "시나리오마다 막는 법이 함께 있습니다. 전체 정리는 학습 노트에서 읽을 수 있습니다.",
+    defenseLinks: [
+      { hash: "by-output", label: "출력 자리별 방어 점검" },
+      { hash: "threats", label: "XSS 위협 요약" },
+      { hash: "sanitize", label: "HTML sanitize 실무 가이드" },
+    ],
   },
   en: {
     title: "Copy a test code and run it in your own project",
@@ -94,8 +109,18 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     empty: "No scenarios match your search.",
     emptyHint: "Try another word or a different category.",
     reset: "Reset",
-    defenseTitle: "Defense checks by output position",
-    defenseIntro: "What to verify at each place where input is output.",
+    simulator: "Open the simulator",
+    scopeTitle: "Test authorization and scope",
+    scopeBody:
+      "Test only systems you control or have explicit permission to test. Use test accounts and synthetic data in an isolated development environment.",
+    defenseTitle: "How to defend",
+    defenseIntro:
+      "Every scenario comes with how to defend against it. The learning notes cover the whole picture.",
+    defenseLinks: [
+      { hash: "by-output", label: "Defense checks by output position" },
+      { hash: "threats", label: "XSS threat map" },
+      { hash: "sanitize", label: "Practical Sanitization" },
+    ],
   },
   ja: {
     title: "テストコードをコピーして、自分のプロジェクトで実行します",
@@ -132,8 +157,18 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     empty: "条件に合うシナリオがありません。",
     emptyHint: "別の言葉で探すか、分類を変えてみてください。",
     reset: "リセット",
-    defenseTitle: "出力場所ごとの防御チェック",
-    defenseIntro: "入力が出力される場所ごとに確認する動作です。",
+    simulator: "シミュレーターを開く",
+    scopeTitle: "テストの許可と範囲",
+    scopeBody:
+      "自分が管理する環境、または明示的に許可された環境だけでテストしてください。隔離された開発環境でテスト用アカウントと架空のデータを使用してください。",
+    defenseTitle: "防ぎ方",
+    defenseIntro:
+      "どのシナリオにも防ぎ方があります。全体のまとめは学習ノートで読めます。",
+    defenseLinks: [
+      { hash: "by-output", label: "出力場所ごとの防御チェック" },
+      { hash: "threats", label: "XSS の主な脅威" },
+      { hash: "sanitize", label: "HTML サニタイズの実務ガイド" },
+    ],
   },
   zh: {
     title: "复制测试代码，在您自己的项目中运行",
@@ -157,7 +192,16 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     empty: "没有符合条件的场景。",
     emptyHint: "请换一个词，或切换分类。",
     reset: "重置",
-    defenseTitle: "按输出位置检查防护",
-    defenseIntro: "在每个输出输入内容的位置应确认的行为。",
+    simulator: "打开模拟器",
+    scopeTitle: "测试授权与范围",
+    scopeBody:
+      "仅测试您管理或已获得明确授权的系统。请在隔离的开发环境中使用测试账号和模拟数据。",
+    defenseTitle: "防护方法",
+    defenseIntro: "每个场景都附有防护方法。完整的整理请阅读学习笔记。",
+    defenseLinks: [
+      { hash: "by-output", label: "按输出位置检查防护" },
+      { hash: "threats", label: "XSS 主要威胁" },
+      { hash: "sanitize", label: "HTML 净化实践指南" },
+    ],
   },
 };

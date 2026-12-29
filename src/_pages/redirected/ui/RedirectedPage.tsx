@@ -57,10 +57,11 @@ export const RedirectedPage = ({ params, searchParams = {} }: Props) => {
             ))}
           </ol>
           <div className={styles.actions}>
+            {/* 단추가 약속한 방어 방법이 있는 자리로 바로 보낸다. */}
             <ButtonLink
               variant="primary"
               size="lg"
-              href={`/${locale}/scenarios/${scenario}`}
+              href={`/${locale}/scenarios/${scenario}#defense`}
             >
               {t.backScenario}
             </ButtonLink>

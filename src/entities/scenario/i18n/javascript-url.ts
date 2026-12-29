@@ -37,8 +37,11 @@ const ko: IScenarioPageI18n = {
   explanationHeading: "해설",
   explanation: [
     "<code>javascript:</code> URL은 클릭이나 제출 같은 사용자 액션 뒤에 실행되므로 단순 렌더링 확인만으로 놓치기 쉽습니다.",
+  ],
+  defense: [
     "<code>href</code>, <code>src</code>, <code>action</code>, <code>formaction</code> 등 URL을 받는 모든 속성에서 프로토콜 검증이 필요합니다.",
     "검증 전에는 엔티티 디코딩, 앞뒤 공백 제거, 대소문자 정규화를 먼저 적용하세요.",
+    "차단 목록보다 허용 목록이 안전합니다. <code>new URL()</code>로 파싱한 뒤 <code>protocol</code>이 <code>http:</code>, <code>https:</code>, <code>mailto:</code>처럼 허용한 값일 때만 출력하세요.",
   ],
 };
 
@@ -64,8 +67,11 @@ const en: IScenarioPageI18n = {
   explanationHeading: "Explanation",
   explanation: [
     "<code>javascript:</code> URLs fire on user action such as click or submit, so a render-only check can miss them.",
+  ],
+  defense: [
     "Validate the protocol on every URL-bearing attribute: <code>href</code>, <code>src</code>, <code>action</code>, <code>formaction</code>, and similar attributes.",
     "Before comparing, normalize entity decoding, trim, and case.",
+    "An allowlist is safer than a blocklist. Parse the value with <code>new URL()</code> and output it only when <code>protocol</code> is one you allow, such as <code>http:</code>, <code>https:</code>, or <code>mailto:</code>.",
   ],
 };
 
@@ -93,8 +99,11 @@ const ja: IScenarioPageI18n = {
   explanationHeading: "解説",
   explanation: [
     "<code>javascript:</code> URL はクリックや送信の後に実行されるため、表示を確認するだけでは見落としがちです。",
+  ],
+  defense: [
     "<code>href</code>, <code>src</code>, <code>action</code>, <code>formaction</code> など URL を受け取るすべての属性でプロトコル検証が必要です。",
     "検証の前に、エンティティのデコード、前後の空白の除去、大文字小文字の正規化を行ってください。",
+    "拒否リストより許可リストのほうが安全です。<code>new URL()</code> で解析し、<code>protocol</code> が <code>http:</code>、<code>https:</code>、<code>mailto:</code> など許可した値のときだけ出力してください。",
   ],
 };
 
@@ -122,8 +131,11 @@ const zh: IScenarioPageI18n = {
   explanationHeading: "说明",
   explanation: [
     "<code>javascript:</code> URL 会在点击或提交后运行，只看页面显示很容易漏掉。",
+  ],
+  defense: [
     "需要在 <code>href</code>、<code>src</code>、<code>action</code>、<code>formaction</code> 等所有 URL 属性上校验协议。",
     "校验前先解码实体、去除首尾空白并统一大小写。",
+    "允许列表比黑名单更安全。先用 <code>new URL()</code> 解析，只有 <code>protocol</code> 是 <code>http:</code>、<code>https:</code>、<code>mailto:</code> 等允许的值时才输出。",
   ],
 };
 

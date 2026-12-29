@@ -40,12 +40,16 @@
   margin: 0 0 var(--sp-2);
 }
 
-/* 넓은 화면에서는 본문 옆에 정책 표를 고정해 둔다. */
+/* 넓은 화면에서는 테스트 코드 옆에 막는 법을 둔다. */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   align-items: start;
   gap: var(--sp-6);
+}
+
+.side {
+  min-width: 0;
 }
 
 .content {
@@ -88,6 +92,60 @@
 
 .explanation li :is(code, strong) {
   color: var(--text);
+}
+
+/* 막는 법은 테두리 색으로 다른 박스와 구분한다. */
+.defense {
+  padding: var(--sp-5);
+  border: 1px solid var(--ok);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+  scroll-margin-top: calc(var(--nav-height) + var(--sp-4));
+}
+
+.defense > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-lg);
+}
+
+.defense > h2 svg {
+  flex: none;
+  color: var(--ok);
+}
+
+.defense > h3 {
+  margin: var(--sp-5) 0 var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+
+.defense > :last-child {
+  margin-bottom: 0;
+}
+
+.defense .defenseList {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+}
+
+.defenseList li {
+  margin: 0;
+}
+
+.defenseList code {
+  overflow-wrap: anywhere;
+}
+
+.checksNote,
+.checks {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
 }
 
 .matrix {
@@ -173,9 +231,34 @@
   font-size: var(--fs-xs);
 }
 
+/*
+ * 좁은 화면에서는 한 열로 쌓고, 막는 법을 테스트 코드 바로 아래로 올린다.
+ * 광고는 맨 아래에 남아 복사 단추와 붙지 않는다.
+ */
 @media (max-width: 1080px) {
-  .layout {
+  :global(html:not(.embed)) .layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  :global(html:not(.embed)) :is(.content, .side) {
+    display: contents;
+  }
+
+  :global(html:not(.embed)) .content > * {
+    order: 2;
+  }
+
+  :global(html:not(.embed)) .content > :first-child {
+    order: 0;
+  }
+
+  :global(html:not(.embed)) .side > * {
+    order: 3;
+  }
+
+  :global(html:not(.embed)) .side > .defense {
+    order: 1;
   }
 }
 
@@ -189,7 +272,8 @@
   }
 
   .lab,
-  .explanation {
+  .explanation,
+  .defense {
     padding: var(--sp-4);
   }
 }

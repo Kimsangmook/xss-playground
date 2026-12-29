@@ -33,7 +33,7 @@ export const en: IDictionary = {
     aboutHeading: "About",
     aboutBody: [
       "I’m Sangmook Kim, a frontend developer. I built this playground to help developers trace XSS data flows and study rendering defenses.",
-      "In the flow simulator, follow input through storage and rendering, then compare the text preview with the expected outcome.",
+      "In the simulator, attack code really runs inside an isolated iframe, and you can change the output position and defense to compare the results.",
     ],
     contact: "Contact",
     intentHeading: "Project intent",
@@ -41,97 +41,7 @@ export const en: IDictionary = {
       "Embed scenarios show simulated outcomes in a log when you select an action. Some scenarios let you open an internal destination preview.",
       "The default iframe sandbox allows script execution so the simulation interface can run.",
     ],
-    threatsHeading: "XSS threat map",
-    threatsIntro:
-      "Based on the Hacker101 CTF XSS Playground categories and PortSwigger Web Security Academy guidance, this project groups the risks you should test into these areas.",
-    threats: [
-      {
-        title: "Reflected XSS",
-        body: "Request data such as query strings, search terms, or error messages is immediately reflected into HTML without the right output encoding.",
-      },
-      {
-        title: "Stored XSS",
-        body: "Saved input such as comments, profiles, or document bodies is later rendered for other users as active content.",
-      },
-      {
-        title: "DOM-based XSS",
-        body: "Client-side code reads untrusted values from location, hash, postMessage, or storage and writes them into unsafe sinks like innerHTML or string-based timers.",
-      },
-      {
-        title: "Filter / CSP bypass",
-        body: "Event handlers, SVG/MathML, javascript: URLs, encodings, and template syntax can bypass weak blacklists or incomplete CSP rules.",
-      },
-      {
-        title: "Account abuse",
-        body: "Once script runs, it can act with the user's privileges, perform requests, manipulate the page, and access data the user can access.",
-      },
-      {
-        title: "Phishing / exfiltration",
-        body: "iframes, overlays, notifications, clipboard hooks, and postMessage can trick users into entering secrets or leak observable data out of the page.",
-      },
-    ],
-    sanitizationHeading: "Practical Sanitization",
-    sanitizationIntro:
-      "If a product feature must accept HTML, do not rely on string replacement or blacklists. Pair context-aware output encoding with a tested sanitizer policy.",
-    sanitizationCards: [
-      {
-        title: "DOMPurify",
-        body: "DOMPurify is a widely used sanitizer for stripping executable risk from HTML, SVG, and MathML. Use it only where HTML is intentionally rendered, such as dangerouslySetInnerHTML, Markdown/MDX output, or rich text rendering.",
-      },
-      {
-        title: "Node.js / SSR",
-        body: "Server-side sanitization needs a DOM implementation. In Node.js, use DOMPurify with an up-to-date jsdom setup, and test that client and server allowlists do not drift apart.",
-      },
-      {
-        title: "Policy documentation",
-        body: "Record allowed tags, attributes, URL protocols/hosts, iframe sandbox, and CSP per feature. If another renderer mutates HTML after sanitization, the protection can be undone.",
-      },
-    ],
-    sanitizationLinksHeading: "DOMPurify / sanitization resources",
-    sanitizationLinks: [
-      {
-        label: "DOMPurify GitHub",
-        href: "https://github.com/cure53/DOMPurify",
-      },
-      {
-        label: "DOMPurify npm",
-        href: "https://www.npmjs.com/package/dompurify",
-      },
-      {
-        label: "DOMPurify on Node.js",
-        href: "https://github.com/cure53/DOMPurify?tab=readme-ov-file#running-dompurify-on-the-server",
-      },
-      {
-        label: "OWASP HTML Sanitization",
-        href: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#html-sanitization",
-      },
-    ],
-    referencesHeading: "References",
-    references: [
-      {
-        label: "Hacker101 CTF write-ups",
-        href: "https://github.com/8r0wn13/hacker101_ctf",
-      },
-      {
-        label: "PortSwigger XSS overview",
-        href: "https://portswigger.net/web-security/cross-site-scripting",
-      },
-      {
-        label: "PortSwigger XSS cheat sheet",
-        href: "https://portswigger.net/web-security/cross-site-scripting/cheat-sheet",
-      },
-      {
-        label: "PayloadsAllTheThings XSS",
-        href: "https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/XSS%20Injection/README.md",
-      },
-    ],
     scenariosHeading: "Scenarios",
-    howToUseHeading: "How to use",
-    howToUseSteps: [
-      "Pick an example in the flow simulator and compare its input with the expected rendering outcome.",
-      "Open a scenario to review its defenses. If it offers an embed simulation, select an action to view a simulated log.",
-      "When embedding a demo in an isolated development environment, use the iframe’s default sandbox settings.",
-    ],
     contributingHeading: "Contributing (Issues / PRs)",
     contributingBody: [
       "This project is source-available, not open-source. The code is public for review and contributions, but forking the project to run a separate deployment, mirror, or commercial service is not permitted.",

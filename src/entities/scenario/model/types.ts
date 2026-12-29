@@ -19,4 +19,6 @@ export interface IScenarioPageI18n {
     body: string;
   };
   explanation?: string[];
+  /** 막는 법. 모든 시나리오에 있어야 한다. */
+  defense: string[];
 }

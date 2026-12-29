@@ -43,7 +43,6 @@ const SCENARIO_SAMPLES: Record<string, string> = {
 
 const TEXT = {
   ko: {
-    title: "입력 미리보기",
     input: "예시 입력",
     sampleLabel: "예시 고르기",
     scenarioSample: "시나리오 예시",
@@ -64,7 +63,6 @@ const TEXT = {
       "일반 텍스트를 표시하려면 textContent 또는 프레임워크의 텍스트 바인딩을 사용하세요.",
   },
   en: {
-    title: "Input preview",
     input: "Example input",
     sampleLabel: "Choose a sample",
     scenarioSample: "Scenario sample",
@@ -85,7 +83,6 @@ const TEXT = {
       "To display plain text, use textContent or your framework’s text bindings.",
   },
   ja: {
-    title: "入力プレビュー",
     input: "入力例",
     sampleLabel: "例を選ぶ",
     scenarioSample: "シナリオ例",
@@ -106,7 +103,6 @@ const TEXT = {
       "プレーンテキストの表示には textContent またはフレームワークのテキストバインディングを使います。",
   },
   zh: {
-    title: "输入预览",
     input: "示例输入",
     sampleLabel: "选择示例",
     scenarioSample: "场景示例",
@@ -136,7 +132,6 @@ export const PayloadLab = ({ slug }: Props) => {
 
   return (
     <>
-      <h2>{t.title}</h2>
       <p>{t.scope}</p>
       <p>
         {FRAGMENT_SCENARIOS.includes(slug)

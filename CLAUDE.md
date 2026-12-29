@@ -7,8 +7,8 @@ This file provides guidance to Claude Code when working with this repository.
 XSS Playground is a Next.js App Router project for learning, discussing, and
 simulating XSS behavior in authorized environments. The project exposes
 localized learning pages, test codes to copy into an authorized project, a safe
-confirmation page those codes lead to, embeddable `/embed/*` pages, and an
-interactive flow simulator.
+confirmation page those codes lead to, embeddable `/embed/*` pages, and a
+simulator that really runs attack code inside an isolated sandbox iframe.
 
 ## Architecture
 
@@ -24,6 +24,7 @@ interactive flow simulator.
 - Embeddable scenario runtime: `src/_pages/embed/`
 - Simulator: `src/features/xss-simulation/`
 - Forum integration: GitHub Issues via `src/entities/repository-issue/`
+- Shareable XSS check skill (MIT, not part of the site build): `skills/`
 
 ## Claude Code Automation
 
@@ -43,6 +44,12 @@ Project-specific agents and commands:
 - Test codes only navigate or link to the confirmation page. They never read
   cookies, storage, or input, and pass only the slug, origin, and result.
 - The confirmation page shows URL values as text and never redirects to them.
+- The simulator runs code only in the nested `sandbox="allow-scripts"` iframes
+  built by `src/features/xss-simulation/lib/harness.ts`. Never add
+  `allow-same-origin`, top navigation, popups, forms, or downloads, never loosen
+  `RUNNER_CSP`, never run code from the URL or on page load, and show values
+  reported by the iframe as text only. See "시뮬레이터" in
+  `docs/architecture.md`.
 - When adding or changing scenarios, update all locale dictionaries.
 - Keep `/embed/*` pages lightweight, embeddable, and noindex-oriented.
 - Do not remove the intentional `frame-ancestors` behavior without checking the

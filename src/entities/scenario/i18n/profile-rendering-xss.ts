@@ -36,8 +36,11 @@ const ko: IScenarioPageI18n = {
   explanationHeading: "해설",
   explanation: [
     "프로필 필드는 화면 곳곳에서 재사용됩니다. 댓글, 알림, 관리자 목록, 공유 카드처럼 렌더링 위치가 많아져서 하나의 누락이 저장형 XSS로 이어질 수 있습니다.",
+  ],
+  defense: [
     "닉네임은 HTML이 아니라 텍스트입니다. React/DOM의 기본 텍스트 렌더링을 유지하고, 별도 formatter가 <code>dangerouslySetInnerHTML</code>을 쓰지 않는지 확인하세요.",
     "아이콘은 URL 검증이 핵심입니다. 사용자가 입력한 아이콘 URL을 그대로 <code>src</code>, CSS URL, innerHTML로 넘기지 말고, 프로토콜/호스트/콘텐츠 타입을 검증하세요.",
+    "저장할 때 길이와 허용 문자를 제한하더라도 출력할 때의 인코딩은 따로 필요합니다. 프로필을 보여 주는 모든 화면이 같은 컴포넌트를 쓰게 하면 누락이 줄어듭니다.",
   ],
 };
 
@@ -63,8 +66,11 @@ const en: IScenarioPageI18n = {
   explanationHeading: "Explanation",
   explanation: [
     "Profile fields are reused everywhere: comments, notifications, admin lists, share cards. One missed rendering path can become stored XSS.",
+  ],
+  defense: [
     "A nickname is text, not HTML. Keep React/DOM default text rendering and check that formatters do not switch to <code>dangerouslySetInnerHTML</code>.",
     "Icon fields are mostly URL-policy problems. Do not pass user-provided icon URLs directly into <code>src</code>, CSS URLs, or innerHTML without protocol, host, and content-type checks.",
+    "Limiting length and allowed characters at save time does not replace encoding at output time. Having every screen that shows a profile use the same component reduces missed paths.",
   ],
 };
 
@@ -92,8 +98,11 @@ const ja: IScenarioPageI18n = {
   explanationHeading: "解説",
   explanation: [
     "プロフィールの項目は、コメント、通知、管理者用の一覧、共有カードなど多くの場所で使われます。一か所の漏れが蓄積型 XSS につながります。",
+  ],
+  defense: [
     "ニックネームは HTML ではなくテキストです。React や DOM の標準のテキスト表示を保ち、整形処理が <code>dangerouslySetInnerHTML</code> を使っていないか確認してください。",
     "アイコンは URL の検証が重要です。入力された URL をそのまま <code>src</code>、CSS の URL、innerHTML に渡さず、プロトコル、ホスト、コンテンツの種類を検証してください。",
+    "保存時に長さや使える文字を制限しても、出力時のエンコードは別に必要です。プロフィールを表示するすべての画面で同じコンポーネントを使うと、漏れが減ります。",
   ],
 };
 
@@ -121,8 +130,11 @@ const zh: IScenarioPageI18n = {
   explanationHeading: "说明",
   explanation: [
     "资料字段会在评论、通知、管理员列表、分享卡片等大量位置复用。任一路径遗漏都可能变成存储型 XSS。",
+  ],
+  defense: [
     "昵称是文本，不是 HTML。请保留 React 和 DOM 默认的文本渲染，并确认格式化代码没有使用 <code>dangerouslySetInnerHTML</code>。",
     "图标的关键是校验 URL。不要把用户输入的 URL 直接传给 <code>src</code>、CSS URL 或 innerHTML，应校验协议、主机和内容类型。",
+    "即使保存时限制了长度和允许的字符，输出时仍需单独编码。让所有显示资料的页面使用同一个组件，可以减少遗漏。",
   ],
 };
 

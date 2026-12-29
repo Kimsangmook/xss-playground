@@ -7,14 +7,14 @@ import { findScenario, getScenarioI18n, SCENARIOS } from "@/entities/scenario";
 import { EmbedSnippet, TestCodePanel } from "@/features/copy-code";
 import { PayloadLab } from "@/features/preview-input";
 import { getDictionary, useLocale } from "@/shared/i18n";
-import { AdSlot, CodeText, Page } from "@/shared/ui";
-import { NAV_I18N } from "../i18n";
+import { AdSlot, CodeText, Disclosure, Page } from "@/shared/ui";
+import { SCENARIO_TEXT } from "../i18n";
 import { PayloadVariants } from "./PayloadVariants";
 import styles from "./Scenario.module.css";
-import { ScenarioFacts } from "./ScenarioFacts";
+import { ScenarioDefense } from "./ScenarioDefense";
 import { ScenarioHeader } from "./ScenarioHeader";
 
-/** 직접 조작하는 실습이 있는 시나리오. 나머지는 입력 미리보기를 쓴다. */
+/** 직접 조작하는 실습이 있는 시나리오. 나머지는 접어 둔 입력 미리보기를 쓴다. */
 const LABS: Record<string, ComponentType> = {
   "auto-download": dynamic(() =>
     import("./labs/AutoDownloadLab").then(m => m.AutoDownloadLab)
@@ -84,14 +84,14 @@ export const ScenarioContent = ({ slug }: Props) => {
   const locale = useLocale();
   const scenario = findScenario(slug)!;
   const t = getScenarioI18n(locale, slug)!;
-  const { explanation } = getDictionary(locale).scenarioPage;
-  const nav = NAV_I18N[locale];
+  const { explanation, embedSnippet } = getDictionary(locale).scenarioPage;
+  const text = SCENARIO_TEXT[locale];
   const Lab = LABS[slug];
 
   const index = SCENARIOS.indexOf(scenario);
   const pager = [
-    { label: nav.previous, to: SCENARIOS[index - 1] },
-    { label: nav.next, to: SCENARIOS[index + 1] },
+    { label: text.previous, to: SCENARIOS[index - 1] },
+    { label: text.next, to: SCENARIOS[index + 1] },
   ];
 
   return (
@@ -102,34 +102,59 @@ export const ScenarioContent = ({ slug }: Props) => {
       <div className={styles.layout}>
         <div className={styles.content}>
           <TestCodePanel slug={slug} />
-          {t.payloads && <PayloadVariants payloads={t.payloads} />}
 
-          <div className={styles.lab} aria-label={nav.lab} role="region">
-            {Lab ? <Lab /> : <PayloadLab slug={slug} />}
-          </div>
+          {Lab && (
+            <div className={styles.lab} aria-label={text.lab} role="region">
+              <Lab />
+            </div>
+          )}
 
           <div className={styles.explanation}>
             <h2>{explanation}</h2>
             <ul>
-              {(t.explanation ?? []).map(text => (
-                <li key={text}>
-                  <CodeText>{text}</CodeText>
+              {(t.explanation ?? []).map(item => (
+                <li key={item}>
+                  <CodeText>{item}</CodeText>
                 </li>
               ))}
             </ul>
           </div>
 
-          {Lab && <EmbedSnippet slug={slug} />}
+          {/* 가끔만 쓰는 것은 접는다. 내용은 서버 HTML에 그대로 남는다. */}
+          {t.payloads && <PayloadVariants payloads={t.payloads} />}
+          {Lab ? (
+            <Disclosure
+              id="embed"
+              title={embedSnippet}
+              hint={text.embedHint}
+              data-only-standalone
+            >
+              <EmbedSnippet slug={slug} />
+            </Disclosure>
+          ) : (
+            <Disclosure
+              id="preview"
+              title={text.previewTitle}
+              hint={text.previewHint}
+            >
+              <PayloadLab slug={slug} />
+            </Disclosure>
+          )}
         </div>
 
-        {/* 광고가 스크롤을 따라다니지 않게 이 단은 고정하지 않는다. */}
-        <aside data-only-standalone>
-          <ScenarioFacts scenario={scenario} />
+        {/* 좁은 화면에서는 막는 법이 테스트 코드 바로 아래로 온다. */}
+        <div className={styles.side}>
+          <ScenarioDefense scenario={scenario} />
+          {/* 광고가 스크롤을 따라다니지 않게 이 단은 고정하지 않는다. */}
           <AdSlot key={slug} name="scenarioSide" shape="side" />
-        </aside>
+        </div>
       </div>
 
-      <nav className={styles.pager} aria-label={nav.pager} data-only-standalone>
+      <nav
+        className={styles.pager}
+        aria-label={text.pager}
+        data-only-standalone
+      >
         {pager.map(({ label, to }) =>
           to ? (
             <Link key={label} href={`/${locale}/scenarios/${to.slug}`}>

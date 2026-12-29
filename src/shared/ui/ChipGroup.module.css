@@ -19,22 +19,14 @@
     border-color var(--motion-hover), color var(--motion-hover);
 }
 
-/* 체크가 들어간 만큼 양옆 여백을 줄여, 고를 때 옆 칩이 밀리지 않는다. */
 .root .chip[aria-pressed="true"] {
-  padding-inline: 5px 4px;
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--text);
-  font-weight: 500;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
 
-.root .chip[aria-pressed="true"]::before {
-  content: none;
-}
-
-.chip svg {
-  flex: none;
-  color: var(--accent);
+.root .chip[aria-pressed="true"] .count {
+  color: inherit;
 }
 
 .count {
@@ -49,7 +41,14 @@
     color: var(--text);
   }
 
-  .root .chip[aria-pressed="true"]:hover {
-    border-color: var(--accent);
+  .root .chip[aria-pressed="true"]:not(:disabled):hover {
+    border-color: var(--text);
+    color: var(--bg);
+  }
+}
+
+@media (forced-colors: active) {
+  .root .chip[aria-pressed="true"] {
+    border-color: Highlight;
   }
 }

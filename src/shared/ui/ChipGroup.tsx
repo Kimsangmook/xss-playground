@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "./Icon";
 import { moveFocus } from "./moveFocus";
 import styles from "./ChipGroup.module.css";
 
@@ -45,7 +44,6 @@ export const ChipGroup = <T extends string>({
           tabIndex={selected ? 0 : -1}
           onClick={() => onChange(option.value)}
         >
-          {selected && <Icon name="check" size={12} />}
           {option.label}
           {option.count !== undefined && (
             <span className={styles.count}>{option.count}</span>

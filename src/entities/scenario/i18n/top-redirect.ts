@@ -29,8 +29,12 @@ const ko: IScenarioPageI18n = {
   },
   explanation: [
     "같은 origin의 프레임은 <code>window.top.location</code>으로 최상위 페이지를 바꿀 수 있습니다. 다른 origin의 프레임은 최신 브라우저에서 보통 사용자가 조작한 뒤에만 허용됩니다. SOP는 읽기를 막을 뿐, 이런 이동까지 막아 주지는 않습니다.",
-    'sandbox에 <code>allow-top-navigation</code>을 주지 않으면 막을 수 있습니다. <code>sandbox="allow-scripts"</code>만 줘도 차단됩니다.',
     "공격 효과가 큽니다. 믿고 쓰던 서비스에서 무언가를 누른 직후 탭 전체가 피싱 사이트로 바뀔 수 있습니다.",
+  ],
+  defense: [
+    'sandbox에 <code>allow-top-navigation</code>을 주지 않으면 막을 수 있습니다. <code>sandbox="allow-scripts"</code>만 줘도 차단됩니다.',
+    "<code>allow-top-navigation-by-user-activation</code>은 사용자가 누른 직후의 이동을 허용합니다. 임의의 호스트를 여는 iframe에는 이 값도 주지 마세요.",
+    "sandbox가 없는 iframe은 이 이동을 막지 못합니다. iframe으로 열 수 있는 호스트를 허용 목록으로 제한하세요.",
   ],
 };
 
@@ -61,8 +65,12 @@ const en: IScenarioPageI18n = {
   },
   explanation: [
     "A same-origin frame can change the top-level page with <code>window.top.location</code>; modern browsers usually allow cross-origin frames to do it only after user interaction. SOP blocks reads, but it does not fully replace navigation controls for this surface.",
-    'To block it, do not grant <code>allow-top-navigation</code> in sandbox. Even <code>sandbox="allow-scripts"</code> is enough to block.',
     "The attack value is high: after the user clicks inside a trusted service, the whole tab can be replaced by a phishing site.",
+  ],
+  defense: [
+    'To block it, do not grant <code>allow-top-navigation</code> in sandbox. Even <code>sandbox="allow-scripts"</code> is enough to block.',
+    "<code>allow-top-navigation-by-user-activation</code> permits the navigation right after a user click. Do not grant it either to an iframe that opens arbitrary hosts.",
+    "An iframe without sandbox cannot stop this navigation. Restrict the hosts an iframe may open with an allowlist.",
   ],
 };
 
@@ -93,8 +101,12 @@ const ja: IScenarioPageI18n = {
   },
   explanation: [
     "同じオリジンのフレームは <code>window.top.location</code> で最上位のページを変更できます。異なるオリジンのフレームは、最近のブラウザーでは通常ユーザーが操作した後にだけ許可されます。SOP は読み取りを止めますが、こうした移動までは防ぎません。",
-    'sandbox に <code>allow-top-navigation</code> を付けなければ防げます。<code>sandbox="allow-scripts"</code> だけでもブロックされます。',
     "攻撃の効果は大きくなります。信頼しているサービスで何かをクリックした直後に、タブ全体がフィッシングサイトに変わることがあるためです。",
+  ],
+  defense: [
+    'sandbox に <code>allow-top-navigation</code> を付けなければ防げます。<code>sandbox="allow-scripts"</code> だけでもブロックされます。',
+    "<code>allow-top-navigation-by-user-activation</code> は、ユーザーがクリックした直後の移動を許可します。任意のホストを開く iframe には、この値も付けないでください。",
+    "sandbox のない iframe ではこの移動を止められません。iframe で開けるホストを許可リストで制限してください。",
   ],
 };
 
@@ -125,8 +137,12 @@ const zh: IScenarioPageI18n = {
   },
   explanation: [
     "同源框架可以通过 <code>window.top.location</code> 更改顶层页面。跨源框架在现代浏览器中通常只有在用户操作后才被允许。SOP 会阻止读取，但不会阻止这种跳转。",
-    '不在 sandbox 中授予 <code>allow-top-navigation</code> 即可阻止。仅使用 <code>sandbox="allow-scripts"</code> 也会拦截。',
     "攻击效果很强：用户在信任的服务中点击后，整个标签页可能变成钓鱼网站。",
+  ],
+  defense: [
+    '不在 sandbox 中授予 <code>allow-top-navigation</code> 即可阻止。仅使用 <code>sandbox="allow-scripts"</code> 也会拦截。',
+    "<code>allow-top-navigation-by-user-activation</code> 会允许用户点击后立即发生的跳转。对于可打开任意主机的 iframe，也不要授予该值。",
+    "没有 sandbox 的 iframe 无法阻止这种跳转。请用允许列表限制 iframe 可以打开的主机。",
   ],
 };
 

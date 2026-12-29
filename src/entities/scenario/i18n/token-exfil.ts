@@ -40,7 +40,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "<strong>막힘:</strong> parent.localStorage, parent.document.cookie, parent.document 접근과 부모의 XHR/fetch 가로채기는 SOP가 차단해야 합니다.",
     "<strong>가능할 수 있음:</strong> document.referrer와 location.ancestorOrigins 읽기, parent.postMessage 보내기, 자기 origin 안의 키 입력과 클릭 수집.",
+  ],
+  defense: [
     "<strong>주의:</strong> 부모가 메시지 리스너에서 토큰을 돌려준다면 허용하지 않은 iframe에도 토큰이 전달될 수 있습니다. 반드시 <code>event.origin</code>을 검증하세요.",
+    "토큰을 postMessage로 넘겨야 한다면 <code>targetOrigin</code>을 받을 origin으로 정확히 지정하세요. 세션은 <code>HttpOnly</code> 쿠키에 두면 스크립트가 읽을 수 없습니다.",
   ],
 };
 
@@ -82,7 +85,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     "<strong>Blocked:</strong> parent.localStorage, parent.document.cookie, parent.document access, and intercepting parent XHR/fetch should all be blocked by SOP.",
     "<strong>Allowed:</strong> document.referrer, location.ancestorOrigins, sending parent.postMessage, and collecting input inside the iframe's own origin may still work.",
+  ],
+  defense: [
     "<strong>Risk variable:</strong> if the parent service returns tokens from a message listener, unauthorized iframes can receive them. <code>event.origin</code> validation is required.",
+    "If a token must be passed with postMessage, set <code>targetOrigin</code> to the exact receiving origin. Keeping the session in an <code>HttpOnly</code> cookie puts it out of reach of scripts.",
   ],
 };
 
@@ -125,7 +131,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "<strong>ブロックされる:</strong> parent.localStorage、parent.document.cookie、parent.document へのアクセスと、親の XHR/fetch の横取りは SOP が止めるはずです。",
     "<strong>可能な場合がある:</strong> document.referrer と location.ancestorOrigins の読み取り、parent.postMessage の送信、自分のオリジン内での入力の収集。",
+  ],
+  defense: [
     "<strong>注意:</strong> 親のメッセージリスナーがトークンを返すと、許可していない iframe にも渡ることがあります。必ず <code>event.origin</code> を検証してください。",
+    "トークンを postMessage で渡す必要があるなら、<code>targetOrigin</code> に受信側のオリジンを正確に指定してください。セッションを <code>HttpOnly</code> の Cookie に置けば、スクリプトからは読めません。",
   ],
 };
 
@@ -166,7 +175,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "<strong>应被拦截:</strong> 访问 parent.localStorage、parent.document.cookie、parent.document，以及拦截父页面的 XHR/fetch，都应由 SOP 阻止。",
     "<strong>可能成功:</strong> 读取 document.referrer 和 location.ancestorOrigins、发送 parent.postMessage，以及收集自己源内的输入。",
+  ],
+  defense: [
     "<strong>注意:</strong> 如果父页面的消息监听器会返回令牌，未获授权的 iframe 也可能收到。必须校验 <code>event.origin</code>。",
+    "如果必须通过 postMessage 传递令牌，请把 <code>targetOrigin</code> 精确设置为接收方的源。把会话放在 <code>HttpOnly</code> Cookie 中，脚本就无法读取。",
   ],
 };
 
