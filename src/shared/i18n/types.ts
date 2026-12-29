@@ -12,6 +12,7 @@ export interface IDictionary {
     simulator: string;
     examples: string;
     learn: string;
+    skills: string;
     forum: string;
     github: string;
     openMenu: string;

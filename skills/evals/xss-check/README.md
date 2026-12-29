@@ -69,6 +69,11 @@ trial" below for the results so far.
 상태, 재확인 방법을 적었습니다. 대신 토큰과 시간이 더 들었습니다. 횟수가 적어
 참고용입니다.
 
+같은 날 파일 하나로 합친 0.2.0과 `xss-reviewer` 에이전트로 같은 모델을 한 번 더
+돌렸습니다. 10/10을 찾았고 오탐은 없었으며(약 9.9만 토큰, 142초), 발견마다 테스트
+코드와 시나리오 주소가 붙었습니다. 표에 없는 두 경우(따옴표 없는 속성, JSON을
+그대로 넣은 `<script>`)는 모델이 코드를 고쳐 써서, 그 방법을 스킬에 적었습니다.
+
 Two runs per condition with Claude Opus 5.6. Both conditions found all 10 issues
 with no false positives, so this shows no gain in detection. Only the runs with
 the skill listed the full path, status, and re-check for each finding, at a

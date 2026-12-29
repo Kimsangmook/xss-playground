@@ -24,6 +24,7 @@ export const ja: IDictionary = {
     simulator: "シミュレーター",
     examples: "シナリオ",
     learn: "学習ノート",
+    skills: "スキル",
     forum: "フォーラム",
     github: "GitHub",
     openMenu: "メニューを開く",

@@ -24,6 +24,7 @@ export const ko: IDictionary = {
     simulator: "시뮬레이터",
     examples: "시나리오",
     learn: "학습 노트",
+    skills: "스킬",
     forum: "포럼",
     github: "GitHub",
     openMenu: "메뉴 열기",

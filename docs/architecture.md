@@ -6,14 +6,14 @@
 
 위층만 아래층을 가져올 수 있습니다.
 
-| 층         | 두는 것                                       | 현재 조각                                                                           |
-| ---------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                        |
-| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `learn`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
-| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                     |
-| `features` | 사용자가 하는 동작                            | `copy-code`, `preview-input`, `xss-simulation`                                      |
-| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                      |
-| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                |
+| 층         | 두는 것                                       | 현재 조각                                                                                     |
+| ---------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                                  |
+| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `learn`, `skills`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
+| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                               |
+| `features` | 사용자가 하는 동작                            | `copy-code`, `preview-input`, `xss-simulation`                                                |
+| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                                |
+| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                          |
 
 `_app`과 `_pages`에 밑줄이 붙은 이유는 Next.js가 `src/app`, `src/pages`를 라우터 폴더로 읽기 때문입니다.
 
@@ -88,16 +88,20 @@
 
 ## 공유용 스킬
 
-`skills/`는 다른 개발자가 자기 프로젝트에 복사해 쓰는 XSS 점검 스킬입니다. 사이트 코드가 가져다 쓰지 않고, 빌드에도 들어가지 않습니다.
+`skills/`는 다른 개발자가 자기 프로젝트에 넣어 쓰는 XSS 점검 스킬입니다. 받아 가는 파일은 두 개입니다.
 
-| 경로                      | 내용                                                                |
-| ------------------------- | ------------------------------------------------------------------- |
-| `skills/xss-check/`       | Agent Skills 규격의 스킬. `SKILL.md`와 필요할 때 읽는 `references/` |
-| `skills/agents/`          | Claude Code용 읽기 전용 하위 에이전트                               |
-| `skills/evals/xss-check/` | 평가용 예제(`cases/`)와 정답표, 채점 기준                           |
-| `skills/LICENSE`          | 이 폴더에만 적용되는 MIT                                            |
+| 경로                                 | 내용                                                    |
+| ------------------------------------ | ------------------------------------------------------- |
+| `skills/xss-check/SKILL.md`          | Agent Skills 규격의 스킬. 이 파일 하나로 동작한다       |
+| `skills/agents/xss-reviewer.md`      | Claude Code용 읽기 전용 에이전트. 위 스킬을 불러와 쓴다 |
+| `skills/evals/xss-check/`            | 평가용 예제(`cases/`)와 정답표, 채점 기준               |
+| `skills/LICENSE`, `skills/README.md` | 이 폴더에만 적용되는 MIT와 안내                         |
 
-- `references/live-check.md`의 테스트 코드는 `testCodes.ts`가 만드는 코드와 같아야 합니다. 시나리오나 코드를 바꾸면 `tests/skills.test.ts`가 어긋난 곳을 알려 줍니다.
+- 사이트는 두 파일을 `_pages/skills`에서 빌드할 때 읽어 `/{locale}/skills` 화면에 글자로 보여 주고, `/skills/xss-check/SKILL.md`, `/skills/agents/xss-reviewer.md` 주소로 원문(`text/plain`, `nosniff`)을 내줍니다. 원본은 `skills/`뿐이고 복사본을 두지 않습니다.
+- 내주는 파일은 `_pages/skills/model/files.ts`의 두 개로 고정합니다. 요청에서 온 값으로 경로를 만들지 않습니다. 주소에 점이 있어 `middleware.ts`가 언어 주소로 보내지 않습니다.
+- 스킬 화면에는 광고를 두지 않고, 스킬이 없을 때보다 잘 찾는다고 적지 않습니다. 첫 시험에서 찾는 능력은 차이가 없었습니다(`skills/evals/xss-check/README.md`).
+- 스킬의 실제 확인은 XSS Playground 테스트 코드가 기본입니다. 발견마다 테스트 코드와 시나리오 주소(`/{locale}/scenarios/{slug}`, 막는 법은 `#defense`)를 보고서에 넣게 합니다. 주소에 추적용 값을 붙이지 않고, 소스 코드와 발견 내용은 우리 사이트를 포함해 어디로도 보내지 않게 합니다.
+- `SKILL.md`의 연결표에 있는 테스트 코드는 `testCodes.ts`가 만드는 코드와 네 언어 모두 같아야 합니다. 시나리오나 코드를 바꾸면 `tests/skills.test.ts`가 어긋난 곳을 알려 줍니다.
 - `cases/`는 일부러 취약하게 쓴 읽기용 예제라 tsc, eslint, prettier에서 뺐습니다. 파일 이름과 내용에 정답을 알려 주는 말을 넣지 않습니다.
 - 프레임워크 동작을 고칠 때는 공식 문서로 확인하고 링크와 확인한 날짜를 함께 고칩니다.
 
@@ -130,9 +134,9 @@
 
 ## 검사
 
-| 명령            | 확인하는 것                                                                                                       |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `yarn test`     | FSD 규칙, 번역 누락, 테스트 코드와 도착 주소의 안전 조건, 시뮬레이터 문서의 CSP와 메시지 검사, 공유용 스킬의 규격 |
-| `yarn test:e2e` | 복사한 코드를 별도 로컬 페이지에서 실행해 도착 화면까지 가는 흐름, 주요 주소, 시뮬레이터의 실행 결과와 격리       |
+| 명령            | 확인하는 것                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `yarn test`     | FSD 규칙, 번역 누락, 테스트 코드와 도착 주소의 안전 조건, 시뮬레이터 문서의 CSP와 메시지 검사, 공유용 스킬의 규격                  |
+| `yarn test:e2e` | 복사한 코드를 별도 로컬 페이지에서 실행해 도착 화면까지 가는 흐름, 주요 주소, 시뮬레이터의 실행 결과와 격리, 스킬 화면과 원문 주소 |
 
 e2e는 `yarn build` 결과를 띄웁니다. 처음에는 `npx playwright install chromium`이 필요합니다.

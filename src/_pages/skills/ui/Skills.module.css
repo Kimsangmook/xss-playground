@@ -1,0 +1,103 @@
+/* 받아 가는 화면이다. 박스는 코드와 안내 하나만 두고, 나머지는 제목과 줄로 나눈다. */
+.article section {
+  scroll-margin-top: calc(var(--nav-height) + var(--sp-4));
+}
+
+.article section > h2 {
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+.article section > p,
+.article li,
+.file > p {
+  color: var(--text-dim);
+}
+
+.file + .file {
+  margin-top: var(--sp-6);
+}
+
+.file h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+}
+
+.file > p {
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+
+.download svg {
+  flex: none;
+}
+
+/* 단계 이름을 왼쪽 단에 두고, 설명이 한 줄로 이어지게 한다. */
+.article .steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 24px 160px minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--border);
+  counter-increment: step;
+}
+
+.steps li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.steps li::before {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  content: counter(step);
+}
+
+.steps strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.steps + .links {
+  margin-top: var(--sp-4);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+}
+
+@media (max-width: 480px) {
+  /* 좁은 화면에서는 글자를 숨기고 아이콘만 남긴다. 이름은 그대로 읽힌다. */
+  .download {
+    padding-inline: var(--sp-2);
+  }
+
+  .download span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .steps li {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .steps li span {
+    grid-column: 2;
+  }
+}

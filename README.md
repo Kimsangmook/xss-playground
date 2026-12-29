@@ -46,7 +46,7 @@ Local dev 에서는 프로젝트 루트에 `.env.local` 을 만들어 채우고,
 
 시뮬레이터에서는 script 태그, onerror, 속성 탈출, `javascript:` 링크, innerHTML, postMessage 같은 공격 코드를 저장형, 반사형, DOM 경로로 넣어 실제로 실행해 볼 수 있습니다. 실행은 origin이 없는 두 겹의 sandbox iframe 안에서만 하고, 쿠키와 토큰은 가짜 값이며, 외부 요청과 이동은 CSP로 막습니다. 상세 화면의 모의 실습은 입력을 텍스트로만 표시하며 코드를 실행하지 않습니다.
 
-AI 코딩 도구에게 같은 방식으로 점검을 맡기려면 [skills/](skills/README.md)의 XSS 점검 스킬을 복사해 쓰세요(이 폴더만 MIT).
+AI 코딩 도구에게 같은 방식으로 점검을 맡기려면 [XSS 점검 스킬](https://xss-playground.com/ko/skills)을 쓰세요. 스킬과 에이전트, 파일 두 개를 받으면 되고, 점검에서 나온 테스트 코드는 이 사이트의 도착 화면으로 이어집니다. 원본은 [skills/](skills/README.md)에 있습니다(이 폴더만 MIT).
 
 > 본인이 권한을 가진 서비스에 대해서만 사용하세요. 타인의 서비스를 대상으로 시도하면 부정접근 / 정보통신망법 위반에 해당할 수 있습니다.
 

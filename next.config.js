@@ -23,6 +23,11 @@ const nextConfig = {
   // sandbox 안에서도 same-origin 으로 보이는 embed 임베드를 허용한다.
   async headers() {
     return [
+      // 공유용 스킬 원문은 글자로만 읽힌다. 종류는 src/_pages/skills가 정한다.
+      {
+        source: "/skills/:path*",
+        headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
+      },
       {
         source: "/embed/:path*",
         headers: [

@@ -45,7 +45,10 @@ interface ILinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   external?: boolean;
 }
 
-/** 단추 모양의 링크. 이동은 링크, 동작은 Button을 쓴다. */
+/**
+ * 단추 모양의 링크. 이동은 링크, 동작은 Button을 쓴다.
+ * `download`를 주면 화면을 바꾸지 않고 파일로 받는다.
+ */
 export const ButtonLink = ({
   href,
   variant = "secondary",
@@ -65,6 +68,10 @@ export const ButtonLink = ({
         {...rest}
       />
     );
+  }
+  // 파일은 화면이 아니라서 Next의 화면 전환과 미리 받기를 거치지 않는다.
+  if (rest.download !== undefined) {
+    return <a href={href} className={classes} {...rest} />;
   }
   return <Link href={href} className={classes} {...rest} />;
 };

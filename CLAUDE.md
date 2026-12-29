@@ -24,7 +24,10 @@ simulator that really runs attack code inside an isolated sandbox iframe.
 - Embeddable scenario runtime: `src/_pages/embed/`
 - Simulator: `src/features/xss-simulation/`
 - Forum integration: GitHub Issues via `src/entities/repository-issue/`
-- Shareable XSS check skill (MIT, not part of the site build): `skills/`
+- Shareable XSS check skill (MIT): `skills/` is the single source of two files,
+  `xss-check/SKILL.md` and `agents/xss-reviewer.md`. `src/_pages/skills/` shows
+  them at `/{locale}/skills` and serves them as plain text at
+  `/skills/xss-check/SKILL.md` and `/skills/agents/xss-reviewer.md`
 
 ## Claude Code Automation
 
@@ -52,6 +55,9 @@ Project-specific agents and commands:
   `docs/architecture.md`.
 - When adding or changing scenarios, update all locale dictionaries.
 - Keep `/embed/*` pages lightweight, embeddable, and noindex-oriented.
+- Serve only the two fixed skill files, never a path built from the request, and
+  commit no copies of them. The skill sends nothing but the test-code navigation
+  to our site: no source code, findings, or tracking parameters.
 - Do not remove the intentional `frame-ancestors` behavior without checking the
   simulator and external embed use case.
 - Keep generated local certificates and TypeScript build cache out of git.

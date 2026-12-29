@@ -341,13 +341,24 @@
   }
 }
 
-/* 영어 메뉴가 검색 칸과 겹치지 않게 좁은 PC 화면에서는 부제를 숨긴다. */
+/* 메뉴가 검색 칸과 겹치지 않게 좁은 PC 화면에서는 부제를 숨기고 간격을 줄인다.
+   가장 긴 일본어 메뉴가 1040px에서도 한 줄에 들어간다. */
 @media (max-width: 1199px) {
   .site-nav-desktop .site-brand-subtitle {
     display: none;
   }
   .site-nav-desktop .site-nav-bar {
     gap: var(--sp-3);
+  }
+  .site-nav-desktop .site-nav-link {
+    padding: 0 var(--sp-2);
+  }
+  .site-nav-desktop .site-nav-link.active::after {
+    right: var(--sp-2);
+    left: var(--sp-2);
+  }
+  .site-nav-desktop .site-search-button {
+    min-width: 150px;
   }
 }
 
