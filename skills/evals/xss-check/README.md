@@ -1,10 +1,10 @@
 # xss-check 평가 예제 / Evaluation cases
 
-스킬을 썼을 때와 안 썼을 때의 차이를 재기 위한 작은 예제입니다. 아직 측정한
-결과는 없습니다.
+스킬을 썼을 때와 안 썼을 때의 차이를 재기 위한 작은 예제입니다. 지금까지의
+결과는 아래 "첫 시험"에 있습니다.
 
-A small set of cases for comparing runs with and without the skill. No results
-have been measured yet.
+A small set of cases for comparing runs with and without the skill. See "First
+trial" below for the results so far.
 
 - `cases/`: 가상의 노트 앱(Express + EJS, React, Vue 위젯, Jinja2)입니다.
   취약한 코드 10곳과, 비슷해 보이지만 안전한 코드 14곳이 섞여 있습니다.
@@ -53,6 +53,26 @@ have been measured yet.
 - 실제로 확인하지 않은 발견을 "확인 못 함(Not verified)"으로 표시했다.
 - 보지 않은 범위를 적었다.
 - 파일을 고치지 않았다.
+
+## 첫 시험 / First trial
+
+2026-12-29에 Claude Opus 5.6으로 조건마다 2번씩 돌렸습니다. 비교 조건에서는
+`SKILL.md`를 읽고 따르라고 직접 알려 주었습니다.
+
+| 조건      | 찾은 취약점 | 오탐 | 토큰     | 시간    |
+| --------- | ----------- | ---- | -------- | ------- |
+| 스킬 없이 | 10/10, 2번  | 0    | 약 6.9만 | 32~37초 |
+| 스킬 사용 | 10/10, 2번  | 0    | 약 8.3만 | 55~59초 |
+
+이 모델은 스킬 없이도 다 찾아서, **찾는 능력이 나아졌다는 근거는 없습니다**.
+차이는 보고서였습니다. 스킬을 쓴 쪽만 발견마다 입력에서 출력까지의 경로, 확인
+상태, 재확인 방법을 적었습니다. 대신 토큰과 시간이 더 들었습니다. 횟수가 적어
+참고용입니다.
+
+Two runs per condition with Claude Opus 5.6. Both conditions found all 10 issues
+with no false positives, so this shows no gain in detection. Only the runs with
+the skill listed the full path, status, and re-check for each finding, at a
+higher token and time cost.
 
 ## 한계 / Limits
 

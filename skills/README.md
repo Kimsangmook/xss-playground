@@ -108,14 +108,16 @@ effect, which contacts nothing.
   타인의 서비스에는 쓰지 않습니다.
 - 프레임워크 동작은 2026-12-29에 공식 문서로 확인한 내용입니다. 버전에 따라
   달라질 수 있습니다.
-- 스킬을 썼을 때 결과가 얼마나 나아지는지는 아직 측정하지 않았습니다. 평가
-  방법은 [evals/xss-check/README.md](evals/xss-check/README.md)에 있습니다.
+- 작은 예제로 한 첫 시험에서는 스킬이 없어도 취약점을 모두 찾았습니다. 차이는
+  보고서의 형식이었습니다. 결과와 평가 방법은
+  [evals/xss-check/README.md](evals/xss-check/README.md)에 있습니다.
 
 It covers XSS only. It is a model reading code, so it can miss things or be
 wrong; "no findings" is not a guarantee. Live checks are for environments you
 are authorized to test. Framework facts were checked against official
-documentation on 2026-12-29. The effect of the skill has not been measured
-yet; see [evals/xss-check/README.md](evals/xss-check/README.md).
+documentation on 2026-12-29. In a first small trial the model
+found every issue with or without the skill; the difference was the report. See
+[evals/xss-check/README.md](evals/xss-check/README.md).
 
 ## 참고한 자료 / Sources
 
