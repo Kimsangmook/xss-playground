@@ -4,7 +4,7 @@ import { useState } from "react";
 import { embedCode, getScenarioI18n } from "@/entities/scenario";
 import { getDictionary, useLocale } from "@/shared/i18n";
 import { useSiteOrigin } from "@/shared/lib";
-import { Callout, Card, CodeBlock, SegmentedControl } from "@/shared/ui";
+import { Callout, CodeBlock, SegmentedControl } from "@/shared/ui";
 import styles from "./CopyCode.module.css";
 
 interface IEmbedSnippetProps {
@@ -57,7 +57,7 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   const snippet = embedCode(origin, slug, locale, title, { sandbox });
 
   return (
-    <Card title={sp.embedSnippet} data-only-standalone>
+    <>
       <p>{t.description}</p>
       <div className={styles.modes}>
         <SegmentedControl
@@ -76,6 +76,6 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
       <CodeBlock label="HTML" copyLabel={sp.copySnippet}>
         {snippet}
       </CodeBlock>
-    </Card>
+    </>
   );
 };

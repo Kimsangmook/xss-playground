@@ -37,7 +37,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     'XSS 방어는 HTML 컨텍스트만 보면 부족합니다. 사용자 값이 <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> 같은 위치에 들어가면 JavaScript 문자열 규칙으로 인코딩되어야 합니다.',
     "<code>&lt;/script&gt;</code>는 JavaScript 문자열 안에 있어도 HTML 파서 입장에서는 script 종료 토큰이 될 수 있습니다. 초기 상태 주입에는 안전한 JSON 직렬화와 종료 토큰 이스케이프가 필요합니다.",
+  ],
+  defense: [
     "가장 좋은 구조는 사용자 입력을 script 블록에 직접 넣지 않고, 서버에서 JSON 응답으로 내려받거나 DOM의 text/attribute API로 분리해 렌더링하는 것입니다.",
+    "script 블록에 값을 넣어야 한다면 JSON으로 직렬화한 뒤 <code>&lt;</code>를 <code>\\u003c</code>로 바꾸세요. <code>&lt;/script&gt;</code>와 <code>&lt;!--</code>가 만들어지지 않습니다.",
   ],
 };
 
@@ -64,7 +67,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     'XSS defense must account for the output context. A value placed inside <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> needs JavaScript-string encoding, not ordinary HTML escaping.',
     "<code>&lt;/script&gt;</code> can terminate the HTML script element even when it appears inside a JavaScript string. Boot-state JSON needs safe serialization and closing-token escaping.",
+  ],
+  defense: [
     "Prefer keeping untrusted values out of script blocks entirely: fetch JSON separately, or render via text/attribute DOM APIs.",
+    "If a value must go into a script block, serialize it as JSON and then replace <code>&lt;</code> with <code>\\u003c</code>. That way <code>&lt;/script&gt;</code> and <code>&lt;!--</code> can never appear.",
   ],
 };
 
@@ -93,7 +99,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     'XSS の防御は HTML の位置だけを見ても不十分です。値が <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> のような位置に入るなら、JavaScript 文字列の規則でエンコードする必要があります。',
     "<code>&lt;/script&gt;</code> は JavaScript の文字列内にあっても、HTML パーサーからは script の終わりに見えます。初期状態を埋め込むときは、安全な JSON シリアライズと終了タグのエスケープが必要です。",
+  ],
+  defense: [
     "ユーザー入力を script ブロックに直接入れず、JSON の応答として受け取るか、DOM のテキスト・属性 API で表示するのが最も安全です。",
+    "script ブロックに値を入れる必要があるなら、JSON にシリアライズしたうえで <code>&lt;</code> を <code>\\u003c</code> に置き換えてください。<code>&lt;/script&gt;</code> や <code>&lt;!--</code> が作られなくなります。",
   ],
 };
 
@@ -122,7 +131,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     '防护 XSS 不能只考虑 HTML 位置。放入 <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> 这类位置的值，需要按 JavaScript 字符串规则编码。',
     "<code>&lt;/script&gt;</code> 即使位于 JavaScript 字符串中，HTML 解析器也会把它当作 script 的结尾。注入初始状态时，需要安全的 JSON 序列化并转义结束标签。",
+  ],
+  defense: [
     "最好不要把用户输入直接放进 script 块，而是通过 JSON 响应获取，或用 DOM 的文本和属性 API 显示。",
+    "如果必须把值放进 script 块，先序列化为 JSON，再把 <code>&lt;</code> 替换为 <code>\\u003c</code>，这样就不会出现 <code>&lt;/script&gt;</code> 和 <code>&lt;!--</code>。",
   ],
 };
 

@@ -38,7 +38,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "Blind XSS는 입력한 사람의 화면에서는 아무 일도 안 일어나지만, 운영자 도구나 알림/메일/로그 화면에서 나중에 실행되는 저장형 XSS입니다.",
     "실행 알림을 받을 주소는 반드시 직접 관리하는 곳을 쓰세요. 쿠키나 토큰 같은 민감정보는 보내지 말고 실행 위치와 시점만 기록하세요.",
+  ],
+  defense: [
     "사용자에게 보이는 화면만 막아서는 부족합니다. 운영자 콘솔, 오류 보고서, CRM, 이메일 템플릿에도 같은 출력 정책을 적용하세요.",
+    "관리자 도구는 일반 화면보다 권한이 크므로 CSP를 더 엄격하게 두세요. 문의 내용, 로그, User-Agent 같은 값은 HTML이 아닌 텍스트로 표시합니다.",
   ],
 };
 
@@ -65,7 +68,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     "Blind XSS may do nothing on the submitter's screen, then run later inside admin tools, notifications, email, or log views.",
     "Use only callback endpoints you control, and avoid sending cookies or tokens. Record execution location and timing instead.",
+  ],
+  defense: [
     "Defense is broader than user-facing sanitization. Operator consoles, error reports, CRMs, and email templates need the same output policy.",
+    "Admin tools hold more privilege than user-facing pages, so give them a stricter CSP. Show values such as inquiries, logs, and the User-Agent as text, not HTML.",
   ],
 };
 
@@ -94,7 +100,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "Blind XSS は、入力した人の画面では何も起きず、管理ツール、通知、メール、ログの画面で後から実行される蓄積型 XSS です。",
     "実行の通知を受け取るアドレスには、必ず自分が管理するものを使ってください。Cookie やトークンなどの秘密情報は送らず、実行場所と時刻だけを記録します。",
+  ],
+  defense: [
     "ユーザーに見える画面だけを守っても不十分です。管理コンソール、エラーレポート、CRM、メールのテンプレートにも同じ出力ポリシーを適用してください。",
+    "管理ツールは一般の画面より権限が大きいため、CSP をより厳しく設定してください。問い合わせ内容、ログ、User-Agent などの値は HTML ではなくテキストとして表示します。",
   ],
 };
 
@@ -123,7 +132,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "Blind XSS 是一种存储型 XSS：在提交者的页面上没有任何反应，却会稍后在管理工具、通知、邮件或日志页面中运行。",
     "接收运行通知的地址必须由您自己管理。不要发送 Cookie、令牌等敏感信息，只记录运行位置和时间。",
+  ],
+  defense: [
     "只保护用户页面是不够的。管理后台、错误报告、CRM、邮件模板也要使用相同的输出策略。",
+    "管理工具的权限比普通页面更大，因此应设置更严格的 CSP。咨询内容、日志、User-Agent 等值应显示为文本，而不是 HTML。",
   ],
 };
 

@@ -37,8 +37,11 @@ const ko: IScenarioPageI18n = {
   explanationHeading: "해설",
   explanation: [
     "Markdown은 안전한 텍스트 포맷처럼 보이지만, 렌더링 결과는 결국 HTML입니다. 링크와 이미지 URL 정책이 약하면 <code>javascript:</code> 같은 스킴이 살아남을 수 있습니다.",
+  ],
+  defense: [
     "ProseMirror, Markdown, MDX, 서식 있는 글 렌더러는 저장 형식과 출력 형식이 다를 수 있습니다. 저장 전 sanitize만 믿지 말고 최종 출력 HTML 기준으로도 검증하세요.",
     "원본 HTML 허용, 커스텀 노드 렌더러, 임베드 확장 기능은 각각 별도의 공격면입니다. 플러그인마다 허용 태그와 URL 정책을 적어 두세요.",
+    "원본 HTML 옵션은 필요 없으면 끄세요. markdown-it은 <code>html: false</code>가 기본값이고, react-markdown은 rehype-raw를 넣지 않으면 원본 HTML을 렌더링하지 않습니다.",
   ],
 };
 
@@ -64,8 +67,11 @@ const en: IScenarioPageI18n = {
   explanationHeading: "Explanation",
   explanation: [
     "Markdown feels like safe text, but the rendered result is HTML. Weak URL policy can leave schemes such as <code>javascript:</code> alive.",
+  ],
+  defense: [
     "ProseMirror, Markdown, MDX, and rich-text renderers often have different storage and output formats. Validate the final rendered HTML, not just the saved input.",
     "Raw HTML, custom node renderers, and embed extensions are separate attack surfaces. Document allowed tags and URL policy per plugin.",
+    "Turn off raw HTML unless you need it. markdown-it defaults to <code>html: false</code>, and react-markdown does not render raw HTML unless you add rehype-raw.",
   ],
 };
 
@@ -93,8 +99,11 @@ const ja: IScenarioPageI18n = {
   explanationHeading: "解説",
   explanation: [
     "Markdown は安全なテキストに見えますが、変換結果は HTML です。リンクや画像の URL ポリシーが甘いと、<code>javascript:</code> などが残ることがあります。",
+  ],
+  defense: [
     "ProseMirror、Markdown、MDX、リッチテキストのレンダラーは、保存形式と出力形式が異なることがあります。保存前のサニタイズだけに頼らず、最終的な HTML も検証してください。",
     "生の HTML の許可、カスタムノードのレンダラー、埋め込みの拡張機能は、それぞれ別の攻撃面です。プラグインごとに許可するタグと URL ポリシーを記録しておきましょう。",
+    "生の HTML のオプションは、必要がなければ無効にしてください。markdown-it は <code>html: false</code> が既定値で、react-markdown は rehype-raw を追加しない限り生の HTML を描画しません。",
   ],
 };
 
@@ -122,8 +131,11 @@ const zh: IScenarioPageI18n = {
   explanationHeading: "说明",
   explanation: [
     "Markdown 看似安全的文本，但渲染结果仍是 HTML。如果链接和图片的 URL 策略薄弱，<code>javascript:</code> 等协议可能会保留下来。",
+  ],
+  defense: [
     "ProseMirror、Markdown、MDX、富文本渲染器的存储格式和输出格式可能不同。不要只依赖保存前的净化，也要校验最终 HTML。",
     "允许原始 HTML、自定义节点渲染器、嵌入扩展都是独立的攻击面。建议为每个插件记录允许的标签和 URL 策略。",
+    "不需要时请关闭原始 HTML 选项。markdown-it 默认是 <code>html: false</code>，react-markdown 不添加 rehype-raw 就不会渲染原始 HTML。",
   ],
 };
 

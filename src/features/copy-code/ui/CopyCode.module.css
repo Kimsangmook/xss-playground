@@ -34,7 +34,7 @@
 .guide {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--sp-5);
+  gap: var(--sp-4) var(--sp-6);
   margin: var(--sp-5) 0 var(--sp-4);
   padding-top: var(--sp-5);
   border-top: 1px solid var(--border);
@@ -45,14 +45,15 @@
   font-weight: 650;
 }
 
+/* 복사한 뒤 바로 읽는 안내라 본문 크기로 둔다. */
 .guide dd {
   margin: 0;
-  color: var(--text-dim);
-  font-size: var(--fs-sm);
+  color: var(--text);
 }
 
 .guide details {
   margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
 }
 
 .guide summary {

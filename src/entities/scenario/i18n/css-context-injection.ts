@@ -38,7 +38,11 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "CSS 자체가 곧바로 JavaScript를 실행하지 않는 환경이 많아졌지만, <code>&lt;/style&gt;</code> 탈출은 여전히 HTML 파서 경계 문제입니다.",
     "스타일 속성을 허용하면 레이아웃 변조, clickjacking 보조, 원격 리소스 요청 같은 부작용도 함께 검토해야 합니다.",
+  ],
+  defense: [
     "필요한 CSS 속성만 허용 목록으로 허용하고, <code>url()</code>은 별도 URL 정책으로 정규화한 뒤 검증하세요.",
+    "색이나 크기처럼 형식이 정해진 값만 받아 검증하고, style 문자열을 조립하는 대신 미리 만든 클래스나 <code>element.style.setProperty()</code>로 적용하세요.",
+    "CSP <code>style-src</code>에서 <code>'unsafe-inline'</code>을 빼면 주입된 style 태그와 style 속성이 적용되지 않습니다.",
   ],
 };
 
@@ -65,7 +69,11 @@ const en: IScenarioPageI18n = {
   explanation: [
     "Modern browsers block many old CSS-to-JavaScript tricks, but <code>&lt;/style&gt;</code> breakouts are still HTML parser boundary issues.",
     "Allowing style attributes can still enable layout manipulation, clickjacking support, and remote resource requests.",
+  ],
+  defense: [
     "Allow only the CSS properties you need, and validate <code>url()</code> values through a dedicated URL policy.",
+    "Accept only values with a fixed format, such as a color or a size, validate them, and apply them through predefined classes or <code>element.style.setProperty()</code> instead of building a style string.",
+    "Without <code>'unsafe-inline'</code> in the CSP <code>style-src</code>, injected style tags and style attributes are not applied.",
   ],
 };
 
@@ -94,7 +102,11 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "CSS から直接 JavaScript が実行される環境は少なくなりましたが、<code>&lt;/style&gt;</code> による脱出は今も HTML パーサーの境界の問題です。",
     "style 属性を許可すると、レイアウトの改ざん、クリックジャッキングの補助、外部リソースの読み込みといった影響も検討する必要があります。",
+  ],
+  defense: [
     "必要な CSS プロパティだけを許可リストに入れ、<code>url()</code> は専用の URL ポリシーで正規化してから検証してください。",
+    "色やサイズのように形式の決まった値だけを受け取って検証し、style の文字列を組み立てる代わりに、用意したクラスや <code>element.style.setProperty()</code> で適用してください。",
+    "CSP の <code>style-src</code> から <code>'unsafe-inline'</code> を外すと、注入された style タグと style 属性は適用されません。",
   ],
 };
 
@@ -123,7 +135,11 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "如今 CSS 很少能直接运行 JavaScript，但用 <code>&lt;/style&gt;</code> 逃逸仍是 HTML 解析器边界的问题。",
     "允许 style 属性还可能带来布局篡改、辅助点击劫持和加载远程资源等影响。",
+  ],
+  defense: [
     "只把必需的 CSS 属性放入允许列表，并用单独的 URL 策略规范化后再校验 <code>url()</code>。",
+    "只接受颜色、尺寸这类格式固定的值并加以校验，不要拼接 style 字符串，而是通过预先定义的类或 <code>element.style.setProperty()</code> 应用。",
+    "CSP 的 <code>style-src</code> 中去掉 <code>'unsafe-inline'</code> 后，注入的 style 标签和 style 属性都不会生效。",
   ],
 };
 

@@ -39,7 +39,10 @@ const ko: IScenarioPageI18n = {
   explanation: [
     "파일 업로드 XSS는 저장형 XSS와 비슷하지만, 첨부파일 미리보기, 다운로드 도메인, 운영자 검수 화면까지 위험이 넓어집니다.",
     "SVG는 이미지처럼 보이지만 XML 기반 문서라서 인라인 렌더링, object/embed, 잘못된 MIME 타입 때문에 안에 든 코드가 실행될 수 있습니다.",
+  ],
+  defense: [
     "업로드된 파일은 되도록 쿠키가 없는 별도 도메인에서 제공하고, HTML이 화면에서 바로 실행되지 않도록 Content-Disposition과 MIME 정책을 고정하세요.",
+    "파일 응답에 <code>Content-Security-Policy: sandbox</code>를 붙이면 HTML이나 SVG로 열리더라도 스크립트가 실행되지 않습니다. Content-Type은 확장자나 업로드할 때 받은 값이 아니라 서버가 검사한 값으로 정하세요.",
   ],
 };
 
@@ -66,7 +69,10 @@ const en: IScenarioPageI18n = {
   explanation: [
     "File-upload XSS is a stored-XSS cousin where the risky surface spreads to attachment previews, download domains, and admin review tools.",
     "SVG looks like an image, but it is an XML document. Inline rendering, object/embed, or incorrect MIME types can introduce active content.",
+  ],
+  defense: [
     "Serve user uploads from a cookie-less domain where possible, and force attachment / MIME policy so HTML cannot execute inline.",
+    "Adding <code>Content-Security-Policy: sandbox</code> to file responses stops scripts from running even if a file opens as HTML or SVG. Set Content-Type from what the server verified, not from the extension or the value sent at upload.",
   ],
 };
 
@@ -95,7 +101,10 @@ const ja: IScenarioPageI18n = {
   explanation: [
     "ファイルアップロードの XSS は蓄積型 XSS に似ていますが、添付ファイルのプレビュー、ダウンロード用ドメイン、管理者の確認画面まで危険が広がります。",
     "SVG は画像に見えますが、XML の文書です。インライン表示、object や embed、誤った MIME タイプによって、中のコードが実行されることがあります。",
+  ],
+  defense: [
     "アップロードされたファイルは、できるだけ Cookie のない別ドメインから提供し、HTML がその場で実行されないよう Content-Disposition と MIME の設定を固定してください。",
+    "ファイルの応答に <code>Content-Security-Policy: sandbox</code> を付けると、HTML や SVG として開かれてもスクリプトは実行されません。Content-Type は拡張子やアップロード時の値ではなく、サーバーが検査した値で決めてください。",
   ],
 };
 
@@ -123,7 +132,10 @@ const zh: IScenarioPageI18n = {
   explanation: [
     "文件上传 XSS 类似存储型 XSS，但风险面扩展到附件预览、下载域名和管理员审核工具。",
     "SVG 看起来像图片，但它是 XML 文档。内联渲染、object 或 embed，以及错误的 MIME 类型都可能让其中的代码运行。",
+  ],
+  defense: [
     "上传的文件尽量放在没有 Cookie 的独立域名下，并固定 Content-Disposition 和 MIME 设置，避免 HTML 直接在页面中运行。",
+    "给文件响应加上 <code>Content-Security-Policy: sandbox</code> 后，即使文件被当作 HTML 或 SVG 打开，脚本也不会执行。Content-Type 应由服务器检查后决定，而不是依据扩展名或上传时提交的值。",
   ],
 };
 

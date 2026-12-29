@@ -40,7 +40,10 @@ const ko: IPageText = {
   explanation: [
     "iframe의 pushState는 자기 URL만 바꾸지만, 기록은 부모 탭의 뒤로가기에 쌓입니다. 이전 화면으로 돌아가려고 뒤로가기를 눌러도 iframe 기록만 넘어갈 수 있습니다.",
     "주로 사용자를 방해하거나 사이트를 떠나지 못하게 붙잡아 두는 데 쓰입니다.",
+  ],
+  defense: [
     '<code>sandbox=""</code>이면 JS가 막혀 이 공격도 차단됩니다. <code>allow-scripts</code>를 주면 history API를 자유롭게 호출할 수 있습니다.',
+    "스크립트가 필요한 임베드에서 history만 막는 sandbox 값은 없습니다. 신뢰하는 호스트만 허용 목록으로 여는 것이 실질적인 방어입니다.",
   ],
 };
 
@@ -65,7 +68,10 @@ const en: IPageText = {
   explanation: [
     "iframe pushState only changes its own URL, but those entries pile up on the parent tab's back stack. The user trying to return to a previous service page may only loop through iframe history.",
     "Attack value is mostly annoyance / trapping the user on the site.",
+  ],
+  defense: [
     'With <code>sandbox=""</code> (empty), JS is blocked and so is this attack. With just <code>allow-scripts</code>, the history API is freely callable.',
+    "No sandbox keyword blocks only the history API for an embed that needs scripts. The practical defense is to open only trusted hosts from an allowlist.",
   ],
 };
 
@@ -90,7 +96,10 @@ const ja: IPageText = {
   explanation: [
     "iframe の pushState が変えるのは自分の URL だけですが、履歴は親タブに積み重なります。前の画面に戻ろうとしても、iframe の履歴だけをたどることがあります。",
     "主にユーザーの邪魔をしたり、サイトから離れにくくしたりするために使われます。",
+  ],
+  defense: [
     '<code>sandbox=""</code> なら JS が止まるため、この攻撃もブロックされます。<code>allow-scripts</code> を付けると history API を自由に呼び出せます。',
+    "スクリプトが必要な埋め込みで、history だけを止める sandbox の値はありません。信頼するホストだけを許可リストで開くことが実質的な対策です。",
   ],
 };
 
@@ -114,7 +123,10 @@ const zh: IPageText = {
   explanation: [
     "iframe 的 pushState 只改变自己的 URL，但记录会累积到父标签页的后退历史中。用户想返回上一页时，可能只是在 iframe 的记录中移动。",
     "主要用于干扰用户，或让用户难以离开网站。",
+  ],
+  defense: [
     '设为 <code>sandbox=""</code> 时 JS 会被阻止，此攻击也会被拦截。授予 <code>allow-scripts</code> 后可以自由调用 history API。',
+    "对于需要脚本的嵌入内容，没有只阻止 history 的 sandbox 值。实际有效的防护是通过允许列表只打开可信主机。",
   ],
 };
 
