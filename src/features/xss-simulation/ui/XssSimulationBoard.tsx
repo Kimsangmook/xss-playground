@@ -22,6 +22,7 @@ import type {
 } from "../model/types";
 import {
   FILTER_LABELS,
+  FLOW_LABELS,
   initialWindows,
   type IStageSize,
   MIN_WINDOW_HEIGHT,
@@ -30,6 +31,7 @@ import {
   SCENARIO_PRESETS,
   SIM_TEXT,
   toggleLabels,
+  WINDOW_CAPTIONS,
   windowOrder,
 } from "../model/constants";
 import { NAVIGATION_PRESET_ID, PAYLOAD_PRESETS } from "../model/payloadPresets";
@@ -415,7 +417,7 @@ export const XssSimulationBoard = ({ locale }: Props) => {
             value={serverCode}
             language="javascript"
             readOnly
-            ariaLabel="render function"
+            ariaLabel={t.renderFunction}
           />
           <div className={cx("sim-field-label")}>{t.serverOutput}</div>
           <CodeEditor
@@ -441,7 +443,7 @@ export const XssSimulationBoard = ({ locale }: Props) => {
                 type="text"
                 value={SIMULATED_ORIGIN}
                 readOnly
-                aria-label="address bar"
+                aria-label={t.addressBar}
               />
             </div>
           </div>
@@ -570,7 +572,7 @@ export const XssSimulationBoard = ({ locale }: Props) => {
                       textAnchor="middle"
                       className={cx("sim-edge-label")}
                     >
-                      {edge.label}
+                      {FLOW_LABELS[edge.label][locale]}
                     </text>
                     {pulseEdge === index && (
                       <circle
@@ -619,7 +621,7 @@ export const XssSimulationBoard = ({ locale }: Props) => {
                     aria-hidden="true"
                   />
                   <strong id={`sim-window-${id}`}>{windowTitles[id]}</strong>
-                  <small>{win.caption}</small>
+                  <small>{WINDOW_CAPTIONS[id][locale]}</small>
                 </div>
                 {renderWindowBody(id)}
                 <span

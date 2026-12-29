@@ -16,26 +16,28 @@ const payloads = [
 const ko: IScenarioPageI18n = {
   title: "script 태그 삽입",
   summary:
-    "사용자 입력이 HTML 문서로 그대로 파싱될 때 <script> 태그가 실행 가능한지 확인한다.",
+    "사용자 입력이 HTML 문서로 그대로 파싱될 때 <script> 태그가 실행 가능한지 확인합니다.",
   checks: [
     "입력값이 텍스트로 이스케이프되는지, 실제 script 태그로 파싱되는지 확인",
     "HTML 필터가 script 태그와 위험 속성을 제거하는지 확인",
-    "CSP script-src 가 inline script 실행을 막는지 확인",
+    "CSP script-src가 인라인 script 실행을 막는지 확인",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "서버가 입력을 그대로 HTML 문서에 반영하는지 확인하는 가장 기본적인 payload.",
+      label: "알림창 띄우기",
+      note: "서버가 입력을 HTML 문서에 그대로 넣는지 확인하는 가장 기본적인 코드입니다.",
     },
     {
       ...payloads[1],
-      note: "alert 없이 DOM 변경으로 실행 여부를 확인할 때 사용.",
+      label: "화면에 표시만 남기기",
+      note: "알림창 없이 DOM이 바뀌었는지로 실행 여부를 확인합니다.",
     },
   ],
   explanationHeading: "해설",
   explanation: [
     "서버가 사용자 입력을 HTML 문서에 그대로 반영하면 <code>&lt;script&gt;</code> 태그가 파서에 의해 실행될 수 있습니다.",
-    "반대로 <code>innerHTML</code> 로 나중에 삽입한 script 태그는 최신 브라우저에서 보통 실행되지 않습니다. 이 페이지에서는 예시를 텍스트로 표시하고 HTML 텍스트 위치에 맞춘 이스케이프 결과와 비교합니다.",
+    "반대로 <code>innerHTML</code>로 나중에 삽입한 script 태그는 최신 브라우저에서 보통 실행되지 않습니다. 이 페이지에서는 예시를 텍스트로 표시하고 HTML 텍스트 위치에 맞춘 이스케이프 결과와 비교합니다.",
     "대응은 출력 컨텍스트별 인코딩, 신뢰 가능한 HTML 필터, CSP <code>script-src</code> 조합으로 확인하세요.",
   ],
 };
@@ -73,24 +75,26 @@ const ja: IScenarioPageI18n = {
     "ユーザー入力が HTML 文書としてそのまま解析されるとき、script タグが実行されるか確認します。",
   checks: [
     "入力値がテキストとしてエスケープされるか、本物の script タグとして解析されるか確認",
-    "HTML フィルタが script タグと危険な属性を除去するか確認",
-    "CSP script-src が inline script 実行を止めるか確認",
+    "HTML フィルターが script タグと危険な属性を取り除くか確認",
+    "CSP の script-src がインラインスクリプトの実行を止めるか確認",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "HTML 文書への生反映を確認する最も基本的な payload。",
+      label: "アラートを表示",
+      note: "サーバーが入力を HTML 文書にそのまま入れるかを確認する、最も基本的なコードです。",
     },
     {
       ...payloads[1],
-      note: "alert を出さず DOM の副作用で実行を確認したい場合に使います。",
+      label: "目印だけを残す",
+      note: "アラートを出さず、DOM の変化で実行されたかを確認します。",
     },
   ],
   explanationHeading: "解説",
   explanation: [
-    "サーバーがユーザー入力を HTML 文書にそのまま反映すると、<code>&lt;script&gt;</code> タグが parser によって実行されます。",
-    "一方で <code>innerHTML</code> に後から挿入された script タグは現在のブラウザでは通常実行されません。このページでは入力例をテキストで表示し、HTML のテキスト位置向けにエスケープした出力と比較します。",
-    "対策はコンテキスト別の出力エンコーディング、信頼できる HTML フィルタ、CSP <code>script-src</code> の組み合わせで確認します。",
+    "サーバーがユーザー入力を HTML 文書にそのまま出力すると、パーサーが <code>&lt;script&gt;</code> タグを解釈して実行することがあります。",
+    "一方で <code>innerHTML</code> に後から挿入された script タグは現在のブラウザーでは通常実行されません。このページでは入力例をテキストで表示し、HTML のテキスト位置向けにエスケープした出力と比較します。",
+    "対策はコンテキスト別の出力エンコーディング、信頼できる HTML フィルター、CSP <code>script-src</code> の組み合わせで確認します。",
   ],
 };
 
@@ -100,16 +104,18 @@ const zh: IScenarioPageI18n = {
   checks: [
     "确认输入是被转义为文本，还是被解析成真实 script 标签",
     "确认 HTML 过滤器是否移除 script 标签和危险属性",
-    "确认 CSP script-src 是否阻止 inline script 执行",
+    "确认 CSP script-src 是否阻止内联 script 执行",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "用于检查原始输入是否直接反射到 HTML 文档中的基础 payload。",
+      label: "弹出提示框",
+      note: "最基本的代码，用于检查服务器是否把输入原样放入 HTML 文档。",
     },
     {
       ...payloads[1],
-      note: "不想弹 alert 时，可用 DOM 副作用判断是否执行。",
+      label: "仅留下标记",
+      note: "不弹出提示框，通过 DOM 的变化判断是否已运行。",
     },
   ],
   explanationHeading: "说明",

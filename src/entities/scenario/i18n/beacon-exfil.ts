@@ -24,8 +24,9 @@ interface IPageText extends IScenarioPageI18n {
 }
 
 const ko: IPageText = {
-  title: "navigator.sendBeacon / fetch exfiltration",
-  summary: "iframe의 외부 전송 흐름을 예시 데이터로 시뮬레이션합니다.",
+  title: "sendBeacon / fetch로 외부 전송",
+  summary:
+    "iframe에서 외부로 데이터를 보내는 과정을 예시 데이터로 시뮬레이션합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
@@ -48,9 +49,9 @@ const ko: IPageText = {
     uaLabel: "navigator.userAgent (예시)",
   },
   explanation: [
-    "iframe 안에서 일어난 클릭/키 입력은 자기 origin 이라 자유롭게 수집할 수 있습니다. iframe 위에 가짜 입력 필드를 두면 사용자가 거기 친 비밀번호 그대로 attacker 서버로 보낼 수 있습니다.",
-    "<code>document.referrer</code> 로 부모 페이지 URL 의 origin / path 까지 확인 가능합니다 (Referrer-Policy 에 따라 다름). 어떤 문서, 게시글, 대시보드에 임베드됐는지 추적할 수 있습니다.",
-    "이 공격은 진짜 데이터 탈취에 가장 가깝습니다. 대응은 sandbox 빈 값으로 JS 자체를 막거나 호스트 allowlist 로 신뢰 도메인만 허용하는 것.",
+    "iframe 안의 클릭과 키 입력은 iframe이 자유롭게 모을 수 있습니다. 가짜 입력칸을 두면 사용자가 입력한 비밀번호도 공격자 서버로 보낼 수 있습니다.",
+    "<code>document.referrer</code>로 부모 페이지의 origin이나 경로를 알 수 있습니다(Referrer-Policy에 따라 다릅니다). 어떤 문서나 게시글, 대시보드에 임베드됐는지 추적할 수 있습니다.",
+    '실제 데이터 유출에 가장 가까운 시나리오입니다. <code>sandbox=""</code>로 JS를 막거나, 허용 목록으로 신뢰하는 도메인만 여세요.',
   ],
 };
 
@@ -86,7 +87,7 @@ const en: IPageText = {
 };
 
 const ja: IPageText = {
-  title: "navigator.sendBeacon / fetch による exfiltration",
+  title: "sendBeacon / fetch による外部送信",
   summary: "サンプルデータで iframe からの外部送信をシミュレーションします。",
   actionsHeading: "実行",
   explanationHeading: "解説",
@@ -106,18 +107,18 @@ const ja: IPageText = {
     fetchStatus: "模擬応答: HTTP 200",
   },
   text: {
-    referrerLabel: "document.referrer (サンプル)",
-    uaLabel: "navigator.userAgent (サンプル)",
+    referrerLabel: "document.referrer（サンプル）",
+    uaLabel: "navigator.userAgent（サンプル）",
   },
   explanation: [
-    "iframe 内で発生したクリックやキー入力はその iframe の origin に属するため、自由に収集できます。偽入力欄を置けばユーザーが入力したパスワードも収集できます。",
-    "<code>document.referrer</code> から親ページの origin / path を確認できます (Referrer-Policy に依存)。どの文書、投稿、ダッシュボードに埋め込まれたか追跡できます。",
-    'これは実データ送信に最も近いシナリオです。対策は <code>sandbox=""</code> で JS 自体を止めるか、host allowlist で信頼ドメインだけ許可することです。',
+    "iframe 内のクリックやキー入力は、その iframe が自由に収集できます。偽の入力欄を置けば、入力されたパスワードも攻撃者のサーバーに送れます。",
+    "<code>document.referrer</code> から親ページのオリジンやパスが分かります（Referrer-Policy によって異なります）。どの文書、投稿、ダッシュボードに埋め込まれたかを追跡できます。",
+    '実際の情報流出に最も近いシナリオです。<code>sandbox=""</code> で JS を止めるか、許可リストで信頼するドメインだけを開いてください。',
   ],
 };
 
 const zh: IPageText = {
-  title: "navigator.sendBeacon / fetch 数据外传",
+  title: "通过 sendBeacon / fetch 外传数据",
   summary: "使用示例数据模拟 iframe 向外发送信息的过程。",
   actionsHeading: "执行",
   explanationHeading: "说明",
@@ -137,13 +138,13 @@ const zh: IPageText = {
     fetchStatus: "模拟响应: HTTP 200",
   },
   text: {
-    referrerLabel: "document.referrer (示例)",
-    uaLabel: "navigator.userAgent (示例)",
+    referrerLabel: "document.referrer（示例）",
+    uaLabel: "navigator.userAgent（示例）",
   },
   explanation: [
-    "iframe 内发生的点击和键盘输入属于它自己的 origin，因此可以自由收集。放置假输入框时，用户输入的密码也可能被发送出去。",
-    "<code>document.referrer</code> 可以暴露父页面的 origin / path（取决于 Referrer-Policy），从而知道 iframe 被嵌入在哪个文档、帖子或仪表盘中。",
-    '这是最接近真实数据外传的场景。防护方式是用 <code>sandbox=""</code> 完全阻止 JS，或通过 host allowlist 只允许可信域名。',
+    "iframe 可以自由收集自身内部的点击和按键。如果放置假输入框，用户输入的密码也可能被发送到攻击者的服务器。",
+    "通过 <code>document.referrer</code> 可以得知父页面的源或路径（取决于 Referrer-Policy），从而追踪 iframe 被嵌入到哪个文档、帖子或仪表盘。",
+    '这是最接近真实数据泄露的场景。请用 <code>sandbox=""</code> 阻止 JS，或用允许列表只开放可信域名。',
   ],
 };
 

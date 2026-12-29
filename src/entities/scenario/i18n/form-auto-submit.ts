@@ -16,9 +16,9 @@ interface IPageText extends IScenarioPageI18n {
 }
 
 const ko: IPageText = {
-  title: "숨겨진 form 자동 submit (CSRF-like)",
+  title: "숨긴 폼 자동 제출 (CSRF와 유사)",
   summary:
-    "가상 외부 양식 요청에 sandbox allow-forms 설정을 적용해 차단 여부를 확인합니다.",
+    "다른 사이트로 보내는 폼을 가상으로 제출해 sandbox allow-forms에 따라 막히는지 확인합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
@@ -34,9 +34,9 @@ const ko: IPageText = {
   },
   text: { allowForms: "모의 샌드박스에 allow-forms 추가" },
   explanation: [
-    "form submit 은 cross-origin 으로 자유롭게 보낼 수 있습니다. 문제는 타깃 사이트가 SameSite=Lax/Strict 쿠키를 쓰는지에 따라 CSRF 가능 여부가 결정됩니다.",
-    "<code>sandbox</code> 에 <code>allow-forms</code> 가 없으면 submit 자체가 차단됩니다. 신뢰 호스트만 allowlist 로 받지 않는다면 이 키워드는 빼는 게 안전합니다.",
-    '참고: 외부 도메인으로 보낸 응답을 iframe 안에서 읽을 수는 없습니다 (SOP). 하지만 "요청이 도달했다" 자체가 공격일 때가 많습니다.',
+    "폼은 다른 origin으로도 자유롭게 제출할 수 있습니다. CSRF로 이어지는지는 대상 사이트 쿠키의 SameSite 설정에 달려 있습니다.",
+    "<code>sandbox</code>에 <code>allow-forms</code>가 없으면 제출 자체가 차단됩니다. 신뢰하는 호스트만 허용하는 것이 아니라면 이 키워드는 빼는 편이 안전합니다.",
+    "iframe은 외부 도메인의 응답을 읽을 수 없습니다(SOP). 하지만 요청이 도달하는 것만으로 공격이 되는 경우가 많습니다.",
   ],
 };
 
@@ -69,9 +69,9 @@ const en: IPageText = {
 };
 
 const ja: IPageText = {
-  title: "隠し form 自動 submit (CSRF-like)",
+  title: "隠しフォームの自動送信（CSRF に類似）",
   summary:
-    "クロスオリジンの模擬フォーム送信に対する sandbox allow-forms の影響を確認します。",
+    "別サイトへのフォーム送信を模擬し、sandbox の allow-forms によってブロックされるか確認します。",
   actionsHeading: "実行",
   explanationHeading: "解説",
   buttons: {
@@ -88,15 +88,16 @@ const ja: IPageText = {
   },
   text: { allowForms: "模擬サンドボックスに allow-forms を追加" },
   explanation: [
-    "form submit は cross-origin に送信できます。CSRF になるかは target の cookie SameSite policy に依存します。",
-    "<code>sandbox</code> に <code>allow-forms</code> がない場合 submit 自体がブロックされます。host allowlist がないならこの keyword は外すのが安全です。",
-    "外部 domain の response を iframe 内で読むことはできません (SOP)。しかし request が届くこと自体が攻撃になる場合があります。",
+    "フォームは異なるオリジンにも自由に送信できます。CSRF になるかどうかは、対象サイトの Cookie の SameSite 設定によって決まります。",
+    "<code>sandbox</code> に <code>allow-forms</code> がなければ、送信自体がブロックされます。信頼するホストだけに限定していないなら、このキーワードは外すほうが安全です。",
+    "iframe は外部ドメインの応答を読めません（SOP）。ただし、リクエストが届くだけで攻撃になることも少なくありません。",
   ],
 };
 
 const zh: IPageText = {
-  title: "隐藏 form 自动 submit（类似 CSRF）",
-  summary: "模拟跨源表单提交，比对 sandbox allow-forms 对请求的影响。",
+  title: "自动提交隐藏表单（类似 CSRF）",
+  summary:
+    "模拟向其他网站提交表单，确认 sandbox 的 allow-forms 是否会影响提交。",
   actionsHeading: "执行",
   explanationHeading: "说明",
   buttons: {
@@ -112,9 +113,9 @@ const zh: IPageText = {
   },
   text: { allowForms: "向模拟沙盒添加 allow-forms" },
   explanation: [
-    "form submit 可以自由跨 origin 发送。是否形成 CSRF 取决于目标站 cookie 的 SameSite 策略。",
-    "如果 <code>sandbox</code> 中没有 <code>allow-forms</code>，submit 会被直接阻止。没有 host allowlist 时，最好不要授予该关键字。",
-    "iframe 无法读取外部域响应（SOP），但很多时候“请求到达目标”本身就是攻击。",
+    "表单可以自由提交到其他源。是否形成 CSRF，取决于目标网站 Cookie 的 SameSite 设置。",
+    "<code>sandbox</code> 中没有 <code>allow-forms</code> 时，提交会被直接拦截。如果没有只允许可信主机，最好去掉该关键字。",
+    "iframe 无法读取外部域名的响应（SOP），但很多时候请求能够到达就已构成攻击。",
   ],
 };
 

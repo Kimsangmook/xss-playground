@@ -18,9 +18,9 @@ interface IPageText extends IScenarioPageI18n {
 }
 
 const ko: IPageText = {
-  title: "알림 권한 요청 / 푸시 hijack",
+  title: "알림 권한 요청 악용",
   summary:
-    "Notification.requestPermission 을 호출해 권한 프롬프트와 이후 피싱 알림 가능성을 확인한다.",
+    "Notification.requestPermission을 호출해 권한 요청 창이 뜨는지, 이후 피싱 알림에 쓰일 수 있는지 확인합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
@@ -34,16 +34,16 @@ const ko: IPageText = {
     failed: "실패: {message}",
     permission: "Notification.permission = {value}",
     noPermission: "권한 없음 → 알림 표시 불가",
-    fired: "알림 발사",
+    fired: "알림을 표시했습니다",
   },
   notification: {
     title: "보안 알림",
-    body: "(이건 attacker.example 에서 보낸 알림입니다)",
+    body: "(attacker.example에서 보낸 것처럼 꾸민 예시 알림입니다)",
   },
   explanation: [
-    "최신 Chrome/Firefox 는 cross-origin iframe 에서 알림 권한을 요청하는 흐름을 막습니다. 테스트할 때는 HTTPS, 사용자 제스처, top-level 문서 여부를 함께 기록하세요.",
-    "위험성은 즉시 정보 탈취가 아니라 <strong>사용자가 알림 권한을 허용한 origin 이 이후 피싱 알림을 보낼 수 있다는 점</strong>입니다. 장기 push 는 별도의 service worker / push subscription 흐름까지 필요합니다.",
-    "임의 호스트 iframe 에 강력한 browser permission 을 위임하는 정책을 두지 마세요. 권한 API 는 브라우저별 차이가 커서 실제 대상 브라우저에서 확인해야 합니다.",
+    "최신 Chrome과 Firefox는 다른 origin의 iframe이 알림 권한을 요청하지 못하게 막습니다. 테스트할 때는 HTTPS, 사용자 동작, 최상위 문서인지도 함께 기록하세요.",
+    "정보가 바로 유출되는 것은 아니지만, <strong>알림 권한을 얻은 origin은 이후 피싱 알림을 보낼 수 있습니다</strong>. 오래 이어지는 푸시에는 서비스 워커와 푸시 구독도 필요합니다.",
+    "임의의 호스트를 여는 iframe에 강한 브라우저 권한을 넘기지 마세요. 권한 API는 브라우저마다 차이가 크므로 실제 대상 브라우저에서 확인해야 합니다.",
   ],
 };
 
@@ -78,9 +78,9 @@ const en: IPageText = {
 };
 
 const ja: IPageText = {
-  title: "通知権限リクエスト / push hijack",
+  title: "通知権限の悪用",
   summary:
-    "Notification.requestPermission を呼び出し、権限 prompt と後続のフィッシング通知リスクを確認します。",
+    "Notification.requestPermission を呼び出し、許可を求める画面が出るか、後からフィッシング通知に悪用されないかを確認します。",
   actionsHeading: "実行",
   explanationHeading: "解説",
   buttons: {
@@ -94,21 +94,21 @@ const ja: IPageText = {
     failed: "失敗: {message}",
     permission: "Notification.permission = {value}",
     noPermission: "権限なし → 通知表示不可",
-    fired: "通知を発火",
+    fired: "通知を表示しました",
   },
   notification: {
     title: "セキュリティ通知",
-    body: "(これは attacker.example から送られた通知です)",
+    body: "（attacker.example からの通知に見せかけたサンプルです）",
   },
   explanation: [
-    "最新の Chrome/Firefox は cross-origin iframe からの通知権限要求をブロックします。テスト時は HTTPS、ユーザー操作、top-level document かどうかを記録します。",
-    "リスクは即時の情報窃取ではなく、<strong>通知権限を得た origin が後で phishing 通知を送れる</strong>点です。長期 push には service worker / push subscription の流れも必要です。",
-    "任意ホスト iframe に強力な browser permission を委任しないでください。Permission API はブラウザ差が大きいため、対象ブラウザで確認します。",
+    "最近の Chrome と Firefox は、異なるオリジンの iframe からの通知権限の要求をブロックします。テストでは、HTTPS、ユーザー操作、最上位の文書かどうかも記録してください。",
+    "すぐに情報が盗まれるわけではありませんが、<strong>通知を許可されたオリジンは、後からフィッシング通知を送れます</strong>。長期的なプッシュ通知には、Service Worker とプッシュの購読も必要です。",
+    "任意のホストを開く iframe に、強いブラウザー権限を渡さないでください。権限 API はブラウザーごとの差が大きいため、対象のブラウザーで確認してください。",
   ],
 };
 
 const zh: IPageText = {
-  title: "通知权限请求 / push 劫持",
+  title: "滥用通知权限",
   summary:
     "调用 Notification.requestPermission，检查权限提示以及后续钓鱼通知风险。",
   actionsHeading: "执行",
@@ -124,16 +124,16 @@ const zh: IPageText = {
     failed: "失败: {message}",
     permission: "Notification.permission = {value}",
     noPermission: "无权限 → 无法显示通知",
-    fired: "通知已触发",
+    fired: "已显示通知",
   },
   notification: {
     title: "安全通知",
-    body: "（这是 attacker.example 发送的通知）",
+    body: "（这是伪装成 attacker.example 发送的示例通知）",
   },
   explanation: [
-    "现代 Chrome/Firefox 会阻止 cross-origin iframe 请求通知权限。测试时应同时记录 HTTPS、用户手势以及是否在 top-level document 中触发。",
-    "风险不是立即窃取信息，而是<strong>获得通知权限的 origin 之后可以发送钓鱼通知</strong>。长期 push 还需要 service worker / push subscription 流程。",
-    "不要把强大的浏览器权限委托给任意主机 iframe。Permission API 的浏览器差异较大，应在目标浏览器中验证。",
+    "现代 Chrome 和 Firefox 会阻止跨源 iframe 请求通知权限。测试时请同时记录是否为 HTTPS、是否有用户操作以及是否为顶层文档。",
+    "信息不会立即被盗，但<strong>获得通知权限的源之后可以发送钓鱼通知</strong>。长期推送还需要 Service Worker 和推送订阅。",
+    "不要把强大的浏览器权限授予可打开任意主机的 iframe。权限 API 在各浏览器中差异较大，请在目标浏览器中验证。",
   ],
 };
 

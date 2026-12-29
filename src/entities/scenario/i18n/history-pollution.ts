@@ -20,7 +20,7 @@ interface IPageText extends IScenarioPageI18n {
 }
 
 const ko: IPageText = {
-  title: "history.pushState 오염",
+  title: "뒤로가기 기록 오염 (pushState)",
   summary:
     "iframe의 기록 항목이 부모 탭의 뒤로가기에 영향을 주는 상황을 시뮬레이션합니다.",
   actionsHeading: "실행",
@@ -28,7 +28,7 @@ const ko: IPageText = {
   buttons: {
     pollute10: "기록 10개 추가 미리보기",
     pollute100: "기록 100개 추가 미리보기",
-    trap: "뒤로가기 트랩 미리보기",
+    trap: "뒤로가기 막기 미리보기",
     clearLog: "로그 초기화",
   },
   log: {
@@ -38,9 +38,9 @@ const ko: IPageText = {
     trapNote: "모의 결과: 뒤로가기 직후 새 기록이 생깁니다.",
   },
   explanation: [
-    "iframe 의 pushState 는 자기 origin URL 만 변경하지만, 부모 탭의 뒤로가기 동작에 누적됩니다. 사용자가 서비스의 이전 화면으로 돌아가려고 뒤로가기를 눌러도 iframe history 만 돌아가게 될 수 있습니다.",
-    "공격 가치는 annoyance / 사용자가 사이트를 떠나지 못하게 가두는 용도입니다.",
-    'sandbox 빈 값(<code>sandbox=""</code>) 이면 JS 가 막혀 이 공격도 차단됩니다. <code>allow-scripts</code> 만 줘도 history API 자체는 자유롭게 호출됩니다.',
+    "iframe의 pushState는 자기 URL만 바꾸지만, 기록은 부모 탭의 뒤로가기에 쌓입니다. 이전 화면으로 돌아가려고 뒤로가기를 눌러도 iframe 기록만 넘어갈 수 있습니다.",
+    "주로 사용자를 방해하거나 사이트를 떠나지 못하게 붙잡아 두는 데 쓰입니다.",
+    '<code>sandbox=""</code>이면 JS가 막혀 이 공격도 차단됩니다. <code>allow-scripts</code>를 주면 history API를 자유롭게 호출할 수 있습니다.',
   ],
 };
 
@@ -70,7 +70,7 @@ const en: IPageText = {
 };
 
 const ja: IPageText = {
-  title: "history.pushState 汚染",
+  title: "「戻る」履歴の汚染（pushState）",
   summary:
     "iframe の履歴が親タブの戻る操作に及ぼす影響をシミュレーションします。",
   actionsHeading: "実行",
@@ -78,7 +78,7 @@ const ja: IPageText = {
   buttons: {
     pollute10: "履歴 10 件の追加をプレビュー",
     pollute100: "履歴 100 件の追加をプレビュー",
-    trap: "戻る操作のトラップをプレビュー",
+    trap: "戻る操作の妨害をプレビュー",
     clearLog: "ログをクリア",
   },
   log: {
@@ -88,14 +88,14 @@ const ja: IPageText = {
     trapNote: "模擬結果: 戻る操作の直後に履歴が追加されます。",
   },
   explanation: [
-    "iframe の pushState は自分の origin URL だけを変えますが、その entry は親タブの back stack に積まれます。ユーザーが前のサービス画面へ戻ろうとしても iframe history を巡回することがあります。",
-    "攻撃価値は主に annoyance / ユーザーをページに閉じ込める用途です。",
-    '<code>sandbox=""</code> なら JS がブロックされ、この攻撃も止まります。<code>allow-scripts</code> だけでは history API は自由に呼べます。',
+    "iframe の pushState が変えるのは自分の URL だけですが、履歴は親タブに積み重なります。前の画面に戻ろうとしても、iframe の履歴だけをたどることがあります。",
+    "主にユーザーの邪魔をしたり、サイトから離れにくくしたりするために使われます。",
+    '<code>sandbox=""</code> なら JS が止まるため、この攻撃もブロックされます。<code>allow-scripts</code> を付けると history API を自由に呼び出せます。',
   ],
 };
 
 const zh: IPageText = {
-  title: "history.pushState 污染",
+  title: "污染后退记录（pushState）",
   summary: "模拟 iframe 历史记录对父标签页后退操作的影响。",
   actionsHeading: "执行",
   explanationHeading: "说明",
@@ -112,9 +112,9 @@ const zh: IPageText = {
     trapNote: "模拟结果: 后退后出现一条新的历史记录。",
   },
   explanation: [
-    "iframe pushState 只改变自己的 URL，但这些条目会堆积到父标签页的后退栈中。用户想回到服务上一页时，可能只是在 iframe history 中循环。",
-    "攻击价值主要是 annoyance / 把用户困在页面上。",
-    '使用 <code>sandbox=""</code> 时 JS 被阻止，此攻击也会停止。只有 <code>allow-scripts</code> 时 history API 仍可自由调用。',
+    "iframe 的 pushState 只改变自己的 URL，但记录会累积到父标签页的后退历史中。用户想返回上一页时，可能只是在 iframe 的记录中移动。",
+    "主要用于干扰用户，或让用户难以离开网站。",
+    '设为 <code>sandbox=""</code> 时 JS 会被阻止，此攻击也会被拦截。授予 <code>allow-scripts</code> 后可以自由调用 history API。',
   ],
 };
 

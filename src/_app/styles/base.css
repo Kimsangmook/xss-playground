@@ -235,3 +235,8 @@ textarea.payload-editor {
   display: block;
   margin: var(--sp-5) 0;
 }
+
+/* 일본어 제목이 단어 중간에서 끊기지 않게 한다. */
+:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}

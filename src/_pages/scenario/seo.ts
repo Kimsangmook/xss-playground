@@ -8,7 +8,7 @@ export const createScenarioSeoMetadata = (locale: Locale, slug: string) => {
   const scenario = findScenario(slug);
   const meta = getScenarioI18n(locale, slug);
 
-  if (!scenario || !meta) return {};
+  if (!scenario || !meta) return { robots: { index: false, follow: false } };
 
   return createSeoMetadata({
     locale,

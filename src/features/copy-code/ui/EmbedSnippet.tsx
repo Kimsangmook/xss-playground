@@ -13,12 +13,14 @@ interface IEmbedSnippetProps {
 
 const TEXT = {
   ko: {
+    modes: "sandbox 설정",
     description: "아래 iframe 코드로 시뮬레이션을 임베드할 수 있습니다.",
     scripts: "스크립트만 허용",
     locked: "모든 제한 적용",
     lockedNote: "스크립트가 차단되어 시뮬레이션 버튼이 작동하지 않습니다.",
   },
   en: {
+    modes: "Sandbox setting",
     description: "Use this iframe code to embed the simulation.",
     scripts: "Allow scripts only",
     locked: "Apply all restrictions",
@@ -26,6 +28,7 @@ const TEXT = {
       "This sandbox blocks scripts and disables the simulation buttons.",
   },
   ja: {
+    modes: "sandbox の設定",
     description: "以下の iframe コードでシミュレーションを埋め込めます。",
     scripts: "スクリプトのみ許可",
     locked: "すべての制限を適用",
@@ -33,6 +36,7 @@ const TEXT = {
       "スクリプトがブロックされ、シミュレーションのボタンは動作しません。",
   },
   zh: {
+    modes: "sandbox 设置",
     description: "使用以下 iframe 代码嵌入模拟场景。",
     scripts: "仅允许脚本",
     locked: "应用所有限制",
@@ -58,7 +62,7 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   return (
     <Card title={sp.embedSnippet} data-only-standalone>
       <p>{t.description}</p>
-      <div className={styles.modes} role="group" aria-label="sandbox">
+      <div className={styles.modes} role="group" aria-label={t.modes}>
         {SANDBOX_VALUES.map(value => (
           <Button
             key={value}

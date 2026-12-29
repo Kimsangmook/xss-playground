@@ -2,12 +2,12 @@ import type { Locale } from "@/shared/config";
 import type { IScenarioPageI18n } from "../model/types";
 
 const ko: IScenarioPageI18n = {
-  title: "체인 공격 (피싱 + 풀스크린 + redirect)",
+  title: "연속 공격 (피싱 + 전체 화면 + 리다이렉트)",
   summary:
     "가상 로그인 화면, 예시 데이터 제출, 내부 리다이렉트를 순서대로 시뮬레이션합니다.",
   actionLabels: {
-    start: "모의 체인 시작",
-    reset: "리셋",
+    start: "모의 공격 시작",
+    reset: "초기화",
     login: "예시 데이터 제출",
   },
   logMessages: {
@@ -18,18 +18,17 @@ const ko: IScenarioPageI18n = {
   },
   text: {
     overlayTitle: "모의 로그인 화면",
-    overlayBody:
-      "이 화면은 가상 로그인에서 사용하는 고정 예시 데이터를 보여줍니다.",
+    overlayBody: "가상 로그인 화면이며, 고정된 예시 데이터만 보여 줍니다.",
     emailLabel: "예시 이메일",
     passwordLabel: "예시 비밀번호",
     pending: "리다이렉트 미리보기 준비 중…",
   },
   explanation: [
-    "iframe 임베드 후 즉시 풀스크린 오버레이로 서비스 UI 를 위장합니다. 사용자는 여전히 신뢰하는 사이트 안에 있다고 느낄 수 있습니다.",
-    "사용자가 자격증명을 입력하면 값은 iframe 의 자기 origin 으로 흐르고, 실제 공격에서는 공격자 서버로 전송됩니다.",
-    '전송 직후 top redirect 로 원래 페이지를 다시 열면 사용자는 "로그인 한 번 했네" 정도로 받아들이고 이상 징후를 놓치기 쉽습니다.',
-    "각 단계는 SOP 를 깨지 않고도 동작 가능한 브라우저 API 만 사용합니다.",
-    "host allowlist 또는 엄격한 sandbox 정책으로 임의 호스트 iframe 자체를 막는 것이 가장 큰 효과를 냅니다.",
+    "iframe이 열리자마자 전체 화면을 덮어 서비스 화면으로 위장합니다. 사용자는 여전히 믿고 쓰는 사이트 안에 있다고 느낄 수 있습니다.",
+    "사용자가 입력한 로그인 정보는 iframe으로 들어가고, 실제 공격에서는 공격자 서버로 전송됩니다.",
+    "전송 직후 원래 페이지로 돌려보내면 사용자는 로그인을 한 번 더 했다고만 여기고 이상한 점을 놓치기 쉽습니다.",
+    "각 단계는 SOP를 깨지 않고도 동작하는 브라우저 API만 사용합니다.",
+    "호스트 허용 목록이나 엄격한 sandbox로 임의의 iframe을 막는 것이 가장 효과적입니다.",
   ],
 };
 
@@ -65,7 +64,7 @@ const en: IScenarioPageI18n = {
 };
 
 const ja: IScenarioPageI18n = {
-  title: "連鎖攻撃 (フィッシング + フルスクリーン + redirect)",
+  title: "連鎖攻撃（フィッシング + フルスクリーン + リダイレクト）",
   summary:
     "模擬ログイン画面、サンプルデータの送信、内部リダイレクトの流れをシミュレーションします。",
   actionLabels: {
@@ -87,16 +86,16 @@ const ja: IScenarioPageI18n = {
     pending: "リダイレクトのプレビューを準備中…",
   },
   explanation: [
-    "iframe 読み込み直後にフルスクリーン風のオーバーレイでサービス UI を偽装します。ユーザーは信頼しているサイト内にいると感じやすくなります。",
-    "認証情報を入力すると値は iframe 自身の origin に流れ、実攻撃では攻撃者サーバーに送信されます。",
-    "取得直後に top redirect で本物のページへ戻すと、ユーザーは単に一度ログインしただけだと受け取りがちです。",
-    "各ステップは Same-Origin Policy を破らずに動作し得るブラウザ API だけで構成されています。",
-    "任意ホスト iframe を host allowlist や厳格な sandbox で止めることが最も効果的です。",
+    "iframe が開くとすぐに画面全体を覆い、サービスの画面に見せかけます。ユーザーは信頼しているサイトの中にいると感じ続けることがあります。",
+    "入力した認証情報は iframe に渡り、実際の攻撃では攻撃者のサーバーに送られます。",
+    "送信の直後に元のページへ戻すと、ユーザーはもう一度ログインしただけだと思い、異変を見落としがちです。",
+    "どの段階も、SOP を破らずに動くブラウザー API だけを使います。",
+    "ホストの許可リストや厳格な sandbox で任意の iframe を止めるのが最も効果的です。",
   ],
 };
 
 const zh: IScenarioPageI18n = {
-  title: "链式攻击（钓鱼 + 全屏 + redirect）",
+  title: "连续攻击（钓鱼 + 全屏 + 重定向）",
   summary: "依次模拟虚假登录界面、示例数据提交和站内重定向。",
   actionLabels: {
     start: "开始模拟",
@@ -117,11 +116,11 @@ const zh: IScenarioPageI18n = {
     pending: "正在准备重定向预览…",
   },
   explanation: [
-    "iframe 加载后立即用全屏覆盖层冒充服务 UI，用户仍然会感觉自己在可信站点内。",
-    "用户输入凭据后，数据进入 iframe 自己的 origin；在真实攻击中会被发送到攻击者服务器。",
-    "捕获后马上 top redirect 回真实页面，用户容易以为只是正常重新登录了一次。",
-    "每一步都只使用不需要突破 Same-Origin Policy 的浏览器 API。",
-    "通过 host allowlist 或严格 sandbox 阻止任意主机 iframe，是最有效的单点防护。",
+    "iframe 打开后立即覆盖整个屏幕，伪装成服务页面。用户可能仍以为自己在信任的网站中。",
+    "用户输入的登录信息会进入 iframe；在真实攻击中会被发送到攻击者的服务器。",
+    "发送后立即返回原页面，用户往往以为只是又登录了一次，很难发现异常。",
+    "每一步都只使用不突破 SOP 即可运行的浏览器 API。",
+    "用主机允许列表或严格的 sandbox 阻止任意 iframe 最为有效。",
   ],
 };
 

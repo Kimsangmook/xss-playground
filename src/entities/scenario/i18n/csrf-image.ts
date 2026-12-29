@@ -11,7 +11,7 @@ interface IPageText extends IScenarioPageI18n {
 }
 
 const ko: IPageText = {
-  title: "img 태그 GET 요청 CSRF",
+  title: "이미지 태그로 보내는 GET CSRF",
   summary:
     "이미지 GET 요청을 시뮬레이션하고 CSP img-src 제한에 따른 결과를 비교합니다.",
   actionsHeading: "실행",
@@ -24,10 +24,10 @@ const ko: IPageText = {
   },
   text: { restrictSource: "모의 CSP img-src 'self' 적용" },
   explanation: [
-    '가장 오래된 CSRF 형태. <code>&lt;img src="https://target/action?a=b"&gt;</code> 한 줄로 사용자 쿠키와 함께 GET 요청이 날아갑니다.',
-    "sandbox 가 빈 값이어도 img 요청은 갑니다. 진짜 막으려면 CSP <code>img-src</code> 또는 HTML 렌더링 단계에서 img 태그 src 호스트 검증이 필요합니다.",
-    "타깃이 SameSite=Lax 쿠키를 쓴다면 cross-site GET 으로는 쿠키가 안 붙어 CSRF 영향은 거의 없습니다. 다만 IP 노출, 트래킹 픽셀, internal-only 엔드포인트 핑 정도는 여전히 가능합니다.",
-    "참고: 많은 에디터와 CMS 는 img 태그를 일반적으로 허용하므로, 이 공격면을 막으려면 host allowlist 또는 CSP 가 필요합니다.",
+    '가장 오래된 CSRF 방식입니다. <code>&lt;img src="https://target/action?a=b"&gt;</code> 한 줄만으로 사용자 쿠키와 함께 GET 요청이 전송됩니다.',
+    "sandbox가 빈 값이어도 이미지 요청은 전송됩니다. 막으려면 CSP <code>img-src</code>를 쓰거나, HTML을 출력할 때 img src의 호스트를 검증해야 합니다.",
+    "대상이 SameSite=Lax 쿠키를 쓰면 다른 사이트에서 보낸 GET에는 쿠키가 붙지 않아 CSRF 영향이 거의 없습니다. 하지만 IP 노출, 추적 픽셀, 내부 전용 주소 호출은 여전히 가능합니다.",
+    "많은 에디터와 CMS가 img 태그를 허용하므로, 이 공격면을 막으려면 호스트 허용 목록이나 CSP가 필요합니다.",
   ],
 };
 
@@ -54,7 +54,7 @@ const en: IPageText = {
 };
 
 const ja: IPageText = {
-  title: "img タグ GET リクエスト CSRF",
+  title: "画像タグで送る GET の CSRF",
   summary:
     "画像の GET リクエストを模擬し、CSP img-src による制限の結果を比較します。",
   actionsHeading: "実行",
@@ -67,15 +67,15 @@ const ja: IPageText = {
   },
   text: { restrictSource: "模擬 CSP img-src 'self' を適用" },
   explanation: [
-    '最も古い CSRF 形態です。<code>&lt;img src="https://target/action?a=b"&gt;</code> だけでユーザーの cookie とともに GET request が送られます。',
-    "sandbox が空でも img request は送られます。止めるには CSP <code>img-src</code>、または HTML 描画時の img src host 検証が必要です。",
-    "ターゲットが SameSite=Lax cookie を使う場合、cross-site GET では cookie が付かず CSRF 影響は小さくなります。ただし IP 露出、tracking pixel、internal-only endpoint への ping は残ります。",
-    "多くの editor / CMS は img タグを許可するため、この面を閉じるには host allowlist または CSP が必要です。",
+    '最も古い CSRF の手口です。<code>&lt;img src="https://target/action?a=b"&gt;</code> の 1 行だけで、ユーザーの Cookie とともに GET リクエストが送られます。',
+    "sandbox が空の値でも画像のリクエストは送られます。止めるには CSP の <code>img-src</code> を使うか、HTML を出力するときに img の src のホストを検証します。",
+    "対象が SameSite=Lax の Cookie を使っていれば、別サイトからの GET に Cookie は付かず、CSRF の影響はほとんどありません。ただし、IP アドレスの露出、トラッキングピクセル、内部専用アドレスの呼び出しは引き続き可能です。",
+    "多くのエディターや CMS が img タグを許可しています。この攻撃面をふさぐには、ホストの許可リストか CSP が必要です。",
   ],
 };
 
 const zh: IPageText = {
-  title: "img 标签 GET 请求 CSRF",
+  title: "用图片标签发送 GET 的 CSRF",
   summary: "模拟图片 GET 请求，对比 CSP img-src 对请求结果的影响。",
   actionsHeading: "执行",
   explanationHeading: "说明",
@@ -87,10 +87,10 @@ const zh: IPageText = {
   },
   text: { restrictSource: "应用模拟 CSP img-src 'self'" },
   explanation: [
-    '最古老的 CSRF 形式：一行 <code>&lt;img src="https://target/action?a=b"&gt;</code> 就足以带着用户 cookie 发出 GET 请求。',
-    '即使 <code>sandbox=""</code> 也不会阻止 img 请求。真正的防护需要 CSP <code>img-src</code>，或在 HTML 渲染阶段校验 img src host。',
-    "如果目标使用 SameSite=Lax cookie，cross-site GET 通常不会携带 cookie，CSRF 影响较小。但 IP 暴露、tracking pixel、internal-only endpoint ping 仍然可能存在。",
-    "许多编辑器和 CMS 默认允许 img 标签，因此需要 host allowlist 或 CSP 来关闭这个攻击面。",
+    '这是最古老的 CSRF 方式。只需一行 <code>&lt;img src="https://target/action?a=b"&gt;</code>，就会带着用户的 Cookie 发出 GET 请求。',
+    "即使 sandbox 为空值，图片请求也会发出。要阻止它，需要使用 CSP <code>img-src</code>，或在输出 HTML 时校验 img src 的主机。",
+    "如果目标使用 SameSite=Lax 的 Cookie，跨站 GET 不会携带 Cookie，CSRF 几乎没有影响。但仍可能暴露 IP、加载跟踪像素或访问仅限内部的地址。",
+    "许多编辑器和 CMS 允许 img 标签，因此需要主机允许列表或 CSP 来封住这个攻击面。",
   ],
 };
 

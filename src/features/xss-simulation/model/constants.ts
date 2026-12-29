@@ -6,6 +6,7 @@ import type {
   ISimText,
   ISimWindow,
   RenderContext,
+  TFlowStep,
   WindowId,
 } from "./types";
 
@@ -20,7 +21,7 @@ const label = (ko: string, en: string, ja: string, zh: string) => ({
 });
 
 const KO_TEXT: ISimText = {
-  title: "XSS Simulation Board",
+  title: "XSS 흐름 시뮬레이터",
   subtitle: "입력, 저장, 렌더링 흐름 살펴보기",
   guide: "예시를 선택하거나 편집한 다음 전송하여 흐름을 확인하세요.",
   resultRule:
@@ -28,24 +29,22 @@ const KO_TEXT: ISimText = {
   reset: "흐름과 배치 초기화",
   submit: "전송",
   payloadDeck: "예시 모음",
-  renderComposer: "렌더 조합",
+  renderComposer: "렌더링 설정",
   flowPresets: "흐름",
-  toggles: "토글",
-  renderContext: "템플릿",
+  toggles: "처리 단계",
+  renderContext: "출력 위치",
   filterMode: "필터 실험",
   filterHint: "문자열 제거는 취약한 예시이며 안전한 방어가 아닙니다.",
   lastEvent: "예상 결과",
   idle: "전송 대기 중",
   safeRender: "텍스트 모드에서는 입력이 마크업으로 해석되지 않습니다.",
-  attackInput: "공격자 input",
+  attackInput: "공격자 입력",
   database: "DB 서버",
-  serverRender: "프런트 서버 render",
-  frontClient: "프런트 클라이언트",
+  serverRender: "프런트 서버 렌더링",
+  frontClient: "브라우저",
   rawPayload: "원본 입력",
   storedRecord: "저장된 값",
   serverOutput: "렌더 결과 HTML",
-  clientDocument: "피해자 페이지",
-  commentPreview: "댓글 미리보기",
   emptyDb: "DB 저장 생략",
   activePath: "흐름 실행 중",
   modeledOutput: "모델이 생성한 소스",
@@ -57,10 +56,12 @@ const KO_TEXT: ISimText = {
   navigationTo: "로컬 모의 도착지",
   navigationAllowed: "모의 이동 허용",
   navigationBlocked: "모의 이동 차단",
+  addressBar: "주소창",
+  renderFunction: "렌더링 함수",
 };
 
 const EN_TEXT: ISimText = {
-  title: "XSS Simulation Board",
+  title: "XSS Flow Simulator",
   subtitle: "Trace input through storage and rendering",
   guide: "Choose or edit an example, then submit it to trace the flow.",
   resultRule:
@@ -68,10 +69,10 @@ const EN_TEXT: ISimText = {
   reset: "Reset flow and layout",
   submit: "Submit",
   payloadDeck: "Examples",
-  renderComposer: "Render composer",
+  renderComposer: "Rendering options",
   flowPresets: "Flow",
-  toggles: "Toggles",
-  renderContext: "Template",
+  toggles: "Processing steps",
+  renderContext: "Output position",
   filterMode: "Filter experiment",
   filterHint: "String removal is a weak example, not a safe defense.",
   lastEvent: "Expected result",
@@ -79,15 +80,13 @@ const EN_TEXT: ISimText = {
   safeRender: "Text mode treats input as text.",
   attackInput: "Attacker input",
   database: "DB server",
-  serverRender: "Front server render",
-  frontClient: "Front client",
+  serverRender: "Front-end server rendering",
+  frontClient: "Browser",
   rawPayload: "Source input",
-  storedRecord: "stored record",
-  serverOutput: "rendered HTML",
-  clientDocument: "victim page",
-  commentPreview: "Comment preview",
-  emptyDb: "DB bypassed",
-  activePath: "active path",
+  storedRecord: "Stored value",
+  serverOutput: "Rendered HTML",
+  emptyDb: "Database skipped",
+  activePath: "Running the flow",
   modeledOutput: "Modeled source",
   observedOutput: "Observed display · the source appears as text.",
   customResult: "Compare the insertion context and the output mode.",
@@ -97,29 +96,28 @@ const EN_TEXT: ISimText = {
   navigationTo: "Local simulation destination",
   navigationAllowed: "Simulated navigation allowed",
   navigationBlocked: "Simulated navigation blocked",
+  addressBar: "Address bar",
+  renderFunction: "Render function",
 };
 
 const JA_TEXT: ISimText = {
-  ...EN_TEXT,
   subtitle: "入力から保存、レンダリングまでを確認",
   guide: "例を選択または編集し、送信してフローを確認します。",
   resultRule:
     "入力はテキストとして表示されます。コードの実行や外部へのリクエストは行いません。",
   reset: "フローと配置をリセット",
   submit: "送信",
-  flowPresets: "Flow",
-  toggles: "Toggles",
-  renderContext: "Template",
-  filterMode: "Filter 実験",
+  flowPresets: "フロー",
+  toggles: "処理の段階",
+  renderContext: "出力位置",
+  filterMode: "フィルターの実験",
   filterHint: "文字列除去は脆弱な例であり、安全な防御ではありません。",
   lastEvent: "想定される結果",
-  attackInput: "攻撃者 input",
+  attackInput: "攻撃者の入力",
   database: "DB サーバー",
-  serverRender: "フロントサーバー render",
-  frontClient: "フロントクライアント",
+  serverRender: "フロントサーバーの描画",
+  frontClient: "ブラウザー",
   storedRecord: "保存された値",
-  clientDocument: "被害者ページ",
-  commentPreview: "コメントプレビュー",
   activePath: "フロー実行中",
   idle: "送信待ち",
   modeledOutput: "モデル上のソース",
@@ -134,10 +132,15 @@ const JA_TEXT: ISimText = {
   navigationTo: "ローカルの模擬遷移先",
   navigationAllowed: "模擬ページ遷移を許可しました",
   navigationBlocked: "模擬ページ遷移をブロックしました",
+  title: "XSS フローシミュレーター",
+  renderComposer: "描画の設定",
+  serverOutput: "描画結果の HTML",
+  emptyDb: "DB への保存を省略",
+  addressBar: "アドレスバー",
+  renderFunction: "描画関数",
 };
 
 const ZH_TEXT: ISimText = {
-  ...EN_TEXT,
   subtitle: "跟踪输入、存储和渲染流程",
   guide: "选择或编辑示例，然后提交以查看流程。",
   resultRule: "输入以文本显示，模拟器不会执行代码或发起外部请求。",
@@ -145,13 +148,11 @@ const ZH_TEXT: ISimText = {
   submit: "提交",
   filterMode: "过滤实验",
   filterHint: "字符串删除只是薄弱示例，不是安全防护。",
-  attackInput: "攻击者 input",
-  database: "DB 服务器",
-  serverRender: "前端服务器 render",
-  frontClient: "前端客户端",
+  attackInput: "攻击者输入",
+  database: "数据库服务器",
+  serverRender: "前端服务器渲染",
+  frontClient: "浏览器",
   storedRecord: "已保存的值",
-  clientDocument: "受害者页面",
-  commentPreview: "评论预览",
   activePath: "流程运行中",
   lastEvent: "预期结果",
   idle: "等待提交",
@@ -167,6 +168,15 @@ const ZH_TEXT: ISimText = {
   navigationTo: "本地模拟目标地址",
   navigationAllowed: "模拟导航已允许",
   navigationBlocked: "模拟导航已阻止",
+  title: "XSS 流程模拟器",
+  renderComposer: "渲染设置",
+  flowPresets: "流程",
+  toggles: "处理步骤",
+  renderContext: "输出位置",
+  serverOutput: "渲染结果 HTML",
+  emptyDb: "跳过数据库保存",
+  addressBar: "地址栏",
+  renderFunction: "渲染函数",
 };
 
 export const SIM_TEXT: Record<Locale, ISimText> = {
@@ -178,11 +188,11 @@ export const SIM_TEXT: Record<Locale, ISimText> = {
 
 export const SCENARIO_PRESETS: IScenarioPreset[] = [
   {
-    label: label("저장형 XSS", "Stored XSS", "Stored XSS", "存储型 XSS"),
+    label: label("저장형 XSS", "Stored XSS", "蓄積型 XSS", "存储型 XSS"),
     toggles: { dbSave: true, serverRender: true, unsafeSink: true },
   },
   {
-    label: label("반사형 XSS", "Reflected XSS", "Reflected XSS", "反射型 XSS"),
+    label: label("반사형 XSS", "Reflected XSS", "反射型 XSS", "反射型 XSS"),
     toggles: { dbSave: false, serverRender: true, unsafeSink: true },
   },
   {
@@ -190,7 +200,7 @@ export const SCENARIO_PRESETS: IScenarioPreset[] = [
     toggles: { dbSave: false, serverRender: false, unsafeSink: true },
   },
   {
-    label: label("안전 렌더", "Safe Render", "安全 render", "安全渲染"),
+    label: label("안전한 출력", "Safe rendering", "安全な描画", "安全渲染"),
     toggles: { dbSave: true, serverRender: true, unsafeSink: false },
   },
 ];
@@ -200,24 +210,34 @@ export const RENDER_CONTEXT_LABELS: Record<
   Record<Locale, string>
 > = {
   div: label("<div>", "<div>", "<div>", "<div>"),
-  input: label("input value", "input value", "input value", "input value"),
+  input: label("input 값", "input value", "input の値", "input 值"),
   textarea: label("textarea", "textarea", "textarea", "textarea"),
-  script: label("script data", "script data", "script data", "script data"),
+  script: label(
+    "script 데이터",
+    "script data",
+    "script のデータ",
+    "script 数据"
+  ),
 };
 
 export const FILTER_LABELS: Record<FilterMode, Record<Locale, string>> = {
-  none: label("없음", "none", "none", "无"),
-  escapeHtml: label("HTML escape", "escapeHtml", "escapeHtml", "HTML 转义"),
+  none: label("없음", "None", "なし", "无"),
+  escapeHtml: label(
+    "HTML 이스케이프",
+    "Escape HTML",
+    "HTML エスケープ",
+    "HTML 转义"
+  ),
   stripScript: label(
     "script 제거 (취약)",
-    "strip script (weak)",
-    "script 除去 (脆弱)",
+    "Strip script (weak)",
+    "script を除去（脆弱）",
     "移除 script（薄弱）"
   ),
   stripParens: label(
     "괄호 제거 (취약)",
-    "strip parens (weak)",
-    "括弧除去 (脆弱)",
+    "Strip parentheses (weak)",
+    "括弧を除去（脆弱）",
     "移除括号（薄弱）"
   ),
 };
@@ -234,11 +254,29 @@ const STAGE_PADDING = 16;
 /** 창 사이에는 화살표와 이름이 들어간다. */
 const STAGE_GAP = { x: 64, y: 44 };
 
-const WINDOW_CAPTIONS: Record<WindowId, string> = {
-  attacker: "code editor",
-  database: "stored rows",
-  server: "render(input)",
-  client: "browser preview",
+export const WINDOW_CAPTIONS: Record<WindowId, Record<Locale, string>> = {
+  attacker: label(
+    "코드 편집기",
+    "Code editor",
+    "コードエディター",
+    "代码编辑器"
+  ),
+  database: label("저장된 행", "Stored rows", "保存された行", "已存储的行"),
+  server: label(
+    "render(input)",
+    "render(input)",
+    "render(input)",
+    "render(input)"
+  ),
+  client: label("화면 미리보기", "Page preview", "画面プレビュー", "页面预览"),
+};
+
+export const FLOW_LABELS: Record<TFlowStep, Record<Locale, string>> = {
+  store: label("저장", "Store", "保存", "存储"),
+  load: label("읽기", "Load", "読み込み", "读取"),
+  request: label("요청", "Request", "リクエスト", "请求"),
+  html: label("HTML", "HTML", "HTML", "HTML"),
+  insert: label("삽입", "Insert", "挿入", "插入"),
 };
 
 /** 네 창을 무대 크기에 맞춰 2×2로 놓는다. */
@@ -256,7 +294,6 @@ export const initialWindows = (
   const place = (id: WindowId, column: number, row: number): ISimWindow => ({
     id,
     title: id,
-    caption: WINDOW_CAPTIONS[id],
     x: STAGE_PADDING + column * (width + STAGE_GAP.x),
     y: STAGE_PADDING + row * (height + STAGE_GAP.y),
     width,
@@ -274,14 +311,19 @@ export const initialWindows = (
 
 export const toggleLabels: Array<[keyof IFlowToggles, Record<Locale, string>]> =
   [
-    ["dbSave", label("DB 저장", "DB save", "DB 保存", "DB 保存")],
+    ["dbSave", label("DB 저장", "Save to DB", "DB に保存", "保存到数据库")],
     [
       "serverRender",
-      label("서버 render", "server render", "server render", "服务器 render"),
+      label("서버 렌더링", "Server rendering", "サーバーで描画", "服务器渲染"),
     ],
     [
       "unsafeSink",
-      label("unsafe sink", "unsafe sink", "unsafe sink", "unsafe sink"),
+      label(
+        "HTML로 출력 (취약)",
+        "Output as HTML (weak)",
+        "HTML として出力（脆弱）",
+        "作为 HTML 输出（薄弱）"
+      ),
     ],
   ];
 

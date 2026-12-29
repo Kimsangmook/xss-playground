@@ -144,6 +144,42 @@ describe("다국어 문구", () => {
     expect(leftovers).toEqual([]);
   });
 
+  it("일본어·중국어 문구에 번역하지 않은 영어 문장이 없다", () => {
+    const tables: [string, Record<string, unknown>][] = [
+      ["dictionary", DICTIONARIES as unknown as Record<string, unknown>],
+      ...Object.entries(SCENARIO_I18N),
+      ...listFiles(SRC).flatMap(inlineTables),
+    ];
+    // 코드, 주소, 문서 제목, 고유명사는 원문 그대로 쓴다.
+    const isOriginal = (key: string, text: string) =>
+      /payloads|references|links|code|keywords/i.test(key) ||
+      /^(XSS Playground|DOM XSS)$/.test(text) ||
+      /[<=({/]|https?:/.test(text);
+    const untranslated = tables.flatMap(([name, table]) => {
+      const english = flatten(table.en);
+      return (["ja", "zh"] as const).flatMap(locale =>
+        [...flatten(table[locale])]
+          .filter(
+            ([key, text]) =>
+              english.get(key) === text &&
+              /[a-z]{3,} [a-z]{3,}/i.test(text) &&
+              !isOriginal(key, text)
+          )
+          .map(([key, text]) => `${name}.${locale}.${key}: ${text}`)
+      );
+    });
+    expect(untranslated).toEqual([]);
+  });
+
+  it("aria-label을 화면 파일에 한 언어로 적지 않는다", () => {
+    const hardcoded = listFiles(SRC)
+      .filter(file => file.endsWith("x"))
+      .filter(file =>
+        /aria-label="[^"]*[A-Za-z가-힣]/.test(readFileSync(file, "utf8"))
+      );
+    expect(hardcoded).toEqual([]);
+  });
+
   it("검사기가 누락과 자리표시자 차이를 잡는다", () => {
     const found = compare("예시", {
       ko: { a: "{n}초", b: "가" },

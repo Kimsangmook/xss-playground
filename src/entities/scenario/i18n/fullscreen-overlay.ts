@@ -2,33 +2,33 @@ import type { Locale } from "@/shared/config";
 import type { IScenarioPageI18n } from "../model/types";
 
 const ko: IScenarioPageI18n = {
-  title: "풀스크린 오버레이 위장",
+  title: "전체 화면을 덮는 가짜 화면",
   summary:
-    "iframe 을 화면 전체에 배치하고 부모 사이트와 비슷한 UI 를 그려 사용자를 속이는 시나리오.",
+    "iframe을 화면 전체에 배치하고 부모 사이트와 비슷한 화면을 그려 사용자를 속이는 시나리오입니다.",
   actionLabels: {
-    showOverlay: "가짜 서비스 UI 오버레이 표시",
-    tryRealFs: "진짜 풀스크린 API",
+    showOverlay: "가짜 화면 띄우기",
+    tryRealFs: "브라우저 전체 화면 API 호출",
     clearLog: "로그 초기화",
     login: "로그인",
-    closePoc: "(PoC 닫기)",
+    closePoc: "(가짜 화면 닫기)",
   },
   logMessages: {
     tryFs: "document.documentElement.requestFullscreen() 시도",
-    fsEntered: "진입 성공",
-    blocked: "차단: {message}",
+    fsEntered: "전체 화면으로 전환했습니다",
+    blocked: "차단됨: {message}",
   },
   text: {
     callout:
-      "실제 공격에서는 iframe 자체를 부모 페이지 CSS 로 화면 전체를 덮게 배치합니다. iframe 자기 origin 안에서는 어떤 UI 든 자유롭게 그릴 수 있어서 실제 서비스처럼 보이는 가짜 화면으로 사용자를 속일 수 있습니다.",
+      "실제 공격에서는 부모 페이지의 CSS로 iframe이 화면 전체를 덮게 합니다. iframe 안에는 어떤 화면이든 그릴 수 있어 진짜 서비스처럼 꾸밀 수 있습니다.",
     overlayTitle: "Example Workspace — 본인 인증이 필요합니다",
     overlayBody:
-      "서비스 정책 변경에 따라 다시 로그인해 주세요. (이건 가짜 화면입니다)",
+      "서비스 정책이 변경되어 다시 로그인해야 합니다. (이 화면은 가짜입니다)",
     emailLabel: "이메일",
     passwordLabel: "비밀번호",
   },
   explanation: [
-    "iframe 영역을 부모 CSS 가 어떻게 배치할지는 부모 페이지 책임입니다. 서비스가 임의 iframe 을 넓은 영역에 배치한다면 시각적 위장이 가능합니다.",
-    "진짜 Fullscreen API 는 사용자 제스처가 필요하지만, 일반 DOM 오버레이는 사용자 제스처 없이도 그려질 수 있습니다.",
+    "iframe을 어디에 얼마나 크게 놓을지는 부모 페이지가 정합니다. 임의의 iframe을 넓은 영역에 배치하면 진짜 화면처럼 위장할 수 있습니다.",
+    "브라우저 전체 화면 API에는 사용자 동작이 필요하지만, DOM으로 화면을 덮는 데는 필요하지 않습니다.",
   ],
 };
 
@@ -64,62 +64,62 @@ const en: IScenarioPageI18n = {
 };
 
 const ja: IScenarioPageI18n = {
-  title: "フルスクリーンオーバーレイ偽装",
+  title: "画面全体を覆う偽の画面",
   summary:
-    "iframe を画面全体に配置し、親サイトに似た UI を描いてユーザーを欺くシナリオです。",
+    "iframe を画面全体に配置し、親サイトに似た画面を表示してユーザーをだますシナリオです。",
   actionLabels: {
-    showOverlay: "偽サービス UI を表示",
-    tryRealFs: "本物の Fullscreen API",
+    showOverlay: "偽の画面を表示",
+    tryRealFs: "ブラウザーの Fullscreen API を呼び出す",
     clearLog: "ログをクリア",
     login: "ログイン",
-    closePoc: "(PoC を閉じる)",
+    closePoc: "（偽の画面を閉じる）",
   },
   logMessages: {
     tryFs: "document.documentElement.requestFullscreen() を試行",
     fsEntered: "フルスクリーンに入りました",
-    blocked: "ブロック: {message}",
+    blocked: "ブロックされました: {message}",
   },
   text: {
     callout:
-      "実攻撃では親ページの CSS で iframe 自体を画面全体に配置します。iframe の origin 内では任意の UI を描けるため、本物のサービスに見える偽画面を作れます。",
+      "実際の攻撃では、親ページの CSS で iframe が画面全体を覆うようにします。iframe の中にはどのような画面も表示できるため、本物のサービスのように見せかけられます。",
     overlayTitle: "Example Workspace — 本人確認が必要です",
     overlayBody:
-      "サービス方針の変更により、もう一度ログインしてください。(これは偽画面です)",
+      "サービス方針の変更により、もう一度ログインしてください。（この画面は偽物です）",
     emailLabel: "メール",
     passwordLabel: "パスワード",
   },
   explanation: [
-    "iframe をどのように配置するかは親ページ側の責任です。任意 iframe を信頼された広い領域に置けるなら、視覚的な偽装が可能です。",
-    "本物の Fullscreen API にはユーザー操作が必要ですが、通常の DOM オーバーレイは操作なしでも描画できます。",
+    "iframe をどこにどの大きさで置くかは親ページが決めます。任意の iframe を広い領域に置けると、本物の画面に見せかけることができます。",
+    "ブラウザーの Fullscreen API にはユーザー操作が必要ですが、DOM で画面を覆うだけなら必要ありません。",
   ],
 };
 
 const zh: IScenarioPageI18n = {
-  title: "全屏覆盖层伪装",
-  summary: "把 iframe 放到屏幕区域上，并绘制类似父站点的 UI 来欺骗用户。",
+  title: "覆盖整个屏幕的假页面",
+  summary: "把 iframe 铺满屏幕，并显示类似父网站的界面来欺骗用户。",
   actionLabels: {
-    showOverlay: "显示假服务覆盖层",
-    tryRealFs: "真实 Fullscreen API",
+    showOverlay: "显示假页面",
+    tryRealFs: "调用浏览器的 Fullscreen API",
     clearLog: "清空日志",
     login: "登录",
-    closePoc: "（关闭 PoC）",
+    closePoc: "（关闭假页面）",
   },
   logMessages: {
     tryFs: "尝试 document.documentElement.requestFullscreen()",
     fsEntered: "已进入全屏",
-    blocked: "已阻止: {message}",
+    blocked: "已拦截: {message}",
   },
   text: {
     callout:
-      "真实攻击会由父页面 CSS 把 iframe 本身铺满屏幕。iframe 在自己的 origin 内可以自由绘制任何 UI，因此能做出像真实服务一样的假页面。",
-    overlayTitle: "Example Workspace — 需要重新验证",
-    overlayBody: "由于服务策略变更，请重新登录。（这是一个假页面）",
+      "真实攻击会用父页面的 CSS 让 iframe 铺满屏幕。iframe 中可以显示任何界面，因此能伪装成真实服务。",
+    overlayTitle: "Example Workspace — 需要验证身份",
+    overlayBody: "由于服务政策变更，请重新登录。（这是假页面）",
     emailLabel: "邮箱",
     passwordLabel: "密码",
   },
   explanation: [
-    "iframe 的布局由父页面负责。如果服务允许任意 iframe 占据可信的大区域，就可能发生视觉伪装。",
-    "真实 Fullscreen API 需要用户手势，但普通 DOM 覆盖层可以在没有手势的情况下绘制。",
+    "iframe 的位置和大小由父页面决定。如果允许任意 iframe 占据较大区域，就可能伪装成真实页面。",
+    "浏览器的 Fullscreen API 需要用户操作，但用 DOM 覆盖页面则不需要。",
   ],
 };
 

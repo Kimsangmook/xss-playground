@@ -17,27 +17,29 @@ const payloads = [
 const ko: IScenarioPageI18n = {
   title: "인코딩된 javascript: 프로토콜 우회",
   summary:
-    "HTML entity, 제어문자, 대소문자 변형으로 javascript: URL 검증을 우회할 수 있는지 확인한다.",
+    "HTML 엔티티, 제어문자, 대소문자 변형으로 javascript: URL 검증을 우회할 수 있는지 확인합니다.",
   checks: [
-    "URL 속성 검증 전에 entity decoding 과 제어문자 제거가 수행되는지 확인",
+    "URL 속성 검증 전에 엔티티 디코딩과 제어문자 제거가 수행되는지 확인",
     "프로토콜 allowlist(http, https, mailto 등) 기반으로 검증하는지 확인",
-    "렌더러와 sanitizer 가 서로 다른 정규화 규칙을 쓰지 않는지 확인",
+    "렌더러와 sanitizer가 서로 다른 정규화 규칙을 쓰지 않는지 확인",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "속성값을 디코딩한 뒤 프로토콜을 검증하는지 확인한다.",
+      label: "HTML 엔티티로 바꾼 프로토콜",
+      note: "속성값을 디코딩한 뒤 프로토콜을 검증하는지 확인합니다.",
     },
     {
       ...payloads[1],
-      note: "공백/제어문자 정규화 없이 문자열 prefix 만 검사하는 필터를 찾기 위한 payload.",
+      label: "줄바꿈을 넣은 프로토콜",
+      note: "공백과 제어문자를 정규화하지 않고 문자열 앞부분만 검사하는 필터를 찾습니다.",
     },
   ],
   explanationHeading: "해설",
   explanation: [
-    'URL 필터가 <code>href.startsWith("javascript:")</code> 같은 문자열 검사만 하면 HTML entity 나 제어문자 변형을 놓칠 수 있습니다.',
+    'URL 필터가 <code>href.startsWith("javascript:")</code> 같은 문자열 검사만 하면 HTML 엔티티 나 제어문자 변형을 놓칠 수 있습니다.',
     "검증 순서는 정규화가 먼저입니다. 브라우저가 해석하는 형태와 같은 기준으로 디코딩하고, 허용할 프로토콜만 통과시켜야 합니다.",
-    "Markdown, link preview, embed 카드처럼 링크를 만드는 모든 렌더러에서 같은 URL 정책을 공유하는지 확인하세요.",
+    "Markdown, 링크 미리보기, 임베드 카드처럼 링크를 만드는 모든 렌더러가 같은 URL 정책을 쓰는지 확인하세요.",
   ],
 };
 
@@ -69,56 +71,60 @@ const en: IScenarioPageI18n = {
 };
 
 const ja: IScenarioPageI18n = {
-  title: "エンコードされた javascript: protocol bypass",
+  title: "エンコードした javascript: によるすり抜け",
   summary:
-    "HTML entity、制御文字、大文字小文字の変形で javascript: URL 検証を迂回できるか確認します。",
+    "HTML エンティティ、制御文字、大文字小文字の変形で javascript: URL の検証をすり抜けられるか確認します。",
   checks: [
-    "URL 属性検証の前に entity decoding と制御文字除去を行うか確認",
-    "http, https, mailto など protocol allowlist で検証するか確認",
-    "renderer と sanitizer が同じ正規化規則を使うか確認",
+    "URL 属性を検証する前に、エンティティのデコードと制御文字の除去を行うか確認",
+    "http、https、mailto などの許可リストでプロトコルを検証するか確認",
+    "レンダラーとサニタイザーが同じ正規化の規則を使うか確認",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "属性値をデコードした後に protocol を検証するか確認します。",
+      label: "HTML エンティティにしたプロトコル",
+      note: "属性値をデコードしてからプロトコルを検証しているか確認します。",
     },
     {
       ...payloads[1],
-      note: "空白/制御文字を正規化せず prefix だけ見る filter の検出用。",
+      label: "改行を入れたプロトコル",
+      note: "空白や制御文字を正規化せず、文字列の先頭だけを調べるフィルターを見つけます。",
     },
   ],
   explanationHeading: "解説",
   explanation: [
-    '<code>href.startsWith("javascript:")</code> だけの URL filter は entity や制御文字の変形を見逃す可能性があります。',
-    "先に正規化し、ブラウザが解釈する形に揃えてから許可 protocol だけ通します。",
-    "Markdown renderer、link preview、embed card などリンク生成箇所で同じ URL policy を共有します。",
+    '<code>href.startsWith("javascript:")</code> のような文字列の比較だけでは、HTML エンティティや制御文字による変形を見逃すことがあります。',
+    "検証の前に正規化が必要です。ブラウザーの解釈と同じ基準でデコードし、許可したプロトコルだけを通してください。",
+    "Markdown、リンクのプレビュー、埋め込みカードなど、リンクを作るすべてのレンダラーが同じ URL ポリシーを使っているか確認してください。",
   ],
 };
 
 const zh: IScenarioPageI18n = {
-  title: "编码后的 javascript: 协议绕过",
+  title: "用编码绕过 javascript: 检查",
   summary:
-    "检查 HTML entity、控制字符或大小写变化是否能绕过 javascript: URL 校验。",
+    "检查能否用 HTML 实体、控制字符或大小写变化绕过对 javascript: URL 的校验。",
   checks: [
-    "URL 属性校验前先进行 entity decoding 和控制字符移除",
-    "基于 http、https、mailto 等 protocol allowlist 校验",
-    "确认 renderer 与 sanitizer 使用相同的规范化规则",
+    "确认校验 URL 属性前先解码实体并移除控制字符",
+    "确认用 http、https、mailto 等允许列表校验协议",
+    "确认渲染器与净化器使用相同的规范化规则",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "检查是否在属性解码后再校验协议。",
+      label: "用 HTML 实体书写的协议",
+      note: "检查是否先解码属性值，再校验协议。",
     },
     {
       ...payloads[1],
-      note: "用于发现只做字符串前缀检查、未规范化空白/控制字符的过滤器。",
+      label: "插入换行的协议",
+      note: "用于找出只检查字符串开头、未规范化空白和控制字符的过滤器。",
     },
   ],
   explanationHeading: "说明",
   explanation: [
-    '只依赖 <code>href.startsWith("javascript:")</code> 的 URL filter 可能漏掉 entity 编码或控制字符变体。',
-    "必须先规范化，再以浏览器将解释的形式进行 protocol allowlist 校验。",
-    "Markdown、link preview、embed card、profile 字段应共享同一套 URL 策略。",
+    '只做 <code>href.startsWith("javascript:")</code> 这样的字符串检查，可能漏掉 HTML 实体或控制字符的变体。',
+    "必须先规范化。按与浏览器相同的规则解码，然后只放行允许的协议。",
+    "请确认 Markdown、链接预览、嵌入卡片等所有生成链接的渲染器都使用同一套 URL 策略。",
   ],
 };
 

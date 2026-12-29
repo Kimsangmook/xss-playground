@@ -16,27 +16,27 @@ const payloads = [
 const ko: IScenarioPageI18n = {
   title: "이벤트 핸들러 속성 삽입",
   summary:
-    "img onerror, details ontoggle 같은 이벤트 핸들러 속성이 렌더링 과정에서 살아남아 실행되는지 확인한다.",
+    "img onerror, details ontoggle 같은 이벤트 핸들러 속성이 렌더링 과정에서 살아남아 실행되는지 확인합니다.",
   checks: [
     "onerror, onclick, onload 등 on* 속성이 제거되는지 확인",
-    "태그 allowlist 는 있어도 속성 allowlist 가 느슨하지 않은지 확인",
-    "CSP 가 inline event handler 를 차단하는지 확인",
+    "태그 허용 목록은 있어도 속성 허용 목록이 느슨하지 않은지 확인",
+    "CSP가 인라인 이벤트 핸들러를 차단하는지 확인",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "이미지 로드 실패 이벤트를 이용하는 대표적인 HTML attribute XSS.",
+      note: "이미지를 불러오지 못할 때 생기는 이벤트를 이용하는 대표적인 HTML 속성 XSS입니다.",
     },
     {
       ...payloads[1],
-      note: "script 태그를 막아도 이벤트 속성이 남으면 실행될 수 있다.",
+      note: "script 태그를 막아도 이벤트 속성이 남으면 실행될 수 있습니다.",
     },
   ],
   explanationHeading: "해설",
   explanation: [
     "<code>&lt;script&gt;</code> 태그를 제거해도 <code>onerror</code>, <code>onclick</code>, <code>onload</code> 같은 이벤트 속성이 남으면 스크립트 실행이 가능합니다.",
-    "태그 allowlist 와 별도로 속성 allowlist 를 관리해야 하며, <code>on*</code> 속성은 기본적으로 제거하는 편이 안전합니다.",
-    "CSP 에서 inline event handler 를 막는지도 함께 확인하세요.",
+    "태그 허용 목록과 별도로 속성 허용 목록을 관리해야 하며, <code>on*</code> 속성은 기본적으로 제거하는 편이 안전합니다.",
+    "CSP에서 인라인 이벤트 핸들러를 막는지도 함께 확인하세요.",
   ],
 };
 
@@ -68,18 +68,18 @@ const en: IScenarioPageI18n = {
 };
 
 const ja: IScenarioPageI18n = {
-  title: "イベントハンドラ属性挿入",
+  title: "イベントハンドラー属性挿入",
   summary:
     "img onerror や details ontoggle などのイベント属性が残って実行されるか確認します。",
   checks: [
     "onerror, onclick, onload などの on* 属性が除去されるか確認",
-    "タグ allowlist はあっても属性 allowlist が緩くないか確認",
-    "CSP が inline event handler をブロックするか確認",
+    "タグ許可リストはあっても属性許可リストが緩くないか確認",
+    "CSP がインラインのイベントハンドラーをブロックするか確認",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "画像読み込み失敗イベントを利用する代表的な HTML 属性 XSS。",
+      note: "画像の読み込み失敗イベントを利用する、代表的な HTML 属性の XSS です。",
     },
     {
       ...payloads[1],
@@ -88,9 +88,9 @@ const ja: IScenarioPageI18n = {
   ],
   explanationHeading: "解説",
   explanation: [
-    "<code>&lt;script&gt;</code> タグを除去しても、<code>onerror</code>, <code>onclick</code>, <code>onload</code> などのイベント属性が残ると script を実行できます。",
-    "タグ allowlist とは別に属性 allowlist を管理し、<code>on*</code> 属性は基本的に除去する方が安全です。",
-    "CSP が inline event handler もブロックするか確認してください。",
+    "<code>&lt;script&gt;</code> タグを取り除いても、<code>onerror</code>、<code>onclick</code>、<code>onload</code> などのイベント属性が残っていればスクリプトを実行できます。",
+    "タグ許可リストとは別に属性許可リストを管理し、<code>on*</code> 属性は基本的に除去する方が安全です。",
+    "CSP がインラインのイベントハンドラーもブロックするか確認してください。",
   ],
 };
 
@@ -100,8 +100,8 @@ const zh: IScenarioPageI18n = {
     "检查 img onerror、details ontoggle 等事件属性是否在渲染后保留并执行。",
   checks: [
     "确认 onerror、onclick、onload 等 on* 属性是否被移除",
-    "确认即使有标签 allowlist，属性 allowlist 也没有过于宽松",
-    "确认 CSP 是否阻止 inline event handler",
+    "确认除标签允许列表外，属性允许列表也足够严格",
+    "确认 CSP 是否阻止内联事件处理器",
   ],
   payloads: [
     {
@@ -116,8 +116,8 @@ const zh: IScenarioPageI18n = {
   explanationHeading: "说明",
   explanation: [
     "仅移除 <code>&lt;script&gt;</code> 标签并不够。<code>onerror</code>、<code>onclick</code>、<code>onload</code> 等事件属性仍可执行脚本。",
-    "除了标签 allowlist，还要维护属性 allowlist，并默认移除所有 <code>on*</code> 属性会更安全。",
-    "同时确认 CSP 是否阻止 inline event handler。",
+    "除了标签允许列表，还要维护属性允许列表，并默认移除所有 <code>on*</code> 属性会更安全。",
+    "同时确认 CSP 是否阻止内联事件处理器。",
   ],
 };
 

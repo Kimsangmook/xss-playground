@@ -18,8 +18,6 @@ export interface IDictionary {
     closeMenu: string;
   };
   home: {
-    copyReadyLabel: string;
-    openDetails: string;
     aboutHeading: string;
     aboutBody: string[];
     contact: string;
@@ -36,7 +34,6 @@ export interface IDictionary {
     referencesHeading: string;
     references: { label: string; href: string }[];
     scenariosHeading: string;
-    scenariosIntro: string;
     howToUseHeading: string;
     howToUseSteps: string[];
     contributingHeading: string;
@@ -57,16 +54,11 @@ export interface IDictionary {
     actions: string;
     explanation: string;
     embedSnippet: string;
-    embedSnippetDescription: string;
     embeddedBadge: string;
     htmlSurfaceTitle: string;
     domSurfaceTitle: string;
     surfaceDescription: string;
-    sandboxPresetLabels: [string, string, string, string, string, string];
     copySnippet: string;
-    copied: string;
-    copyFailed: string;
-    unrestrictedSandboxWarning: string;
   };
   categories: Record<string, string>;
 }

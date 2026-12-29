@@ -4,13 +4,13 @@ import type { IScenarioPageI18n } from "../model/types";
 const ko: IScenarioPageI18n = {
   title: "postMessage 스푸핑",
   summary:
-    "parent.postMessage 로 부모 페이지에 위조 메시지를 보내고 origin 검증 누락을 확인한다.",
+    "parent.postMessage로 부모 페이지에 위조 메시지를 보내 origin 검증이 빠졌는지 확인합니다.",
   actionLabels: {
-    presetString: "단순 string",
-    presetAuth: "auth 류 객체",
-    presetRouter: "router 류 객체",
-    presetResize: "iframe-resize 류 객체",
-    presetScript: "스크립트 문자열 (eval-trap 탐색용)",
+    presetString: "단순 문자열",
+    presetAuth: "인증 형식 객체",
+    presetRouter: "라우터 형식 객체",
+    presetResize: "크기 조절 형식 객체",
+    presetScript: "스크립트 모양 문자열",
     clearLog: "로그 초기화",
   },
   logMessages: {
@@ -19,13 +19,13 @@ const ko: IScenarioPageI18n = {
     sendFailed: "전송 실패: {message}",
   },
   text: {
-    targetOriginLabel: "target origin",
+    targetOriginLabel: "받을 origin",
     targetPlaceholder: '"*" 또는 정확한 origin',
   },
   explanation: [
-    "postMessage 는 cross-origin 통신용으로 의도된 API 입니다. SOP 가 막아 주지 않으므로 부모 쪽에서 <strong>event.origin 검증</strong>을 해야 합니다.",
-    "부모 페이지가 결제 위젯, iframe-resizer, 유튜브 IFrame API 같은 message 리스너를 두고 있다면, 그 포맷을 흉내낸 메시지가 공격 표면이 됩니다.",
-    '대응은 <code>event.origin</code> 검증과 메시지 type/schema 검증입니다. sandbox 에서는 <code>sandbox=""</code> 이라야 postMessage 까지 막힙니다.',
+    "postMessage는 원래 다른 origin과 통신하려고 만든 API입니다. SOP가 막아 주지 않으므로 받는 쪽에서 <strong>event.origin을 검증</strong>해야 합니다.",
+    "부모 페이지가 결제 위젯, iframe-resizer, YouTube IFrame API용 메시지 리스너를 쓰고 있다면, 그 형식을 흉내 낸 메시지로 공격할 수 있습니다.",
+    '<code>event.origin</code>과 메시지의 type, 구조를 검증해 막습니다. sandbox로 postMessage까지 막으려면 <code>sandbox=""</code>이어야 합니다.',
   ],
 };
 
@@ -58,15 +58,15 @@ const en: IScenarioPageI18n = {
 };
 
 const ja: IScenarioPageI18n = {
-  title: "postMessage スプーフィング",
+  title: "postMessage のなりすまし",
   summary:
-    "parent.postMessage で親ページへ偽メッセージを送り、origin 検証漏れを確認します。",
+    "parent.postMessage で親ページへ偽メッセージを送り、オリジン検証漏れを確認します。",
   actionLabels: {
-    presetString: "単純な string",
-    presetAuth: "auth 系 object",
-    presetRouter: "router 系 object",
-    presetResize: "iframe-resize 系 object",
-    presetScript: "script 文字列 (eval-trap 調査)",
+    presetString: "単純な文字列",
+    presetAuth: "認証形式のオブジェクト",
+    presetRouter: "ルーター形式のオブジェクト",
+    presetResize: "サイズ変更形式のオブジェクト",
+    presetScript: "スクリプトに見える文字列",
     clearLog: "ログをクリア",
   },
   logMessages: {
@@ -75,26 +75,26 @@ const ja: IScenarioPageI18n = {
     sendFailed: "送信失敗: {message}",
   },
   text: {
-    targetOriginLabel: "target origin",
-    targetPlaceholder: '"*" または正確な origin',
+    targetOriginLabel: "送信先オリジン",
+    targetPlaceholder: '"*" または正確なオリジン',
   },
   explanation: [
-    "postMessage は cross-origin 通信用の API です。SOP は止めないため、親側で <strong>event.origin 検証</strong>が必要です。",
-    "親ページが決済ウィジェット、iframe-resizer、YouTube IFrame API などの message listener を持つ場合、その形式を真似たメッセージが攻撃面になります。",
-    '対策は <code>event.origin</code> 検証と message type/schema 検証です。sandbox では <code>sandbox=""</code> のみ postMessage 自体を止めます。',
+    "postMessage は異なるオリジンと通信するための API です。SOP では止まらないため、受信側で <strong>event.origin を検証</strong>する必要があります。",
+    "親ページが決済ウィジェット、iframe-resizer、YouTube IFrame API などのメッセージリスナーを使っていると、その形式をまねたメッセージで攻撃できます。",
+    '<code>event.origin</code> と、メッセージの type や構造を検証して防ぎます。sandbox で postMessage まで止めるには <code>sandbox=""</code> にする必要があります。',
   ],
 };
 
 const zh: IScenarioPageI18n = {
-  title: "postMessage 欺骗",
+  title: "伪造 postMessage",
   summary:
-    "通过 parent.postMessage 向父页面发送伪造消息，检查是否缺少 origin 校验。",
+    "通过 parent.postMessage 向父页面发送伪造消息，检查是否遗漏来源校验。",
   actionLabels: {
-    presetString: "普通 string",
-    presetAuth: "auth 类对象",
-    presetRouter: "router 类对象",
-    presetResize: "iframe-resize 类对象",
-    presetScript: "script 字符串（eval-trap 探测）",
+    presetString: "普通字符串",
+    presetAuth: "认证格式的对象",
+    presetRouter: "路由格式的对象",
+    presetResize: "尺寸调整格式的对象",
+    presetScript: "类似脚本的字符串",
     clearLog: "清空日志",
   },
   logMessages: {
@@ -103,13 +103,13 @@ const zh: IScenarioPageI18n = {
     sendFailed: "发送失败: {message}",
   },
   text: {
-    targetOriginLabel: "target origin",
-    targetPlaceholder: '"*" 或准确 origin',
+    targetOriginLabel: "目标源",
+    targetPlaceholder: '"*" 或准确的源',
   },
   explanation: [
-    "postMessage 是设计用于 cross-origin 通信的 API。SOP 不会阻止它，因此父页面必须验证 <strong>event.origin</strong>。",
-    "如果父页面为支付组件、iframe-resizer、YouTube IFrame API 等集成保留了 message listener，模仿这些格式就会成为攻击面。",
-    '防护需要验证 <code>event.origin</code>，并校验消息 type/schema。在 sandbox 中，只有 <code>sandbox=""</code> 会阻止 postMessage 本身。',
+    "postMessage 本来就是用于跨源通信的 API。SOP 不会阻止它，因此接收方必须<strong>校验 event.origin</strong>。",
+    "如果父页面使用支付组件、iframe-resizer 或 YouTube IFrame API 的消息监听器，攻击者可以发送模仿其格式的消息。",
+    '应校验 <code>event.origin</code> 以及消息的 type 和结构。要用 sandbox 阻止 postMessage，必须设为 <code>sandbox=""</code>。',
   ],
 };
 

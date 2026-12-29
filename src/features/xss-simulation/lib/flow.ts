@@ -11,9 +11,9 @@ export const getFlowEdges = (toggles: IFlowToggles): IFlowEdge[] => {
     return toggles.dbSave
       ? [
           { from: "attacker", to: "database", label: "store" },
-          { from: "database", to: "client", label: "fetch" },
+          { from: "database", to: "client", label: "load" },
         ]
-      : [{ from: "attacker", to: "client", label: "sink" }];
+      : [{ from: "attacker", to: "client", label: "insert" }];
   }
 
   if (toggles.dbSave) {

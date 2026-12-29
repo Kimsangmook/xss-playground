@@ -7,7 +7,6 @@ export type LocalizedText = Record<Locale, string>;
 export interface ISimWindow {
   id: WindowId;
   title: string;
-  caption: string;
   x: number;
   y: number;
   width: number;
@@ -24,7 +23,7 @@ export interface IFlowToggles {
 export interface IFlowEdge {
   from: WindowId;
   to: WindowId;
-  label: string;
+  label: TFlowStep;
 }
 
 export interface IPayloadPreset {
@@ -80,8 +79,11 @@ export interface ISimText {
   rawPayload: string;
   storedRecord: string;
   serverOutput: string;
-  clientDocument: string;
-  commentPreview: string;
+  addressBar: string;
+  renderFunction: string;
   emptyDb: string;
   activePath: string;
 }
+
+/** 화살표에 적는 단계 */
+export type TFlowStep = "store" | "load" | "request" | "html" | "insert";

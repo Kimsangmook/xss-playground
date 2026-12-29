@@ -15,27 +15,29 @@ const payloads = [
 const ko: IScenarioPageI18n = {
   title: "프로필 닉네임 / 아이콘 렌더링 XSS",
   summary:
-    "닉네임, 상태 메시지, 아이콘 URL 처럼 사소해 보이는 프로필 필드가 속성/HTML 컨텍스트에서 실행 가능한 코드가 되는지 확인한다.",
+    "닉네임, 상태 메시지, 아이콘 URL처럼 사소해 보이는 프로필 필드가 속성/HTML 컨텍스트에서 실행 가능한 코드가 되는지 확인합니다.",
   checks: [
-    "닉네임은 textContent 로만 렌더링되는지 확인",
-    "속성에 넣는 값은 attribute context 에 맞게 인코딩되는지 확인",
-    "아이콘 URL 은 URL 객체와 host/protocol allowlist 로 검증하는지 확인",
+    "닉네임은 textContent로만 렌더링되는지 확인",
+    "속성에 넣는 값이 속성 자리에 맞게 인코딩되는지 확인",
+    "아이콘 URL을 URL 객체로 파싱한 뒤 호스트와 프로토콜 허용 목록으로 검증하는지 확인",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "닉네임이 title, aria-label, value 같은 속성에 들어갈 때 따옴표 탈출을 확인한다.",
+      label: "닉네임으로 속성 탈출",
+      note: "닉네임이 title, aria-label, value 같은 속성에 들어갈 때 따옴표 탈출을 확인합니다.",
     },
     {
       ...payloads[1],
-      note: "아이콘/배지/프로필 꾸미기 필드를 dangerouslySetInnerHTML 로 그리는지 확인한다.",
+      label: "아이콘 자리의 HTML",
+      note: "아이콘/배지/프로필 꾸미기 필드를 dangerouslySetInnerHTML로 그리는지 확인합니다.",
     },
   ],
   explanationHeading: "해설",
   explanation: [
-    "프로필 필드는 화면 곳곳에서 재사용됩니다. 댓글, 알림, 관리자 목록, 공유 카드처럼 렌더링 위치가 많아져서 하나의 누락이 저장형 XSS 로 이어질 수 있습니다.",
-    "닉네임은 HTML 이 아니라 텍스트입니다. React/DOM 의 기본 텍스트 렌더링을 유지하고, 별도 formatter 가 <code>dangerouslySetInnerHTML</code> 을 쓰지 않는지 확인하세요.",
-    "아이콘은 URL 검증이 핵심입니다. 사용자가 입력한 아이콘 URL 을 그대로 <code>src</code>, CSS URL, innerHTML 로 넘기지 말고, 프로토콜/호스트/콘텐츠 타입을 검증하세요.",
+    "프로필 필드는 화면 곳곳에서 재사용됩니다. 댓글, 알림, 관리자 목록, 공유 카드처럼 렌더링 위치가 많아져서 하나의 누락이 저장형 XSS로 이어질 수 있습니다.",
+    "닉네임은 HTML이 아니라 텍스트입니다. React/DOM의 기본 텍스트 렌더링을 유지하고, 별도 formatter가 <code>dangerouslySetInnerHTML</code>을 쓰지 않는지 확인하세요.",
+    "아이콘은 URL 검증이 핵심입니다. 사용자가 입력한 아이콘 URL을 그대로 <code>src</code>, CSS URL, innerHTML로 넘기지 말고, 프로토콜/호스트/콘텐츠 타입을 검증하세요.",
   ],
 };
 
@@ -67,56 +69,60 @@ const en: IScenarioPageI18n = {
 };
 
 const ja: IScenarioPageI18n = {
-  title: "Profile nickname / icon rendering XSS",
+  title: "プロフィールのニックネーム / アイコンの XSS",
   summary:
-    "nickname、status text、icon URL のような小さな profile field が attribute/HTML context で実行可能コードになるか確認します。",
+    "ニックネーム、ステータスメッセージ、アイコンの URL といった小さな項目が、属性や HTML の位置で実行可能なコードにならないか確認します。",
   checks: [
-    "nickname は textContent としてのみ描画するか確認",
-    "attribute に入れる値は attribute context に合わせて encode するか確認",
-    "icon URL は URL parser と host/protocol allowlist で検証するか確認",
+    "ニックネームを textContent だけで表示しているか確認",
+    "属性に入れる値が、属性に合った形でエンコードされるか確認",
+    "アイコンの URL を解析し、ホストとプロトコルの許可リストで検証するか確認",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "nickname が title、aria-label、value 属性に入るとき quote breakout を確認します。",
+      label: "ニックネームで属性を抜ける",
+      note: "ニックネームが title、aria-label、value などの属性に入るとき、引用符を抜け出せるか確認します。",
     },
     {
       ...payloads[1],
-      note: "icon/badge/profile decoration field を dangerouslySetInnerHTML で描画していないか確認します。",
+      label: "アイコン欄の HTML",
+      note: "アイコン、バッジ、プロフィールの装飾を dangerouslySetInnerHTML で表示していないか確認します。",
     },
   ],
   explanationHeading: "解説",
   explanation: [
-    "profile field は comments、notifications、admin list、share card など多くの場所で再利用されます。ひとつの漏れが stored XSS になります。",
-    "nickname は HTML ではなく text です。React/DOM の標準 text rendering を維持し、formatter が <code>dangerouslySetInnerHTML</code> を使わないか確認します。",
-    "icon は URL policy が中心です。ユーザー提供 URL を <code>src</code>、CSS URL、innerHTML にそのまま渡さず、protocol/host/content-type を検証します。",
+    "プロフィールの項目は、コメント、通知、管理者用の一覧、共有カードなど多くの場所で使われます。一か所の漏れが蓄積型 XSS につながります。",
+    "ニックネームは HTML ではなくテキストです。React や DOM の標準のテキスト表示を保ち、整形処理が <code>dangerouslySetInnerHTML</code> を使っていないか確認してください。",
+    "アイコンは URL の検証が重要です。入力された URL をそのまま <code>src</code>、CSS の URL、innerHTML に渡さず、プロトコル、ホスト、コンテンツの種類を検証してください。",
   ],
 };
 
 const zh: IScenarioPageI18n = {
-  title: "资料昵称 / 图标渲染 XSS",
+  title: "个人资料昵称 / 图标的 XSS",
   summary:
     "检查昵称、状态文本、图标 URL 等看似很小的资料字段，在属性或 HTML 上下文中是否会变成可执行代码。",
   checks: [
-    "昵称仅以 textContent 渲染",
-    "放入属性前按 attribute context 编码",
-    "图标 URL 使用 URL 解析和 host/protocol allowlist 校验",
+    "确认昵称只通过 textContent 显示",
+    "确认放入属性的值按属性规则编码",
+    "确认解析图标 URL，并用主机和协议允许列表校验",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "检查昵称进入 title、aria-label、value 属性时是否能引号逃逸。",
+      label: "用昵称逃逸属性",
+      note: "检查昵称进入 title、aria-label、value 等属性时能否逃逸引号。",
     },
     {
       ...payloads[1],
+      label: "图标位置的 HTML",
       note: "检查图标、徽章、资料装饰字段是否使用 dangerouslySetInnerHTML 渲染。",
     },
   ],
   explanationHeading: "说明",
   explanation: [
     "资料字段会在评论、通知、管理员列表、分享卡片等大量位置复用。任一路径遗漏都可能变成存储型 XSS。",
-    "昵称是文本，不是 HTML。保留 React/DOM 默认文本渲染，并检查 formatter 不要切换到 <code>dangerouslySetInnerHTML</code>。",
-    "图标字段主要是 URL 策略问题。不要把用户提供的图标 URL 直接传入 <code>src</code>、CSS URL 或 innerHTML，需验证 protocol、host、content-type。",
+    "昵称是文本，不是 HTML。请保留 React 和 DOM 默认的文本渲染，并确认格式化代码没有使用 <code>dangerouslySetInnerHTML</code>。",
+    "图标的关键是校验 URL。不要把用户输入的 URL 直接传给 <code>src</code>、CSS URL 或 innerHTML，应校验协议、主机和内容类型。",
   ],
 };
 

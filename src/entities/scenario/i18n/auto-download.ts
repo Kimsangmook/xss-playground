@@ -22,9 +22,9 @@ interface IPageText extends IScenarioPageI18n {
 }
 
 const ko: IPageText = {
-  title: "자동 다운로드 트리거",
+  title: "자동 다운로드",
   summary:
-    "사용자 클릭 없이 파일 다운로드를 시작할 수 있는지 download 속성, Blob URL, data URL 로 확인한다.",
+    "사용자 클릭 없이 파일 다운로드를 시작할 수 있는지 download 속성, Blob URL, data URL로 확인합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
@@ -34,17 +34,17 @@ const ko: IPageText = {
     clearLog: "로그 초기화",
   },
   log: {
-    tryBlob: "시도: Blob URL + a.download 가짜 클릭",
-    blobDone: "Blob 다운로드 트리거 완료",
+    tryBlob: "시도: Blob URL + a.download를 코드로 클릭",
+    blobDone: "Blob 다운로드를 요청했습니다",
     tryData: "시도: data: URL + a.download",
-    dataDone: "data URL 다운로드 트리거 완료",
-    tryLocation: "시도: location.href = attachment URL (자기 origin 내)",
+    dataDone: "data URL 다운로드를 요청했습니다",
+    tryLocation: "시도: location.href = 첨부파일 URL (자기 origin 안)",
     locationNote:
-      "실제 공격에서는 서버가 Content-Disposition: attachment 헤더를 내려 다운로드를 강제. 이 PoC 에선 동작하지 않습니다.",
+      "실제 공격에서는 서버가 Content-Disposition: attachment 헤더로 다운로드를 강제합니다. 이 화면에서는 재현하지 않습니다.",
   },
   explanation: [
-    "최신 브라우저는 사용자 제스처 없이 너무 잦은 다운로드를 차단하기는 합니다만, 첫 다운로드는 보통 허용됩니다. 사용자가 신뢰하는 서비스 화면에서 영문 모를 파일이 받아지면 그 자체가 피싱의 trigger 가 됩니다.",
-    '<code>sandbox="allow-scripts"</code> 가 부착되면 a.click() 은 되지만 <code>a.download</code> 속성에 의한 다운로드는 차단되는 경향이 있습니다. <code>allow-downloads</code> 키워드가 필요합니다.',
+    "최신 브라우저는 사용자 동작 없이 반복되는 다운로드를 막지만, 첫 번째는 보통 허용합니다. 믿고 쓰던 화면에서 모르는 파일이 받아지는 것만으로도 피싱에 이용될 수 있습니다.",
+    '<code>sandbox="allow-scripts"</code>에서는 a.click()이 동작해도 <code>a.download</code> 다운로드는 보통 차단됩니다. 허용하려면 <code>allow-downloads</code>가 필요합니다.',
   ],
 };
 
@@ -76,7 +76,7 @@ const en: IPageText = {
 };
 
 const ja: IPageText = {
-  title: "自動ダウンロードトリガー",
+  title: "自動ダウンロード",
   summary:
     "download 属性、Blob URL、data URL により、明示的なクリックなしでファイルダウンロードが始まるか確認します。",
   actionsHeading: "実行",
@@ -84,26 +84,26 @@ const ja: IPageText = {
   buttons: {
     blob: "Blob 自動ダウンロード",
     dataUrl: "data URL 自動ダウンロード",
-    locationInfo: "location.href ダウンロード (説明のみ)",
+    locationInfo: "location.href ダウンロード（説明のみ）",
     clearLog: "ログをクリア",
   },
   log: {
-    tryBlob: "試行: Blob URL + a.download 偽クリック",
-    blobDone: "Blob ダウンロードをトリガーしました",
+    tryBlob: "試行: Blob URL + a.download をコードでクリック",
+    blobDone: "Blob のダウンロードを要求しました",
     tryData: "試行: data: URL + a.download",
-    dataDone: "data URL ダウンロードをトリガーしました",
-    tryLocation: "試行: location.href = attachment URL (同一 origin 内)",
+    dataDone: "data URL のダウンロードを要求しました",
+    tryLocation: "試行: location.href = 添付ファイルの URL（同じオリジン内）",
     locationNote:
-      "実攻撃ではサーバーが Content-Disposition: attachment ヘッダーでダウンロードを強制します。この PoC では再現しません。",
+      "実際の攻撃では、サーバーが Content-Disposition: attachment ヘッダーでダウンロードを強制します。このページでは再現しません。",
   },
   explanation: [
-    "現在のブラウザはユーザー操作なしの連続ダウンロードを制限しますが、最初の 1 回は通ることがよくあります。信頼された画面で見覚えのないファイルが落ちるだけでもフィッシングのきっかけになります。",
-    '<code>sandbox="allow-scripts"</code> では a.click() は動いても、<code>a.download</code> によるダウンロードは <code>allow-downloads</code> がないとブロックされる傾向があります。',
+    "最近のブラウザーはユーザー操作のない連続ダウンロードを制限しますが、最初の 1 回は許可されることがよくあります。信頼している画面で見覚えのないファイルが保存されるだけでも、フィッシングに悪用されます。",
+    '<code>sandbox="allow-scripts"</code> では a.click() が動いても、<code>a.download</code> によるダウンロードは通常ブロックされます。許可するには <code>allow-downloads</code> が必要です。',
   ],
 };
 
 const zh: IPageText = {
-  title: "自动下载触发",
+  title: "自动下载",
   summary:
     "检查是否可通过 download 属性、Blob URL 或 data URL 在没有明确用户点击的情况下开始文件下载。",
   actionsHeading: "执行",
@@ -115,17 +115,17 @@ const zh: IPageText = {
     clearLog: "清空日志",
   },
   log: {
-    tryBlob: "尝试: Blob URL + a.download 假点击",
-    blobDone: "Blob 下载已触发",
+    tryBlob: "尝试: 用代码点击 Blob URL + a.download",
+    blobDone: "已请求下载 Blob",
     tryData: "尝试: data: URL + a.download",
-    dataDone: "data URL 下载已触发",
-    tryLocation: "尝试: location.href = attachment URL（同源内）",
+    dataDone: "已请求下载 data URL",
+    tryLocation: "尝试: location.href = 附件 URL（同源）",
     locationNote:
-      "真实攻击依赖服务器返回 Content-Disposition: attachment 来强制下载。本 PoC 不复现这一点。",
+      "真实攻击中，服务器会通过 Content-Disposition: attachment 响应头强制下载。本页面不会重现。",
   },
   explanation: [
-    "现代浏览器会限制没有用户手势的重复下载，但第一次通常可能通过。在可信页面中突然下载陌生文件，本身就可能成为钓鱼流程的触发点。",
-    '使用 <code>sandbox="allow-scripts"</code> 时 a.click() 可能可用，但由 <code>a.download</code> 驱动的下载通常需要 <code>allow-downloads</code> 才能通过。',
+    "现代浏览器会限制没有用户操作的连续下载，但第一次通常会被允许。在信任的页面中突然下载陌生文件，本身就可能被用于钓鱼。",
+    '在 <code>sandbox="allow-scripts"</code> 下，a.click() 可以运行，但 <code>a.download</code> 下载通常会被拦截。需要 <code>allow-downloads</code> 才能放行。',
   ],
 };
 

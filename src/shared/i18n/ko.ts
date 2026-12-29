@@ -22,7 +22,7 @@ export const ko: IDictionary = {
     languages: "언어",
     home: "홈",
     simulator: "시뮬레이터",
-    examples: "Examples",
+    examples: "시나리오",
     learn: "학습 노트",
     forum: "포럼",
     github: "GitHub",
@@ -30,9 +30,7 @@ export const ko: IDictionary = {
     closeMenu: "메뉴 닫기",
   },
   home: {
-    copyReadyLabel: "스니펫",
-    openDetails: "상세 설명과 변형 보기",
-    aboutHeading: "About",
+    aboutHeading: "만든 사람",
     aboutBody: [
       "프론트엔드 개발자 김상묵입니다. 개발자가 XSS의 데이터 흐름과 렌더링 방어를 함께 살펴볼 수 있도록 이 플레이그라운드를 만들었습니다.",
       "흐름 시뮬레이터에서는 입력, 저장, 렌더링을 따라가며 텍스트 미리보기와 예상 결과를 비교할 수 있습니다.",
@@ -45,7 +43,7 @@ export const ko: IDictionary = {
     ],
     threatsHeading: "XSS 위협 요약",
     threatsIntro:
-      "Hacker101 CTF 의 XSS Playground 분류와 PortSwigger Web Security Academy 의 XSS 가이드를 기준으로, 이 프로젝트에서 테스트할 위험을 다음 축으로 정리했습니다.",
+      "Hacker101 CTF와 PortSwigger Web Security Academy의 XSS 자료를 참고해, 이 프로젝트에서 테스트할 위험을 정리했습니다.",
     threats: [
       {
         title: "반사형 XSS",
@@ -57,11 +55,11 @@ export const ko: IDictionary = {
       },
       {
         title: "DOM 기반 XSS",
-        body: "클라이언트 코드가 location, hash, postMessage 같은 신뢰할 수 없는 값을 읽어 innerHTML, eval, setTimeout 문자열 같은 sink 에 넣을 때 발생합니다.",
+        body: "클라이언트 코드가 location, hash, postMessage처럼 신뢰할 수 없는 값을 innerHTML, eval 같은 위험한 위치에 넣을 때 발생합니다.",
       },
       {
         title: "필터 / CSP 우회",
-        body: "이벤트 핸들러, SVG/MathML, javascript: URL, 인코딩, 템플릿 문법처럼 약한 블랙리스트나 불완전한 CSP 를 우회하는 벡터를 확인해야 합니다.",
+        body: "이벤트 핸들러, SVG/MathML, javascript: URL, 인코딩, 템플릿 문법이 허술한 차단 목록이나 불완전한 CSP를 우회하는지 확인해야 합니다.",
       },
       {
         title: "계정 권한 악용",
@@ -69,27 +67,27 @@ export const ko: IDictionary = {
       },
       {
         title: "피싱 / 정보 유출",
-        body: "iframe, 오버레이, 알림, 클립보드, postMessage 를 이용해 자격증명을 속여 입력받거나 관찰 가능한 정보를 외부로 보낼 수 있습니다.",
+        body: "iframe, 오버레이, 알림, 클립보드, postMessage를 이용해 로그인 정보를 입력하도록 속이거나, 볼 수 있는 정보를 외부로 보낼 수 있습니다.",
       },
     ],
-    sanitizationHeading: "Sanitize 실무 가이드",
+    sanitizationHeading: "HTML 정화 실무 가이드",
     sanitizationIntro:
-      "HTML 을 사용자 기능으로 허용해야 한다면 단순 문자열 replace 나 블랙리스트가 아니라, 출력 컨텍스트별 인코딩과 검증된 sanitizer 정책을 함께 설계해야 합니다.",
+      "사용자가 HTML을 쓸 수 있어야 한다면 문자열 치환이나 차단 목록에 기대지 마세요. 출력 위치에 맞는 인코딩과 검증된 sanitizer를 함께 써야 합니다.",
     sanitizationCards: [
       {
         title: "DOMPurify",
-        body: "DOMPurify 는 HTML, SVG, MathML 에서 실행 가능한 위험 요소를 제거하는 대표적인 sanitizer 입니다. React 의 dangerouslySetInnerHTML, Markdown/MDX 렌더러, rich text 출력처럼 HTML 을 의도적으로 넣는 지점에만 사용하세요.",
+        body: "HTML, SVG, MathML에서 실행될 수 있는 위험 요소를 제거하는 대표적인 sanitizer입니다. dangerouslySetInnerHTML, Markdown/MDX 렌더러, 서식 있는 글처럼 HTML을 의도적으로 넣는 곳에만 사용하세요.",
       },
       {
         title: "Node.js / SSR",
-        body: "서버에서 sanitize 하려면 DOMPurify 에 DOM 구현이 필요합니다. Node 환경에서는 최신 jsdom 조합을 쓰고, 클라이언트와 서버의 allowlist 가 달라지지 않도록 정책을 공유해 테스트하세요.",
+        body: "서버에서 쓰려면 DOM 구현이 필요합니다. Node.js에서는 최신 jsdom과 함께 쓰고, 클라이언트와 서버의 허용 목록이 달라지지 않도록 정책을 공유해 테스트하세요.",
       },
       {
         title: "정책 문서화",
-        body: "허용 태그, 속성, URL protocol/host, iframe sandbox, CSP 를 기능 단위로 기록해야 합니다. sanitize 후 다른 렌더러가 HTML 을 다시 변형하면 방어 효과가 깨질 수 있습니다.",
+        body: "허용할 태그, 속성, URL 프로토콜과 호스트, iframe sandbox, CSP를 기능별로 기록하세요. 정화한 HTML을 다른 렌더러가 다시 바꾸면 방어가 깨질 수 있습니다.",
       },
     ],
-    sanitizationLinksHeading: "DOMPurify / sanitize 자료",
+    sanitizationLinksHeading: "DOMPurify와 HTML 정화 자료",
     sanitizationLinks: [
       {
         label: "DOMPurify GitHub",
@@ -128,23 +126,21 @@ export const ko: IDictionary = {
       },
     ],
     scenariosHeading: "시나리오",
-    scenariosIntro:
-      "카테고리를 열면 시나리오 설명과 스니펫을 볼 수 있습니다. 상세 페이지에는 관련 브라우저 동작과 방어 지점이 나와 있습니다.",
     howToUseHeading: "사용 방법",
     howToUseSteps: [
       "흐름 시뮬레이터에서 예시의 입력과 예상 렌더링 결과를 비교합니다.",
       "시나리오를 열어 관련 방어 지점을 확인하고, 임베드 시뮬레이션이 제공되면 버튼으로 모의 로그를 확인합니다.",
       "격리된 개발 환경에 학습용 임베드를 추가할 때는 복사한 iframe의 기본 샌드박스 설정을 사용합니다.",
     ],
-    contributingHeading: "기여하기 (Issues / PR)",
+    contributingHeading: "기여하기",
     contributingBody: [
-      "이 프로젝트는 source-available 라이선스로 운영합니다. 코드는 공개되어 있지만, fork 후 별도 배포·재배포·상업적 이용은 허용되지 않습니다.",
-      "아이디어·버그·번역 개선·새 시나리오 제안은 환영합니다. Issue 로 먼저 논의한 뒤, 승인된 변경은 collaborator 로 추가받아 본 레포에 직접 브랜치를 올려 PR 을 보내는 흐름을 권장합니다.",
-      "라이선스와 contribution 정책 전문은 LICENSE 와 CONTRIBUTING.md 를 참고해 주세요.",
+      "이 프로젝트는 소스를 공개하지만(source-available), 포크한 코드를 따로 배포하거나 재배포, 상업적으로 이용하는 것은 허용하지 않습니다.",
+      "아이디어, 버그 제보, 번역 개선, 새 시나리오 제안을 환영합니다. 먼저 이슈로 논의해 주세요. 승인된 변경은 협업자로 추가된 뒤 이 저장소에 브랜치를 올려 PR을 보내면 됩니다.",
+      "라이선스와 기여 정책의 전문은 LICENSE와 CONTRIBUTING.md를 참고해 주세요.",
     ],
     contributingLinks: [
       {
-        label: "Issue 등록",
+        label: "이슈 등록",
         href: "https://github.com/Kimsangmook/xss-playground/issues/new/choose",
       },
       {
@@ -165,37 +161,23 @@ export const ko: IDictionary = {
     sandboxMatrix: "sandbox 정책별 동작",
     policy: "정책",
     expectedResult: "예상 결과",
-    noSandbox: "sandbox 미부착",
+    noSandbox: "sandbox 없음",
     scriptsOnly: 'sandbox="allow-scripts"',
     fullSandbox: 'sandbox="" (가장 엄격)',
     sopBlocks:
-      "이 시나리오는 sandbox 와 별개로 Same-Origin Policy 가 직접 차단합니다.",
+      "이 시나리오는 sandbox와 상관없이 Same-Origin Policy가 직접 차단합니다.",
     works: "동작함",
     blocked: "차단됨",
     partial: "부분 동작",
     actions: "실행",
     explanation: "해설",
-    embedSnippet: "임베드 스니펫",
-    embedSnippetDescription:
-      "이 코드는 임베드 전용 페이지를 사용합니다. 본인 서비스에 그대로 붙여 넣고 렌더링/차단 여부를 확인하세요.",
-    embeddedBadge: "EMBEDDED",
-    htmlSurfaceTitle: "HTML payload 테스트",
-    domSurfaceTitle: "DOM sink 테스트",
+    embedSnippet: "임베드 코드",
+    embeddedBadge: "임베드됨",
+    htmlSurfaceTitle: "HTML 출력에서 확인할 것",
+    domSurfaceTitle: "DOM 조작에서 확인할 것",
     surfaceDescription:
-      "이 시나리오는 iframe sandbox 가 아니라 사용자 입력이 HTML/DOM 으로 렌더링되는 지점을 검증합니다.",
-    sandboxPresetLabels: [
-      "sandbox 없음 (기본 동작)",
-      'sandbox="" (가장 엄격)',
-      'sandbox="allow-scripts"',
-      'sandbox="allow-scripts allow-same-origin"',
-      'sandbox="allow-scripts allow-top-navigation"',
-      'sandbox="allow-scripts allow-forms allow-popups"',
-    ],
-    copySnippet: "스니펫 복사",
-    copied: "복사됨!",
-    copyFailed: "복사하지 못했습니다",
-    unrestrictedSandboxWarning:
-      "현재 설정은 sandbox 제한이 없습니다. 동작 확인용이며, 실제 서비스의 기본 정책으로 사용하지 마세요.",
+      "iframe이 아니라 사용자 입력이 HTML이나 DOM으로 출력되는 자리를 검증합니다.",
+    copySnippet: "임베드 코드 복사",
   },
   categories: {
     html: "HTML 삽입",

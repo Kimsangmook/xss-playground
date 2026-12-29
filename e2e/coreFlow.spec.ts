@@ -180,7 +180,9 @@ test("홈에서 바로 복사할 수 있다", async ({ page, context, baseURL })
   await expect(catalog.getByRole("listitem")).toHaveCount(SCENARIOS.length);
   await catalog.getByRole("searchbox").fill("innerHTML");
   await expect(
-    catalog.getByRole("link", { name: "DOM innerHTML sink" })
+    catalog.getByRole("link", {
+      name: getScenarioI18n("ko", "dom-innerhtml-sink")!.title,
+    })
   ).toBeVisible();
   await catalog.getByRole("button", { name: "코드 복사" }).first().click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(

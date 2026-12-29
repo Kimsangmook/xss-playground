@@ -15,10 +15,10 @@ export const createForumSeoMetadata = (locale: Locale) => {
     zh: "XSS 防护论坛",
   };
   const descriptionByLocale: Record<Locale, string> = {
-    ko: "GitHub Issues 를 포럼처럼 사용해 XSS 대응 경험, DOMPurify 정책, iframe embed allowlist, 프로필 렌더링 이슈를 논의합니다.",
+    ko: "XSS를 막은 경험, DOMPurify 정책, iframe 허용 목록, 프로필 출력 문제를 GitHub Issues로 함께 논의합니다.",
     en: "Use GitHub Issues as a forum for XSS defense stories, DOMPurify policy, iframe embed allowlists, and profile-rendering risks.",
-    ja: "GitHub Issues をフォーラムとして使い、XSS 防御経験、DOMPurify policy、iframe embed allowlist、profile rendering risk を議論します。",
-    zh: "使用 GitHub Issues 作为论坛，讨论 XSS 防护经验、DOMPurify 策略、iframe embed allowlist 与资料渲染风险。",
+    ja: "XSS を防いだ経験、DOMPurify のポリシー、iframe の許可リスト、プロフィール表示の問題を GitHub Issues で議論します。",
+    zh: "通过 GitHub Issues 讨论 XSS 防护经验、DOMPurify 策略、iframe 允许列表和个人资料显示问题。",
   };
 
   return createSeoMetadata({
