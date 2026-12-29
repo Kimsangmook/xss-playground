@@ -24,6 +24,7 @@ simulator that really runs attack code inside an isolated sandbox iframe.
 - Embeddable scenario runtime: `src/_pages/embed/`
 - Simulator: `src/features/xss-simulation/`
 - Forum integration: GitHub Issues via `src/entities/repository-issue/`
+- Shareable XSS check skill (MIT, not part of the site build): `skills/`
 
 ## Claude Code Automation
 

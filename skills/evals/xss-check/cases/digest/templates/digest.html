@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Weekly digest</title>
+  </head>
+  <body>
+    <h1>This week</h1>
+    <ul>
+      {% for note in notes %}
+      <li><a href="/notes/{{ note.id }}">{{ note.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
