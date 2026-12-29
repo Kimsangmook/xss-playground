@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+  <body>
+    <h1>This week in Team Notes</h1>
+    <ul>
+      {% for note in notes %}
+      <li><a href="https://app.team-notes.example/notes/{{ note.id }}">{{ note.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

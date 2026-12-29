@@ -11,3 +11,4 @@ tsconfig.tsbuildinfo
 yarn.lock
 playwright-report/
 test-results/
+skills/evals/**/cases/
