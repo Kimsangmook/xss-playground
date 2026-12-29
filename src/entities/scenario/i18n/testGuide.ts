@@ -1,0 +1,780 @@
+import type { Locale } from "@/shared/config";
+
+export interface ITestGuide {
+  /** 코드가 실행됐을 때 보이는 일 */
+  expected: string;
+  /** 막혔을 때의 모습과 확인할 곳 */
+  blocked: string;
+}
+
+/** 시나리오마다 테스트 코드의 예상 결과를 같은 형식으로 적는다. */
+export const TEST_GUIDE: Record<string, Record<Locale, ITestGuide>> = {
+  "script-tag-injection": {
+    ko: {
+      expected: "입력이 HTML 문서로 해석되면 script가 실행되어 이동합니다.",
+      blocked:
+        "태그가 글자로 보이면 이스케이프된 것입니다. 태그는 있는데 실행되지 않으면 콘솔에서 CSP 오류를 확인하세요. innerHTML로 넣은 script는 원래 실행되지 않습니다.",
+    },
+    en: {
+      expected:
+        "If the input is parsed as part of the HTML document, the script runs and the page navigates.",
+      blocked:
+        "If you see the tag as text, it was escaped. If the tag is in the DOM but nothing runs, look for a CSP error in the console. Scripts inserted with innerHTML never run.",
+    },
+    ja: {
+      expected:
+        "入力が HTML 文書として解釈されると、スクリプトが実行されて移動します。",
+      blocked:
+        "タグが文字として見えればエスケープされています。タグが DOM にあるのに動かない場合は、コンソールで CSP のエラーを確認してください。innerHTML で挿入したスクリプトはもともと実行されません。",
+    },
+    zh: {
+      expected: "如果输入被当作 HTML 文档解析，脚本会运行并跳转页面。",
+      blocked:
+        "如果标签显示为文字，说明已被转义。如果标签在 DOM 中却没有运行，请在控制台查看 CSP 错误。通过 innerHTML 插入的脚本本来就不会运行。",
+    },
+  },
+  "event-handler-attribute": {
+    ko: {
+      expected: "이미지를 불러오지 못한 순간 onerror가 실행되어 이동합니다.",
+      blocked:
+        "개발자 도구에서 img 태그에 onerror가 남아 있는지 보세요. 속성이 없으면 필터가 지운 것이고, 남아 있으면 CSP가 막은 것입니다.",
+    },
+    en: {
+      expected:
+        "The image fails to load, onerror runs, and the page navigates.",
+      blocked:
+        "Inspect the img element. If onerror is gone, your sanitizer removed it. If it is still there, CSP blocked it.",
+    },
+    ja: {
+      expected:
+        "画像の読み込みに失敗した時点で onerror が実行され、移動します。",
+      blocked:
+        "開発者ツールで img に onerror が残っているか確認してください。なければサニタイザーが削除し、残っていれば CSP が止めています。",
+    },
+    zh: {
+      expected: "图片加载失败时会触发 onerror，页面随即跳转。",
+      blocked:
+        "在开发者工具中查看 img 是否还有 onerror。没有则是过滤器删除了它；仍在则是被 CSP 拦截。",
+    },
+  },
+  "javascript-url": {
+    ko: {
+      expected: "링크를 누르면 javascript: 주소가 실행되어 이동합니다.",
+      blocked:
+        "링크의 href가 비었거나 바뀌었는지 보세요. javascript:가 그대로 남아 있다면 콘솔에서 CSP 오류를 확인하세요.",
+    },
+    en: {
+      expected:
+        "Clicking the link runs the javascript: URL and the page navigates.",
+      blocked:
+        "Check whether the href was emptied or rewritten. If javascript: is still there, look for a CSP error in the console.",
+    },
+    ja: {
+      expected: "リンクを押すと javascript: URL が実行され、移動します。",
+      blocked:
+        "href が空になったか書き換えられたかを確認してください。javascript: が残っている場合は、コンソールで CSP のエラーを確認します。",
+    },
+    zh: {
+      expected: "点击链接后会执行 javascript: 地址并跳转。",
+      blocked:
+        "检查 href 是否被清空或改写。如果仍是 javascript:，请在控制台查看 CSP 错误。",
+    },
+  },
+  "svg-onload": {
+    ko: {
+      expected: "SVG가 화면에 들어가는 순간 onload가 실행되어 이동합니다.",
+      blocked:
+        "svg 태그가 통째로 빠졌는지, onload만 빠졌는지 보세요. svg를 허용해야 한다면 이벤트 속성은 반드시 지워야 합니다.",
+    },
+    en: {
+      expected:
+        "onload runs as soon as the SVG is inserted, and the page navigates.",
+      blocked:
+        "Check whether the whole svg element or only onload was removed. If you must allow svg, always strip its event attributes.",
+    },
+    ja: {
+      expected: "SVG が挿入された時点で onload が実行され、移動します。",
+      blocked:
+        "svg 要素ごと消えたのか、onload だけが消えたのかを確認してください。svg を許可する場合も、イベント属性は必ず削除します。",
+    },
+    zh: {
+      expected: "SVG 插入页面时会触发 onload 并跳转。",
+      blocked:
+        "检查是整个 svg 被删除，还是只删除了 onload。如果必须允许 svg，也一定要去掉事件属性。",
+    },
+  },
+  "dom-innerhtml-sink": {
+    ko: {
+      expected:
+        "값이 innerHTML로 들어가면 이미지 오류 이벤트가 실행되어 이동합니다.",
+      blocked:
+        "코드가 글자로 보이면 textContent처럼 안전한 방법으로 넣은 것입니다. 주소의 해시, 검색어, 메시지로 들어오는 값도 같은 방법으로 시험하세요.",
+    },
+    en: {
+      expected:
+        "If the value reaches innerHTML, the image error event runs and the page navigates.",
+      blocked:
+        "If the code appears as text, a safe API such as textContent was used. Try the same value through the URL hash, query, and messages.",
+    },
+    ja: {
+      expected:
+        "値が innerHTML に渡ると、画像のエラーイベントが実行されて移動します。",
+      blocked:
+        "コードが文字として見えれば、textContent などの安全な方法で挿入されています。URL のハッシュ、クエリ、メッセージから入る値も同じように試してください。",
+    },
+    zh: {
+      expected: "如果值进入 innerHTML，图片错误事件会触发并跳转。",
+      blocked:
+        "如果代码显示为文字，说明使用了 textContent 等安全方式。也请用同样的值测试 URL 哈希、查询参数和消息。",
+    },
+  },
+  "js-context-breakout": {
+    ko: {
+      expected:
+        "문자열이 닫히고 뒤의 코드가 실행되어 이동합니다. script 안의 문자열에 들어갈 때만 동작합니다.",
+      blocked:
+        '페이지 소스에서 큰따옴표가 \\"나 \\u0022로 바뀌었는지 보세요. HTML 이스케이프만으로는 이 위치를 지킬 수 없습니다.',
+    },
+    en: {
+      expected:
+        "The string closes, the code after it runs, and the page navigates. It only works inside a string in a script block.",
+      blocked:
+        'View the page source and check that the quote became \\" or \\u0022. HTML escaping alone does not protect this position.',
+    },
+    ja: {
+      expected:
+        "文字列が閉じ、続くコードが実行されて移動します。script 内の文字列に入る場合だけ動作します。",
+      blocked:
+        'ページのソースで引用符が \\" や \\u0022 に変わっているか確認してください。HTML エスケープだけではこの位置を守れません。',
+    },
+    zh: {
+      expected:
+        "字符串被提前闭合，后面的代码运行并跳转。仅在 script 内的字符串位置有效。",
+      blocked:
+        '查看页面源代码，确认引号是否变成了 \\" 或 \\u0022。仅做 HTML 转义无法保护这个位置。',
+    },
+  },
+  "css-context-injection": {
+    ko: {
+      expected:
+        "style 태그가 먼저 닫히고 뒤에 온 이미지 태그가 실행되어 이동합니다.",
+      blocked:
+        "style 태그 안에 </style>이 그대로 들어갔는지 보세요. 색상이나 크기처럼 정해진 값만 허용하는 것이 안전합니다.",
+    },
+    en: {
+      expected:
+        "The style element closes early, the image tag after it runs, and the page navigates.",
+      blocked:
+        "Check whether </style> reached the style element unchanged. Allowing only known values, such as colors and sizes, is safer.",
+    },
+    ja: {
+      expected: "style 要素が先に閉じ、後ろの画像タグが実行されて移動します。",
+      blocked:
+        "style 要素に </style> がそのまま入ったか確認してください。色やサイズなど、決まった値だけを許可するのが安全です。",
+    },
+    zh: {
+      expected: "style 标签被提前关闭，后面的图片标签运行并跳转。",
+      blocked:
+        "检查 </style> 是否原样进入了 style 标签。只允许颜色、尺寸等已知值更安全。",
+    },
+  },
+  "encoded-protocol-bypass": {
+    ko: {
+      expected:
+        "브라우저가 &#x61;를 a로 바꿔 읽으므로, 링크를 누르면 실행되어 이동합니다.",
+      blocked:
+        "href를 확인하세요. 글자만 비교하는 필터는 이 코드를 놓칩니다. 주소를 해석한 뒤 http, https 같은 허용 목록과 비교해야 합니다.",
+    },
+    en: {
+      expected:
+        "The browser decodes &#x61; to a, so clicking the link runs the code and navigates.",
+      blocked:
+        "Check the href. A filter that only compares text misses this code. Parse the URL first, then compare its protocol with an allowlist such as http and https.",
+    },
+    ja: {
+      expected:
+        "ブラウザーが &#x61; を a と読み替えるため、リンクを押すと実行されて移動します。",
+      blocked:
+        "href を確認してください。文字だけを比べるフィルターはこのコードを見逃します。URL を解釈してから、http や https などの許可リストと比べます。",
+    },
+    zh: {
+      expected: "浏览器会把 &#x61; 解码为 a，因此点击链接后代码会运行并跳转。",
+      blocked:
+        "请检查 href。只比较文本的过滤器会漏掉这段代码。应先解析 URL，再与 http、https 等允许列表比较。",
+    },
+  },
+  "data-url-wrapper": {
+    ko: {
+      expected:
+        "iframe 안에 버튼이 보이고, 누르면 페이지 전체가 이동합니다. data: 문서는 바깥 주소를 읽지 못해 실행 위치는 알 수 없습니다.",
+      blocked:
+        "iframe이 비어 있으면 필터나 CSP frame-src가 data: 주소를 막은 것입니다. 버튼을 눌러도 그대로면 sandbox가 이동을 막은 것입니다.",
+    },
+    en: {
+      expected:
+        "A button appears in the iframe; clicking it navigates the whole page. A data: document cannot read the outer address, so the location stays unknown.",
+      blocked:
+        "An empty iframe means a sanitizer or CSP frame-src blocked the data: URL. If the button does nothing, sandbox blocked the navigation.",
+    },
+    ja: {
+      expected:
+        "iframe にボタンが表示され、押すとページ全体が移動します。data: 文書は外側の URL を読めないため、実行場所は分かりません。",
+      blocked:
+        "iframe が空なら、サニタイザーか CSP の frame-src が data: を止めています。ボタンを押しても変わらなければ、sandbox が移動を止めています。",
+    },
+    zh: {
+      expected:
+        "iframe 中会出现按钮，点击后整个页面跳转。data: 文档无法读取外层地址，因此运行位置未知。",
+      blocked:
+        "iframe 为空说明过滤器或 CSP frame-src 拦截了 data:。如果点击按钮没有反应，则是 sandbox 阻止了跳转。",
+    },
+  },
+  "markdown-link-xss": {
+    ko: {
+      expected:
+        "Markdown이 링크로 바뀌고, 그 링크를 누르면 실행되어 이동합니다.",
+      blocked:
+        "만들어진 a 태그의 href를 보세요. 비어 있거나 링크가 글자로 남으면 렌더러가 막은 것입니다.",
+    },
+    en: {
+      expected:
+        "Markdown turns into a link; clicking it runs the code and navigates.",
+      blocked:
+        "Inspect the href of the generated link. If it is empty, or the link stays as text, your renderer blocked it.",
+    },
+    ja: {
+      expected:
+        "Markdown がリンクに変換され、押すとコードが実行されて移動します。",
+      blocked:
+        "生成された a 要素の href を確認してください。空になっているか、リンクが文字のままなら、レンダラーが止めています。",
+    },
+    zh: {
+      expected: "Markdown 会变成链接，点击后代码运行并跳转。",
+      blocked:
+        "检查生成的 a 标签的 href。如果为空，或链接仍是文字，说明渲染器已拦截。",
+    },
+  },
+  "file-upload-preview-xss": {
+    ko: {
+      expected:
+        "파일을 올린 뒤 원본 주소를 새 탭에서 열면 실행되어 이동합니다.",
+      blocked:
+        "img 태그로만 보여 주면 SVG 안의 코드는 실행되지 않습니다. 원본 주소를 직접 열었을 때 내려받기가 되거나 CSP가 막는지도 확인하세요.",
+    },
+    en: {
+      expected:
+        "Upload the file, then open its original URL in a new tab. The code runs and the page navigates.",
+      blocked:
+        "Code in an SVG does not run when it is shown with img. Also open the original URL directly and check that it downloads or that CSP blocks it.",
+    },
+    ja: {
+      expected:
+        "ファイルをアップロードし、元の URL を新しいタブで開くと実行されて移動します。",
+      blocked:
+        "img で表示するだけなら SVG 内のコードは実行されません。元の URL を直接開いたとき、ダウンロードになるか、CSP が止めるかも確認してください。",
+    },
+    zh: {
+      expected: "上传文件后，在新标签页打开其原始地址，代码会运行并跳转。",
+      blocked:
+        "仅用 img 显示时，SVG 中的代码不会运行。也请直接打开原始地址，确认它会被下载或被 CSP 拦截。",
+    },
+  },
+  "profile-rendering-xss": {
+    ko: {
+      expected:
+        "속성값이 닫히고 onfocus가 추가됩니다. 입력칸에 초점이 가면 실행되어 이동합니다.",
+      blocked:
+        "개발자 도구에서 input에 onfocus가 생겼는지 보세요. 큰따옴표가 &quot;로 바뀌었으면 안전합니다. 초점이 자동으로 가지 않으면 입력칸을 눌러 보세요.",
+    },
+    en: {
+      expected:
+        "The attribute value closes and onfocus is added. When the field gets focus, the code runs and the page navigates.",
+      blocked:
+        "Inspect the input for an onfocus attribute. If the quote became &quot;, it is safe. If the field is not focused automatically, click it.",
+    },
+    ja: {
+      expected:
+        "属性値が閉じ、onfocus が追加されます。入力欄にフォーカスが当たると実行されて移動します。",
+      blocked:
+        "開発者ツールで input に onfocus が付いたか確認してください。引用符が &quot; に変わっていれば安全です。自動でフォーカスされない場合は、入力欄を押してください。",
+    },
+    zh: {
+      expected:
+        "属性值被提前闭合并加入 onfocus。输入框获得焦点时会运行并跳转。",
+      blocked:
+        "检查 input 是否多了 onfocus。如果引号变成 &quot;，则是安全的。若没有自动获得焦点，请点击输入框。",
+    },
+  },
+  "blind-xss-workflow": {
+    ko: {
+      expected:
+        "나중에 관리자 화면이나 로그 화면에서 열렸을 때, 그 화면 맨 위에 확인 링크가 나타납니다. 다른 사람의 작업을 방해하지 않도록 자동으로 이동하지 않습니다.",
+      blocked:
+        "입력값을 보여 주는 내부 화면을 모두 열어 보고 코드가 글자로만 보이는지 확인하세요.",
+    },
+    en: {
+      expected:
+        "When an admin or log screen renders it later, a verification link appears at the top of that screen. It never navigates by itself, so it does not interrupt other people.",
+      blocked:
+        "Open every internal screen that shows this input and confirm that the code appears only as text.",
+    },
+    ja: {
+      expected:
+        "後で管理画面やログ画面に表示されると、その画面の先頭に確認用リンクが現れます。ほかの人の作業を妨げないよう、自動では移動しません。",
+      blocked:
+        "この入力を表示する社内画面をすべて開き、コードが文字としてだけ表示されることを確認してください。",
+    },
+    zh: {
+      expected:
+        "之后在管理后台或日志页面显示时，页面顶部会出现验证链接。为避免打扰他人，它不会自动跳转。",
+      blocked: "打开所有显示该输入的内部页面，确认代码只显示为文字。",
+    },
+  },
+  "top-redirect": {
+    ko: {
+      expected: "iframe 안의 코드가 바깥 페이지 전체를 이동시킵니다.",
+      blocked:
+        "iframe에 sandbox가 붙었는지, srcdoc이 지워졌는지 보세요. sandbox에 allow-top-navigation이 없으면 이동이 막히고 콘솔에 이유가 나옵니다.",
+    },
+    en: {
+      expected: "Code inside the iframe navigates the entire outer page.",
+      blocked:
+        "Check whether the iframe has sandbox or lost its srcdoc. Without allow-top-navigation, sandbox blocks the navigation and the console explains why.",
+    },
+    ja: {
+      expected: "iframe 内のコードが外側のページ全体を移動させます。",
+      blocked:
+        "iframe に sandbox が付いたか、srcdoc が削除されたかを確認してください。allow-top-navigation がなければ移動は止まり、理由がコンソールに出ます。",
+    },
+    zh: {
+      expected: "iframe 内的代码会让整个外层页面跳转。",
+      blocked:
+        "检查 iframe 是否带有 sandbox，或 srcdoc 是否被删除。没有 allow-top-navigation 时跳转会被阻止，控制台会显示原因。",
+    },
+  },
+  "popup-spam": {
+    ko: {
+      expected: "버튼을 누르면 새 창이 열리고 그 창에 도착 화면이 나옵니다.",
+      blocked:
+        "onclick이 지워졌는지, 브라우저가 팝업을 막았는지 주소창 오른쪽에서 확인하세요. iframe 안이라면 sandbox의 allow-popups가 필요합니다.",
+    },
+    en: {
+      expected:
+        "Clicking the button opens a new window that shows the arrival page.",
+      blocked:
+        "Check whether onclick was removed or the browser blocked the pop-up. Inside an iframe, sandbox needs allow-popups.",
+    },
+    ja: {
+      expected:
+        "ボタンを押すと新しいウィンドウが開き、到着ページが表示されます。",
+      blocked:
+        "onclick が削除されたか、ブラウザーがポップアップを止めたかを確認してください。iframe 内では sandbox の allow-popups が必要です。",
+    },
+    zh: {
+      expected: "点击按钮会打开新窗口并显示到达页面。",
+      blocked:
+        "检查 onclick 是否被删除，或浏览器是否拦截了弹窗。在 iframe 中，sandbox 需要 allow-popups。",
+    },
+  },
+  "delayed-attack": {
+    ko: {
+      expected: "5초 동안 아무 일도 없다가 이동합니다.",
+      blocked:
+        "5초 넘게 기다린 뒤에도 그대로면 script가 막힌 것입니다. 바로 반응이 없다고 안전하다고 판단하지 마세요.",
+    },
+    en: {
+      expected: "Nothing happens for 5 seconds, then the page navigates.",
+      blocked:
+        "If nothing has changed well after 5 seconds, the script was blocked. Do not treat the lack of an immediate reaction as safe.",
+    },
+    ja: {
+      expected: "5 秒間は何も起きず、その後に移動します。",
+      blocked:
+        "5 秒を過ぎても変わらなければ、スクリプトは止められています。すぐに反応がないだけで安全と判断しないでください。",
+    },
+    zh: {
+      expected: "前 5 秒没有任何变化，之后页面跳转。",
+      blocked:
+        "超过 5 秒仍无变化，说明脚本被拦截。不要因为没有立即反应就认为安全。",
+    },
+  },
+  "chained-attack": {
+    ko: {
+      expected:
+        "가짜 화면이 페이지를 덮고, Continue를 누르면 이동합니다. 입력칸은 없으며 예시 이메일만 보여 줍니다.",
+      blocked:
+        "화면은 덮이는데 이동하지 않으면 style은 통과하고 onclick만 막힌 것입니다. position: fixed도 막아야 합니다.",
+    },
+    en: {
+      expected:
+        "A fake screen covers the page, and Continue navigates away. It has no input fields and shows only a sample email.",
+      blocked:
+        "If the page is covered but does not navigate, style got through and only onclick was blocked. Block position: fixed as well.",
+    },
+    ja: {
+      expected:
+        "偽の画面がページを覆い、Continue を押すと移動します。入力欄はなく、サンプルのメールアドレスだけを表示します。",
+      blocked:
+        "覆われるのに移動しない場合、style は通り、onclick だけが止まっています。position: fixed も禁止してください。",
+    },
+    zh: {
+      expected:
+        "伪造界面会覆盖页面，点击 Continue 后跳转。它没有输入框，只显示示例邮箱。",
+      blocked:
+        "如果页面被覆盖但没有跳转，说明 style 通过了，只有 onclick 被拦截。也应禁止 position: fixed。",
+    },
+  },
+  "fullscreen-overlay": {
+    ko: {
+      expected: "흰 화면이 페이지 전체를 덮고, Continue를 누르면 이동합니다.",
+      blocked:
+        "덮이지 않으면 style 속성이나 position: fixed가 막힌 것입니다. 덮인 상태는 새로고침하면 사라집니다.",
+    },
+    en: {
+      expected:
+        "A white screen covers the whole page, and Continue navigates away.",
+      blocked:
+        "If nothing is covered, the style attribute or position: fixed was blocked. Reload to remove the overlay.",
+    },
+    ja: {
+      expected: "白い画面がページ全体を覆い、Continue を押すと移動します。",
+      blocked:
+        "覆われない場合は、style 属性か position: fixed が止められています。覆いは再読み込みで消えます。",
+    },
+    zh: {
+      expected: "白色界面会覆盖整个页面，点击 Continue 后跳转。",
+      blocked:
+        "没有被覆盖说明 style 属性或 position: fixed 被拦截。刷新页面即可移除覆盖层。",
+    },
+  },
+  "phishing-form": {
+    ko: {
+      expected:
+        "가짜 로그인 폼이 보이고 Sign in을 누르면 이동합니다. 예시 이메일은 고칠 수 없고 전송되지도 않습니다.",
+      blocked:
+        "form 태그가 지워졌는지 보세요. 폼은 보이는데 제출이 안 되면 CSP form-action이나 sandbox가 막은 것입니다.",
+    },
+    en: {
+      expected:
+        "A fake sign-in form appears, and Sign in navigates away. The sample email is read-only and is never sent.",
+      blocked:
+        "Check whether the form element was removed. If it appears but does not submit, CSP form-action or sandbox blocked it.",
+    },
+    ja: {
+      expected:
+        "偽のログインフォームが表示され、Sign in を押すと移動します。サンプルのメールアドレスは変更できず、送信もされません。",
+      blocked:
+        "form 要素が削除されたか確認してください。表示されるのに送信できなければ、CSP の form-action か sandbox が止めています。",
+    },
+    zh: {
+      expected:
+        "会显示伪造登录表单，点击 Sign in 后跳转。示例邮箱不可修改，也不会被发送。",
+      blocked:
+        "检查 form 标签是否被删除。如果显示表单但无法提交，则是 CSP form-action 或 sandbox 拦截了它。",
+    },
+  },
+  "form-auto-submit": {
+    ko: {
+      expected:
+        "누르지 않아도 숨은 폼이 제출되어 이동합니다. 시나리오 이름만 전송됩니다.",
+      blocked:
+        "CSP form-action이나 script 차단을 콘솔에서 확인하세요. 실제 서비스에서는 CSRF 토큰과 SameSite 쿠키도 필요합니다.",
+    },
+    en: {
+      expected:
+        "A hidden form submits without a click and the page navigates. Only the scenario name is sent.",
+      blocked:
+        "Check the console for a CSP form-action or script error. Real services also need CSRF tokens and SameSite cookies.",
+    },
+    ja: {
+      expected:
+        "何も押さなくても隠しフォームが送信され、移動します。送るのはシナリオ名だけです。",
+      blocked:
+        "コンソールで CSP の form-action やスクリプトのエラーを確認してください。実際のサービスでは CSRF トークンと SameSite Cookie も必要です。",
+    },
+    zh: {
+      expected: "无需点击，隐藏表单就会提交并跳转。只发送场景名称。",
+      blocked:
+        "在控制台查看 CSP form-action 或脚本错误。实际服务还需要 CSRF 令牌和 SameSite Cookie。",
+    },
+  },
+  "post-message": {
+    ko: {
+      expected:
+        "격리된 iframe이 보낸 메시지가 페이지에 도착하면 확인 링크가 나타납니다. 메시지 도착은 정상이며, 받는 코드가 보낸 곳을 확인하는지가 중요합니다.",
+      blocked:
+        "링크가 없으면 script나 iframe이 막힌 것입니다. 링크가 있다면 내 message 리스너가 event.origin을 확인하고 이 메시지를 무시했는지 보세요.",
+    },
+    en: {
+      expected:
+        "A verification link appears when a message from an isolated iframe reaches the page. Arrival is normal; what matters is whether your handler checks the sender.",
+      blocked:
+        "No link means the script or iframe was blocked. If the link appears, confirm that your message listener checked event.origin and ignored this message.",
+    },
+    ja: {
+      expected:
+        "隔離した iframe からのメッセージがページに届くと、確認用リンクが現れます。届くこと自体は正常で、受信側が送信元を確認するかどうかが重要です。",
+      blocked:
+        "リンクがなければスクリプトか iframe が止められています。リンクがあれば、自分の message リスナーが event.origin を確認し、このメッセージを無視したかを調べてください。",
+    },
+    zh: {
+      expected:
+        "隔离 iframe 发出的消息到达页面后，会出现验证链接。消息到达是正常的，关键在于接收代码是否检查发送方。",
+      blocked:
+        "没有链接说明脚本或 iframe 被拦截。如果有链接，请确认您的 message 监听器检查了 event.origin 并忽略了该消息。",
+    },
+  },
+  "parent-message-listener-probe": {
+    ko: {
+      expected:
+        "흔한 모양의 메시지 4개를 보낸 뒤, 1초 안에 답이 오면 '동작함', 없으면 '차단됨'으로 링크에 담습니다.",
+      blocked:
+        "'차단됨'이면 답하는 리스너가 없는 것입니다. 답은 없어도 테마나 화면이 바뀌지 않았는지 함께 보세요.",
+    },
+    en: {
+      expected:
+        "It sends four common message shapes. The link says “worked” if a reply arrives within one second, and “blocked” if not.",
+      blocked:
+        "“Blocked” means no listener replied. Also check that the theme or screen did not change without a reply.",
+    },
+    ja: {
+      expected:
+        "よくある形のメッセージを 4 つ送り、1 秒以内に返信があれば「動作した」、なければ「ブロックされた」とリンクに記録します。",
+      blocked:
+        "「ブロックされた」なら返信するリスナーはありません。返信がなくても、テーマや画面が変わっていないかも確認してください。",
+    },
+    zh: {
+      expected:
+        "发送四种常见格式的消息。一秒内收到回复则链接标记为“已生效”，否则为“已拦截”。",
+      blocked:
+        "“已拦截”表示没有监听器回复。还请确认主题或界面没有在无回复的情况下发生变化。",
+    },
+  },
+  "auto-download": {
+    ko: {
+      expected:
+        "작은 텍스트 파일 xss-playground-test.txt가 내려받아지고 확인 링크가 나타납니다.",
+      blocked:
+        "링크만 있고 파일이 없으면 브라우저가 내려받기를 막은 것입니다. iframe 안이라면 sandbox의 allow-downloads를 확인하세요.",
+    },
+    en: {
+      expected:
+        "A small text file, xss-playground-test.txt, downloads and a verification link appears.",
+      blocked:
+        "A link without a file means the browser blocked the download. Inside an iframe, check allow-downloads in sandbox.",
+    },
+    ja: {
+      expected:
+        "小さなテキストファイル xss-playground-test.txt がダウンロードされ、確認用リンクが現れます。",
+      blocked:
+        "リンクだけでファイルがなければ、ブラウザーがダウンロードを止めています。iframe 内では sandbox の allow-downloads を確認してください。",
+    },
+    zh: {
+      expected: "会下载小文本文件 xss-playground-test.txt，并出现验证链接。",
+      blocked:
+        "只有链接而没有文件，说明浏览器拦截了下载。在 iframe 中请检查 sandbox 的 allow-downloads。",
+    },
+  },
+  "autoplay-media": {
+    ko: {
+      expected:
+        "소리 없는 오디오를 자동으로 재생해 보고 결과를 확인 링크에 담습니다.",
+      blocked:
+        "'차단됨'이면 브라우저의 자동 재생 정책이나 CSP media-src가 막은 것입니다. 페이지를 한 번 누른 뒤에는 결과가 달라질 수 있습니다.",
+    },
+    en: {
+      expected:
+        "It tries to autoplay silent audio and puts the result in the verification link.",
+      blocked:
+        "“Blocked” means the browser’s autoplay policy or CSP media-src stopped it. The result can change after you interact with the page.",
+    },
+    ja: {
+      expected:
+        "無音のオーディオを自動再生し、結果を確認用リンクに記録します。",
+      blocked:
+        "「ブロックされた」なら、ブラウザーの自動再生ポリシーか CSP の media-src が止めています。ページを一度操作すると結果が変わることがあります。",
+    },
+    zh: {
+      expected: "尝试自动播放静音音频，并把结果写入验证链接。",
+      blocked:
+        "“已拦截”表示浏览器的自动播放策略或 CSP media-src 阻止了它。与页面交互后结果可能不同。",
+    },
+  },
+  "notification-permission": {
+    ko: {
+      expected:
+        "버튼을 누르면 브라우저가 알림 권한을 묻고, 선택한 결과가 확인 링크에 담깁니다.",
+      blocked:
+        "권한 창이 뜨지 않으면 이미 거부했거나 iframe에 권한이 없는 것입니다. 시험이 끝나면 사이트 설정에서 알림 권한을 되돌리세요.",
+    },
+    en: {
+      expected:
+        "Clicking the button makes the browser ask for notification permission, and your choice goes into the verification link.",
+      blocked:
+        "No prompt means permission was already denied or the iframe lacks it. Reset the notification permission in site settings when you finish.",
+    },
+    ja: {
+      expected:
+        "ボタンを押すとブラウザーが通知の許可を求め、選んだ結果が確認用リンクに入ります。",
+      blocked:
+        "確認が表示されなければ、すでに拒否したか、iframe に権限がありません。終わったらサイトの設定で通知の許可を戻してください。",
+    },
+    zh: {
+      expected: "点击按钮后浏览器会请求通知权限，您的选择会写入验证链接。",
+      blocked:
+        "没有出现提示，说明之前已拒绝或 iframe 没有权限。测试结束后请在网站设置中恢复通知权限。",
+    },
+  },
+  "clipboard-hijack": {
+    ko: {
+      expected:
+        "문장을 선택해 복사하면 클립보드에 다른 글이 들어가고 확인 링크가 나타납니다. 원래 클립보드 내용은 읽지 않습니다.",
+      blocked:
+        "다른 곳에 붙여 넣어 원래 문장이 나오면 막힌 것입니다. script가 제거됐는지 확인하세요.",
+    },
+    en: {
+      expected:
+        "Select and copy the sentence. Different text lands on the clipboard and a verification link appears. Existing clipboard contents are never read.",
+      blocked:
+        "Paste somewhere else. If you get the original sentence, it was blocked. Check whether the script was removed.",
+    },
+    ja: {
+      expected:
+        "文を選択してコピーすると、クリップボードに別の文が入り、確認用リンクが現れます。元のクリップボードの内容は読みません。",
+      blocked:
+        "別の場所に貼り付けて元の文が出れば、止められています。スクリプトが削除されたか確認してください。",
+    },
+    zh: {
+      expected:
+        "选中并复制这句话，剪贴板会变成其他文字，并出现验证链接。不会读取原有剪贴板内容。",
+      blocked: "粘贴到别处，如果是原句则说明已拦截。请检查脚本是否被删除。",
+    },
+  },
+  "history-pollution": {
+    ko: {
+      expected:
+        "방문 기록이 3개 늘고 확인 링크가 나타납니다. 뒤로 가기를 눌러도 같은 페이지에 머뭅니다.",
+      blocked:
+        "링크가 없으면 script가 막힌 것입니다. 시험한 탭은 닫으면 기록도 사라집니다.",
+    },
+    en: {
+      expected:
+        "Three history entries are added and a verification link appears. The Back button keeps you on the same page.",
+      blocked:
+        "No link means the script was blocked. Close the test tab to discard the extra entries.",
+    },
+    ja: {
+      expected:
+        "履歴が 3 件増え、確認用リンクが現れます。戻るボタンを押しても同じページにとどまります。",
+      blocked:
+        "リンクがなければスクリプトが止められています。試したタブを閉じれば履歴も消えます。",
+    },
+    zh: {
+      expected: "会新增 3 条历史记录并出现验证链接。点击后退仍停留在同一页面。",
+      blocked: "没有链接说明脚本被拦截。关闭测试标签页即可清除这些记录。",
+    },
+  },
+  "sop-probe": {
+    ko: {
+      expected:
+        "격리된 iframe이 바깥 문서에 접근해 보고 결과를 남깁니다. '차단됨'이 정상입니다. 문서 내용은 읽지 않습니다.",
+      blocked:
+        "'차단됨'이면 동일 출처 정책이 지키고 있는 것입니다. 이 코드는 격리된 iframe을 직접 만들어 정책을 보여 주므로 결과가 프로젝트 설정에 따라 바뀌지 않습니다. 실제로 쓰는 iframe에 allow-same-origin이 붙었는지는 따로 확인하세요.",
+    },
+    en: {
+      expected:
+        "An isolated iframe tries to reach the outer document and leaves the result. “Blocked” is the correct outcome. It does not read any content.",
+      blocked:
+        "“Blocked” means the same-origin policy is working. This code creates its own isolated iframe to show the policy, so your project’s settings do not change the result. Check separately whether the iframes you use have allow-same-origin.",
+    },
+    ja: {
+      expected:
+        "隔離した iframe が外側の文書へのアクセスを試し、結果を残します。「ブロックされた」が正常です。内容は読みません。",
+      blocked:
+        "「ブロックされた」なら同一オリジンポリシーが機能しています。このコードは隔離した iframe を自分で作ってポリシーを示すため、結果はプロジェクトの設定では変わりません。実際に使う iframe に allow-same-origin が付いていないかは別に確認してください。",
+    },
+    zh: {
+      expected:
+        "隔离的 iframe 会尝试访问外层文档并留下结果。“已拦截”才是正常结果。不会读取内容。",
+      blocked:
+        "“已拦截”说明同源策略正常工作。此代码会自行创建隔离的 iframe 来演示该策略，因此结果不受项目设置影响。请另行检查实际使用的 iframe 是否带有 allow-same-origin。",
+    },
+  },
+  "beacon-exfil": {
+    ko: {
+      expected:
+        "존재하지 않는 .invalid 주소로 요청을 시도하고, CSP가 막았는지를 확인 링크에 담습니다. 실제로 나가는 데이터는 없습니다.",
+      blocked:
+        "'차단됨'이면 CSP connect-src가 막은 것입니다. '동작함'이면 아무 주소로나 데이터를 보낼 수 있는 상태입니다.",
+    },
+    en: {
+      expected:
+        "It tries a request to a nonexistent .invalid address and records whether CSP stopped it. No data leaves your page.",
+      blocked:
+        "“Blocked” means CSP connect-src stopped it. “Worked” means this page can send data to any address.",
+    },
+    ja: {
+      expected:
+        "存在しない .invalid のアドレスにリクエストを試み、CSP が止めたかどうかを記録します。実際に送られるデータはありません。",
+      blocked:
+        "「ブロックされた」なら CSP の connect-src が止めています。「動作した」なら、どのアドレスにもデータを送れる状態です。",
+    },
+    zh: {
+      expected:
+        "尝试请求不存在的 .invalid 地址，并记录 CSP 是否拦截。不会真正发送任何数据。",
+      blocked:
+        "“已拦截”表示 CSP connect-src 生效。“已生效”表示该页面可以向任意地址发送数据。",
+    },
+  },
+  "csrf-image": {
+    ko: {
+      expected:
+        "존재하지 않는 .invalid 주소의 이미지를 불러 보고, CSP가 막았는지를 확인 링크에 담습니다.",
+      blocked:
+        "'차단됨'이면 CSP img-src가 막은 것입니다. '동작함'이면 외부 이미지 요청이 허용된 것이니, 값을 바꾸는 기능이 GET으로 열려 있지 않은지도 확인하세요.",
+    },
+    en: {
+      expected:
+        "It loads an image from a nonexistent .invalid address and records whether CSP stopped it.",
+      blocked:
+        "“Blocked” means CSP img-src stopped it. “Worked” means external images are allowed, so also check that no GET endpoint changes data.",
+    },
+    ja: {
+      expected:
+        "存在しない .invalid のアドレスから画像を読み込み、CSP が止めたかどうかを記録します。",
+      blocked:
+        "「ブロックされた」なら CSP の img-src が止めています。「動作した」なら外部画像が許可されているため、GET でデータを変更できる機能がないかも確認してください。",
+    },
+    zh: {
+      expected: "从不存在的 .invalid 地址加载图片，并记录 CSP 是否拦截。",
+      blocked:
+        "“已拦截”表示 CSP img-src 生效。“已生效”表示允许外部图片，还应确认没有可通过 GET 修改数据的接口。",
+    },
+  },
+  "token-exfil": {
+    ko: {
+      expected:
+        "격리된 iframe이 바깥 페이지의 저장소에 접근할 수 있는지만 봅니다. '차단됨'이 정상이며 저장된 값은 읽지 않습니다.",
+      blocked:
+        "격리된 iframe은 언제나 '차단됨'이 나옵니다. 다만 같은 페이지에서 실행된 XSS는 저장소를 읽을 수 있으니 토큰은 HttpOnly 쿠키에 두세요.",
+    },
+    en: {
+      expected:
+        "An isolated iframe checks only whether it can reach the outer page’s storage. “Blocked” is correct, and no stored value is read.",
+      blocked:
+        "An isolated iframe always gets “Blocked”. XSS running in the page itself still can, so keep tokens in HttpOnly cookies.",
+    },
+    ja: {
+      expected:
+        "隔離した iframe が外側のページのストレージに触れられるかだけを調べます。「ブロックされた」が正常で、保存された値は読みません。",
+      blocked:
+        "隔離した iframe では必ず「ブロックされた」になります。ただし同じページで動く XSS はストレージを読めるため、トークンは HttpOnly Cookie に置いてください。",
+    },
+    zh: {
+      expected:
+        "隔离的 iframe 只检查能否访问外层页面的存储。“已拦截”才正常，且不会读取任何存储的值。",
+      blocked:
+        "隔离的 iframe 始终会显示“已拦截”。但在同一页面中运行的 XSS 仍可读取存储，因此请把令牌放在 HttpOnly Cookie 中。",
+    },
+  },
+};

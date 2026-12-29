@@ -1,0 +1,27 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+  gap: var(--sp-3);
+}
+
+.columns > * {
+  margin: 0;
+}
+
+.columns li {
+  color: var(--text-dim);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin-top: var(--sp-6);
+  font-size: var(--fs-sm);
+}
+
+.links strong {
+  color: var(--text-dim);
+  font-weight: 500;
+}

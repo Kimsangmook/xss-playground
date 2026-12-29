@@ -1,0 +1,130 @@
+import type { Locale } from "@/shared/config";
+import type { IScenarioPageI18n } from "../model/types";
+
+const payloads = [
+  {
+    label: "SVG file body",
+    value:
+      '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(\'svg-file-xss\')"></svg>',
+  },
+  {
+    label: "HTML file body",
+    value:
+      '<!doctype html><meta charset="utf-8"><script>alert("html-upload-xss")</script>',
+  },
+];
+
+const ko: IScenarioPageI18n = {
+  title: "파일 업로드 미리보기 XSS",
+  summary:
+    "SVG, XML, HTML 파일을 업로드 후 미리보기로 렌더링할 때 안에 든 코드가 실행되는지 확인합니다.",
+  checks: [
+    "업로드 파일을 같은 origin에서 HTML로 열지 않는지 확인",
+    "SVG는 이미지로만 제공하거나 별도 다운로드 도메인/첨부 헤더를 사용하는지 확인",
+    "MIME 스니핑 방지를 위해 Content-Type과 X-Content-Type-Options를 설정하는지 확인",
+  ],
+  payloads: [
+    {
+      ...payloads[0],
+      label: "SVG 파일 내용",
+      note: "업로드된 SVG를 img로만 쓰는지, 인라인/object/embed로 렌더링하는지 확인합니다.",
+    },
+    {
+      ...payloads[1],
+      label: "HTML 파일 내용",
+      note: "첨부파일 미리보기, 문서 변환, 관리자 검수 화면에서 HTML이 실행되는지 확인합니다.",
+    },
+  ],
+  explanationHeading: "해설",
+  explanation: [
+    "파일 업로드 XSS는 저장형 XSS와 비슷하지만, 첨부파일 미리보기, 다운로드 도메인, 운영자 검수 화면까지 위험이 넓어집니다.",
+    "SVG는 이미지처럼 보이지만 XML 기반 문서라서 인라인 렌더링, object/embed, 잘못된 MIME 타입 때문에 안에 든 코드가 실행될 수 있습니다.",
+    "업로드된 파일은 되도록 쿠키가 없는 별도 도메인에서 제공하고, HTML이 화면에서 바로 실행되지 않도록 Content-Disposition과 MIME 정책을 고정하세요.",
+  ],
+};
+
+const en: IScenarioPageI18n = {
+  title: "File upload preview XSS",
+  summary:
+    "Check whether active content runs when uploaded SVG, XML, or HTML files are rendered as previews.",
+  checks: [
+    "Do not open uploaded files as HTML on the same origin",
+    "Serve SVG as an image only, or use a separate download domain / attachment headers",
+    "Set Content-Type and X-Content-Type-Options to prevent MIME sniffing",
+  ],
+  payloads: [
+    {
+      ...payloads[0],
+      note: "Checks whether uploaded SVG is only used as an image or rendered inline/object/embed.",
+    },
+    {
+      ...payloads[1],
+      note: "Checks attachment previews, document conversion, and admin review surfaces.",
+    },
+  ],
+  explanationHeading: "Explanation",
+  explanation: [
+    "File-upload XSS is a stored-XSS cousin where the risky surface spreads to attachment previews, download domains, and admin review tools.",
+    "SVG looks like an image, but it is an XML document. Inline rendering, object/embed, or incorrect MIME types can introduce active content.",
+    "Serve user uploads from a cookie-less domain where possible, and force attachment / MIME policy so HTML cannot execute inline.",
+  ],
+};
+
+const ja: IScenarioPageI18n = {
+  title: "ファイルアップロードのプレビュー XSS",
+  summary:
+    "アップロードされた SVG、XML、HTML ファイルをプレビューするとき、中のコードが実行されるか確認します。",
+  checks: [
+    "アップロードされたファイルを同じオリジンで HTML として開いていないか確認",
+    "SVG は画像としてだけ提供するか、別のダウンロード用ドメインや添付ヘッダーを使うか確認",
+    "MIME スニッフィングを防ぐため、Content-Type と X-Content-Type-Options を設定しているか確認",
+  ],
+  payloads: [
+    {
+      ...payloads[0],
+      label: "SVG ファイルの内容",
+      note: "アップロードされた SVG を img だけで使うか、インラインや object、embed で表示するか確認します。",
+    },
+    {
+      ...payloads[1],
+      label: "HTML ファイルの内容",
+      note: "添付ファイルのプレビュー、文書変換、管理者の確認画面で HTML が実行されるか確認します。",
+    },
+  ],
+  explanationHeading: "解説",
+  explanation: [
+    "ファイルアップロードの XSS は蓄積型 XSS に似ていますが、添付ファイルのプレビュー、ダウンロード用ドメイン、管理者の確認画面まで危険が広がります。",
+    "SVG は画像に見えますが、XML の文書です。インライン表示、object や embed、誤った MIME タイプによって、中のコードが実行されることがあります。",
+    "アップロードされたファイルは、できるだけ Cookie のない別ドメインから提供し、HTML がその場で実行されないよう Content-Disposition と MIME の設定を固定してください。",
+  ],
+};
+
+const zh: IScenarioPageI18n = {
+  title: "文件上传预览 XSS",
+  summary: "检查预览上传的 SVG、XML、HTML 文件时，其中的代码是否会运行。",
+  checks: [
+    "确认不会在同源下把上传的文件作为 HTML 打开",
+    "确认 SVG 仅作为图片提供，或使用独立的下载域名和附件响应头",
+    "确认已设置 Content-Type 与 X-Content-Type-Options，防止 MIME 嗅探",
+  ],
+  payloads: [
+    {
+      ...payloads[0],
+      label: "SVG 文件内容",
+      note: "检查上传的 SVG 是只用于 img，还是以内联、object 或 embed 方式渲染。",
+    },
+    {
+      ...payloads[1],
+      label: "HTML 文件内容",
+      note: "检查附件预览、文档转换、管理员审核页面是否执行 HTML。",
+    },
+  ],
+  explanationHeading: "说明",
+  explanation: [
+    "文件上传 XSS 类似存储型 XSS，但风险面扩展到附件预览、下载域名和管理员审核工具。",
+    "SVG 看起来像图片，但它是 XML 文档。内联渲染、object 或 embed，以及错误的 MIME 类型都可能让其中的代码运行。",
+    "上传的文件尽量放在没有 Cookie 的独立域名下，并固定 Content-Disposition 和 MIME 设置，避免 HTML 直接在页面中运行。",
+  ],
+};
+
+export const I18N: Record<Locale, IScenarioPageI18n> = { ko, en, ja, zh };

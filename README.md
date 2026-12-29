@@ -9,7 +9,7 @@
 
 - `main` 브랜치는 **보호** 되어 있습니다. 직접 push 는 차단되어 있으며 모든 변경은 PR 을 통해 들어옵니다.
 - **PR 머지는 레포 오너(@Kimsangmook) 만 수행** 합니다. 코드 리뷰 결과를 반영한 뒤 오너가 squash merge 합니다.
-- PR 본문 형식은 **모네플 study-service-web 의 규칙** 을 그대로 따릅니다.
+- PR 본문은 다음 형식을 따릅니다.
   - 섹션: `What is this PR? 🔎` / `Changes 🖊️` / `Screenshot 📷` / `Test CheckList ☑`
   - 위 형식은 `.github/pull_request_template.md` 에 그대로 들어 있어서 PR 작성 시 자동 채워집니다.
 - 커밋 스타일: 짧은 imperative title (`feat: ...`, `fix: ...`, `docs: ...`).
@@ -35,7 +35,16 @@ Local dev 에서는 프로젝트 루트에 `.env.local` 을 만들어 채우고,
 
 ---
 
-권한 있는 웹 서비스에서 XSS 대응을 빠르게 확인하기 위한 공개 플레이그라운드입니다. 각 시나리오는 HTML payload 또는 `<iframe src="https://...">` 로 임베드할 수 있는 전용 테스트 페이지를 제공하며, 사용자는 카드나 상세 페이지에서 스니펫을 복사해 본인 프로젝트의 에디터, CMS, 위키, 댓글, 노트, 대시보드 등에 붙여 넣고 렌더링/차단 여부를 확인할 수 있습니다.
+웹 개발자가 XSS를 배우고, 자기 프로젝트에서 직접 확인해 보는 공개 플레이그라운드입니다.
+
+1. 시나리오를 고르고 테스트 코드를 복사합니다.
+2. 권한이 있는 개발 환경의 입력란이나 출력 위치에 넣습니다.
+3. 코드가 실행되면 XSS Playground의 도착 화면이 열리고, 어떤 시나리오가 어디서 실행됐는지 보여 줍니다. 이동하지 않는 시나리오는 도착 화면으로 가는 링크를 제자리에 남깁니다.
+4. 시나리오의 방어 방법을 적용하고 같은 코드로 다시 확인합니다.
+
+테스트 코드는 쿠키, 저장소 값, 입력값을 읽지 않습니다. 넘기는 값은 시나리오 이름, 실행된 사이트의 주소(origin), 결과뿐이고, 주소는 `#` 뒤에 두어 서버로 보내지 않습니다.
+
+흐름 시뮬레이터에서는 저장형, 반사형, DOM 기반 XSS의 데이터 흐름을 단계별로 볼 수 있습니다. 시뮬레이터와 상세 화면의 모의 실습은 입력을 텍스트로만 표시하며, 코드를 실행하거나 외부 요청을 보내지 않습니다.
 
 > 본인이 권한을 가진 서비스에 대해서만 사용하세요. 타인의 서비스를 대상으로 시도하면 부정접근 / 정보통신망법 위반에 해당할 수 있습니다.
 
@@ -56,30 +65,41 @@ Hacker101 CTF 의 XSS Playground write-up 은 반사형, 저장형, DOM 기반, 
 
 ## 시나리오 목록
 
-| 카테고리          | 시나리오                               | sandbox 없을 때        |
-| ----------------- | -------------------------------------- | ---------------------- |
-| HTML Injection    | script 태그 삽입                       | HTML 렌더링 정책 확인  |
-| HTML Injection    | 이벤트 핸들러 속성 삽입                | HTML 렌더링 정책 확인  |
-| HTML Injection    | SVG / MathML onload payload            | HTML 렌더링 정책 확인  |
-| DOM XSS           | DOM innerHTML sink                     | DOM sink 확인          |
-| URL / Protocol    | javascript: URL 프로토콜               | URL 속성 검증 확인     |
-| Navigation        | top.location 강제 리다이렉트           | 동작 (피싱 직결)       |
-| Communication     | postMessage 스푸핑                     | 동작                   |
-| Communication     | 숨겨진 form 자동 submit (CSRF-like)    | 동작                   |
-| Communication     | sendBeacon / fetch exfiltration        | 동작                   |
-| Communication     | img 태그 GET CSRF                      | 동작                   |
-| Exfiltration      | 부모 토큰 / 네트워크 탈취 시도         | 부분                   |
-| Phishing          | 가짜 로그인 폼                         | 동작                   |
-| Phishing          | 풀스크린 오버레이 위장                 | 동작                   |
-| Delayed / Chained | 지연 / 자동 실행 페이로드              | 동작                   |
-| Delayed / Chained | 체인 공격 (피싱 + 풀스크린 + redirect) | 동작                   |
-| Annoyance         | window.open / popup 스팸               | 동작                   |
-| Annoyance         | 자동재생 미디어 / 풀스크린             | 부분                   |
-| Annoyance         | 알림 권한 요청                         | 동작                   |
-| Annoyance         | 클립보드 hijack                        | 동작                   |
-| Annoyance         | history.pushState 오염                 | 동작                   |
-| Probe             | Same-Origin Policy 실패 확인           | (전부 차단되어야 정상) |
-| Probe             | 부모 message 리스너 fingerprinting     | 동작                   |
+모두 31개입니다. "확인 방식"은 기본 테스트 코드가 실행됐을 때 일어나는 일이고, "sandbox 없을 때"는 브라우저에서 예상되는 결과입니다.
+
+| 분류           | 시나리오                                                                                              | 확인 방식   | sandbox 없을 때 |
+| -------------- | ----------------------------------------------------------------------------------------------------- | ----------- | --------------- |
+| HTML 삽입      | [script 태그 삽입](https://xss-playground.com/ko/scenarios/script-tag-injection)                      | 바로 이동   | 동작            |
+| HTML 삽입      | [이벤트 핸들러 속성 삽입](https://xss-playground.com/ko/scenarios/event-handler-attribute)            | 바로 이동   | 동작            |
+| URL / 프로토콜 | [javascript: URL 프로토콜](https://xss-playground.com/ko/scenarios/javascript-url)                    | 눌러서 이동 | 동작            |
+| HTML 삽입      | [SVG / MathML 이벤트 속성](https://xss-playground.com/ko/scenarios/svg-onload)                        | 바로 이동   | 동작            |
+| DOM XSS        | [innerHTML로 넣는 DOM XSS](https://xss-playground.com/ko/scenarios/dom-innerhtml-sink)                | 바로 이동   | 동작            |
+| 컨텍스트 탈출  | [JavaScript 문자열 컨텍스트 탈출](https://xss-playground.com/ko/scenarios/js-context-breakout)        | 바로 이동   | 동작            |
+| 컨텍스트 탈출  | [CSS / style 컨텍스트 삽입](https://xss-playground.com/ko/scenarios/css-context-injection)            | 바로 이동   | 일부 동작       |
+| URL / 프로토콜 | [인코딩된 javascript: 프로토콜 우회](https://xss-playground.com/ko/scenarios/encoded-protocol-bypass) | 눌러서 이동 | 동작            |
+| URL / 프로토콜 | [data: URL로 만든 문서](https://xss-playground.com/ko/scenarios/data-url-wrapper)                     | 눌러서 이동 | 동작            |
+| 사용자 콘텐츠  | [Markdown 링크 XSS](https://xss-playground.com/ko/scenarios/markdown-link-xss)                        | 눌러서 이동 | 동작            |
+| 파일 업로드    | [파일 업로드 미리보기 XSS](https://xss-playground.com/ko/scenarios/file-upload-preview-xss)           | 바로 이동   | 동작            |
+| 사용자 콘텐츠  | [프로필 닉네임 / 아이콘 렌더링 XSS](https://xss-playground.com/ko/scenarios/profile-rendering-xss)    | 바로 이동   | 동작            |
+| 지연 / 연속    | [나중에 실행되는 Blind XSS](https://xss-playground.com/ko/scenarios/blind-xss-workflow)               | 링크를 남김 | 동작            |
+| 내비게이션     | [top.location 강제 리다이렉트](https://xss-playground.com/ko/scenarios/top-redirect)                  | 바로 이동   | 동작            |
+| 통신           | [postMessage 스푸핑](https://xss-playground.com/ko/scenarios/post-message)                            | 링크를 남김 | 동작            |
+| 피싱           | [가짜 로그인 폼 (피싱)](https://xss-playground.com/ko/scenarios/phishing-form)                        | 눌러서 이동 | 동작            |
+| 방해           | [자동 다운로드](https://xss-playground.com/ko/scenarios/auto-download)                                | 링크를 남김 | 동작            |
+| 방해           | [팝업 남발 (window.open)](https://xss-playground.com/ko/scenarios/popup-spam)                         | 눌러서 이동 | 동작            |
+| 방해           | [미디어 자동 재생 / 자동 전체 화면](https://xss-playground.com/ko/scenarios/autoplay-media)           | 링크를 남김 | 일부 동작       |
+| 방해           | [알림 권한 요청 악용](https://xss-playground.com/ko/scenarios/notification-permission)                | 링크를 남김 | 일부 동작       |
+| 방해           | [클립보드 바꿔치기](https://xss-playground.com/ko/scenarios/clipboard-hijack)                         | 링크를 남김 | 동작            |
+| 피싱           | [전체 화면을 덮는 가짜 화면](https://xss-playground.com/ko/scenarios/fullscreen-overlay)              | 눌러서 이동 | 동작            |
+| 방해           | [뒤로가기 기록 오염 (pushState)](https://xss-playground.com/ko/scenarios/history-pollution)           | 링크를 남김 | 동작            |
+| 탐색           | [Same-Origin Policy 확인 (막혀야 정상)](https://xss-playground.com/ko/scenarios/sop-probe)            | 링크를 남김 | 차단            |
+| 통신           | [숨긴 폼 자동 제출 (CSRF와 유사)](https://xss-playground.com/ko/scenarios/form-auto-submit)           | 바로 이동   | 동작            |
+| 통신           | [sendBeacon / fetch로 외부 전송](https://xss-playground.com/ko/scenarios/beacon-exfil)                | 링크를 남김 | 동작            |
+| 통신           | [이미지 태그로 보내는 GET CSRF](https://xss-playground.com/ko/scenarios/csrf-image)                   | 링크를 남김 | 동작            |
+| 탈취           | [부모의 토큰과 네트워크 요청 접근](https://xss-playground.com/ko/scenarios/token-exfil)               | 링크를 남김 | 일부 동작       |
+| 탐색           | [부모의 메시지 리스너 찾기](https://xss-playground.com/ko/scenarios/parent-message-listener-probe)    | 링크를 남김 | 동작            |
+| 지연 / 연속    | [시간이 지난 뒤 실행되는 코드](https://xss-playground.com/ko/scenarios/delayed-attack)                | 바로 이동   | 동작            |
+| 지연 / 연속    | [연속 공격 (피싱 + 전체 화면 + 리다이렉트)](https://xss-playground.com/ko/scenarios/chained-attack)   | 눌러서 이동 | 동작            |
 
 ## 로컬 실행
 
@@ -89,32 +109,35 @@ yarn dev
 # https://local.xss-playground.com
 ```
 
-`yarn setup` 은 `linkareer-community-client-new` 의 초기 세팅 방식처럼
-패키지 설치를 먼저 수행한 뒤, `/etc/hosts` 에 `local.xss-playground.com` 을
+`yarn setup` 은 패키지를 설치한 뒤, `/etc/hosts` 에 `local.xss-playground.com` 을
 등록하고, `mkcert` 로 로컬 HTTPS 인증서를 만든 뒤, Antigravity / VS Code 계열
 에디터에 권장 익스텐션(Prettier, ESLint, Sort Imports)을 설치합니다.
 
 HTTP 로만 빠르게 확인해야 할 때는 `yarn dev:http` 를 사용할 수 있습니다. 이
 경우에만 Next 기본 포트인 `3000` 을 사용합니다.
 
+## 검사
+
+```bash
+yarn lint
+yarn format:check
+yarn typecheck
+yarn test
+yarn build
+yarn test:e2e # 빌드 결과를 실제 브라우저로 확인. 처음에는 npx playwright install chromium
+```
+
+폴더 구조와 시나리오 추가 방법은 [docs/architecture.md](docs/architecture.md)에 있습니다.
+
 ## Vercel 배포
 
 저장소를 Vercel 에 import 하면 별도 설정 없이 배포됩니다. 운영 도메인은 `https://xss-playground.com` 입니다.
 
-배포 후 테스트 흐름:
-
-1. 홈의 시나리오 카드에서 HTML payload 또는 `<iframe src=".../embed/{slug}">` 코드를 바로 복사하거나, 상세 페이지에서 더 자세한 스니펫을 고른 뒤 복사합니다.
-2. 본인 서비스의 dev / staging 환경에서 HTML 이 렌더링되는 위치에 스니펫을 붙여 넣고 저장합니다.
-3. 렌더링 차단 여부, sandbox 정책, CSP, `postMessage` origin 검증, 네트워크 요청, 브라우저 권한 프롬프트를 확인합니다.
-4. 차단이 필요한 시나리오가 동작한다면 렌더링 정책, iframe allowlist, CSP, sandbox 속성을 조정합니다.
-
-같은 시나리오의 sandbox 정책별 차이는 사이드바의 **부모 페이지 임베드 헬퍼** 에서 한 페이지에 묶어서 비교할 수 있습니다.
-
 ## 디자인 결정
 
-- **복사 가능한 `/embed/*` 페이지**: 상세 설명 페이지와 실제 임베드 테스트 페이지를 분리했습니다. 사용자는 `/embed/{slug}` iframe 만 복사해 본인 서비스에 붙여 넣으면 됩니다.
-- **frame-ancestors 를 열어둠**: `/embed/*` 가 외부 부모 페이지에 임베드 되어야 테스트가 가능해서 `next.config.js` 에서 의도적으로 허용했습니다.
-- **외부 송신은 httpbin.org 로**: 실제 attacker 서버를 띄우지 않고 공개 echo 엔드포인트로 보냅니다. 응답이 cross-origin 이라 iframe 안에서 읽을 수는 없지만 "요청이 나갔다" 자체는 네트워크 탭에서 확인 가능.
+- `/embed/*`는 iframe에 넣어 볼 수 있는 임베드 시뮬레이션입니다. HTML과 DOM 시나리오는 상세 화면의 테스트 코드로 안내합니다.
+- 복사한 iframe에는 시뮬레이션 UI를 구동하는 `sandbox="allow-scripts"`와 `referrerpolicy="no-referrer"`가 기본 적용됩니다.
+- `next.config.js`는 `/embed/*`를 다른 사이트에 삽입할 수 있도록 허용합니다.
 
 ## 권장 방어 체크리스트
 
@@ -125,6 +148,8 @@ HTTP 로만 빠르게 확인해야 할 때는 `yarn dev:http` 를 사용할 수 
 5. 사용자 입력은 출력 컨텍스트별로 HTML / URL / JavaScript / CSS 인코딩을 적용하고, 저장형 콘텐츠는 렌더링 전에 별도 검증합니다.
 
 ## 참고 자료
+
+후속 개선 범위와 우선순위는 [다음 작업](NEXT_STEPS.md)에 정리했습니다.
 
 - [8r0wn13/hacker101_ctf](https://github.com/8r0wn13/hacker101_ctf)
 - [PortSwigger: Cross-site scripting](https://portswigger.net/web-security/cross-site-scripting)

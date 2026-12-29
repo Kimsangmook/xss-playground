@@ -6,7 +6,9 @@
 2. `yarn format:check`
 3. `yarn lint`
 4. `yarn typecheck`
-5. `yarn build`
+5. `yarn test`
+6. `yarn build`
+7. `yarn test:e2e`
 
 추가 점검:
 

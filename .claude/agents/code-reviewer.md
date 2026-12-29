@@ -17,12 +17,15 @@ You are a meticulous code reviewer for XSS Playground.
 4. Run or recommend:
    - `yarn lint`
    - `yarn typecheck`
+   - `yarn test`
    - `yarn build`
 
 ## Checklist
 
 - Scenario claims match modern browser behavior.
 - XSS payloads are educational, scoped, and authorized-use framed.
+- Test codes only lead to the confirmation page and read no user data.
+- FSD layer rules in `docs/architecture.md` hold.
 - User-facing copy is present in all supported locales.
 - `/embed/*` changes remain lightweight and embeddable.
 - CSP, iframe sandbox, postMessage, and origin logic are not weakened

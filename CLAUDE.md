@@ -6,24 +6,28 @@ This file provides guidance to Claude Code when working with this repository.
 
 XSS Playground is a Next.js App Router project for learning, discussing, and
 simulating XSS behavior in authorized environments. The project exposes
-localized learning pages, copyable payload examples, embeddable `/embed/*`
-scenario pages, and an interactive sandbox simulation board.
+localized learning pages, test codes to copy into an authorized project, a safe
+confirmation page those codes lead to, embeddable `/embed/*` pages, and an
+interactive flow simulator.
 
 ## Architecture
 
 - Framework: Next.js 14 App Router / React 18 / TypeScript strict mode
-- Styling: CSS Modules for feature UI, global CSS variables in `app/globals.css`
-- Localization: `ko`, `en`, `ja`, `zh` dictionaries under `i18n/`
-- Scenario registry: `lib/scenarios.ts`
-- Scenario pages: `app/[locale]/scenarios/*`
-- Embeddable scenario runtime: `app/embed/[slug]/*`
-- Simulator feature slice: `features/xss-simulation/*`
-- Forum integration: GitHub Issues via `lib/api/github.ts`
+- Structure: Feature-Sliced Design under `src/`; `app/` only re-exports pages.
+  Read `docs/architecture.md` before adding or moving files
+- Styling: CSS Modules, design tokens in `src/_app/styles/tokens.css`, shared
+  components in `src/shared/ui`
+- Localization: `ko`, `en`, `ja`, `zh`; shared text in `src/shared/i18n/`, the
+  rest in each slice's `i18n/`
+- Scenario data, texts, and test codes: `src/entities/scenario/`
+- Confirmation page: `src/_pages/redirected/`
+- Embeddable scenario runtime: `src/_pages/embed/`
+- Simulator: `src/features/xss-simulation/`
+- Forum integration: GitHub Issues via `src/entities/repository-issue/`
 
 ## Claude Code Automation
 
-Allen Web's Claude automation layout is mirrored here with project-specific
-agents and commands:
+Project-specific agents and commands:
 
 - Agents: `planner`, `frontend-architect`, `code-reviewer`,
   `component-scaffolder`
@@ -34,8 +38,11 @@ agents and commands:
 ## Development Rules
 
 - Use Korean when communicating with the maintainer.
-- Prefer existing App Router and feature-slice patterns over new abstractions.
+- Prefer existing FSD slices and shared components over new abstractions.
 - Keep educational XSS examples safe, explicit, and framed for authorized use.
+- Test codes only navigate or link to the confirmation page. They never read
+  cookies, storage, or input, and pass only the slug, origin, and result.
+- The confirmation page shows URL values as text and never redirects to them.
 - When adding or changing scenarios, update all locale dictionaries.
 - Keep `/embed/*` pages lightweight, embeddable, and noindex-oriented.
 - Do not remove the intentional `frame-ancestors` behavior without checking the
@@ -44,8 +51,8 @@ agents and commands:
 
 ## Code Conventions
 
-- Run `yarn lint`, `yarn format:check`, `yarn typecheck`, and `yarn build`
-  before completing broad changes.
+- Run `yarn lint`, `yarn format:check`, `yarn typecheck`, `yarn test`,
+  `yarn build`, and `yarn test:e2e` before completing broad changes.
 - Use arrow function components and typed props.
 - Prefer `const`, early returns, optional chaining, and template literals.
 - Avoid `any`, `@ts-ignore`, and global console usage in app code.
@@ -55,8 +62,10 @@ agents and commands:
 
 - The payload demonstrates one clear browser/security behavior.
 - The page explains modern browser caveats and permission/user-gesture limits.
-- The scenario has localized title and summary in `i18n/{ko,en,ja,zh}.ts`.
-- The sandbox behavior matrix in `lib/scenarios.ts` matches real behavior.
+- The scenario has all four locales in `src/entities/scenario/i18n/{slug}.ts`.
+- It has a test code and a guide for both the executed and the blocked case.
+- The sandbox behavior matrix in `src/entities/scenario/model/scenarios.ts`
+  matches real behavior.
 - Defensive guidance favors allowlists, contextual encoding, CSP, sandboxing,
   origin checks, and DOMPurify where HTML rendering is intentional.
 

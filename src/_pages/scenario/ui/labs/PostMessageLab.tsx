@@ -1,0 +1,60 @@
+"use client";
+
+import { useState } from "react";
+import { Button, Log, useLog } from "@/shared/ui";
+import { useScenarioBody } from "../../model/useScenarioBody";
+
+const PRESET_PAYLOADS: { key: string; data: unknown }[] = [
+  { key: "presetString", data: "hello-from-attacker" },
+  {
+    key: "presetAuth",
+    data: { type: "AUTH", token: "FAKE-JWT.eyJ...", role: "admin" },
+  },
+  { key: "presetRouter", data: { type: "NAVIGATE", path: "/admin/settings" } },
+  { key: "presetResize", data: { type: "iframe-resizer", height: 99999 } },
+  {
+    key: "presetScript",
+    data: "console.info('xss-playground')",
+  },
+];
+
+export const PostMessageLab = () => {
+  const { lines, push, clear } = useLog();
+  const [target, setTarget] = useState("*");
+  const { actions, log, text, scenarioPage } = useScenarioBody("post-message");
+
+  const send = (data: unknown) => {
+    push(log("sending", { data: JSON.stringify(data), target }));
+    try {
+      window.parent.postMessage(data, target as string);
+      push(log("sent"));
+    } catch (e) {
+      push(log("sendFailed", { message: (e as Error).message }));
+    }
+  };
+
+  return (
+    <>
+      <h2>{scenarioPage.actions}</h2>
+      <div className="kv">
+        <div className="k">{text("targetOriginLabel")}</div>
+        <div>
+          <input
+            value={target}
+            onChange={e => setTarget(e.target.value)}
+            placeholder={text("targetPlaceholder")}
+          />
+        </div>
+      </div>
+      <div className="actions">
+        {PRESET_PAYLOADS.map(p => (
+          <Button key={p.key} onClick={() => send(p.data)}>
+            {actions(p.key)}
+          </Button>
+        ))}
+        <Button onClick={clear}>{actions("clearLog")}</Button>
+      </div>
+      <Log lines={lines} />
+    </>
+  );
+};

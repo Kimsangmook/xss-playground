@@ -1,0 +1,33 @@
+.callout {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.title {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--fs-md);
+}
+
+.warn {
+  border-left-color: var(--warn);
+  background: var(--warn-soft);
+}
+.danger {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+.ok {
+  border-left-color: var(--ok);
+  background: var(--ok-soft);
+}

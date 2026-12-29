@@ -1,0 +1,213 @@
+.header {
+  margin-bottom: var(--sp-6);
+}
+
+.header :global(.summary) {
+  margin-bottom: 0;
+}
+
+.breadcrumb {
+  margin-bottom: var(--sp-4);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+
+.header .breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li {
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.breadcrumb li + li::before {
+  color: var(--border-strong);
+  content: "/" / "";
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--text);
+}
+
+.header .category {
+  margin: 0 0 var(--sp-2);
+}
+
+/* 넓은 화면에서는 본문 옆에 정책 표를 고정해 둔다. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--sp-6);
+}
+
+.content {
+  display: grid;
+  min-width: 0;
+  gap: var(--sp-4);
+}
+
+.content > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.aside {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--sp-4));
+}
+
+.lab,
+.explanation {
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+}
+
+.lab > h2:first-child,
+.explanation > h2:first-child {
+  margin-top: 0;
+}
+
+.lab > h2,
+.explanation > h2 {
+  font-size: var(--fs-lg);
+}
+
+.lab > :last-child,
+.explanation > :last-child {
+  margin-bottom: 0;
+}
+
+.explanation li {
+  color: var(--text-dim);
+}
+
+.explanation li :is(code, strong) {
+  color: var(--text);
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.matrix :is(th, td) {
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.matrix thead th {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.matrix td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.matrix thead th:last-child {
+  text-align: right;
+}
+
+.matrix tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.variants {
+  display: grid;
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.content .variants {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+}
+
+.variants li {
+  margin: 0;
+}
+
+.variants li p {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+
+.pager a {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.pager a:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.pager a:last-child {
+  text-align: right;
+}
+
+.pager a span {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager a:last-child {
+    text-align: left;
+  }
+
+  .lab,
+  .explanation {
+    padding: var(--sp-4);
+  }
+}
+
+/* iframe 안에서는 옆 칸을 숨기므로 한 열로 쓴다. */
+:global(html.embed) .layout {
+  display: block;
+}
+
+:global(html.embed) .content {
+  gap: var(--sp-3);
+}

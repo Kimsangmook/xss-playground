@@ -1,0 +1,53 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 상태는 색과 함께 모양이 다른 표시로 구분한다. */
+.ok,
+.warn,
+.danger {
+  font-weight: 650;
+}
+.ok::before,
+.warn::before,
+.danger::before {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  content: "";
+}
+.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.ok::before {
+  border-radius: 50%;
+}
+.warn {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.warn::before {
+  transform: rotate(45deg);
+}
+.danger {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.accent {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}

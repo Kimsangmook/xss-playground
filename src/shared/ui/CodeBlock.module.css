@@ -1,0 +1,91 @@
+.code {
+  max-width: 100%;
+  margin: var(--sp-2) 0;
+  tab-size: 2;
+}
+
+/* 긴 한 줄도 잘리지 않게 접어 보여 준다. */
+.wrap {
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.scroll {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* 머리줄, 코드, 접기 단추를 한 테두리로 묶는다. */
+.frame {
+  max-width: 100%;
+  margin: var(--sp-2) 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 38px;
+  padding: 3px var(--sp-1) 3px var(--sp-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev-2);
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame .inFrame {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* 접힌 코드는 아래가 흐려져 더 있다는 것을 알린다. */
+.frame .folded {
+  box-sizing: content-box;
+  max-height: calc(var(--lines) * 1.55em);
+  overflow: hidden;
+  mask-image: linear-gradient(#000 calc(100% - 3em), transparent);
+}
+
+.frame .toggle {
+  width: 100%;
+  min-height: 34px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+}
+
+.toggle svg {
+  transition: transform var(--motion-hover);
+}
+
+.toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .frame .toggle:hover {
+    background: var(--bg-elev-2);
+  }
+}
+
+.frame .toggle:focus-visible {
+  outline-offset: -2px;
+}

@@ -1,0 +1,63 @@
+.copy {
+  flex: none;
+  max-width: 100%;
+}
+
+.icon,
+.label {
+  display: inline-grid;
+  place-items: center;
+}
+
+.label {
+  justify-items: start;
+}
+
+.icon > *,
+.label > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--motion-hover), transform var(--motion-hover);
+}
+
+.label > * {
+  white-space: nowrap;
+}
+
+.icon > * {
+  transform: scale(0.8);
+}
+
+.copy[data-state="idle"] [data-for="idle"],
+.copy[data-state="copied"] [data-for="copied"],
+.copy[data-state="failed"] [data-for="failed"] {
+  opacity: 1;
+  transform: none;
+}
+
+.copy[data-state="copied"] .icon {
+  color: var(--ok);
+}
+
+.copy[data-state="failed"] .icon {
+  color: var(--danger);
+}
+
+/* 강조 단추는 바탕이 밝아 글자색을 그대로 쓴다. */
+.copy[data-variant="primary"] .icon {
+  color: inherit;
+}
+
+@media (max-width: 480px) {
+  .compact {
+    padding-inline: var(--sp-2);
+  }
+
+  .compact .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

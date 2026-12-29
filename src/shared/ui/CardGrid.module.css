@@ -1,0 +1,10 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min)), 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-3) 0;
+}
+
+.grid > * {
+  margin: 0;
+}

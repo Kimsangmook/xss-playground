@@ -12,7 +12,8 @@ canonical repository are welcome.
 ## What's welcome
 
 - New XSS / iframe / sandbox / postMessage scenarios with copyable payloads
-- Translation improvements for **ko / en / ja / zh** (see `i18n/`)
+- Translation improvements for **ko / en / ja / zh** (see `src/shared/i18n/` and
+  `src/entities/scenario/i18n/`)
 - Bug fixes, SEO/accessibility improvements
 - Documentation improvements
 
@@ -55,7 +56,6 @@ within the license:
 
 ### PR body format
 
-This repository follows the same PR template used by 모네플 `study-service-web`.
 `.github/pull_request_template.md` will automatically fill the PR body with the
 four sections below — please complete each one:
 
@@ -75,25 +75,26 @@ yarn dev
 # https://local.xss-playground.com
 ```
 
-Lint must pass:
+All checks must pass (`yarn test:e2e` runs against the output of `yarn build`):
 
 ```bash
 yarn lint
 yarn format:check
 yarn typecheck
+yarn test
 yarn build
+yarn test:e2e
 ```
 
 ### Adding a scenario
 
-1. Add an entry to `lib/scenarios.ts`.
-2. Add `title` and `summary` to all four locales in `i18n/{ko,en,ja,zh}.ts`
-   (English at minimum; other locales may use the English fallback).
-3. If the scenario is iframe-based, add an embed component in
-   `app/embed/[slug]/scenarios.tsx`.
-4. If it is an HTML-payload scenario, add the payload to the scenario
-   definition.
-5. Update screenshots / docs as needed.
+Follow the steps in [docs/architecture.md](docs/architecture.md#시나리오-추가).
+In short: register the scenario, write all four locales, add a harmless test
+code that leads to the confirmation page, and describe what success and failure
+look like. `yarn test` reports anything that is missing.
+
+Test codes must not read cookies, storage, or user input, and must not send
+anything to third parties.
 
 ## Code of conduct
 

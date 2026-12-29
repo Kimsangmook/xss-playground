@@ -16,14 +16,14 @@ You are a senior frontend architect for XSS Playground.
 
 ## Project Patterns
 
-- App routes live under `app/`.
-- Localized pages live under `app/[locale]/`.
-- Scenario metadata lives in `lib/scenarios.ts`.
-- Shared locale dictionaries live in `i18n/`.
-- Scenario page-local dictionaries live in `app/[locale]/scenarios/*/i18n.ts`.
-- Embed runtime lives in `app/embed/[slug]/`.
-- Simulator feature code lives in `features/xss-simulation/`.
-- SEO helpers live in `components/seo/`.
+- Code follows FSD layers under `src/`. See `docs/architecture.md`.
+- `app/` only re-exports pages from `src/_pages` and `src/_app`.
+- Scenario data, texts, and test codes live in `src/entities/scenario/`.
+- Shared locale dictionaries live in `src/shared/i18n/`.
+- Embed runtime lives in `src/_pages/embed/`.
+- Simulator code lives in `src/features/xss-simulation/`.
+- SEO helpers live in `src/shared/seo/`.
+- Reuse `src/shared/ui` and tokens in `src/_app/styles/tokens.css`.
 
 ## Guardrails
 
@@ -41,7 +41,9 @@ Run the relevant subset, and for broad changes prefer all:
 yarn format:check
 yarn lint
 yarn typecheck
+yarn test
 yarn build
+yarn test:e2e
 ```
 
 ## Self-Repair Protocol

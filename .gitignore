@@ -10,3 +10,5 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 local.xss-playground-key.pem
 local.xss-playground.pem
+playwright-report/
+test-results/

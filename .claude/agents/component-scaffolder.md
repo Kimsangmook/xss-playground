@@ -16,26 +16,21 @@ You are a component scaffolding specialist for XSS Playground.
 
 ### Scenario
 
-Create or update:
+Follow "시나리오 추가" in `docs/architecture.md`:
 
-1. `lib/scenarios.ts`
-2. `app/[locale]/scenarios/{slug}/page.tsx`
-3. `app/[locale]/scenarios/{slug}/layout.tsx`
-4. `app/[locale]/scenarios/{slug}/i18n.ts`
-5. `i18n/{ko,en,ja,zh}.ts`
+1. `src/entities/scenario/model/scenarios.ts`
+2. `src/entities/scenario/i18n/{slug}.ts` and its registration in `index.ts`
+3. `src/entities/scenario/model/testCodes.ts`
+4. `src/entities/scenario/i18n/testGuide.ts`
 
 ### Embed
 
-Create or update:
-
-1. `app/embed/[slug]/scenarios.tsx`
-2. `lib/scenarios.ts`
-3. related scenario page copy
+Add the component to `src/_pages/embed/ui/scenarioEmbeds.tsx`.
 
 ### Feature
 
-Create under `features/{feature-name}/` with `model`, `lib`, and `ui` folders
-only when the behavior is large enough to need a feature slice.
+Create `src/features/{feature-name}/` with an `index.ts`, and add `ui`, `model`,
+`lib`, or `i18n` folders only when needed.
 
 ## Constraints
 
@@ -46,5 +41,5 @@ only when the behavior is large enough to need a feature slice.
 
 ## Self-Repair Protocol
 
-After scaffolding, run focused lint/typecheck if possible and fix generated
+After scaffolding, run `yarn lint`, `yarn typecheck`, and `yarn test` if possible and fix generated
 errors before reporting.

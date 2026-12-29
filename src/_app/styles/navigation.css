@@ -1,0 +1,372 @@
+/* 사이트 메뉴. 시뮬레이터와 임베드가 이 이름들로 메뉴를 다루므로 전역 이름을 유지한다. */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.site-nav-desktop {
+  display: none;
+  position: relative;
+}
+
+.site-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  width: 100%;
+  max-width: var(--w-wide);
+  min-height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-brand {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  color: var(--text);
+  line-height: 1.2;
+}
+.site-brand:hover {
+  text-decoration: none;
+}
+.site-brand-title {
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.site-brand-subtitle {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.site-nav-links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.site-nav-link {
+  position: relative;
+  min-height: 36px;
+  padding: 0 var(--sp-3);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.site-nav-link:hover {
+  border-color: transparent;
+  background: var(--bg-elev-2);
+  color: var(--text);
+  text-decoration: none;
+}
+/* 현재 위치는 색과 함께 밑줄로도 알린다. */
+.site-nav-link.active {
+  color: var(--text);
+  font-weight: 700;
+}
+.site-nav-link.active::after {
+  position: absolute;
+  right: var(--sp-3);
+  bottom: -11px;
+  left: var(--sp-3);
+  height: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.site-nav-caret {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+/* 검색 칸처럼 보이는 단추. 누르거나 / 키로 검색 창을 연다. */
+.site-search-button {
+  flex: none;
+  gap: var(--sp-2);
+  min-width: 190px;
+  min-height: 34px;
+  padding: 0 var(--sp-2) 0 10px;
+  border-color: var(--border);
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.site-search-button span {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.site-language {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.site-language-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-sm);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.site-language-link:hover {
+  background: var(--bg-elev-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.site-language-link.active {
+  background: var(--bg-elev-2);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.site-nav-scrim,
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--scrim);
+  cursor: default;
+}
+.site-nav-scrim {
+  top: var(--nav-height);
+  z-index: calc(var(--z-nav) - 10);
+}
+.mobile-nav-backdrop {
+  z-index: calc(var(--z-drawer) - 10);
+}
+
+.examples-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: var(--z-dropdown);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-pop);
+}
+
+/* 단을 나눠 한 화면에 다 보이게 한다. 높이가 모자랄 때만 스크롤한다. */
+.examples-grid {
+  width: 100%;
+  max-width: var(--w-wide);
+  max-height: calc(100vh - var(--nav-height) - var(--sp-8));
+  margin: 0 auto;
+  padding: var(--sp-5) var(--gutter) var(--sp-6);
+  overflow: auto;
+  columns: 5 200px;
+  column-gap: var(--sp-6);
+}
+
+.examples-column {
+  margin-bottom: var(--sp-4);
+  break-inside: avoid;
+}
+.examples-column h2 {
+  margin: 0 0 var(--sp-1);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+}
+
+.examples-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.examples-link {
+  padding: 3px 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+.examples-link:hover {
+  color: var(--accent);
+}
+.examples-link.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.site-nav-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--nav-height);
+  padding: 0 var(--gutter);
+}
+
+.site-nav-mobile .site-brand {
+  margin-right: auto;
+}
+
+.mobile-search-button {
+  width: 40px;
+  height: 40px;
+  margin-right: var(--sp-2);
+  padding: 0;
+}
+
+.mobile-menu-button {
+  flex-direction: column;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.mobile-menu-button span {
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text);
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: var(--z-drawer);
+  width: min(360px, 88vw);
+  height: 100dvh;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-pop);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+.mobile-drawer-header strong {
+  display: block;
+}
+.mobile-drawer-header p {
+  margin: 2px 0 0;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.mobile-drawer-close {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: var(--fs-lg);
+}
+
+.mobile-nav-section {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-nav-link,
+.mobile-example-link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--text);
+}
+.mobile-example-link {
+  min-height: 36px;
+  font-size: var(--fs-sm);
+}
+.mobile-nav-link:hover,
+.mobile-example-link:hover {
+  background: var(--bg-elev-2);
+  text-decoration: none;
+}
+.mobile-nav-link.active,
+.mobile-example-link.active {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.mobile-section-label,
+.mobile-examples-title {
+  margin-bottom: var(--sp-2);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+}
+.mobile-examples-group + .mobile-examples-group {
+  margin-top: var(--sp-4);
+}
+
+.mobile-language-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.mobile-language-grid .site-language-link {
+  min-height: 36px;
+  padding: 0 var(--sp-3);
+}
+
+@media (min-width: 960px) {
+  .site-nav-desktop {
+    display: block;
+  }
+  .site-nav-mobile {
+    display: none;
+  }
+}
+
+/* 시뮬레이터: 메뉴 아래 남은 높이를 무대가 모두 쓴다. */
+body.simulation-route .main {
+  max-width: none;
+  padding: 0;
+}
+
+@media (min-width: 1100px) {
+  body.simulation-route {
+    overflow: hidden;
+  }
+  body.simulation-route .layout {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+  }
+  body.simulation-route .main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  body.simulation-route .site-nav-bar,
+  body.simulation-route .examples-grid {
+    max-width: none;
+    padding-right: var(--sp-4);
+    padding-left: var(--sp-4);
+  }
+}
