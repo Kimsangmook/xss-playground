@@ -4,14 +4,14 @@ import type { IScenarioPageI18n } from "../types";
 const ko: IScenarioPageI18n = {
   title: "지연 / 자동 실행 페이로드",
   summary:
-    "URL 파라미터나 카운트다운으로 일정 시간 뒤 top-redirect, postMessage, form submit 등을 자동 실행한다.",
+    "카운트다운 후 리다이렉트, postMessage, form submit 등의 동작을 시뮬레이션합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
     start: "카운트다운 시작",
     remaining: "{n}초 남음",
     cancel: "취소",
-    fireNow: "즉시 발사",
+    fireNow: "즉시 미리보기",
     clearLog: "로그 초기화",
   },
   text: {
@@ -21,20 +21,17 @@ const ko: IScenarioPageI18n = {
     actionPostMessage: "parent.postMessage",
     actionFormSubmit: "외부 form submit",
     actionOpenPopup: "window.open",
-    autoHeading: "임베드 페이지 자동 발사",
+    autoHeading: "임베드 카운트다운 예시",
     autoBody:
-      "실제 임베드 시에는 사용자 상호작용 없이 자동 실행되도록 URL 파라미터를 넣어두면 됩니다. 예시:",
+      "예시는 5초를 설정합니다. 임베드에서 카운트다운 시작 버튼을 누르면 시뮬레이션이 시작됩니다.",
   },
   log: {
     countdown: "{delay}초 카운트다운 시작 — 액션 = {action}",
     cancelled: "취소됨",
-    firing: "발사: {action}",
-    blocked: "차단: {message}",
-    postMessage: "parent.postMessage 발사",
-    formSubmitted: "외부 form submit 호출",
-    popupResult: "window.open {result}",
-    opened: "성공",
-    blockedPlain: "차단",
+    firing: "모의 동작: {action}",
+    postMessage: "가상 부모 창으로 postMessage 전송 미리보기",
+    formSubmitted: "예시 데이터의 외부 form 제출 미리보기",
+    popupResult: "팝업 열기 미리보기",
   },
   explanation: [
     "저장형 XSS 나 임베드 공격은 페이지 로드 직후가 아니라 사용자가 신뢰를 형성한 뒤 실행될 때 더 위험합니다.",
@@ -46,14 +43,14 @@ const ko: IScenarioPageI18n = {
 const en: IScenarioPageI18n = {
   title: "Delayed / auto-fire payload",
   summary:
-    "Auto-fire top-redirect, postMessage, form submit, and similar actions after a timer or URL parameter.",
+    "Simulate a redirect, postMessage, or form submission after a countdown.",
   actionsHeading: "Run",
   explanationHeading: "Explanation",
   buttons: {
     start: "Start countdown",
     remaining: "{n}s left",
     cancel: "Cancel",
-    fireNow: "Fire now",
+    fireNow: "Preview now",
     clearLog: "Clear log",
   },
   text: {
@@ -63,20 +60,17 @@ const en: IScenarioPageI18n = {
     actionPostMessage: "parent.postMessage",
     actionFormSubmit: "external form submit",
     actionOpenPopup: "window.open",
-    autoHeading: "Auto-fire embed page",
+    autoHeading: "Embedded countdown example",
     autoBody:
-      "For real embed testing, add URL parameters so the action runs without user interaction. Example:",
+      "This example sets a five-second delay. Select Start simulated countdown in the embed to begin.",
   },
   log: {
     countdown: "countdown started: {delay}s — action = {action}",
     cancelled: "cancelled",
-    firing: "fire: {action}",
-    blocked: "blocked: {message}",
-    postMessage: "parent.postMessage fired",
-    formSubmitted: "external form submit called",
-    popupResult: "window.open {result}",
-    opened: "opened",
-    blockedPlain: "blocked",
+    firing: "Simulated action: {action}",
+    postMessage: "Preview postMessage to a simulated parent window",
+    formSubmitted: "Preview external form submission with sample data",
+    popupResult: "Preview opening a pop-up",
   },
   explanation: [
     "Stored XSS and embedded attacks are often more dangerous when they run after the user has developed trust, not immediately at page load.",
@@ -88,14 +82,14 @@ const en: IScenarioPageI18n = {
 const ja: IScenarioPageI18n = {
   title: "遅延 / 自動実行 payload",
   summary:
-    "タイマーや URL パラメータで top-redirect、postMessage、form submit などを後から自動実行します。",
+    "カウントダウン後のリダイレクト、postMessage、form 送信などをシミュレーションします。",
   actionsHeading: "実行",
   explanationHeading: "解説",
   buttons: {
     start: "カウントダウン開始",
     remaining: "残り {n} 秒",
     cancel: "キャンセル",
-    fireNow: "今すぐ実行",
+    fireNow: "今すぐプレビュー",
     clearLog: "ログをクリア",
   },
   text: {
@@ -105,20 +99,17 @@ const ja: IScenarioPageI18n = {
     actionPostMessage: "parent.postMessage",
     actionFormSubmit: "外部 form submit",
     actionOpenPopup: "window.open",
-    autoHeading: "埋め込みページの自動実行",
+    autoHeading: "埋め込みカウントダウンの例",
     autoBody:
-      "実際の埋め込みテストでは、ユーザー操作なしで動くよう URL パラメータを付けられます。例:",
+      "この例では 5 秒の遅延を設定します。埋め込み内の模擬カウントダウン開始ボタンを押すと始まります。",
   },
   log: {
     countdown: "{delay}秒のカウントダウン開始 — action = {action}",
     cancelled: "キャンセルしました",
-    firing: "実行: {action}",
-    blocked: "ブロック: {message}",
-    postMessage: "parent.postMessage を発火",
-    formSubmitted: "外部 form submit を呼び出しました",
-    popupResult: "window.open {result}",
-    opened: "成功",
-    blockedPlain: "ブロック",
+    firing: "模擬アクション: {action}",
+    postMessage: "模擬の親ウィンドウへの postMessage のプレビュー",
+    formSubmitted: "サンプルデータを使った外部 form 送信のプレビュー",
+    popupResult: "ポップアップ表示のプレビュー",
   },
   explanation: [
     "Stored XSS や埋め込み攻撃は、ページ読み込み直後ではなくユーザーが信頼した後に動くとより危険です。",
@@ -129,15 +120,14 @@ const ja: IScenarioPageI18n = {
 
 const zh: IScenarioPageI18n = {
   title: "延迟 / 自动触发 payload",
-  summary:
-    "通过计时器或 URL 参数，在一段时间后自动触发 top-redirect、postMessage、form submit 等动作。",
+  summary: "模拟倒计时后的重定向、postMessage 或表单提交。",
   actionsHeading: "执行",
   explanationHeading: "说明",
   buttons: {
     start: "开始倒计时",
     remaining: "剩余 {n} 秒",
     cancel: "取消",
-    fireNow: "立即触发",
+    fireNow: "立即预览",
     clearLog: "清空日志",
   },
   text: {
@@ -147,20 +137,16 @@ const zh: IScenarioPageI18n = {
     actionPostMessage: "parent.postMessage",
     actionFormSubmit: "外部 form submit",
     actionOpenPopup: "window.open",
-    autoHeading: "嵌入页面自动触发",
-    autoBody:
-      "实际嵌入测试时，可以添加 URL 参数让动作在没有用户交互的情况下运行。示例：",
+    autoHeading: "嵌入式倒计时示例",
+    autoBody: "此示例设置五秒延迟。点击嵌入页面中的“开始模拟倒计时”即可启动。",
   },
   log: {
     countdown: "开始 {delay} 秒倒计时 — action = {action}",
     cancelled: "已取消",
-    firing: "触发: {action}",
-    blocked: "已阻止: {message}",
-    postMessage: "parent.postMessage 已触发",
-    formSubmitted: "已调用外部 form submit",
-    popupResult: "window.open {result}",
-    opened: "成功",
-    blockedPlain: "阻止",
+    firing: "模拟操作: {action}",
+    postMessage: "预览向模拟父窗口发送 postMessage",
+    formSubmitted: "预览向外部提交示例表单数据",
+    popupResult: "预览打开弹窗",
   },
   explanation: [
     "Stored XSS 和嵌入式攻击如果不是页面加载后立即执行，而是在用户建立信任后执行，风险会更高。",

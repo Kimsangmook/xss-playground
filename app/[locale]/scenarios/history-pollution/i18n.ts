@@ -13,7 +13,6 @@ interface IPageText extends IScenarioPageI18n {
   log: {
     polluting: string;
     done: string;
-    trapInstalled: string;
     intercepted: string;
     trapNote: string;
   };
@@ -23,22 +22,20 @@ interface IPageText extends IScenarioPageI18n {
 const ko: IPageText = {
   title: "history.pushState 오염",
   summary:
-    "iframe 자기 origin 의 history 항목을 쌓아 부모 탭의 뒤로가기 흐름을 방해한다.",
+    "iframe의 기록 항목이 부모 탭의 뒤로가기에 영향을 주는 상황을 시뮬레이션합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
-    pollute10: "history 10개 오염",
-    pollute100: "history 100개 오염",
-    trap: "뒤로가기 트랩 설치",
+    pollute10: "기록 10개 추가 미리보기",
+    pollute100: "기록 100개 추가 미리보기",
+    trap: "뒤로가기 트랩 미리보기",
     clearLog: "로그 초기화",
   },
   log: {
-    polluting: "pushState {count}회 시도",
-    done: "완료. 부모 페이지의 뒤로가기가 이 iframe history 로 묶입니다.",
-    trapInstalled: "popstate 가로채기 설치",
-    intercepted: "popstate 가로챔 → 다시 pushState",
-    trapNote:
-      "이제 사용자가 뒤로가기를 눌러도 즉시 다시 앞으로 끌려옵니다 (history trap)",
+    polluting: "모의 pushState: 기록 {count}개 추가",
+    done: "모의 결과: 부모 탭에서 뒤로가기를 누르면 iframe 기록을 거칩니다.",
+    intercepted: "모의 popstate → 기록 추가",
+    trapNote: "모의 결과: 뒤로가기 직후 새 기록이 생깁니다.",
   },
   explanation: [
     "iframe 의 pushState 는 자기 origin URL 만 변경하지만, 부모 탭의 뒤로가기 동작에 누적됩니다. 사용자가 서비스의 이전 화면으로 돌아가려고 뒤로가기를 눌러도 iframe history 만 돌아가게 될 수 있습니다.",
@@ -50,22 +47,20 @@ const ko: IPageText = {
 const en: IPageText = {
   title: "history.pushState pollution",
   summary:
-    "Pile up iframe-owned history entries and interfere with the parent tab's back navigation.",
+    "Simulate how iframe history entries can affect the parent tab’s back navigation.",
   actionsHeading: "Run",
   explanationHeading: "Explanation",
   buttons: {
-    pollute10: "Pollute 10 history entries",
-    pollute100: "Pollute 100 history entries",
-    trap: "Install back-button trap",
+    pollute10: "Preview adding 10 entries",
+    pollute100: "Preview adding 100 entries",
+    trap: "Preview back-button trap",
     clearLog: "Clear log",
   },
   log: {
-    polluting: "trying pushState {count} times",
-    done: "done. The parent tab's back navigation now traverses this iframe's history.",
-    trapInstalled: "popstate interceptor installed",
-    intercepted: "popstate intercepted → pushState again",
-    trapNote:
-      "Now even when the user hits back, they get pulled forward immediately (history trap).",
+    polluting: "Simulated pushState: add {count} history entries",
+    done: "Simulated result: back navigation traverses the iframe history.",
+    intercepted: "Simulated popstate → add a history entry",
+    trapNote: "Simulated result: a new history entry appears after going back.",
   },
   explanation: [
     "iframe pushState only changes its own URL, but those entries pile up on the parent tab's back stack. The user trying to return to a previous service page may only loop through iframe history.",
@@ -77,21 +72,20 @@ const en: IPageText = {
 const ja: IPageText = {
   title: "history.pushState 汚染",
   summary:
-    "iframe 自身の history entry を積み上げ、親タブの戻る操作を妨害します。",
+    "iframe の履歴が親タブの戻る操作に及ぼす影響をシミュレーションします。",
   actionsHeading: "実行",
   explanationHeading: "解説",
   buttons: {
-    pollute10: "history を 10 件汚染",
-    pollute100: "history を 100 件汚染",
-    trap: "戻るボタントラップを設置",
+    pollute10: "履歴 10 件の追加をプレビュー",
+    pollute100: "履歴 100 件の追加をプレビュー",
+    trap: "戻る操作のトラップをプレビュー",
     clearLog: "ログをクリア",
   },
   log: {
-    polluting: "pushState を {count} 回試行",
-    done: "完了。親タブの戻る操作がこの iframe history を通ります。",
-    trapInstalled: "popstate interceptor を設置",
-    intercepted: "popstate を横取り → 再度 pushState",
-    trapNote: "ユーザーが戻るを押してもすぐ前へ戻されます (history trap)",
+    polluting: "模擬 pushState: 履歴を {count} 件追加",
+    done: "模擬結果: 親タブの戻る操作が iframe の履歴をたどります。",
+    intercepted: "模擬 popstate → 履歴を追加",
+    trapNote: "模擬結果: 戻る操作の直後に履歴が追加されます。",
   },
   explanation: [
     "iframe の pushState は自分の origin URL だけを変えますが、その entry は親タブの back stack に積まれます。ユーザーが前のサービス画面へ戻ろうとしても iframe history を巡回することがあります。",
@@ -102,21 +96,20 @@ const ja: IPageText = {
 
 const zh: IPageText = {
   title: "history.pushState 污染",
-  summary: "堆积 iframe 自身 origin 的 history 条目，干扰父标签页的后退导航。",
+  summary: "模拟 iframe 历史记录对父标签页后退操作的影响。",
   actionsHeading: "执行",
   explanationHeading: "说明",
   buttons: {
-    pollute10: "污染 10 条 history",
-    pollute100: "污染 100 条 history",
-    trap: "安装后退按钮陷阱",
+    pollute10: "预览添加 10 条记录",
+    pollute100: "预览添加 100 条记录",
+    trap: "预览后退陷阱",
     clearLog: "清空日志",
   },
   log: {
-    polluting: "尝试 pushState {count} 次",
-    done: "完成。父标签页的后退导航现在会经过此 iframe 的 history。",
-    trapInstalled: "popstate 拦截器已安装",
-    intercepted: "popstate 已拦截 → 再次 pushState",
-    trapNote: "现在用户即使点击后退，也会立刻被拉回前进状态（history trap）。",
+    polluting: "模拟 pushState: 添加 {count} 条历史记录",
+    done: "模拟结果: 后退操作会经过 iframe 的历史记录。",
+    intercepted: "模拟 popstate → 添加历史记录",
+    trapNote: "模拟结果: 后退后出现一条新的历史记录。",
   },
   explanation: [
     "iframe pushState 只改变自己的 URL，但这些条目会堆积到父标签页的后退栈中。用户想回到服务上一页时，可能只是在 iframe history 中循环。",

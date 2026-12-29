@@ -3,15 +3,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { type Locale, LOCALES } from "@/i18n/types";
 import { createRedirectedSeoMetadata } from "@/components/seo/Seo";
+import { getRedirectedContext } from "@/lib/redirectedContext";
 import { I18N } from "./i18n";
 
 interface IProps {
   params: { locale: string };
   searchParams?: Record<string, string | string[] | undefined>;
 }
-
-const first = (value: string | string[] | undefined) =>
-  Array.isArray(value) ? value[0] : value;
 
 export const generateMetadata = ({ params }: IProps): Metadata => {
   if (!LOCALES.includes(params.locale as Locale)) return {};
@@ -22,8 +20,13 @@ const RedirectedPage = ({ params, searchParams = {} }: IProps) => {
   if (!LOCALES.includes(params.locale as Locale)) notFound();
   const locale = params.locale as Locale;
   const t = I18N[locale];
-  const from = first(searchParams.from) ?? t.empty;
-  const surface = first(searchParams.surface) ?? t.empty;
+  const { source, scenario, surface } = getRedirectedContext(
+    searchParams.from,
+    searchParams.surface
+  );
+  const returnPath = scenario
+    ? `/${locale}/scenarios/${scenario}`
+    : `/${locale}`;
 
   return (
     <>
@@ -34,13 +37,13 @@ const RedirectedPage = ({ params, searchParams = {} }: IProps) => {
         <strong>{t.reached}</strong>
         <div className="kv">
           <div className="k">{t.from}</div>
-          <code>{from}</code>
+          <code>{source ?? t.empty}</code>
           <div className="k">{t.surface}</div>
-          <code>{surface}</code>
+          <code>{surface ?? t.empty}</code>
         </div>
         <div className="callout">{t.note}</div>
-        <Link className="button-link" href={`/${locale}`}>
-          {t.backHome}
+        <Link className="button-link" href={returnPath}>
+          {scenario ? t.backScenario : t.backHome}
         </Link>
       </section>
     </>

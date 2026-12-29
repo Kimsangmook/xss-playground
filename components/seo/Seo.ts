@@ -216,17 +216,17 @@ export const createHomeSeoMetadata = (locale: Locale) => {
 };
 
 export const SIMULATOR_TITLE: Record<Locale, string> = {
-  ko: "XSS Simulation Board — Stored / Reflected / DOM 흐름 인터랙티브 시연",
-  en: "XSS Simulation Board — Stored, Reflected & DOM XSS Flow Demo",
-  ja: "XSS シミュレーションボード — Stored / Reflected / DOM フロー実演",
-  zh: "XSS 模拟看板 — Stored / Reflected / DOM 攻击流交互演示",
+  ko: "XSS 시뮬레이터 — 저장형·반사형·DOM 기반 데이터 흐름",
+  en: "XSS Simulator — Stored, Reflected, and DOM-Based Flows",
+  ja: "XSS シミュレーター — 蓄積型・反射型・DOM ベースのデータフロー",
+  zh: "XSS 模拟器 — 存储型、反射型与 DOM 型数据流",
 };
 
 export const SIMULATOR_DESCRIPTION: Record<Locale, string> = {
-  ko: "공격자 input → DB → 서버 render → 브라우저 sink 까지 한 화면에서 단계별로 시각화하는 인터랙티브 XSS 시뮬레이터. 시나리오 단축키로 페이로드를 골라 sandbox iframe 안에서 alert, postMessage, form submit, top navigation 효과를 실제로 확인할 수 있습니다.",
-  en: "Interactive XSS simulator that visualizes the full attacker input → database → server render → browser sink flow on one canvas. Pick a payload with a hotkey and watch real alert, postMessage, form submit, and top-navigation effects inside a sandbox iframe.",
-  ja: "攻撃者 input → DB → サーバー render → ブラウザ sink までを一画面でステップ可視化するインタラクティブ XSS シミュレーター。ショートカットでペイロードを選択し、sandbox iframe 内で alert / postMessage / form submit / top navigation の挙動を実際に確認できます。",
-  zh: "在一个画面中分步可视化攻击者 input → 数据库 → 服务器 render → 浏览器 sink 全流程的交互式 XSS 模拟器。通过快捷键选择 payload，可在 sandbox iframe 内观察 alert、postMessage、表单提交、顶级导航等真实效果。",
+  ko: "저장형·반사형·DOM 기반 XSS에서 입력이 렌더링까지 이동하는 경로를 살펴보세요. 소스와 예상 결과를 텍스트로 비교하며, 입력 코드를 실행하거나 외부 요청을 보내지 않습니다.",
+  en: "Trace how input reaches rendering in stored, reflected, and DOM-based XSS. Compare source and expected outcomes as text without running input code or sending external requests.",
+  ja: "蓄積型・反射型・DOM ベースの XSS で、入力が描画に届くまでの流れをたどります。入力コードの実行や外部へのリクエストを行わず、ソースと予測結果をテキストで比較できます。",
+  zh: "追踪存储型、反射型和 DOM 型 XSS 中的输入如何进入渲染过程。以文本比较源代码和预期结果，无需执行输入代码或发送外部请求。",
 };
 
 export const createSimulatorSeoMetadata = (locale: Locale) => {
@@ -242,7 +242,7 @@ export const createSimulatorSeoMetadata = (locale: Locale) => {
       "stored XSS demo",
       "reflected XSS demo",
       "DOM XSS demo",
-      "sandbox iframe",
+      "XSS data flow",
       "interactive security playground",
     ],
   });
@@ -428,7 +428,7 @@ export const createSimulatorJsonLd = (locale: Locale) => {
     applicationCategory: "SecurityApplication",
     applicationSubCategory: "EducationalApplication",
     operatingSystem: "Any (web browser)",
-    browserRequirements: "Requires JavaScript. Designed for desktop ≥ 1120px.",
+    browserRequirements: "Requires JavaScript.",
     isAccessibleForFree: true,
     offers: {
       "@type": "Offer",

@@ -3,9 +3,9 @@ import type { IDictionary } from "./types";
 export const zh: IDictionary = {
   site: {
     name: "XSS Playground",
-    tagline: "复制即可测试的 XSS 场景集",
+    tagline: "XSS 数据流与防护场景",
     description:
-      "面向授权测试的公开安全测试平台，可检查 script 标签、事件处理器、javascript: URL、DOM sink、iframe 嵌入与 postMessage 风险。",
+      "通过模拟场景学习存储型、反射型和 DOM 型 XSS 的数据流及渲染防护的公开平台。",
     keywords: [
       "XSS 测试",
       "iframe 安全",
@@ -18,6 +18,8 @@ export const zh: IDictionary = {
     ],
   },
   nav: {
+    primary: "主导航",
+    languages: "语言",
     home: "首页",
     simulator: "模拟器",
     examples: "Examples",
@@ -28,42 +30,18 @@ export const zh: IDictionary = {
     closeMenu: "关闭菜单",
   },
   home: {
-    quickStartEyebrow: "30 秒 XSS 检查",
-    quickStartHeading: "复制后粘贴到自己的测试页面，直接检查结果",
-    quickStartBody:
-      "无需安装即可复制 HTML payload 或 iframe 代码。将其粘贴到您管理或获准测试的 dev / staging 页面，检查真实浏览器渲染和阻止策略。",
-    quickStartSteps: [
-      {
-        title: "1. 选择测试",
-        body: "选择接近真实输入位置的场景，例如编辑器、个人资料、DOM 页面或 iframe 消息通信。",
-      },
-      {
-        title: "2. 复制并粘贴",
-        body: "从卡片复制 payload 或 iframe 代码，并保存到获准测试的页面中。",
-      },
-      {
-        title: "3. 判断结果",
-        body: "若发生执行或浏览器行为，就是风险信号。代码显示为文本或被策略阻止才是预期结果。",
-      },
-    ],
-    browseScenarios: "查看可直接复制的场景",
-    openSimulator: "打开流程模拟器",
-    resultRule:
-      "判断标准：执行或触发浏览器事件 = 风险信号 · 文本显示或策略阻止 = 预期结果",
-    copyReadyLabel: "立即复制测试",
+    copyReadyLabel: "代码片段",
     openDetails: "查看详情与变体",
     aboutHeading: "About",
     aboutBody: [
-      "我是前端开发者 Sangmook Kim。本站不是某个产品专用的 PoC，而是供所有人验证自有或被授权服务的 XSS 防护的公开 playground。",
-      "每个场景都把真实浏览器风险拆成小型测试页面：script 标签、事件属性、javascript: URL、DOM sink、嵌入式 iframe、父页面消息通信、欺骗性 UI 和自动请求。",
-      "从场景卡片或详情页复制 HTML payload 或 iframe 代码，粘贴到自己的项目中，检查渲染结果与真实浏览器行为。",
+      "我是前端开发者 Sangmook Kim。我创建这个平台是为了帮助开发者理解 XSS 数据流和渲染防护。",
+      "在流程模拟器中，可以跟踪输入经过存储到渲染的过程，并比较文本预览与预期结果。",
     ],
     contact: "联系",
     intentHeading: "项目意图",
     intentBody: [
-      "XSS 防护不能只靠某个 HTML 过滤器名称或一行过滤规则完成。需要在真实浏览器中确认 iframe、消息、权限提示、自动请求和欺骗性 UI 到底能运行到什么程度。",
-      "本站不是攻击自动化工具，而是帮助开发者和安全团队在自有或授权服务中复现并检查渲染策略的清单。",
-      "所有代码片段都以复制到 dev / staging 环境为前提。若 HTML payload 执行或 iframe 场景可运行，就是需要排查的信号；若被阻止，则可以记录是哪条策略发挥了作用。",
+      "在嵌入式场景中选择操作后，预期行为会显示在模拟日志中。部分场景可打开站内目标页面的预览。",
+      "复制的 iframe 默认启用沙盒，并允许执行脚本以运行模拟界面。",
     ],
     threatsHeading: "XSS 威胁地图",
     threatsIntro:
@@ -151,17 +129,13 @@ export const zh: IDictionary = {
     ],
     scenariosHeading: "场景",
     scenariosIntro:
-      "按类别整理的攻击场景。可直接从卡片复制 HTML payload 或 embed 代码，也可进入详情页深入测试。",
+      "展开分类即可查看场景说明和代码片段。详情页介绍相关的浏览器行为与防护措施。",
     howToUseHeading: "使用方法",
     howToUseSteps: [
-      "打开目标场景页面。",
-      "从首页卡片或详情页复制 HTML payload 或 iframe 代码。",
-      "粘贴到自有服务（编辑器、笔记、wiki 等）并保存。",
-      "检查渲染、sandbox、CSP、postMessage 校验和实际浏览器行为。",
+      "在流程模拟器中选择示例，比较输入和预期渲染结果。",
+      "打开场景查看防护措施。如果场景提供嵌入式模拟，可以选择操作查看模拟日志。",
+      "在隔离的开发环境中嵌入演示时，请使用 iframe 的默认沙盒设置。",
     ],
-    warningTitle: "注意",
-    warningBody:
-      "请仅对您有权测试的服务进行测试。对第三方服务的试探可能违反相关计算机网络法规。",
     contributingHeading: "贡献 (Issues / PR)",
     contributingBody: [
       "本项目采用 source-available 许可证。源代码公开供查看与贡献，但不允许 fork 后另行部署、镜像或用于商业服务。",

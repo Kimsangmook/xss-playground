@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ALL_CATEGORIES, SCENARIOS } from "@/lib/scenarios";
 import { getDictionary } from "@/i18n";
+import { homeDefense } from "@/i18n/homeDefense";
 import { type Locale, LOCALES } from "@/i18n/types";
 import { SITE_AUTHOR, SOCIAL } from "@/lib/site";
 import { AdSlot } from "@/app/AdSlot";
@@ -11,6 +12,8 @@ import { QuickPayloadCopy } from "@/app/QuickPayloadCopy";
 import { getScenarioI18n } from "@/app/[locale]/scenarios/i18nRegistry";
 import { createHomeJsonLd, createHomeSeoMetadata } from "@/components/seo/Seo";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
+import { DefenseCatalog } from "./DefenseCatalog";
+import styles from "./Home.module.css";
 
 interface IProps {
   params: { locale: string };
@@ -25,45 +28,53 @@ const HomePage = ({ params }: IProps) => {
   if (!LOCALES.includes(params.locale as Locale)) notFound();
   const locale = params.locale as Locale;
   const dict = getDictionary(locale);
+  const defense = homeDefense[locale];
 
   return (
     <>
       <JsonLdScript data={createHomeJsonLd(locale)} />
 
-      <h1>{dict.site.name}</h1>
-      <p className="summary">{dict.site.tagline}</p>
-
-      <section
-        className="quick-start-panel"
-        aria-labelledby="quick-start-title"
-      >
-        <span className="quick-start-eyebrow">
-          {dict.home.quickStartEyebrow}
-        </span>
-        <h2 id="quick-start-title">{dict.home.quickStartHeading}</h2>
-        <p>{dict.home.quickStartBody}</p>
-        <div className="quick-start-steps">
-          {dict.home.quickStartSteps.map(step => (
-            <div key={step.title}>
-              <strong>{step.title}</strong>
-              <p>{step.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="quick-start-actions">
-          <a className="button-link quick-start-primary" href="#scenarios">
-            {dict.home.browseScenarios}
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heroCopy}>
+          <h1 id="home-title">{defense.title}</h1>
+          <p>{defense.intro}</p>
+          <div className={styles.heroActions}>
+            <Link
+              className={styles.primaryAction}
+              href={`/${locale}/simulator`}
+            >
+              {defense.simulator}
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="button-link" href={`/${locale}/learn`}>
+              {defense.learn}
+            </Link>
+          </div>
+          <a className={styles.catalogLink} href="#defense-scenarios">
+            {defense.browse}
+            <span aria-hidden="true">↓</span>
           </a>
-          <Link className="button-link" href={`/${locale}/simulator`}>
-            {dict.home.openSimulator}
-          </Link>
         </div>
-        <p className="quick-start-result">{dict.home.resultRule}</p>
+        <div className={styles.flow}>
+          <h2>{defense.flowTitle}</h2>
+          <ol className={styles.flowSteps}>
+            {defense.flowSteps.map(step => (
+              <li key={step.title}>
+                <strong>{step.title}</strong>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className={styles.flowResult}>{defense.expectedResult}</p>
+        </div>
       </section>
 
-      <div className="callout">
-        <strong>{dict.home.warningTitle}.</strong> {dict.home.warningBody}
-      </div>
+      <aside className={styles.scope} aria-labelledby="test-scope-title">
+        <h2 id="test-scope-title">{defense.scopeTitle}</h2>
+        <p>{defense.scopeBody}</p>
+      </aside>
+
+      <DefenseCatalog locale={locale} />
 
       <section id="scenarios" className="scenario-catalog">
         <h2>{dict.home.scenariosHeading}</h2>
@@ -73,10 +84,14 @@ const HomePage = ({ params }: IProps) => {
           const items = SCENARIOS.filter(s => s.category === cat);
           if (items.length === 0) return null;
           return (
-            <section key={cat} id={`scenario-category-${cat}`}>
-              <h3 className="scenario-category-title">
+            <details
+              key={cat}
+              id={`scenario-category-${cat}`}
+              className="scenario-category"
+            >
+              <summary className="scenario-category-title">
                 {dict.categories[cat] ?? cat}
-              </h3>
+              </summary>
               <div className="scenario-card-list">
                 {items.map(s => {
                   const meta = getScenarioI18n(locale, s.slug);
@@ -106,7 +121,7 @@ const HomePage = ({ params }: IProps) => {
                   );
                 })}
               </div>
-            </section>
+            </details>
           );
         })}
       </section>

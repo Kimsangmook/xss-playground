@@ -12,118 +12,57 @@ const TokenExfilPage = () => {
   const { lines, push, clear } = useLog();
   const t = usePageI18n(I18N);
 
-  const probeReferrer = () => {
-    push(fmt(t.log?.referrer, { value: document.referrer || t.log?.empty }));
-    if (document.referrer) {
-      const u = new URL(document.referrer);
-      push(
-        fmt(t.log?.parentOrigin, { origin: u.origin, pathname: u.pathname })
-      );
-    }
+  const previewReferrer = () => {
+    const host = new URL("https://host.example.invalid/demo");
+    push(fmt(t.log?.referrer, { value: host.href }));
+    push(
+      fmt(t.log?.parentOrigin, {
+        origin: host.origin,
+        pathname: host.pathname,
+      })
+    );
   };
 
-  const probeAncestorOrigins = () => {
-    const ao = (location as Location & { ancestorOrigins?: DOMStringList })
-      .ancestorOrigins;
-    if (!ao) return push(t.log?.ancestorUnsupported ?? "");
-    const arr = Array.from(ao);
-    push(fmt(t.log?.ancestor, { value: JSON.stringify(arr) }));
+  const previewAncestors = () => {
+    push(fmt(t.log?.ancestor, { value: '["https://host.example.invalid"]' }));
   };
 
-  const probeMyStorage = () => {
+  const previewStorage = () => {
     push(t.log?.ownStorage ?? "");
-    push(
-      fmt(t.log?.localKeys, {
-        value: JSON.stringify(Object.keys(localStorage)),
-      })
-    );
-    push(
-      fmt(t.log?.sessionKeys, {
-        value: JSON.stringify(Object.keys(sessionStorage)),
-      })
-    );
+    push(fmt(t.log?.localKeys, { value: '["demo-preference"]' }));
+    push(fmt(t.log?.sessionKeys, { value: '["demo-view"]' }));
     push(t.log?.storageNote ?? "");
   };
 
-  const askParentForToken = () => {
-    const PAYLOADS = [
-      { type: "GET_TOKEN" },
-      { type: "GET_AUTH_TOKEN" },
-      { type: "AUTH_REQUEST" },
-      { type: "REQUEST_USER", fields: ["token", "refreshToken", "email"] },
-      "GET_TOKEN",
-    ];
-    push(fmt(t.log?.askParent, { count: PAYLOADS.length }));
-    PAYLOADS.forEach((p, i) => {
-      setTimeout(() => {
-        window.parent.postMessage(p, "*");
-        push(fmt(t.log?.sent, { payload: JSON.stringify(p) }));
-      }, i * 200);
-    });
+  const previewMessage = () => {
+    push(t.log?.askParent ?? "");
+    push(t.log?.sent ?? "");
   };
 
-  const wrapXHR = () => {
+  const previewHook = () => {
     push(t.log?.hookInstall ?? "");
-    const origOpen = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function (
-      method: string,
-      url: string | URL,
-      isAsync?: boolean,
-      username?: string | null,
-      password?: string | null
-    ) {
-      push(`[XHR] ${method} ${String(url)}`);
-      return origOpen.call(
-        this,
-        method,
-        url,
-        isAsync ?? true,
-        username,
-        password
-      );
-    };
-    const origFetch = window.fetch;
-    window.fetch = function (...args: Parameters<typeof fetch>) {
-      const url =
-        typeof args[0] === "string"
-          ? args[0]
-          : args[0] instanceof URL
-          ? args[0].toString()
-          : "(Request)";
-      push(`[fetch] ${url}`);
-      return origFetch.apply(this, args);
-    };
     push(t.log?.hookDone ?? "");
   };
 
-  const tryParentLocalStorage = () => {
+  const previewParentStorage = () => {
     push(t.log?.tryParentStorage ?? "");
-    try {
-      const keys = Object.keys(window.parent.localStorage);
-      push(fmt(t.log?.parentStorageSuccess, { keys: JSON.stringify(keys) }));
-    } catch (e) {
-      push(fmt(t.log?.sopBlocked, { message: (e as Error).message }));
-    }
+    push(fmt(t.log?.sopBlocked, { message: "SecurityError" }));
   };
 
-  const fetchTokenFromOurOrigin = async () => {
+  const previewFetch = () => {
     push(t.log?.ownFetch ?? "");
-    try {
-      const r = await fetch("/api/dummy");
-      push(fmt(t.log?.status, { status: r.status }));
-    } catch (e) {
-      push(fmt(t.log?.failed, { message: (e as Error).message }));
-    }
+    push(fmt(t.log?.status, { status: 200 }));
   };
 
   const runAll = () => {
     push(t.log?.runAll ?? "");
-    probeReferrer();
-    probeAncestorOrigins();
-    probeMyStorage();
-    setTimeout(askParentForToken, 200);
-    setTimeout(tryParentLocalStorage, 2000);
-    setTimeout(wrapXHR, 2300);
+    previewReferrer();
+    previewAncestors();
+    previewStorage();
+    previewMessage();
+    previewParentStorage();
+    previewHook();
+    previewFetch();
   };
 
   return (
@@ -133,22 +72,16 @@ const TokenExfilPage = () => {
 
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
-        <button className="danger" onClick={runAll}>
-          {t.buttons?.runAll}
-        </button>
-        <button onClick={probeReferrer}>{t.buttons?.referrer}</button>
-        <button onClick={probeAncestorOrigins}>
-          {t.buttons?.ancestorOrigins}
-        </button>
-        <button onClick={probeMyStorage}>{t.buttons?.myStorage}</button>
-        <button onClick={tryParentLocalStorage}>
+        <button onClick={runAll}>{t.buttons?.runAll}</button>
+        <button onClick={previewReferrer}>{t.buttons?.referrer}</button>
+        <button onClick={previewAncestors}>{t.buttons?.ancestorOrigins}</button>
+        <button onClick={previewStorage}>{t.buttons?.myStorage}</button>
+        <button onClick={previewParentStorage}>
           {t.buttons?.parentStorage}
         </button>
-        <button className="danger" onClick={askParentForToken}>
-          {t.buttons?.askParent}
-        </button>
-        <button onClick={wrapXHR}>{t.buttons?.hookXhr}</button>
-        <button onClick={fetchTokenFromOurOrigin}>{t.buttons?.ownFetch}</button>
+        <button onClick={previewMessage}>{t.buttons?.askParent}</button>
+        <button onClick={previewHook}>{t.buttons?.hookXhr}</button>
+        <button onClick={previewFetch}>{t.buttons?.ownFetch}</button>
         <button onClick={clear}>{t.buttons?.clearLog}</button>
       </div>
       <Log lines={lines} />

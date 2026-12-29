@@ -18,6 +18,8 @@ export interface IDictionary {
     keywords: string[];
   };
   nav: {
+    primary: string;
+    languages: string;
     home: string;
     simulator: string;
     examples: string;
@@ -28,13 +30,6 @@ export interface IDictionary {
     closeMenu: string;
   };
   home: {
-    quickStartEyebrow: string;
-    quickStartHeading: string;
-    quickStartBody: string;
-    quickStartSteps: { title: string; body: string }[];
-    browseScenarios: string;
-    openSimulator: string;
-    resultRule: string;
     copyReadyLabel: string;
     openDetails: string;
     aboutHeading: string;
@@ -56,8 +51,6 @@ export interface IDictionary {
     scenariosIntro: string;
     howToUseHeading: string;
     howToUseSteps: string[];
-    warningTitle: string;
-    warningBody: string;
     contributingHeading: string;
     contributingBody: string[];
     contributingLinks: { label: string; href: string }[];

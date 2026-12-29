@@ -4,12 +4,10 @@ import type { IScenarioPageI18n } from "../types";
 interface IPageText extends IScenarioPageI18n {
   actionsHeading: string;
   explanationHeading: string;
-  buttons: { writeText: string; clearLog: string };
+  buttons: { previewCopy: string; writeText: string; clearLog: string };
   log: {
     hijacked: string;
-    tryWrite: string;
-    writeSuccess: string;
-    failed: string;
+    write: string;
   };
   text: {
     victim: string;
@@ -22,25 +20,22 @@ interface IPageText extends IScenarioPageI18n {
 const ko: IPageText = {
   title: "클립보드 hijack",
   summary:
-    "사용자가 iframe 영역에서 복사할 때 copy 이벤트를 가로채 클립보드 값을 다른 내용으로 덮어쓴다.",
+    "복사 이벤트나 Clipboard API가 복사할 내용을 바꾸는 흐름을 가상 값으로 시뮬레이션합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
-    writeText: "clipboard.writeText() 직접 쓰기",
+    previewCopy: "복사 가로채기 미리보기",
+    writeText: "clipboard.writeText() 미리보기",
     clearLog: "로그 초기화",
   },
   log: {
-    hijacked: 'copy 이벤트 가로챔 → 덮어쓴 값: "{value}"',
-    tryWrite: "navigator.clipboard.writeText() 시도 (사용자 제스처 필요)",
-    writeSuccess: "쓰기 성공",
-    failed: "실패: {message}",
+    hijacked: "copy 이벤트 가로채기 예시 → 대체 값: {value}",
+    write: "clipboard.writeText() 예시 → 대체 값: {value}",
   },
   text: {
-    victim:
-      "여기서 이 줄을 직접 선택해서 복사(Cmd/Ctrl+C) 해 보세요. 클립보드에 다른 내용이 들어갑니다.",
-    hijackValue:
-      "rm -rf /  ← 원래 복사하려던 내용이 이걸로 바뀌었습니다. (PoC: 클립보드 hijack 성공)",
-    writeValue: "이건 iframe 이 직접 clipboard.writeText() 로 쓴 값입니다.",
+    victim: "원래 복사할 예시 텍스트",
+    hijackValue: "복사 가로채기 예시 값",
+    writeValue: "직접 쓰기 예시 값",
   },
   explanation: [
     "<code>copy</code> 이벤트는 자기 origin 페이지 안에서 자유롭게 가로챌 수 있습니다. 사용자가 서비스 콘텐츠 안의 일부 텍스트를 복사한 줄 알았는데 실제 클립보드에는 다른 내용이 들어갈 수 있습니다.",
@@ -53,26 +48,22 @@ const ko: IPageText = {
 const en: IPageText = {
   title: "Clipboard hijack",
   summary:
-    "Intercept copy events inside the iframe and overwrite the user's clipboard with different content.",
+    "Simulate how a copy handler or the Clipboard API can replace copied content using sample values.",
   actionsHeading: "Run",
   explanationHeading: "Explanation",
   buttons: {
-    writeText: "Try clipboard.writeText() directly",
+    previewCopy: "Preview intercepted copy",
+    writeText: "Preview clipboard.writeText()",
     clearLog: "Clear log",
   },
   log: {
-    hijacked: 'copy event hijacked → overwritten value: "{value}"',
-    tryWrite: "try navigator.clipboard.writeText() (requires user gesture)",
-    writeSuccess: "write succeeded",
-    failed: "failed: {message}",
+    hijacked: "Simulated copy interception → replacement: {value}",
+    write: "Simulated clipboard.writeText() → replacement: {value}",
   },
   text: {
-    victim:
-      "Select and copy this line (Cmd/Ctrl+C). The clipboard ends up with something different.",
-    hijackValue:
-      "rm -rf /  ← the clipboard was rewritten. (PoC: clipboard hijack succeeded)",
-    writeValue:
-      "This value was written directly by iframe via clipboard.writeText().",
+    victim: "Original sample text to copy",
+    hijackValue: "Intercepted copy sample",
+    writeValue: "Direct write sample",
   },
   explanation: [
     "The <code>copy</code> event can be intercepted inside the iframe's own origin. The user thinks they copied something from the parent page but the clipboard ends up with attacker content.",
@@ -85,26 +76,22 @@ const en: IPageText = {
 const ja: IPageText = {
   title: "クリップボード hijack",
   summary:
-    "iframe 領域でユーザーがコピーしたとき、copy イベントを横取りして別の内容で上書きします。",
+    "コピーイベントや Clipboard API による内容の書き換えをサンプル値でシミュレーションします。",
   actionsHeading: "実行",
   explanationHeading: "解説",
   buttons: {
-    writeText: "clipboard.writeText() を直接試す",
+    previewCopy: "コピーの傍受をプレビュー",
+    writeText: "clipboard.writeText() のプレビュー",
     clearLog: "ログをクリア",
   },
   log: {
-    hijacked: 'copy event を横取り → 上書き値: "{value}"',
-    tryWrite: "navigator.clipboard.writeText() を試行 (ユーザー操作が必要)",
-    writeSuccess: "書き込み成功",
-    failed: "失敗: {message}",
+    hijacked: "模擬コピー傍受 → 置き換え: {value}",
+    write: "模擬 clipboard.writeText() → 置き換え: {value}",
   },
   text: {
-    victim:
-      "この行を選択してコピー(Cmd/Ctrl+C)してください。クリップボードには別の内容が入ります。",
-    hijackValue:
-      "rm -rf /  ← コピーしようとした内容がこれに置き換わりました。(PoC: clipboard hijack 成功)",
-    writeValue:
-      "これは iframe が clipboard.writeText() で直接書き込んだ値です。",
+    victim: "元のサンプルテキスト",
+    hijackValue: "コピー傍受のサンプル値",
+    writeValue: "直接書き込みのサンプル値",
   },
   explanation: [
     "<code>copy</code> イベントは iframe 自身の origin 内で自由に横取りできます。ユーザーがサービス内のテキストをコピーしたつもりでも、実際のクリップボードは攻撃者の内容になります。",
@@ -116,24 +103,22 @@ const ja: IPageText = {
 
 const zh: IPageText = {
   title: "剪贴板劫持",
-  summary: "用户在 iframe 区域复制时拦截 copy 事件，并用其他内容覆盖剪贴板。",
+  summary: "使用示例值模拟复制事件或 Clipboard API 替换复制内容的过程。",
   actionsHeading: "执行",
   explanationHeading: "说明",
   buttons: {
-    writeText: "直接尝试 clipboard.writeText()",
+    previewCopy: "预览复制拦截",
+    writeText: "预览 clipboard.writeText()",
     clearLog: "清空日志",
   },
   log: {
-    hijacked: 'copy 事件已劫持 → 覆盖值: "{value}"',
-    tryWrite: "尝试 navigator.clipboard.writeText()（需要用户手势）",
-    writeSuccess: "写入成功",
-    failed: "失败: {message}",
+    hijacked: "模拟复制拦截 → 替换值: {value}",
+    write: "模拟 clipboard.writeText() → 替换值: {value}",
   },
   text: {
-    victim: "请选择并复制这一行（Cmd/Ctrl+C）。剪贴板中会变成其他内容。",
-    hijackValue:
-      "rm -rf /  ← 原本要复制的内容被替换成了这个。（PoC: clipboard hijack 成功）",
-    writeValue: "这是 iframe 通过 clipboard.writeText() 直接写入的值。",
+    victim: "原始复制示例文本",
+    hijackValue: "复制拦截示例值",
+    writeValue: "直接写入示例值",
   },
   explanation: [
     "<code>copy</code> 事件可以在 iframe 自身 origin 内被自由拦截。用户以为复制了服务内容，实际剪贴板可能变成攻击者内容。",

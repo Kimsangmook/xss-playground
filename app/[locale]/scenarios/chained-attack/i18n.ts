@@ -4,25 +4,25 @@ import type { IScenarioPageI18n } from "../types";
 const ko: IScenarioPageI18n = {
   title: "체인 공격 (피싱 + 풀스크린 + redirect)",
   summary:
-    "풀스크린 가짜 UI, 자격증명 캡처, top redirect 를 묶어 의심을 줄이는 공격 흐름을 재현한다.",
+    "가상 로그인 화면, 예시 데이터 제출, 내부 리다이렉트를 순서대로 시뮬레이션합니다.",
   actionLabels: {
-    start: "체인 공격 시작",
+    start: "모의 체인 시작",
     reset: "리셋",
-    login: "로그인",
+    login: "예시 데이터 제출",
   },
   logMessages: {
-    step1: "[1/3] 풀스크린 가짜 서비스 UI 표시",
-    step2: "[2/3] 자격증명 캡쳐: email={email} password={password}",
-    step2Notice: "실제 공격에서는 fetch/sendBeacon 으로 attacker 서버에 전송",
-    step3: "[3/3] 의심 회피용으로 원래 페이지로 top redirect",
-    redirectBlocked: "redirect 차단: {message}",
+    step1: "[1/3] 가상 로그인 화면 표시",
+    step2: "[2/3] 예시 데이터 제출: {email}",
+    step2Notice: "실제 공격에서는 자격증명이 공격자에게 전송될 수 있습니다.",
+    step3: "[3/3] 내부 리다이렉트 미리보기",
   },
   text: {
-    overlayTitle: "Example Workspace",
+    overlayTitle: "모의 로그인 화면",
     overlayBody:
-      "보안 정책 변경에 따라 다시 로그인이 필요합니다. (PoC 가짜 화면)",
-    emailLabel: "이메일",
-    passwordLabel: "비밀번호",
+      "이 화면은 가상 로그인에서 사용하는 고정 예시 데이터를 보여줍니다.",
+    emailLabel: "예시 이메일",
+    passwordLabel: "예시 비밀번호",
+    pending: "리다이렉트 미리보기 준비 중…",
   },
   explanation: [
     "iframe 임베드 후 즉시 풀스크린 오버레이로 서비스 UI 를 위장합니다. 사용자는 여전히 신뢰하는 사이트 안에 있다고 느낄 수 있습니다.",
@@ -36,26 +36,24 @@ const ko: IScenarioPageI18n = {
 const en: IScenarioPageI18n = {
   title: "Chained attack (phishing + fullscreen + redirect)",
   summary:
-    "Reproduce a chain that shows fake fullscreen UI, captures credentials, then top-redirects to reduce suspicion.",
+    "Simulate a fake sign-in screen, sample data submission, and the resulting internal redirect.",
   actionLabels: {
-    start: "Start chained attack",
+    start: "Start simulation",
     reset: "Reset",
-    login: "Sign in",
+    login: "Submit sample data",
   },
   logMessages: {
-    step1: "[1/3] show fullscreen fake service UI",
-    step2: "[2/3] captured credentials: email={email} password={password}",
-    step2Notice:
-      "A real attack would exfiltrate via fetch/sendBeacon to an attacker server",
-    step3: "[3/3] top-redirect to the real page to evade suspicion",
-    redirectBlocked: "redirect blocked: {message}",
+    step1: "[1/3] show the simulated sign-in screen",
+    step2: "[2/3] submit sample data: {email}",
+    step2Notice: "In a real attack, credentials could be sent to an attacker.",
+    step3: "[3/3] preview the internal redirect",
   },
   text: {
-    overlayTitle: "Example Workspace",
-    overlayBody:
-      "Please sign in again due to a security policy change. (Fake PoC screen.)",
-    emailLabel: "Email",
-    passwordLabel: "Password",
+    overlayTitle: "Simulated sign-in",
+    overlayBody: "This screen uses fixed sample sign-in data.",
+    emailLabel: "Sample email",
+    passwordLabel: "Sample password",
+    pending: "Preparing the redirect preview…",
   },
   explanation: [
     "Right after the iframe loads, a fullscreen overlay impersonates the service UI, while the user still feels they are inside the trusted site.",
@@ -69,25 +67,24 @@ const en: IScenarioPageI18n = {
 const ja: IScenarioPageI18n = {
   title: "連鎖攻撃 (フィッシング + フルスクリーン + redirect)",
   summary:
-    "偽フルスクリーン UI、認証情報の取得、top redirect をつなげて不審さを下げる流れを再現します。",
+    "模擬ログイン画面、サンプルデータの送信、内部リダイレクトの流れをシミュレーションします。",
   actionLabels: {
-    start: "連鎖攻撃を開始",
+    start: "シミュレーション開始",
     reset: "リセット",
-    login: "ログイン",
+    login: "サンプルデータを送信",
   },
   logMessages: {
-    step1: "[1/3] 偽サービス UI をフルスクリーン表示",
-    step2: "[2/3] 認証情報を取得: email={email} password={password}",
-    step2Notice: "実攻撃では fetch/sendBeacon で攻撃者サーバーへ送信",
-    step3: "[3/3] 疑念を避けるため元ページへ top redirect",
-    redirectBlocked: "redirect がブロックされました: {message}",
+    step1: "[1/3] 模擬ログイン画面を表示",
+    step2: "[2/3] サンプルデータを送信: {email}",
+    step2Notice: "実際の攻撃では認証情報が攻撃者に送信される可能性があります。",
+    step3: "[3/3] 内部リダイレクトをプレビュー",
   },
   text: {
-    overlayTitle: "Example Workspace",
-    overlayBody:
-      "セキュリティポリシー変更のため再ログインしてください。(PoC の偽画面)",
-    emailLabel: "メール",
-    passwordLabel: "パスワード",
+    overlayTitle: "模擬ログイン画面",
+    overlayBody: "この画面には固定のサンプルデータが表示されます。",
+    emailLabel: "サンプルのメールアドレス",
+    passwordLabel: "サンプルのパスワード",
+    pending: "リダイレクトのプレビューを準備中…",
   },
   explanation: [
     "iframe 読み込み直後にフルスクリーン風のオーバーレイでサービス UI を偽装します。ユーザーは信頼しているサイト内にいると感じやすくなります。",
@@ -100,25 +97,24 @@ const ja: IScenarioPageI18n = {
 
 const zh: IScenarioPageI18n = {
   title: "链式攻击（钓鱼 + 全屏 + redirect）",
-  summary:
-    "复现假全屏 UI、凭据捕获、top redirect 组合在一起降低用户怀疑的攻击流程。",
+  summary: "依次模拟虚假登录界面、示例数据提交和站内重定向。",
   actionLabels: {
-    start: "开始链式攻击",
+    start: "开始模拟",
     reset: "重置",
-    login: "登录",
+    login: "提交示例数据",
   },
   logMessages: {
-    step1: "[1/3] 显示全屏假服务 UI",
-    step2: "[2/3] 捕获凭据: email={email} password={password}",
-    step2Notice: "真实攻击会通过 fetch/sendBeacon 发送到攻击者服务器",
-    step3: "[3/3] top redirect 回真实页面以降低怀疑",
-    redirectBlocked: "redirect 被阻止: {message}",
+    step1: "[1/3] 显示模拟登录界面",
+    step2: "[2/3] 提交示例数据: {email}",
+    step2Notice: "真实攻击中，凭据可能会发送给攻击者。",
+    step3: "[3/3] 预览站内重定向",
   },
   text: {
-    overlayTitle: "Example Workspace",
-    overlayBody: "由于安全策略变更，请重新登录。（PoC 假页面）",
-    emailLabel: "邮箱",
-    passwordLabel: "密码",
+    overlayTitle: "模拟登录界面",
+    overlayBody: "此界面显示固定的登录示例数据。",
+    emailLabel: "示例邮箱",
+    passwordLabel: "示例密码",
+    pending: "正在准备重定向预览…",
   },
   explanation: [
     "iframe 加载后立即用全屏覆盖层冒充服务 UI，用户仍然会感觉自己在可信站点内。",

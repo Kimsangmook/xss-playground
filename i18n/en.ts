@@ -3,9 +3,9 @@ import type { IDictionary } from "./types";
 export const en: IDictionary = {
   site: {
     name: "XSS Playground",
-    tagline: "Copy-and-test XSS scenarios",
+    tagline: "XSS data flows and defense scenarios",
     description:
-      "An open security testing playground for checking script tags, event handlers, javascript: URLs, DOM sinks, iframe embeds, and postMessage risks in services you are authorized to test.",
+      "An open playground for learning stored, reflected, and DOM-based XSS data flows and rendering defenses through simulations.",
     keywords: [
       "XSS testing",
       "iframe security",
@@ -18,6 +18,8 @@ export const en: IDictionary = {
     ],
   },
   nav: {
+    primary: "Main navigation",
+    languages: "Language",
     home: "Home",
     simulator: "Simulator",
     examples: "Examples",
@@ -28,43 +30,18 @@ export const en: IDictionary = {
     closeMenu: "Close menu",
   },
   home: {
-    quickStartEyebrow: "30-second XSS check",
-    quickStartHeading:
-      "Copy it, paste it into your test page, and inspect the result",
-    quickStartBody:
-      "Copy an HTML payload or iframe snippet with no setup. Paste it into a dev or staging surface you own or are authorized to test, then verify the real browser rendering and blocking policy.",
-    quickStartSteps: [
-      {
-        title: "1. Choose a test",
-        body: "Pick a scenario close to the real input surface: editor, profile, DOM view, or iframe messaging.",
-      },
-      {
-        title: "2. Copy and paste",
-        body: "Copy the payload or iframe snippet from a card and save it in your authorized test page.",
-      },
-      {
-        title: "3. Judge the result",
-        body: "Execution or a browser effect is a warning sign. Safe behavior renders the code as text or blocks it by policy.",
-      },
-    ],
-    browseScenarios: "Browse copy-ready scenarios",
-    openSimulator: "Open the flow simulator",
-    resultRule:
-      "Result rule: execution or browser event = warning · text rendering or policy block = expected",
-    copyReadyLabel: "Copy and test now",
+    copyReadyLabel: "Snippet",
     openDetails: "Open details and variants",
     aboutHeading: "About",
     aboutBody: [
-      "I'm Sangmook Kim, a frontend developer. This site is not a product-specific PoC; it is an open playground for anyone who wants to verify XSS defenses in web services they own or are authorized to test.",
-      "Each scenario turns a realistic browser risk into a small test page: script tags, event-handler attributes, javascript: URLs, DOM sinks, embedded iframes, parent-window messaging, deceptive UI, and automatic requests.",
-      "Copy an HTML payload or iframe snippet from a scenario card or detail page, paste it into your own project, and check both the render result and the actual browser behavior.",
+      "I’m Sangmook Kim, a frontend developer. I built this playground to help developers trace XSS data flows and study rendering defenses.",
+      "In the flow simulator, follow input through storage and rendering, then compare the text preview with the expected outcome.",
     ],
     contact: "Contact",
     intentHeading: "Project intent",
     intentBody: [
-      "XSS defense is not finished by naming an HTML filter or adding one line of filtering. You need to see what the browser actually allows across iframes, messages, permission prompts, automatic requests, and deceptive UI.",
-      "This site is not an attack automation tool. It is a repeatable checklist for developers and security teams testing rendering policies in services they own or are authorized to assess.",
-      "Every snippet is designed to be copied into a dev or staging environment. If an HTML payload executes or an iframe scenario works, it is a signal to investigate; if it is blocked, you can record which policy stopped it.",
+      "Embed scenarios show simulated outcomes in a log when you select an action. Some scenarios let you open an internal destination preview.",
+      "The default iframe sandbox allows script execution so the simulation interface can run.",
     ],
     threatsHeading: "XSS threat map",
     threatsIntro:
@@ -152,17 +129,13 @@ export const en: IDictionary = {
     ],
     scenariosHeading: "Scenarios",
     scenariosIntro:
-      "Attack scenarios grouped by category. Copy an HTML payload or iframe embed directly from a card, or open a detail page for deeper testing.",
+      "Expand a category to see its scenario descriptions and snippets. Open a detail page to read about relevant browser behavior and defenses.",
     howToUseHeading: "How to use",
     howToUseSteps: [
-      "Open a scenario page.",
-      "Copy the HTML payload or iframe code from the home card or detail page.",
-      "Paste it into your own service (editor, notes, wiki…) and save.",
-      "Check rendering, sandbox behavior, CSP, postMessage validation, and the actual browser behavior.",
+      "Pick an example in the flow simulator and compare its input with the expected rendering outcome.",
+      "Open a scenario to review its defenses. If it offers an embed simulation, select an action to view a simulated log.",
+      "When embedding a demo in an isolated development environment, use the iframe’s default sandbox settings.",
     ],
-    warningTitle: "Caution",
-    warningBody:
-      "Only test services you own or have explicit permission to test. Probing third-party services may violate computer-misuse / unauthorized-access laws in your jurisdiction.",
     contributingHeading: "Contributing (Issues / PRs)",
     contributingBody: [
       "This project is source-available, not open-source. The code is public for review and contributions, but forking the project to run a separate deployment, mirror, or commercial service is not permitted.",

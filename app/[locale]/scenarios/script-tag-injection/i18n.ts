@@ -35,7 +35,7 @@ const ko: IScenarioPageI18n = {
   explanationHeading: "해설",
   explanation: [
     "서버가 사용자 입력을 HTML 문서에 그대로 반영하면 <code>&lt;script&gt;</code> 태그가 파서에 의해 실행될 수 있습니다.",
-    "반대로 <code>innerHTML</code> 로 나중에 삽입한 script 태그는 최신 브라우저에서 보통 실행되지 않습니다. 그래서 이 페이지의 미리보기는 전체 HTML 문서 파싱 상황을 재현하기 위해 격리된 미리보기를 사용합니다.",
+    "반대로 <code>innerHTML</code> 로 나중에 삽입한 script 태그는 최신 브라우저에서 보통 실행되지 않습니다. 이 페이지에서는 예시를 텍스트로 표시하고 HTML 텍스트 위치에 맞춘 이스케이프 결과와 비교합니다.",
     "대응은 출력 컨텍스트별 인코딩, 신뢰 가능한 HTML 필터, CSP <code>script-src</code> 조합으로 확인하세요.",
   ],
 };
@@ -62,7 +62,7 @@ const en: IScenarioPageI18n = {
   explanationHeading: "Explanation",
   explanation: [
     "If the server reflects user input directly into the HTML document, <code>&lt;script&gt;</code> tags get parsed and executed.",
-    "<code>innerHTML</code>-inserted script tags do not execute in modern browsers, which is why this preview uses an isolated full-document render to reproduce the parse.",
+    "<code>innerHTML</code>-inserted script tags do not execute in modern browsers. This page displays sample input as text and compares it with the escaped output for an HTML text context.",
     "Defense is a combination of context-aware output encoding, a trusted HTML filter, and CSP <code>script-src</code>.",
   ],
 };
@@ -89,7 +89,7 @@ const ja: IScenarioPageI18n = {
   explanationHeading: "解説",
   explanation: [
     "サーバーがユーザー入力を HTML 文書にそのまま反映すると、<code>&lt;script&gt;</code> タグが parser によって実行されます。",
-    "一方で <code>innerHTML</code> に後から挿入された script タグは現在のブラウザでは通常実行されません。そのため、このページでは文書全体の解析を隔離プレビューで再現します。",
+    "一方で <code>innerHTML</code> に後から挿入された script タグは現在のブラウザでは通常実行されません。このページでは入力例をテキストで表示し、HTML のテキスト位置向けにエスケープした出力と比較します。",
     "対策はコンテキスト別の出力エンコーディング、信頼できる HTML フィルタ、CSP <code>script-src</code> の組み合わせで確認します。",
   ],
 };
@@ -115,7 +115,7 @@ const zh: IScenarioPageI18n = {
   explanationHeading: "说明",
   explanation: [
     "如果服务器把用户输入直接反射进 HTML 文档，<code>&lt;script&gt;</code> 标签会被解析并执行。",
-    "相反，后来通过 <code>innerHTML</code> 插入的 script 标签在现代浏览器中通常不会执行，因此本页面用隔离的完整文档预览来复现解析过程。",
+    "相反，后来通过 <code>innerHTML</code> 插入的 script 标签在现代浏览器中通常不会执行。本页面以文本显示示例输入，并与针对 HTML 文本上下文转义后的输出进行比较。",
     "防护需要结合上下文感知的输出编码、可信 HTML 过滤器和 CSP <code>script-src</code> 来验证。",
   ],
 };

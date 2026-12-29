@@ -8,6 +8,7 @@ export interface IRedirectedI18n {
   surface: string;
   empty: string;
   backHome: string;
+  backScenario: string;
   note: string;
 }
 
@@ -21,7 +22,8 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     surface: "표면",
     empty: "(없음)",
     backHome: "홈으로 돌아가기",
-    note: "이 페이지에 도착했다면 테스트한 리다이렉트 동작이 브라우저에서 허용된 것입니다. sandbox 또는 allow-top-navigation 정책을 다시 확인하세요.",
+    backScenario: "시나리오로 돌아가기",
+    note: "이 페이지는 내부 도착 지점입니다. 리다이렉트에 관한 브라우저 동작은 시나리오를 실행한 창에서 확인하세요.",
   },
   en: {
     title: "Redirect Test Target",
@@ -32,7 +34,8 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     surface: "Surface",
     empty: "(empty)",
     backHome: "Back home",
-    note: "If you reached this page, the redirect behavior you tested was allowed by the browser. Recheck sandbox and allow-top-navigation policy.",
+    backScenario: "Back to scenario",
+    note: "This is the internal destination. Check the window where you ran the scenario to see how your browser handled the navigation.",
   },
   ja: {
     title: "Redirect Test Target",
@@ -43,7 +46,8 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     surface: "Surface",
     empty: "(なし)",
     backHome: "ホームへ戻る",
-    note: "このページに到達した場合、テストした redirect が browser で許可されています。sandbox と allow-top-navigation policy を確認してください。",
+    backScenario: "シナリオへ戻る",
+    note: "ここは内部の到着ページです。ブラウザーがページ遷移をどう扱ったかは、シナリオを実行したウィンドウで確認してください。",
   },
   zh: {
     title: "Redirect Test Target",
@@ -54,6 +58,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     surface: "表面",
     empty: "(空)",
     backHome: "返回首页",
-    note: "如果到达此页面，说明被测试的重定向行为已被浏览器允许。请重新检查 sandbox 与 allow-top-navigation 策略。",
+    backScenario: "返回场景",
+    note: "这是内部目标页面。请在运行场景的窗口中检查浏览器如何处理页面跳转。",
   },
 };

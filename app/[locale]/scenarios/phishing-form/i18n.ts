@@ -10,9 +10,9 @@ const ko: IScenarioPageI18n = {
     clearLog: "로그 초기화",
   },
   logMessages: {
-    captured: "수집된 자격증명: email={email} password={password}",
+    captured: "모의 로그: email={email} password={password}",
     notice:
-      "실제 공격에서는 이 값을 fetch / sendBeacon 으로 attacker 서버에 전송합니다. 이 PoC 에서는 전송하지 않습니다.",
+      "로그에는 고정 예시 값만 표시됩니다. 폼에 입력한 값은 제출 시 지워집니다.",
   },
   text: {
     callout:
@@ -20,7 +20,7 @@ const ko: IScenarioPageI18n = {
     formHeading: "가짜 로그인 폼 (자기 origin 안에서 자유롭게 그려짐)",
     emailLabel: "이메일",
     passwordLabel: "비밀번호",
-    logsHeading: "수집 로그",
+    logsHeading: "모의 로그",
     emailPlaceholder: "you@example.com",
   },
   explanation: [
@@ -39,9 +39,9 @@ const en: IScenarioPageI18n = {
     clearLog: "Clear log",
   },
   logMessages: {
-    captured: "captured credentials: email={email} password={password}",
+    captured: "Example log: email={email} password={password}",
     notice:
-      "A real attack would send these via fetch / sendBeacon to an attacker server. This PoC does not transmit anything.",
+      "The log displays fixed example values. The form clears your input when submitted.",
   },
   text: {
     callout:
@@ -50,7 +50,7 @@ const en: IScenarioPageI18n = {
       "Fake login form (free to draw anything inside its own origin)",
     emailLabel: "Email",
     passwordLabel: "Password",
-    logsHeading: "Captured log",
+    logsHeading: "Example log",
     emailPlaceholder: "you@example.com",
   },
   explanation: [
@@ -69,9 +69,9 @@ const ja: IScenarioPageI18n = {
     clearLog: "ログをクリア",
   },
   logMessages: {
-    captured: "取得した認証情報: email={email} password={password}",
+    captured: "ログ例: email={email} password={password}",
     notice:
-      "実攻撃では fetch / sendBeacon で攻撃者サーバーへ送信します。この PoC では送信しません。",
+      "ログには固定のサンプル値を表示します。フォームの入力は送信時に消去されます。",
   },
   text: {
     callout:
@@ -79,7 +79,7 @@ const ja: IScenarioPageI18n = {
     formHeading: "偽ログインフォーム (自分の origin 内で自由に描画)",
     emailLabel: "メール",
     passwordLabel: "パスワード",
-    logsHeading: "取得ログ",
+    logsHeading: "ログ例",
     emailPlaceholder: "you@example.com",
   },
   explanation: [
@@ -98,9 +98,8 @@ const zh: IScenarioPageI18n = {
     clearLog: "清空日志",
   },
   logMessages: {
-    captured: "捕获的凭据: email={email} password={password}",
-    notice:
-      "真实攻击会通过 fetch / sendBeacon 发送到攻击者服务器。本 PoC 不会传输任何内容。",
+    captured: "示例日志: email={email} password={password}",
+    notice: "日志显示固定的示例值。提交后会清除表单输入。",
   },
   text: {
     callout:
@@ -108,7 +107,7 @@ const zh: IScenarioPageI18n = {
     formHeading: "假登录表单（可在自己的 origin 内自由绘制）",
     emailLabel: "邮箱",
     passwordLabel: "密码",
-    logsHeading: "捕获日志",
+    logsHeading: "示例日志",
     emailPlaceholder: "you@example.com",
   },
   explanation: [

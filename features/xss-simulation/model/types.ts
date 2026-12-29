@@ -4,18 +4,6 @@ export type WindowId = "attacker" | "database" | "server" | "client";
 export type RenderContext = "div" | "input" | "textarea" | "script";
 export type FilterMode = "none" | "escapeHtml" | "stripScript" | "stripParens";
 export type LocalizedText = Record<Locale, string>;
-export type PayloadEffect =
-  | "alert"
-  | "interaction"
-  | "message"
-  | "navigation"
-  | "form"
-  | "network"
-  | "phishing"
-  | "probe"
-  | "delayed"
-  | "iframe";
-
 export interface ISimWindow {
   id: WindowId;
   title: string;
@@ -41,13 +29,12 @@ export interface IFlowEdge {
 
 export interface IPayloadPreset {
   label: LocalizedText;
-  hotkey: string;
+  id: string;
   payload: string;
   toggles: IFlowToggles;
   context: RenderContext;
   filter: FilterMode;
-  effect: PayloadEffect;
-  result: LocalizedText;
+  result: LocalizedText | null;
 }
 
 export interface IScenarioPreset {
@@ -65,7 +52,6 @@ export interface ISimText {
   subtitle: string;
   guide: string;
   resultRule: string;
-  run: string;
   reset: string;
   submit: string;
   back: string;
@@ -78,13 +64,19 @@ export interface ISimText {
   renderContext: string;
   filterMode: string;
   filterHint: string;
+  modeledOutput: string;
+  observedOutput: string;
+  customResult: string;
+  allowNavigation: string;
+  navigationFrom: string;
+  navigationTo: string;
+  navigationAllowed: string;
+  navigationBlocked: string;
+  flowProgress: string;
   lastEvent: string;
   idle: string;
-  xssFired: string;
   safeRender: string;
   close: string;
-  alertTitle: string;
-  alertBody: string;
   attackInput: string;
   database: string;
   serverRender: string;
@@ -96,9 +88,4 @@ export interface ISimText {
   commentPreview: string;
   emptyDb: string;
   activePath: string;
-  copyPayload: string;
-  copyTestPage: string;
-  copied: string;
-  copyFailed: string;
-  testPageTitle: string;
 }

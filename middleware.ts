@@ -22,11 +22,17 @@ const extractLocaleFromPath = (pathname: string): Locale | null => {
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // /embed/* 는 locale 무관 (iframe 전용). 그대로 통과시키되 헤더만 기본값으로.
-  if (pathname.startsWith("/embed")) {
+  if (pathname === "/embed" || pathname.startsWith("/embed/")) {
+    const requestedLocale = req.nextUrl.searchParams.get(
+      "lang"
+    ) as Locale | null;
+    const locale =
+      requestedLocale && LOCALES.includes(requestedLocale)
+        ? requestedLocale
+        : detectLocaleFromAcceptLanguage(req);
     const reqHeaders = new Headers(req.headers);
     reqHeaders.set("x-pathname", pathname);
-    reqHeaders.set("x-locale", DEFAULT_LOCALE);
+    reqHeaders.set("x-locale", locale);
     return NextResponse.next({ request: { headers: reqHeaders } });
   }
 

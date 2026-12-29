@@ -6,13 +6,12 @@ import { SITE_URL } from "@/lib/site";
 import { DEFAULT_LOCALE, type Locale, LOCALES } from "@/i18n/types";
 import { getScenarioI18n } from "@/app/[locale]/scenarios/i18nRegistry";
 import { copyText } from "@/lib/clientClipboard";
+import { embedCode } from "./embed/[slug]/embedCode";
 
 interface IQuickEmbedCopyProps {
   slug: string;
   title: string;
 }
-
-const escapeAttribute = (value: string) => value.replace(/"/g, "&quot;");
 
 const pickLocale = (raw: unknown): Locale => {
   if (typeof raw === "string" && LOCALES.includes(raw as Locale)) {
@@ -29,25 +28,25 @@ const TEXT: Record<
     copy: "임베드 복사",
     copied: "복사됨!",
     failed: "복사 실패",
-    caution: "sandbox 제한 없음 · 동작 확인용",
+    caution: "샌드박스 적용 · 스크립트만 허용",
   },
   en: {
     copy: "Copy embed",
     copied: "Copied!",
     failed: "Copy failed",
-    caution: "no sandbox restrictions · behavior test only",
+    caution: "Sandboxed · scripts only",
   },
   ja: {
     copy: "Embed をコピー",
     copied: "コピー済み!",
     failed: "コピー失敗",
-    caution: "sandbox 制限なし · 挙動確認用",
+    caution: "サンドボックス適用 · スクリプトのみ許可",
   },
   zh: {
     copy: "复制 Embed",
     copied: "已复制!",
     failed: "复制失败",
-    caution: "无 sandbox 限制 · 仅用于行为测试",
+    caution: "启用沙盒 · 仅允许脚本",
   },
 };
 
@@ -66,10 +65,7 @@ export const QuickEmbedCopy = ({ slug, title }: IQuickEmbedCopyProps) => {
     setOrigin(window.location.origin);
   }, []);
 
-  const url = `${origin}/embed/${slug}?lang=${locale}`;
-  const snippet = `<iframe src="${url}" title="XSS Playground - ${escapeAttribute(
-    localizedTitle
-  )}" width="600" height="420" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const snippet = embedCode(origin, slug, locale, localizedTitle);
 
   const copy = async () => {
     const copied = await copyText(snippet);

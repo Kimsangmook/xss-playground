@@ -1,279 +1,201 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useParams } from "next/navigation";
+import { useState } from "react";
+import { useParams, usePathname } from "next/navigation";
 import type { IPayloadExample } from "@/lib/scenarios";
-import { Log, useLog } from "@/app/Log";
 import { DEFAULT_LOCALE, type Locale, LOCALES } from "@/i18n/types";
-import { copyText } from "@/lib/clientClipboard";
+import { escapeHtml } from "@/features/xss-simulation/lib/rendering";
 
 interface IPayloadLabProps {
   payloads: IPayloadExample[];
   previewMode?: "srcdoc" | "innerHTML";
 }
 
-const buildSrcDoc = (payload: string, previewLabel: string) => `<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <style>
-      body { font-family: system-ui, sans-serif; padding: 16px; color: #111; }
-      a, button { font: inherit; }
-    </style>
-  </head>
-  <body>
-    <p style="color:#555;font-size:12px">${previewLabel}</p>
-    ${payload}
-  </body>
-</html>`;
+const DEFAULT_SAMPLE = "<strong>Sample text</strong>";
+const TEXT_SAMPLE = 'A < B & "C"';
 
-const pickLocale = (raw: unknown): Locale =>
-  typeof raw === "string" && LOCALES.includes(raw as Locale)
-    ? (raw as Locale)
-    : DEFAULT_LOCALE;
-
-const TEXT: Record<
-  Locale,
-  {
-    payloadHeading: string;
-    payloadLabel: string;
-    copied: string;
-    copyFailed: string;
-    copy: string;
-    render: string;
-    clearLog: string;
-    previewHeading: string;
-    previewWarning: string;
-    isolatedPreviewLabel: string;
-    logHeading: string;
-    copiedLog: string;
-    copyFailedLog: string;
-    srcdocLog: string;
-    innerHtmlLog: string;
-    pasteTargetTitle: string;
-    pasteTargetBody: string;
-    resultTitle: string;
-    resultBody: string;
-  }
-> = {
-  ko: {
-    payloadHeading: "페이로드",
-    payloadLabel: "복사할 payload",
-    copied: "복사됨!",
-    copyFailed: "복사 실패",
-    copy: "페이로드 복사",
-    render: "격리 미리보기 실행",
-    clearLog: "로그 초기화",
-    previewHeading: "미리보기",
-    previewWarning:
-      "미리보기는 학습용으로 의도적으로 unsafe 렌더링을 수행합니다. 실제 서비스에서는 이 payload 가 텍스트로 이스케이프되거나 제거되어야 합니다.",
-    isolatedPreviewLabel: "격리 미리보기",
-    logHeading: "로그",
-    copiedLog: "payload copied",
-    copyFailedLog: "payload copy failed",
-    srcdocLog: "isolated iframe preview rendered",
-    innerHtmlLog: "dangerouslySetInnerHTML preview rendered",
-    pasteTargetTitle: "붙여넣을 곳",
-    pasteTargetBody:
-      "본인이 권한을 가진 dev/staging의 에디터, 댓글, 프로필 또는 HTML 렌더링 입력란",
-    resultTitle: "판정 기준",
-    resultBody:
-      "실행되면 위험 신호입니다. 코드가 텍스트로 표시되거나 위험 요소가 제거되어야 기대한 방어 결과입니다.",
-  },
-  en: {
-    payloadHeading: "Payload",
-    payloadLabel: "Payload to copy",
-    copied: "Copied!",
-    copyFailed: "Copy failed",
-    copy: "Copy payload",
-    render: "Run isolated preview",
-    clearLog: "Clear log",
-    previewHeading: "Preview",
-    previewWarning:
-      "The preview intentionally performs unsafe rendering for learning. In a real service, this payload should be escaped as text or removed.",
-    isolatedPreviewLabel: "isolated preview",
-    logHeading: "Log",
-    copiedLog: "payload copied",
-    copyFailedLog: "payload copy failed",
-    srcdocLog: "isolated iframe preview rendered",
-    innerHtmlLog: "dangerouslySetInnerHTML preview rendered",
-    pasteTargetTitle: "Paste into",
-    pasteTargetBody:
-      "An editor, comment, profile, or HTML-rendering input in a dev/staging surface you are authorized to test",
-    resultTitle: "Result rule",
-    resultBody:
-      "Execution is a warning sign. Expected defenses render the code as text or remove the executable parts.",
-  },
-  ja: {
-    payloadHeading: "Payload",
-    payloadLabel: "コピーする payload",
-    copied: "コピー済み!",
-    copyFailed: "コピー失敗",
-    copy: "Payload をコピー",
-    render: "隔離プレビューを実行",
-    clearLog: "ログをクリア",
-    previewHeading: "プレビュー",
-    previewWarning:
-      "このプレビューは学習用に意図的に unsafe rendering を行います。実サービスでは payload はテキストとしてエスケープされるか除去されるべきです。",
-    isolatedPreviewLabel: "隔離プレビュー",
-    logHeading: "ログ",
-    copiedLog: "payload をコピーしました",
-    copyFailedLog: "payload をコピーできませんでした",
-    srcdocLog: "隔離 iframe preview を描画しました",
-    innerHtmlLog: "dangerouslySetInnerHTML preview を描画しました",
-    pasteTargetTitle: "貼り付け先",
-    pasteTargetBody:
-      "テスト権限のある dev / staging のエディタ、コメント、プロフィール、HTML 描画入力欄",
-    resultTitle: "判定基準",
-    resultBody:
-      "実行されれば危険信号です。コードが文字列として表示されるか、実行可能部分が除去されるのが期待する防御結果です。",
-  },
-  zh: {
-    payloadHeading: "Payload",
-    payloadLabel: "要复制的 payload",
-    copied: "已复制!",
-    copyFailed: "复制失败",
-    copy: "复制 payload",
-    render: "运行隔离预览",
-    clearLog: "清空日志",
-    previewHeading: "预览",
-    previewWarning:
-      "此预览为了学习目的故意执行 unsafe rendering。真实服务中，该 payload 应被转义为文本或移除。",
-    isolatedPreviewLabel: "隔离预览",
-    logHeading: "日志",
-    copiedLog: "payload 已复制",
-    copyFailedLog: "payload 复制失败",
-    srcdocLog: "隔离 iframe 预览已渲染",
-    innerHtmlLog: "dangerouslySetInnerHTML 预览已渲染",
-    pasteTargetTitle: "粘贴位置",
-    pasteTargetBody:
-      "您获准测试的 dev / staging 编辑器、评论、个人资料或 HTML 渲染输入框",
-    resultTitle: "判断标准",
-    resultBody:
-      "若执行则为风险信号。预期防护应将代码显示为文本，或移除可执行部分。",
-  },
+const SCENARIO_SAMPLES: Record<string, string> = {
+  "blind-xss-workflow": '<p data-review-status="pending">Review note</p>',
+  "css-context-injection": ".profile-card { color: #334155; }",
+  "data-url-wrapper": "data:text/plain,Sample%20text",
+  "dom-innerhtml-sink": "<span>Sample text</span>",
+  "encoded-protocol-bypass": "https://example.invalid/help%20page",
+  "event-handler-attribute":
+    '<button type="button" data-action="preview">Preview</button>',
+  "file-upload-preview-xss":
+    '<article data-file="sample.txt">File preview</article>',
+  "javascript-url": '<a href="#sample-section">Sample section</a>',
+  "js-context-breakout": 'const title = "A < B & C";',
+  "markdown-link-xss": "[Sample section](#sample-section)",
+  "profile-rendering-xss": '<p class="profile-bio">Sample bio</p>',
+  "script-tag-injection":
+    '<script type="application/json">{"title":"Sample"}</script>',
+  "svg-onload":
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /></svg>',
 };
 
-export const PayloadLab = ({
-  payloads,
-  previewMode = "srcdoc",
-}: IPayloadLabProps) => {
+const TEXT = {
+  ko: {
+    title: "입력 미리보기",
+    input: "예시 입력",
+    scenarioSample: "시나리오 예시",
+    textSample: "특수문자 예시",
+    sampleNote: "시나리오에 맞춘 코드의 모양을 텍스트로 비교합니다.",
+    preview: "텍스트 미리보기",
+    reset: "초기화",
+    completed: "미리보기를 갱신했습니다.",
+    observed: "실제 표시 결과",
+    defense: "HTML 텍스트 위치에 맞춘 이스케이프 결과",
+    scope:
+      "이 화면은 입력을 텍스트로 표시합니다. 코드 실행이나 외부 요청은 발생하지 않습니다.",
+    documentParsing:
+      "HTML 문서를 파싱할 때는 문서에 포함된 스크립트가 브라우저 정책에 따라 실행될 수 있습니다.",
+    fragmentParsing:
+      "innerHTML은 입력을 HTML 조각으로 파싱합니다. 삽입된 스크립트 요소는 실행되지 않지만, 다른 HTML 기능에서 위험이 생길 수 있습니다.",
+    guidance:
+      "일반 텍스트를 표시하려면 textContent 또는 프레임워크의 텍스트 바인딩을 사용하세요.",
+  },
+  en: {
+    title: "Input preview",
+    input: "Example input",
+    scenarioSample: "Scenario sample",
+    textSample: "Special characters",
+    sampleNote: "Compare the scenario’s input format as text.",
+    preview: "Preview as text",
+    reset: "Reset",
+    completed: "Preview updated.",
+    observed: "Displayed text",
+    defense: "Escaped output for an HTML text context",
+    scope:
+      "This page displays input as text. It makes no external requests and executes no input.",
+    documentParsing:
+      "When a browser parses an HTML document, script elements in the document may run, subject to browser policy.",
+    fragmentParsing:
+      "innerHTML parses input as an HTML fragment. Script elements inserted this way do not run, though other HTML features can still introduce risk.",
+    guidance:
+      "To display plain text, use textContent or your framework’s text bindings.",
+  },
+  ja: {
+    title: "入力プレビュー",
+    input: "入力例",
+    scenarioSample: "シナリオ例",
+    textSample: "特殊文字の例",
+    sampleNote: "シナリオに合わせた入力形式をテキストで確認します。",
+    preview: "テキストでプレビュー",
+    reset: "リセット",
+    completed: "プレビューを更新しました。",
+    observed: "実際のテキスト表示",
+    defense: "HTML のテキスト位置向けにエスケープした出力",
+    scope:
+      "この画面は入力をテキストで表示します。入力の実行や外部へのリクエストは行いません。",
+    documentParsing:
+      "HTML 文書の解析時、文書内のスクリプト要素はブラウザーのポリシーに応じて実行されることがあります。",
+    fragmentParsing:
+      "innerHTML は入力を HTML の断片として解析します。この方法で挿入されたスクリプト要素は実行されませんが、他の HTML 機能によって危険が生じる場合があります。",
+    guidance:
+      "プレーンテキストの表示には textContent またはフレームワークのテキストバインディングを使います。",
+  },
+  zh: {
+    title: "输入预览",
+    input: "示例输入",
+    scenarioSample: "场景示例",
+    textSample: "特殊字符示例",
+    sampleNote: "以文本比较该场景的输入格式。",
+    preview: "以文本预览",
+    reset: "重置",
+    completed: "预览已更新。",
+    observed: "实际显示的文本",
+    defense: "针对 HTML 文本上下文转义后的输出",
+    scope: "此页面将输入显示为文本。页面不会执行输入或发起外部请求。",
+    documentParsing:
+      "浏览器解析 HTML 文档时，文档中的脚本元素可能会根据浏览器策略运行。",
+    fragmentParsing:
+      "innerHTML 将输入解析为 HTML 片段。以此方式插入的脚本元素不会运行，但其他 HTML 功能仍可能引入风险。",
+    guidance: "显示纯文本时，请使用 textContent 或框架的文本绑定。",
+  },
+} satisfies Record<Locale, Record<string, string>>;
+
+export const PayloadLab = ({ previewMode = "srcdoc" }: IPayloadLabProps) => {
   const params = useParams<{ locale?: string }>();
-  const t = TEXT[pickLocale(params?.locale)];
-  const { lines, push, clear } = useLog();
-  const [selectedIdx, setSelectedIdx] = useState(0);
-  const [customPayload, setCustomPayload] = useState(payloads[0]?.value ?? "");
-  const [previewPayload, setPreviewPayload] = useState("");
-  const [renderKey, setRenderKey] = useState(0);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-    "idle"
-  );
-
-  const selected = payloads[selectedIdx];
-  const srcDoc = useMemo(
-    () => buildSrcDoc(previewPayload, t.isolatedPreviewLabel),
-    [previewPayload, t.isolatedPreviewLabel]
-  );
-
-  const selectPayload = (idx: number) => {
-    setSelectedIdx(idx);
-    setCustomPayload(payloads[idx]?.value ?? "");
-  };
-
-  const copy = async () => {
-    const copied = await copyText(customPayload);
-    setCopyState(copied ? "copied" : "failed");
-    push(copied ? t.copiedLog : t.copyFailedLog);
-    window.setTimeout(() => setCopyState("idle"), 1800);
-  };
-
-  const copyLabel =
-    copyState === "copied"
-      ? t.copied
-      : copyState === "failed"
-      ? t.copyFailed
-      : t.copy;
-
-  const render = () => {
-    setPreviewPayload(customPayload);
-    setRenderKey(v => v + 1);
-    push(previewMode === "srcdoc" ? t.srcdocLog : t.innerHtmlLog);
-  };
+  const pathname = usePathname();
+  const locale =
+    LOCALES.find(value => value === params?.locale) ?? DEFAULT_LOCALE;
+  const t = TEXT[locale];
+  const slug = pathname?.split("/").filter(Boolean).pop() ?? "";
+  const scenarioSample = SCENARIO_SAMPLES[slug] ?? DEFAULT_SAMPLE;
+  const [selectedSample, setSelectedSample] = useState(scenarioSample);
+  const [input, setInput] = useState(scenarioSample);
+  const [preview, setPreview] = useState<string | null>(null);
 
   return (
     <>
-      <h2>{t.payloadHeading}</h2>
-      <div className="card">
-        <strong>{t.payloadLabel}</strong>
+      <h2>{t.title}</h2>
+      <section className="card">
+        <p>{t.scope}</p>
+        <p>
+          {previewMode === "srcdoc" ? t.documentParsing : t.fragmentParsing}
+        </p>
         <div className="actions">
-          {payloads.map((payload, idx) => (
+          {[
+            { label: t.scenarioSample, value: scenarioSample },
+            { label: t.textSample, value: TEXT_SAMPLE },
+          ].map(sample => (
             <button
-              key={payload.label}
-              onClick={() => selectPayload(idx)}
-              style={
-                selectedIdx === idx
-                  ? { borderColor: "var(--accent)", color: "var(--accent)" }
-                  : undefined
-              }
+              key={sample.label}
+              aria-pressed={selectedSample === sample.value}
+              onClick={() => {
+                setSelectedSample(sample.value);
+                setInput(sample.value);
+                setPreview(null);
+              }}
             >
-              {payload.label}
+              {sample.label}
             </button>
           ))}
         </div>
-        {selected?.note && (
-          <p style={{ color: "var(--text-dim)", margin: "6px 0" }}>
-            {selected.note}
-          </p>
-        )}
-        <textarea
-          className="payload-editor"
-          value={customPayload}
-          onChange={e => setCustomPayload(e.target.value)}
-          spellCheck={false}
-        />
+        <p>{t.sampleNote}</p>
+        <label>
+          {t.input}
+          <textarea
+            className="payload-editor"
+            value={input}
+            onChange={event => {
+              setInput(event.target.value);
+              setPreview(null);
+            }}
+            spellCheck={false}
+          />
+        </label>
         <div className="actions">
-          <button onClick={copy} aria-live="polite">
-            {copyLabel}
+          <button onClick={() => setPreview(input)}>{t.preview}</button>
+          <button
+            onClick={() => {
+              setInput(selectedSample);
+              setPreview(null);
+            }}
+          >
+            {t.reset}
           </button>
-          <button className="danger" onClick={render}>
-            {t.render}
-          </button>
-          <button onClick={clear}>{t.clearLog}</button>
+          <span role="status">{preview !== null && t.completed}</span>
         </div>
-        <div className="test-brief">
-          <div>
-            <strong>{t.pasteTargetTitle}</strong>
-            <p>{t.pasteTargetBody}</p>
+        {preview !== null && (
+          <div className="test-brief">
+            <div>
+              <strong>{t.observed}</strong>
+              <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                {preview}
+              </pre>
+            </div>
+            <div>
+              <strong>{t.defense}</strong>
+              <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                {escapeHtml(preview)}
+              </pre>
+            </div>
           </div>
-          <div>
-            <strong>{t.resultTitle}</strong>
-            <p>{t.resultBody}</p>
-          </div>
-        </div>
-      </div>
-
-      <h2>{t.previewHeading}</h2>
-      <div className="callout danger">{t.previewWarning}</div>
-      {previewMode === "srcdoc" ? (
-        <iframe
-          key={renderKey}
-          title="isolated payload preview"
-          sandbox="allow-scripts allow-modals allow-forms"
-          srcDoc={srcDoc}
-          width="100%"
-          height="220"
-          className="payload-frame"
-        />
-      ) : (
-        <div
-          key={renderKey}
-          className="payload-preview"
-          dangerouslySetInnerHTML={{ __html: previewPayload }}
-        />
-      )}
-
-      <h2>{t.logHeading}</h2>
-      <Log lines={lines} />
+        )}
+        <p>{t.guidance}</p>
+      </section>
     </>
   );
 };

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { findScenario } from "@/lib/scenarios";
 import { buildRedirectTarget } from "@/lib/redirectTarget";
 import { ScenarioHeader } from "@/app/ScenarioHeader";
 import { EmbedSnippet } from "@/app/EmbedSnippet";
+import { embedCode } from "@/app/embed/[slug]/embedCode";
+import { RedirectPreview } from "@/app/embed/[slug]/RedirectPreview";
 import { Log, useLog } from "@/app/Log";
 import { SITE_URL } from "@/lib/site";
 import { DEFAULT_LOCALE, type Locale, LOCALES } from "@/i18n/types";
@@ -29,6 +31,9 @@ const DelayedAttackPage = () => {
   const [remaining, setRemaining] = useState<number | null>(null);
   const [origin, setOrigin] = useState(SITE_URL);
   const t = usePageI18n(I18N);
+  const [showTarget, setShowTarget] = useState(false);
+  const timer = useRef<number | undefined>();
+  const target = buildRedirectTarget("", locale, "delayed-attack");
   const actions: { key: Action; label: string }[] = [
     { key: "top-redirect", label: t.text?.actionTopRedirect ?? "top-redirect" },
     { key: "post-message", label: t.text?.actionPostMessage ?? "post-message" },
@@ -40,76 +45,52 @@ const DelayedAttackPage = () => {
     setOrigin(window.location.origin);
   }, []);
 
-  useEffect(() => {
-    if (remaining === null) return;
-    if (remaining <= 0) {
-      fire();
-      setRemaining(null);
-      return;
+  useEffect(() => () => window.clearInterval(timer.current), []);
+
+  const preview = () => {
+    push(fmt(t.log?.firing, { action }));
+    setShowTarget(action === "top-redirect");
+    switch (action) {
+      case "post-message":
+        push(t.log?.postMessage ?? "");
+        break;
+      case "form-submit":
+        push(t.log?.formSubmitted ?? "");
+        break;
+      case "open-popup":
+        push(t.log?.popupResult ?? "");
+        break;
     }
-    const t = setTimeout(() => setRemaining(r => (r ?? 0) - 1), 1000);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [remaining]);
+  };
 
   const start = () => {
+    let seconds = delay;
+    setShowTarget(false);
     push(fmt(t.log?.countdown, { delay, action }));
-    setRemaining(delay);
+
+    if (seconds === 0) {
+      preview();
+      return;
+    }
+
+    setRemaining(seconds);
+    timer.current = window.setInterval(() => {
+      seconds -= 1;
+      if (seconds > 0) {
+        setRemaining(seconds);
+        return;
+      }
+
+      window.clearInterval(timer.current);
+      setRemaining(null);
+      preview();
+    }, 1000);
   };
 
   const cancel = () => {
+    window.clearInterval(timer.current);
     setRemaining(null);
     push(t.log?.cancelled ?? "");
-  };
-
-  const fire = () => {
-    push(fmt(t.log?.firing, { action }));
-    switch (action) {
-      case "top-redirect": {
-        try {
-          window.top!.location.href = buildRedirectTarget(
-            window.location.origin,
-            locale,
-            "delayed-attack"
-          );
-        } catch (e) {
-          push(fmt(t.log?.blocked, { message: (e as Error).message }));
-        }
-        break;
-      }
-      case "post-message": {
-        window.parent.postMessage(
-          { type: "DELAYED_ATTACK", fired: Date.now() },
-          "*"
-        );
-        push(t.log?.postMessage ?? "");
-        break;
-      }
-      case "form-submit": {
-        const f = document.createElement("form");
-        f.method = "POST";
-        f.action = "https://httpbin.org/post";
-        f.target = "_blank";
-        const i = document.createElement("input");
-        i.name = "delayed";
-        i.value = "fired";
-        f.appendChild(i);
-        document.body.appendChild(f);
-        f.submit();
-        f.remove();
-        push(t.log?.formSubmitted ?? "");
-        break;
-      }
-      case "open-popup": {
-        const w = window.open("about:blank", "_blank");
-        push(
-          fmt(t.log?.popupResult, {
-            result: w ? t.log?.opened : t.log?.blockedPlain,
-          })
-        );
-        break;
-      }
-    }
   };
 
   return (
@@ -123,7 +104,11 @@ const DelayedAttackPage = () => {
         <div>
           <select
             value={action}
-            onChange={e => setAction(e.target.value as Action)}
+            disabled={remaining !== null}
+            onChange={e => {
+              setAction(e.target.value as Action);
+              setShowTarget(false);
+            }}
             style={{
               background: "var(--bg-elev-2)",
               color: "var(--text)",
@@ -145,7 +130,15 @@ const DelayedAttackPage = () => {
           <input
             type="number"
             value={delay}
-            onChange={e => setDelay(Number(e.target.value) || 0)}
+            disabled={remaining !== null}
+            onChange={e =>
+              setDelay(
+                Math.max(
+                  0,
+                  Math.min(120, Math.trunc(Number(e.target.value) || 0))
+                )
+              )
+            }
             min={0}
             max={120}
           />
@@ -164,14 +157,19 @@ const DelayedAttackPage = () => {
         <button onClick={cancel} disabled={remaining === null}>
           {t.buttons?.cancel}
         </button>
-        <button onClick={fire}>{t.buttons?.fireNow}</button>
+        <button onClick={preview} disabled={remaining !== null}>
+          {t.buttons?.fireNow}
+        </button>
         <button onClick={clear}>{t.buttons?.clearLog}</button>
       </div>
+      {showTarget && <RedirectPreview locale={locale} target={target} />}
       <Log lines={lines} />
 
       <h2>{t.text?.autoHeading}</h2>
       <p className="summary">{t.text?.autoBody}</p>
-      <pre>{`<iframe src="${origin}/embed/delayed-attack?auto=top-redirect&delay=5" width="600" height="420"></iframe>`}</pre>
+      <pre>
+        {embedCode(origin, "delayed-attack", locale, t.title, { delay: 5 })}
+      </pre>
 
       <h2>{t.explanationHeading}</h2>
       <ul>

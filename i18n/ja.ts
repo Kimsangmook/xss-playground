@@ -3,9 +3,9 @@ import type { IDictionary } from "./types";
 export const ja: IDictionary = {
   site: {
     name: "XSS Playground",
-    tagline: "コピーして試せる XSS シナリオ集",
+    tagline: "XSS のデータフローと対策シナリオ",
     description:
-      "権限のあるサービスで script タグ、イベントハンドラ、javascript: URL、DOM sink、iframe 埋め込み、postMessage のリスクを確認するための公開テストプレイグラウンドです。",
+      "シミュレーションを通じて、蓄積型・反射型・DOM ベースの XSS のデータフローと描画時の対策を学ぶ公開プレイグラウンドです。",
     keywords: [
       "XSS テスト",
       "iframe セキュリティ",
@@ -18,6 +18,8 @@ export const ja: IDictionary = {
     ],
   },
   nav: {
+    primary: "メインナビゲーション",
+    languages: "言語",
     home: "ホーム",
     simulator: "シミュレーター",
     examples: "Examples",
@@ -28,42 +30,18 @@ export const ja: IDictionary = {
     closeMenu: "メニューを閉じる",
   },
   home: {
-    quickStartEyebrow: "30秒 XSS チェック",
-    quickStartHeading: "コピーして自分のテストページに貼り付け、結果を確認",
-    quickStartBody:
-      "セットアップなしで HTML payload または iframe スニペットをコピーできます。自分が管理する、またはテスト権限のある dev / staging 画面に貼り付け、実際のブラウザ描画とブロックポリシーを確認してください。",
-    quickStartSteps: [
-      {
-        title: "1. テストを選ぶ",
-        body: "エディタ、プロフィール、DOM 画面、iframe messaging など実際の入力箇所に近いシナリオを選びます。",
-      },
-      {
-        title: "2. コピーして貼る",
-        body: "カードの payload または iframe スニペットをコピーし、権限のあるテストページに保存します。",
-      },
-      {
-        title: "3. 結果を判定",
-        body: "実行やブラウザ効果が発生すれば危険信号です。コードが文字列として表示されるか、ポリシーでブロックされれば期待どおりです。",
-      },
-    ],
-    browseScenarios: "コピーできるシナリオを見る",
-    openSimulator: "フローシミュレーターを開く",
-    resultRule:
-      "判定基準: 実行・イベント発生 = 危険信号 · テキスト表示またはポリシーブロック = 期待結果",
-    copyReadyLabel: "すぐコピーしてテスト",
+    copyReadyLabel: "スニペット",
     openDetails: "詳細とバリエーションを見る",
     aboutHeading: "About",
     aboutBody: [
-      "フロントエンド開発者の Sangmook Kim です。このサイトは特定サービス専用の PoC ではなく、自分が権限を持つ Web サービスの XSS 対策を確認するための公開プレイグラウンドです。",
-      "各シナリオは、script タグ、イベントハンドラ属性、javascript: URL、DOM sink、埋め込み iframe、親ページとのメッセージ通信など、実サービスで見落としやすい攻撃面を小さなテストページとして再現します。",
-      "シナリオカードまたは詳細ページから HTML payload または iframe コードをコピーし、自分のプロジェクトに貼り付けてレンダリング結果とブラウザの挙動を確認してください。",
+      "フロントエンド開発者の Sangmook Kim です。開発者が XSS のデータフローと描画時の対策を学ぶために、このプレイグラウンドを作りました。",
+      "フローシミュレーターでは、入力から保存、描画までをたどり、テキストプレビューと予測結果を比較できます。",
     ],
     contact: "問い合わせ",
     intentHeading: "プロジェクトの意図",
     intentBody: [
-      "XSS 対策は HTML フィルタの名前や 1 行のフィルタだけでは完了しません。iframe、メッセージ、権限プロンプト、自動リクエスト、偽 UI が実際のブラウザでどこまで動くかを確認する必要があります。",
-      "このサイトは攻撃自動化ツールではなく、開発者やセキュリティ担当者が権限のあるサービスのレンダリングポリシーを再現可能な形で確認するためのチェックリストです。",
-      "すべてのスニペットは dev / staging 環境にコピーして使う前提です。HTML payload が実行されたり iframe シナリオが動作すれば調査すべきサインであり、ブロックされればどのポリシーが止めたか記録できます。",
+      "埋め込みシナリオで操作を選ぶと、予想される動作がシミュレーションログに表示されます。一部のシナリオでは、内部の遷移先をプレビューできます。",
+      "コピーした iframe の既定のサンドボックスでは、シミュレーション画面を動かすためにスクリプトの実行を許可しています。",
     ],
     threatsHeading: "XSS 脅威マップ",
     threatsIntro:
@@ -151,17 +129,13 @@ export const ja: IDictionary = {
     ],
     scenariosHeading: "シナリオ",
     scenariosIntro:
-      "カテゴリ別の攻撃シナリオ。カードから HTML payload または embed コードをコピーし、詳細ページでさらにテストできます。",
+      "カテゴリを開くと、シナリオの説明とスニペットを確認できます。詳細ページでは関連するブラウザーの動作と対策を説明しています。",
     howToUseHeading: "使い方",
     howToUseSteps: [
-      "目的のシナリオページを開く。",
-      "ホームカードまたは詳細ページから HTML payload または iframe コードをコピー。",
-      "自サービス(エディタ、ノート、wiki など)に貼り付けて保存。",
-      "レンダリング、sandbox、CSP、postMessage 検証、実際のブラウザ挙動を確認。",
+      "フローシミュレーターで例を選び、入力と予測される描画結果を比較します。",
+      "シナリオを開いて対策を確認します。埋め込みシミュレーションがある場合は、操作を選んでシミュレーションログを確認します。",
+      "隔離された開発環境にデモを埋め込むときは、iframe の既定のサンドボックス設定を使用します。",
     ],
-    warningTitle: "注意",
-    warningBody:
-      "自身が権限を持つサービスに対してのみテストしてください。第三者サービスに対する試行は不正アクセス禁止法等に抵触する可能性があります。",
     contributingHeading: "コントリビュート (Issues / PR)",
     contributingBody: [
       "本プロジェクトは source-available ライセンスで運用しています。ソースは公開していますが、フォークして別のデプロイを運用したり、再配布・商用利用することは許可していません。",

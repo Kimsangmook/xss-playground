@@ -12,20 +12,13 @@ const HistoryPollutionPage = () => {
   const { lines, push, clear } = useLog();
   const t = usePageI18n(I18N);
 
-  const pollute = (count: number) => {
+  const previewEntries = (count: number) => {
     push(fmt(t.log.polluting, { count }));
-    for (let i = 0; i < count; i++) {
-      history.pushState({}, "", `?pollute=${Date.now()}-${i}`);
-    }
     push(t.log.done);
   };
 
-  const tryBackBlock = () => {
-    push(t.log.trapInstalled);
-    window.addEventListener("popstate", () => {
-      push(t.log.intercepted);
-      history.pushState({}, "", "?trapped=" + Date.now());
-    });
+  const previewBackBlock = () => {
+    push(t.log.intercepted);
     push(t.log.trapNote);
   };
 
@@ -36,15 +29,13 @@ const HistoryPollutionPage = () => {
 
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
-        <button className="danger" onClick={() => pollute(10)}>
+        <button onClick={() => previewEntries(10)}>
           {t.buttons.pollute10}
         </button>
-        <button className="danger" onClick={() => pollute(100)}>
+        <button onClick={() => previewEntries(100)}>
           {t.buttons.pollute100}
         </button>
-        <button className="danger" onClick={tryBackBlock}>
-          {t.buttons.trap}
-        </button>
+        <button onClick={previewBackBlock}>{t.buttons.trap}</button>
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />

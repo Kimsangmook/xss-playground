@@ -3,9 +3,9 @@ import type { IDictionary } from "./types";
 export const ko: IDictionary = {
   site: {
     name: "XSS Playground",
-    tagline: "복사해서 테스트하는 XSS 시나리오 모음",
+    tagline: "XSS 데이터 흐름과 방어 시나리오",
     description:
-      "권한 있는 서비스에서 script 태그, 이벤트 핸들러, javascript: URL, DOM sink, iframe 임베드, postMessage 위험을 빠르게 점검할 수 있는 공개 보안 테스트 플레이그라운드입니다.",
+      "저장형·반사형·DOM 기반 XSS의 흐름과 렌더링 방어를 모의 시나리오로 학습할 수 있는 공개 플레이그라운드입니다.",
     keywords: [
       "XSS 테스트",
       "iframe 보안",
@@ -18,6 +18,8 @@ export const ko: IDictionary = {
     ],
   },
   nav: {
+    primary: "주 메뉴",
+    languages: "언어",
     home: "홈",
     simulator: "시뮬레이터",
     examples: "Examples",
@@ -28,43 +30,18 @@ export const ko: IDictionary = {
     closeMenu: "메뉴 닫기",
   },
   home: {
-    quickStartEyebrow: "30초 XSS 점검",
-    quickStartHeading:
-      "복사하고, 내 테스트 페이지에 붙여 넣고, 결과를 확인하세요",
-    quickStartBody:
-      "설치 없이 HTML payload 또는 iframe 코드를 복사할 수 있습니다. 본인이 관리하거나 테스트 권한을 받은 dev/staging 화면에 붙여 넣어 실제 브라우저의 렌더링과 차단 정책을 확인하세요.",
-    quickStartSteps: [
-      {
-        title: "1. 테스트 선택",
-        body: "에디터·프로필·DOM 화면 또는 iframe 통신처럼 실제 입력 위치와 가까운 시나리오를 고릅니다.",
-      },
-      {
-        title: "2. 복사해 붙여넣기",
-        body: "카드의 payload나 iframe 스니펫을 복사해 권한 있는 테스트 페이지에 저장합니다.",
-      },
-      {
-        title: "3. 결과 판정",
-        body: "실행되거나 브라우저 효과가 발생하면 위험 신호입니다. 코드가 텍스트로 보이거나 정책에 의해 막혀야 안전합니다.",
-      },
-    ],
-    browseScenarios: "바로 복사할 시나리오 보기",
-    openSimulator: "흐름 시뮬레이터 열기",
-    resultRule:
-      "판정 기준: 실행·이벤트 발생 = 위험 신호 · 텍스트 표시 또는 정책 차단 = 기대 결과",
-    copyReadyLabel: "바로 복사해 테스트",
+    copyReadyLabel: "스니펫",
     openDetails: "상세 설명과 변형 보기",
     aboutHeading: "About",
     aboutBody: [
-      "프론트엔드 개발자 김상묵입니다. 이 사이트는 특정 서비스 전용 PoC 가 아니라, 누구나 본인이 권한을 가진 웹 서비스에서 XSS 대응을 빠르게 확인할 수 있도록 만든 공개 플레이그라운드입니다.",
-      "각 시나리오는 script 태그, 이벤트 핸들러 속성, javascript: URL, DOM sink, 임베드된 iframe, 부모 페이지와의 메시지 통신처럼 실제 서비스에서 자주 놓치는 공격면을 작은 테스트 페이지로 재현합니다.",
-      "시나리오 카드나 상세 페이지에서 HTML payload 또는 iframe 코드를 복사해 본인 프로젝트에 붙여 넣고, 렌더링 차단 여부와 실제 브라우저 동작을 확인하세요.",
+      "프론트엔드 개발자 김상묵입니다. 개발자가 XSS의 데이터 흐름과 렌더링 방어를 함께 살펴볼 수 있도록 이 플레이그라운드를 만들었습니다.",
+      "흐름 시뮬레이터에서는 입력, 저장, 렌더링을 따라가며 텍스트 미리보기와 예상 결과를 비교할 수 있습니다.",
     ],
     contact: "문의",
     intentHeading: "프로젝트 의도",
     intentBody: [
-      "XSS 대응은 코드 한 줄이나 HTML 필터 이름만으로 끝나지 않습니다. 실제 브라우저에서 iframe, 메시지, 권한 요청, 자동 요청, 사용자 기만 UI 가 어디까지 동작하는지 직접 확인해야 합니다.",
-      "이 사이트는 공격 자동화 도구가 아니라, 개발자와 보안 담당자가 본인 서비스의 렌더링 정책을 재현 가능한 시나리오로 점검하기 위한 체크리스트입니다.",
-      "모든 스니펫은 복사해서 dev/staging 환경에 붙여 넣는 흐름을 기준으로 만들었습니다. HTML payload 가 실행되거나 iframe 시나리오가 동작하면 위험 신호이고, 차단되면 어떤 정책이 막았는지 기록하기 좋습니다.",
+      "임베드 시나리오는 버튼을 누르면 예상 동작을 모의 로그로 표시합니다. 일부 시나리오에서는 내부 도착 화면을 직접 열어 예상 결과를 미리 볼 수 있습니다.",
+      "복사한 iframe은 시뮬레이션 UI를 구동할 수 있도록 기본 샌드박스에서 스크립트 실행을 허용합니다.",
     ],
     threatsHeading: "XSS 위협 요약",
     threatsIntro:
@@ -152,17 +129,13 @@ export const ko: IDictionary = {
     ],
     scenariosHeading: "시나리오",
     scenariosIntro:
-      "카테고리별로 정리된 공격 시나리오입니다. 카드의 HTML payload 또는 임베드 코드를 바로 복사하거나 상세 페이지에서 더 자세히 테스트하세요.",
+      "카테고리를 열면 시나리오 설명과 스니펫을 볼 수 있습니다. 상세 페이지에는 관련 브라우저 동작과 방어 지점이 나와 있습니다.",
     howToUseHeading: "사용 방법",
     howToUseSteps: [
-      "원하는 시나리오 페이지를 엽니다.",
-      "홈 카드 또는 상세 페이지에서 HTML payload 나 iframe 코드를 복사합니다.",
-      "본인 서비스(에디터, 노트, 위키 등)에 그 스니펫을 붙여 넣고 저장합니다.",
-      "렌더링 허용 여부, sandbox 정책, CSP, postMessage 검증, 실제 브라우저 동작을 확인합니다.",
+      "흐름 시뮬레이터에서 예시의 입력과 예상 렌더링 결과를 비교합니다.",
+      "시나리오를 열어 관련 방어 지점을 확인하고, 임베드 시뮬레이션이 제공되면 버튼으로 모의 로그를 확인합니다.",
+      "격리된 개발 환경에 학습용 임베드를 추가할 때는 복사한 iframe의 기본 샌드박스 설정을 사용합니다.",
     ],
-    warningTitle: "주의",
-    warningBody:
-      "본인이 권한을 가진 서비스에 대해서만 테스트하세요. 타인의 서비스를 대상으로 시도하면 부정접근 또는 정보통신망법 위반에 해당할 수 있습니다.",
     contributingHeading: "기여하기 (Issues / PR)",
     contributingBody: [
       "이 프로젝트는 source-available 라이선스로 운영합니다. 코드는 공개되어 있지만, fork 후 별도 배포·재배포·상업적 이용은 허용되지 않습니다.",

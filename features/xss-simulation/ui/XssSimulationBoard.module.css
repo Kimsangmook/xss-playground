@@ -58,7 +58,7 @@
 .simulation-topbar p {
   margin: 2px 0 0;
   color: #8b949e;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .simulation-top-actions {
@@ -72,14 +72,15 @@
 .simulation-top-actions button,
 .payload-gear-panel button,
 .render-composer-panel button {
-  min-height: 28px;
+  min-height: 32px;
   border: 1px solid #30363d;
   border-radius: 3px;
   background: #161b22;
   color: #c9d1d9;
   padding: 5px 9px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .simulation-top-actions button:hover,
@@ -91,18 +92,46 @@
 }
 
 .simulation-event {
-  min-width: 170px;
+  max-width: 44vw;
   border: 1px solid #30363d;
   border-radius: 3px;
   padding: 5px 8px;
-  color: #8b949e;
+  color: #c9d1d9;
   background: #0d1117;
-  font-size: 11px;
+  font-size: 12px;
 }
 
-.simulation-event.danger {
-  border-color: #da3633;
-  color: #ffb3ad;
+.sim-flow-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sim-flow-progress li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #a8b3bf;
+}
+
+.sim-flow-progress li + li::before {
+  content: "→" / "";
+  color: #a8b3bf;
+}
+
+.sim-flow-progress li.reached {
+  color: #e6edf3;
+}
+
+.sim-flow-progress li[aria-current="step"] {
+  color: #9bdbac;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .simulation-guide {
@@ -117,7 +146,7 @@
   border-bottom: 1px solid #252a30;
   background: rgba(9, 13, 17, 0.94);
   color: #a8b3bf;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .simulation-guide strong {
@@ -155,7 +184,7 @@
 .floating-panel-title {
   margin: 0 0 7px;
   color: #c9d1d9;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -187,13 +216,13 @@
 .composer-label {
   margin-bottom: 6px;
   color: #8b949e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .composer-hint {
   margin: 7px 0 0;
   color: #d5b572;
-  font-size: 9.5px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -254,30 +283,30 @@
   overflow: visible;
 }
 
-#sim-arrow-active path {
-  fill: #c94a5c;
-}
-
-#sim-arrow-muted path {
-  fill: #57606a;
+.simulation-arrowhead {
+  fill: #c67d8b;
 }
 
 .simulation-arrow {
   fill: none;
-  stroke: #9a3d4c;
+  stroke: #c67d8b;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-dasharray: 5 6;
 }
 
 .simulation-arrow.pulse {
-  stroke: #d75567;
+  stroke: #f295a6;
   stroke-width: 2;
 }
 
 .simulation-edge-label {
-  fill: #b37e87;
-  font-size: 10px;
+  fill: #efadb9;
+  stroke: #090d11;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 12px;
 }
 
 .simulation-flow-dot {
@@ -354,7 +383,7 @@
 .simulation-window-header strong {
   display: block;
   color: #edf1f5;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.15;
 }
@@ -362,7 +391,7 @@
 .simulation-window-header small {
   display: block;
   color: #8a929b;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.15;
 }
 
@@ -425,7 +454,7 @@
 .sim-field-label {
   margin-bottom: 5px;
   color: #8a929b;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* CodeMirror wrapper(.cm-editor) 가 모든 코드 영역의 시각/타이포 베이스가 된다. */
@@ -493,42 +522,12 @@
   background: #161b22;
   color: #e6edf3;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .sim-submit-button:hover {
   border-color: #6aa0d8;
   background: #1d2630;
-}
-
-.sim-copy-actions {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-  margin-top: 7px;
-}
-
-.sim-copy-actions button {
-  min-height: 27px;
-  padding: 4px 8px;
-  border: 1px solid #30363d;
-  border-radius: 3px;
-  background: #10151b;
-  color: #b9c5d1;
-  font-family: inherit;
-  font-size: 10px;
-}
-
-.sim-copy-actions button:hover {
-  border-color: #58a6ff;
-  color: #e6edf3;
-}
-
-.sim-copy-feedback {
-  color: #75c991;
-  font-size: 10px;
 }
 
 .sim-render-editor {
@@ -543,22 +542,6 @@
   gap: 7px;
 }
 
-.sim-mini-status {
-  flex: 0 0 auto;
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  margin-top: 7px;
-}
-
-.sim-mini-status span {
-  border: 1px solid #2d333b;
-  border-radius: 3px;
-  padding: 2px 5px;
-  color: #8a929b;
-  font-size: 10px;
-}
-
 .sim-db-record {
   border: 1px solid #2d333b;
   border-radius: 3px;
@@ -570,7 +553,7 @@
   padding: 7px 9px;
   border-bottom: 1px solid #2d333b;
   color: #8a929b;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .sim-db-record pre {
@@ -642,7 +625,7 @@
   padding: 4px 10px;
   background: #fff;
   color: #57606a;
-  font-size: 11px;
+  font-size: 12px;
   font-family: inherit;
   outline: none;
 }
@@ -654,22 +637,66 @@
   background: #fff;
 }
 
-.i-browser-bd-danger {
-  box-shadow: inset 0 0 0 2px #cf222e;
+.i-browser-output {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 12px;
+  gap: 6px;
+  overflow-y: auto;
 }
 
-.i-browser-iframe {
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #fff;
+.sim-navigation-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c9d1d9;
+  font-size: 12px;
+}
+
+.sim-navigation-toggle input {
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.sim-navigation-result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 8px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  color: #24292f;
+  font-size: 12px;
+}
+
+.sim-navigation-result dt {
+  font-weight: 600;
+}
+
+.sim-navigation-result dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.i-browser-output p {
+  margin: 0;
+  color: #424a53;
+  font-size: 12px;
 }
 
 .i-browser-text {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 4em;
   margin: 0;
-  padding: 12px 14px;
+  padding: 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  background: #f6f8fa;
   color: #24292f;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
@@ -831,18 +858,14 @@
 .sim-mobile-event strong {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   color: #c9d1d9;
   font-weight: 500;
 }
 
-.sim-mobile-event-danger strong {
-  color: #ffb3ad;
-}
-
 .sim-mobile-guide {
+  display: grid;
+  gap: 5px;
   padding: 6px 12px;
   border-bottom: 1px solid #1f2329;
   background: #11161d;
@@ -1050,49 +1073,30 @@
   display: none;
 }
 
-/* sheet drawer */
+/* Mobile example drawer */
 .sim-mobile-sheet {
   position: fixed;
-  inset: 0;
-  z-index: 330;
-  pointer-events: none;
-  visibility: hidden;
+  inset: 0 0 0 auto;
+  width: min(360px, 90vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid #30363d;
+  color: #c9d1d9;
+  background: #0d1117;
 }
 
-.sim-mobile-sheet-open {
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.sim-mobile-sheet-backdrop {
-  position: absolute;
-  inset: 0;
+.sim-mobile-sheet::backdrop {
   background: rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.sim-mobile-sheet-open .sim-mobile-sheet-backdrop {
-  opacity: 1;
 }
 
 .sim-mobile-sheet-panel {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: min(360px, 90vw);
-  height: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  overflow: auto;
-  background: rgba(13, 17, 23, 0.98);
-  border-left: 1px solid #30363d;
-  transform: translateX(100%);
-  transition: transform 0.24s ease;
-}
-
-.sim-mobile-sheet-open .sim-mobile-sheet-panel {
-  transform: translateX(0);
 }
 
 .sim-mobile-sheet-header {

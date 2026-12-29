@@ -1,23 +1,86 @@
 "use client";
 
 import { ALL_CATEGORIES, SCENARIOS } from "@/lib/scenarios";
+import { getRedirectedContext } from "@/lib/redirectedContext";
 import type { IDictionary, Locale } from "@/i18n/types";
 import { LOCALE_LABEL, LOCALES } from "@/i18n/types";
 
 import Link from "next/link";
 import { getScenarioI18n } from "@/app/[locale]/scenarios/i18nRegistry";
-import { useEffect, useMemo, useState } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 
 interface IProps {
   locale: Locale;
   dict: IDictionary;
 }
 
+interface ILanguageLinksProps {
+  locale: Locale;
+  pathname: string;
+}
+
+function LanguageLinks({
+  locale,
+  pathname,
+  search = "",
+}: ILanguageLinksProps & { search?: string }) {
+  return LOCALES.map(nextLocale => {
+    const href =
+      pathname.replace(/^\/[a-z]{2}/, `/${nextLocale}`) || `/${nextLocale}`;
+
+    return (
+      <Link
+        key={nextLocale}
+        href={`${href}${search}`}
+        lang={nextLocale}
+        hrefLang={nextLocale}
+        className={
+          nextLocale === locale
+            ? "site-language-link active"
+            : "site-language-link"
+        }
+        aria-current={nextLocale === locale ? "true" : undefined}
+      >
+        {LOCALE_LABEL[nextLocale]}
+      </Link>
+    );
+  });
+}
+
+function RedirectedLanguageLinks(props: ILanguageLinksProps) {
+  const search = useSearchParams();
+  const { source, surface } = getRedirectedContext(
+    search.getAll("from").length === 1 ? search.get("from") : undefined,
+    search.getAll("surface").length === 1 ? search.get("surface") : undefined
+  );
+  const params = new URLSearchParams();
+  if (source) params.set("from", source);
+  if (surface) params.set("surface", surface);
+  const query = params.toString();
+
+  return <LanguageLinks {...props} search={query ? `?${query}` : ""} />;
+}
+
+function SidebarLanguageLinks(props: ILanguageLinksProps) {
+  if (props.pathname !== `/${props.locale}/redirected`) {
+    return <LanguageLinks {...props} />;
+  }
+
+  return (
+    <Suspense fallback={<LanguageLinks {...props} />}>
+      <RedirectedLanguageLinks {...props} />
+    </Suspense>
+  );
+}
+
 export const LocaleSidebar = ({ locale, dict }: IProps) => {
   const pathname = usePathname();
   const [examplesOpen, setExamplesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const examplesButton = useRef<HTMLButtonElement>(null);
+  const mobileButton = useRef<HTMLButtonElement>(null);
+  const mobileClose = useRef<HTMLButtonElement>(null);
   const linkBase = `/${locale}`;
 
   const isExactActive = (href: string) => pathname === href;
@@ -27,6 +90,11 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
 
   const navItems = [
     { href: linkBase, label: dict.nav.home, active: isExactActive(linkBase) },
+    {
+      href: `${linkBase}/learn`,
+      label: dict.nav.learn,
+      active: isSectionActive(`${linkBase}/learn`),
+    },
     {
       href: `${linkBase}/simulator`,
       label: dict.nav.simulator,
@@ -49,16 +117,35 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
     [dict.categories]
   );
 
-  const getLocalizedHref = (nextLocale: Locale) =>
-    pathname.replace(/^\/[a-z]{2}/, `/${nextLocale}`) || `/${nextLocale}`;
-
   useEffect(() => {
     setExamplesOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (mobileOpen) mobileClose.current?.focus();
+  }, [mobileOpen]);
+
+  function closeExamples() {
+    setExamplesOpen(false);
+    examplesButton.current?.focus();
+  }
+
+  function closeMobile() {
+    setMobileOpen(false);
+    mobileButton.current?.focus();
+  }
+
   return (
-    <nav className="site-nav" aria-label="Primary">
+    <nav
+      className="site-nav"
+      aria-label={dict.nav.primary}
+      onKeyDown={event => {
+        if (event.key !== "Escape") return;
+        if (mobileOpen) closeMobile();
+        if (examplesOpen) closeExamples();
+      }}
+    >
       <div className="site-nav-desktop">
         <div className="site-nav-bar">
           <Link href={linkBase} className="site-brand">
@@ -80,6 +167,7 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
               </Link>
             ))}
             <button
+              ref={examplesButton}
               type="button"
               className={
                 isExamplesActive || examplesOpen
@@ -87,7 +175,7 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
                   : "site-nav-link site-nav-button"
               }
               aria-expanded={examplesOpen}
-              aria-controls="examples-dropdown"
+              aria-controls={examplesOpen ? "examples-dropdown" : undefined}
               onClick={() => setExamplesOpen(open => !open)}
             >
               {dict.nav.examples}
@@ -95,21 +183,12 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
             </button>
           </div>
 
-          <div className="site-language" aria-label="Language">
-            {LOCALES.map(nextLocale => (
-              <Link
-                key={nextLocale}
-                href={getLocalizedHref(nextLocale)}
-                className={
-                  nextLocale === locale
-                    ? "site-language-link active"
-                    : "site-language-link"
-                }
-                aria-current={nextLocale === locale ? "true" : undefined}
-              >
-                {LOCALE_LABEL[nextLocale]}
-              </Link>
-            ))}
+          <div
+            className="site-language"
+            role="group"
+            aria-label={dict.nav.languages}
+          >
+            <SidebarLanguageLinks locale={locale} pathname={pathname} />
           </div>
         </div>
 
@@ -119,7 +198,8 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
               type="button"
               className="site-nav-scrim"
               aria-label={dict.nav.closeMenu}
-              onClick={() => setExamplesOpen(false)}
+              tabIndex={-1}
+              onClick={closeExamples}
             />
             <div id="examples-dropdown" className="examples-dropdown">
               <div className="examples-grid">
@@ -161,10 +241,12 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
           <span className="site-brand-subtitle">{dict.site.tagline}</span>
         </Link>
         <button
+          ref={mobileButton}
           type="button"
           className="mobile-menu-button"
           aria-label={mobileOpen ? dict.nav.closeMenu : dict.nav.openMenu}
           aria-expanded={mobileOpen}
+          aria-controls={mobileOpen ? "mobile-navigation" : undefined}
           onClick={() => setMobileOpen(open => !open)}
         >
           <span />
@@ -179,19 +261,25 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
             type="button"
             className="mobile-nav-backdrop"
             aria-label={dict.nav.closeMenu}
-            onClick={() => setMobileOpen(false)}
+            tabIndex={-1}
+            onClick={closeMobile}
           />
-          <aside className="mobile-drawer" aria-label="Mobile navigation">
+          <aside
+            id="mobile-navigation"
+            className="mobile-drawer"
+            aria-label={dict.nav.primary}
+          >
             <div className="mobile-drawer-header">
               <div>
                 <strong>{dict.site.name}</strong>
                 <p>{dict.site.tagline}</p>
               </div>
               <button
+                ref={mobileClose}
                 type="button"
                 className="mobile-drawer-close"
                 aria-label={dict.nav.closeMenu}
-                onClick={() => setMobileOpen(false)}
+                onClick={closeMobile}
               >
                 x
               </button>
@@ -206,6 +294,7 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
                     item.active ? "mobile-nav-link active" : "mobile-nav-link"
                   }
                   aria-current={item.active ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
                 >
                   {item.label}
                 </Link>
@@ -243,22 +332,9 @@ export const LocaleSidebar = ({ locale, dict }: IProps) => {
             </div>
 
             <div className="mobile-nav-section">
-              <div className="mobile-section-label">Language</div>
+              <div className="mobile-section-label">{dict.nav.languages}</div>
               <div className="mobile-language-grid">
-                {LOCALES.map(nextLocale => (
-                  <Link
-                    key={nextLocale}
-                    href={getLocalizedHref(nextLocale)}
-                    className={
-                      nextLocale === locale
-                        ? "site-language-link active"
-                        : "site-language-link"
-                    }
-                    aria-current={nextLocale === locale ? "true" : undefined}
-                  >
-                    {LOCALE_LABEL[nextLocale]}
-                  </Link>
-                ))}
+                <SidebarLanguageLinks locale={locale} pathname={pathname} />
               </div>
             </div>
           </aside>

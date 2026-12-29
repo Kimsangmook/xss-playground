@@ -6,35 +6,33 @@ interface IPageText extends IScenarioPageI18n {
   explanationHeading: string;
   buttons: { post: string; get: string; clearLog: string };
   log: {
-    tryPost: string;
-    postDone: string;
-    tryGet: string;
-    getNote: string;
-    getDone: string;
+    request: string;
+    blocked: string;
+    allowed: string;
+    cookieNote: string;
   };
+  text: { allowForms: string };
   explanation: string[];
 }
 
 const ko: IPageText = {
   title: "숨겨진 form 자동 submit (CSRF-like)",
   summary:
-    "사용자 모르게 외부 도메인으로 form 을 submit 하며 sandbox allow-forms 와 CSRF 경계를 확인한다.",
+    "가상 외부 양식 요청에 sandbox allow-forms 설정을 적용해 차단 여부를 확인합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
-    post: "POST submit (외부)",
-    get: "GET submit (외부)",
+    post: "POST 제출 미리보기",
+    get: "GET 제출 미리보기",
     clearLog: "로그 초기화",
   },
   log: {
-    tryPost: "외부 도메인으로 hidden form submit",
-    postDone:
-      "submit 호출 완료. allow-forms 가 없으면 차단되고, 있으면 새 창에 응답이 뜸",
-    tryGet: "GET form submit (CSRF-style)",
-    getNote:
-      "공격 가치: 타깃 사이트에 인증된 사용자 쿠키가 자동 첨부되면 CSRF 성립. SameSite=Lax 가 기본이라 대부분 차단됨.",
-    getDone: "submit 호출 완료",
+    request: "모의 요청: {method} https://receiver.example.invalid/demo",
+    blocked: "모의 결과: allow-forms가 없어 제출 차단",
+    allowed: "모의 결과: allow-forms가 있어 양식 제출 허용",
+    cookieNote: "쿠키 첨부 여부는 요청 문맥과 SameSite 설정에 따라 달라집니다.",
   },
+  text: { allowForms: "모의 샌드박스에 allow-forms 추가" },
   explanation: [
     "form submit 은 cross-origin 으로 자유롭게 보낼 수 있습니다. 문제는 타깃 사이트가 SameSite=Lax/Strict 쿠키를 쓰는지에 따라 CSRF 가능 여부가 결정됩니다.",
     "<code>sandbox</code> 에 <code>allow-forms</code> 가 없으면 submit 자체가 차단됩니다. 신뢰 호스트만 allowlist 로 받지 않는다면 이 키워드는 빼는 게 안전합니다.",
@@ -45,23 +43,24 @@ const ko: IPageText = {
 const en: IPageText = {
   title: "Hidden form auto-submit (CSRF-like)",
   summary:
-    "Submit a hidden form to an external domain and compare sandbox allow-forms and CSRF boundaries.",
+    "Compare how sandbox allow-forms affects a simulated cross-origin form submission.",
   actionsHeading: "Run",
   explanationHeading: "Explanation",
   buttons: {
-    post: "POST submit (external)",
-    get: "GET submit (external)",
+    post: "Preview POST submission",
+    get: "Preview GET submission",
     clearLog: "Clear log",
   },
   log: {
-    tryPost: "hidden form submit to external domain",
-    postDone:
-      "submit called. Blocked without allow-forms; with it, the response opens in a new tab.",
-    tryGet: "GET form submit (CSRF-style)",
-    getNote:
-      "Attack value: if the target site relies on cookies that follow GETs, this becomes CSRF. SameSite=Lax is the default and blocks most cases.",
-    getDone: "submit called",
+    request:
+      "Simulated request: {method} https://receiver.example.invalid/demo",
+    blocked:
+      "Simulated result: sandbox blocks the submission because allow-forms is absent",
+    allowed: "Simulated result: allow-forms permits form submission",
+    cookieNote:
+      "Cookie inclusion depends on the request context and SameSite policy.",
   },
+  text: { allowForms: "Add allow-forms to the simulated sandbox" },
   explanation: [
     "Form submit can cross origins freely. Whether it becomes CSRF depends on the target's cookie SameSite policy.",
     "Without <code>allow-forms</code> in <code>sandbox</code>, submit is blocked outright. Drop the keyword unless you also have a host allowlist.",
@@ -72,23 +71,22 @@ const en: IPageText = {
 const ja: IPageText = {
   title: "隠し form 自動 submit (CSRF-like)",
   summary:
-    "ユーザーに気づかれず外部 domain へ form を submit し、sandbox allow-forms と CSRF 境界を確認します。",
+    "クロスオリジンの模擬フォーム送信に対する sandbox allow-forms の影響を確認します。",
   actionsHeading: "実行",
   explanationHeading: "解説",
   buttons: {
-    post: "POST submit (外部)",
-    get: "GET submit (外部)",
+    post: "POST 送信をプレビュー",
+    get: "GET 送信をプレビュー",
     clearLog: "ログをクリア",
   },
   log: {
-    tryPost: "外部 domain へ hidden form submit",
-    postDone:
-      "submit を呼び出しました。allow-forms がなければブロックされ、ある場合は response が新しいタブで開きます。",
-    tryGet: "GET form submit (CSRF-style)",
-    getNote:
-      "攻撃価値: target site の cookie が GET に付く場合 CSRF になります。SameSite=Lax がデフォルトなので多くはブロックされます。",
-    getDone: "submit を呼び出しました",
+    request: "模擬リクエスト: {method} https://receiver.example.invalid/demo",
+    blocked: "模擬結果: allow-forms がないためフォーム送信をブロック",
+    allowed: "模擬結果: allow-forms によりフォーム送信を許可",
+    cookieNote:
+      "Cookie の送信はリクエストの文脈と SameSite ポリシーに依存します。",
   },
+  text: { allowForms: "模擬サンドボックスに allow-forms を追加" },
   explanation: [
     "form submit は cross-origin に送信できます。CSRF になるかは target の cookie SameSite policy に依存します。",
     "<code>sandbox</code> に <code>allow-forms</code> がない場合 submit 自体がブロックされます。host allowlist がないならこの keyword は外すのが安全です。",
@@ -98,24 +96,21 @@ const ja: IPageText = {
 
 const zh: IPageText = {
   title: "隐藏 form 自动 submit（类似 CSRF）",
-  summary:
-    "在用户不知情的情况下向外部域提交 form，并比较 sandbox allow-forms 与 CSRF 边界。",
+  summary: "模拟跨源表单提交，比对 sandbox allow-forms 对请求的影响。",
   actionsHeading: "执行",
   explanationHeading: "说明",
   buttons: {
-    post: "POST submit（外部）",
-    get: "GET submit（外部）",
+    post: "预览 POST 提交",
+    get: "预览 GET 提交",
     clearLog: "清空日志",
   },
   log: {
-    tryPost: "向外部域 hidden form submit",
-    postDone:
-      "submit 已调用。没有 allow-forms 时会被阻止；有它时，响应会在新标签页打开。",
-    tryGet: "GET form submit（CSRF-style）",
-    getNote:
-      "攻击价值：如果目标站 cookie 会随 GET 自动携带，就构成 CSRF。SameSite=Lax 是默认值，会阻止大多数情况。",
-    getDone: "submit 已调用",
+    request: "模拟请求: {method} https://receiver.example.invalid/demo",
+    blocked: "模拟结果: 缺少 allow-forms，沙盒阻止表单提交",
+    allowed: "模拟结果: allow-forms 允许提交表单",
+    cookieNote: "请求是否携带 Cookie 取决于请求上下文和 SameSite 策略。",
   },
+  text: { allowForms: "向模拟沙盒添加 allow-forms" },
   explanation: [
     "form submit 可以自由跨 origin 发送。是否形成 CSRF 取决于目标站 cookie 的 SameSite 策略。",
     "如果 <code>sandbox</code> 中没有 <code>allow-forms</code>，submit 会被直接阻止。没有 host allowlist 时，最好不要授予该关键字。",

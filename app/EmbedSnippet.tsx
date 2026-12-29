@@ -8,19 +8,42 @@ import { getDictionary } from "@/i18n";
 import { DEFAULT_LOCALE, type Locale, LOCALES } from "@/i18n/types";
 import { getScenarioI18n } from "@/app/[locale]/scenarios/i18nRegistry";
 import { copyText } from "@/lib/clientClipboard";
+import { embedCode } from "./embed/[slug]/embedCode";
 
 interface IEmbedSnippetProps {
   slug: string;
 }
 
-const SANDBOX_VALUES: (string | null)[] = [
-  null,
-  "",
-  "allow-scripts",
-  "allow-scripts allow-same-origin",
-  "allow-scripts allow-top-navigation",
-  "allow-scripts allow-forms allow-popups",
-];
+const TEXT = {
+  ko: {
+    description: "아래 iframe 코드로 시뮬레이션을 임베드할 수 있습니다.",
+    scripts: "스크립트만 허용",
+    locked: "모든 제한 적용",
+    lockedNote: "스크립트가 차단되어 시뮬레이션 버튼이 작동하지 않습니다.",
+  },
+  en: {
+    description: "Use this iframe code to embed the simulation.",
+    scripts: "Allow scripts only",
+    locked: "Apply all restrictions",
+    lockedNote:
+      "This sandbox blocks scripts and disables the simulation buttons.",
+  },
+  ja: {
+    description: "以下の iframe コードでシミュレーションを埋め込めます。",
+    scripts: "スクリプトのみ許可",
+    locked: "すべての制限を適用",
+    lockedNote:
+      "スクリプトがブロックされ、シミュレーションのボタンは動作しません。",
+  },
+  zh: {
+    description: "使用以下 iframe 代码嵌入模拟场景。",
+    scripts: "仅允许脚本",
+    locked: "应用所有限制",
+    lockedNote: "沙盒会阻止脚本，模拟按钮将无法使用。",
+  },
+} as const;
+
+const SANDBOX_VALUES = ["allow-scripts", ""] as const;
 
 const pickLocale = (raw: unknown): Locale => {
   if (typeof raw === "string" && LOCALES.includes(raw as Locale)) {
@@ -34,9 +57,11 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   const locale = pickLocale(params?.locale);
   const dict = getDictionary(locale);
   const sp = dict.scenarioPage;
+  const t = TEXT[locale];
 
   const [origin, setOrigin] = useState<string>(SITE_URL);
-  const [sandboxIdx, setSandboxIdx] = useState(0);
+  const [sandbox, setSandbox] =
+    useState<(typeof SANDBOX_VALUES)[number]>("allow-scripts");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
     "idle"
   );
@@ -47,16 +72,7 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
     if (typeof window !== "undefined") setOrigin(window.location.origin);
   }, []);
 
-  const sandbox = SANDBOX_VALUES[sandboxIdx] ?? null;
-  // ?lang= 으로 임베드 페이지에 부모 사이트의 locale 전달
-  const url = `${origin}/embed/${slug}?lang=${locale}`;
-  const sandboxAttr =
-    sandbox === null
-      ? ""
-      : sandbox === ""
-      ? " sandbox"
-      : ` sandbox="${sandbox}"`;
-  const snippet = `<iframe src="${url}" title="XSS Playground - ${title}"${sandboxAttr} width="600" height="420" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const snippet = embedCode(origin, slug, locale, title, { sandbox });
 
   const handleCopy = async () => {
     const copied = await copyText(snippet);
@@ -75,26 +91,27 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
     <div className="card" data-only-standalone>
       <strong>{sp.embedSnippet}</strong>
       <p style={{ color: "var(--text-dim)", margin: "6px 0 0" }}>
-        {sp.embedSnippetDescription}
+        {t.description}
       </p>
       <div className="actions" style={{ marginTop: 10 }}>
-        {sp.sandboxPresetLabels.map((label, i) => (
+        {SANDBOX_VALUES.map(value => (
           <button
-            key={i}
-            onClick={() => setSandboxIdx(i)}
+            key={value}
+            aria-pressed={sandbox === value}
+            onClick={() => setSandbox(value)}
             style={
-              sandboxIdx === i
+              sandbox === value
                 ? { borderColor: "var(--accent)", color: "var(--accent)" }
                 : undefined
             }
           >
-            {label}
+            {value === "" ? t.locked : t.scripts}
           </button>
         ))}
       </div>
-      {sandbox === null && (
-        <div className="callout danger" style={{ marginBottom: 10 }}>
-          {sp.unrestrictedSandboxWarning}
+      {sandbox === "" && (
+        <div className="callout" style={{ marginBottom: 10 }}>
+          {t.lockedNote}
         </div>
       )}
       <pre>{snippet}</pre>

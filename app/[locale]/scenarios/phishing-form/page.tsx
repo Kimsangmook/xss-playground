@@ -6,19 +6,19 @@ import { EmbedSnippet } from "@/app/EmbedSnippet";
 import { ScenarioHeader } from "@/app/ScenarioHeader";
 import { findScenario } from "@/lib/scenarios";
 import { useScenarioBody } from "../useScenarioBody";
-import { useState } from "react";
 
 const PhishingFormPage = () => {
   const scenario = findScenario("phishing-form")!;
   const { lines, push, clear } = useLog();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const { actions, log, text, explanation, scenarioPage } =
     useScenarioBody("phishing-form");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    push(log("captured", { email, password }));
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    event.currentTarget.reset();
+    push(
+      log("captured", { email: "demo@example.invalid", password: "••••••••" })
+    );
     push(log("notice"));
   };
 
@@ -30,19 +30,19 @@ const PhishingFormPage = () => {
       <div className="callout danger">{text("callout")}</div>
 
       <h2>{text("formHeading")}</h2>
-      <form onSubmit={handleSubmit} className="card" style={{ maxWidth: 360 }}>
+      <form
+        onSubmit={handleSubmit}
+        className="card"
+        style={{ maxWidth: 360 }}
+        autoComplete="off"
+      >
         <div style={{ marginBottom: 8 }}>
           <div
             style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 4 }}
           >
             {text("emailLabel")}
           </div>
-          <input
-            type="email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            placeholder={text("emailPlaceholder")}
-          />
+          <input type="email" placeholder={text("emailPlaceholder")} />
         </div>
         <div style={{ marginBottom: 12 }}>
           <div
@@ -50,11 +50,7 @@ const PhishingFormPage = () => {
           >
             {text("passwordLabel")}
           </div>
-          <input
-            type="password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-          />
+          <input type="password" />
         </div>
         <button className="danger" type="submit">
           {actions("submit")}

@@ -45,7 +45,10 @@ catch (e) { document.documentElement.classList.add('embed'); }
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   // middleware 에서 주입한 x-locale 헤더로 SSR 시점부터 html lang 을 정확히 잡는다.
-  const headerLocale = headers().get("x-locale") as Locale | null;
+  const requestHeaders = headers();
+  const headerLocale = requestHeaders.get("x-locale") as Locale | null;
+  const pathname = requestHeaders.get("x-pathname");
+  const isEmbed = pathname === "/embed" || pathname?.startsWith("/embed/");
   const lang =
     headerLocale && LOCALES.includes(headerLocale)
       ? headerLocale
@@ -58,7 +61,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
       </head>
       <body>
         {children}
-        <Analytics />
+        {!isEmbed && <Analytics />}
       </body>
     </html>
   );

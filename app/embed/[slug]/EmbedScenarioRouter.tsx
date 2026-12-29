@@ -1,16 +1,19 @@
 "use client";
 
+import type { Locale } from "@/i18n/types";
 import { SCENARIO_EMBEDS } from "./scenarios";
 import { EmbedContextProvider } from "./EmbedContext";
 
 interface IEmbedScenarioRouterProps {
   slug: string;
   title: string;
+  locale: Locale;
 }
 
 export const EmbedScenarioRouter = ({
   slug,
   title,
+  locale,
 }: IEmbedScenarioRouterProps) => {
   const Comp = SCENARIO_EMBEDS[slug];
 
@@ -26,7 +29,7 @@ export const EmbedScenarioRouter = ({
   }
 
   return (
-    <EmbedContextProvider slug={slug}>
+    <EmbedContextProvider slug={slug} locale={locale}>
       <Comp />
     </EmbedContextProvider>
   );
