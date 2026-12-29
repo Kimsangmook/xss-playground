@@ -1,20 +1,14 @@
 "use client";
 
-import { findScenario } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 export const PhishingFormLab = () => {
-  const scenario = findScenario("phishing-form")!;
   const { lines, push, clear } = useLog();
-  const { actions, log, text, explanation, scenarioPage } =
-    useScenarioBody("phishing-form");
+  const { actions, log, text } = useScenarioBody("phishing-form");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    event.currentTarget.reset();
     push(
       log("captured", { email: "demo@example.invalid", password: "••••••••" })
     );
@@ -23,9 +17,6 @@ export const PhishingFormLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="phishing-form" />
-
       <div className="callout danger">{text("callout")}</div>
 
       <h2>{text("formHeading")}</h2>
@@ -41,7 +32,7 @@ export const PhishingFormLab = () => {
           >
             {text("emailLabel")}
           </div>
-          <input type="email" placeholder={text("emailPlaceholder")} />
+          <input type="email" value="demo@example.invalid" readOnly />
         </div>
         <div style={{ marginBottom: 12 }}>
           <div
@@ -49,7 +40,7 @@ export const PhishingFormLab = () => {
           >
             {text("passwordLabel")}
           </div>
-          <input type="password" />
+          <input type="password" value="sample-only" readOnly />
         </div>
         <button className="danger" type="submit">
           {actions("submit")}
@@ -61,13 +52,6 @@ export const PhishingFormLab = () => {
         <button onClick={clear}>{actions("clearLog")}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{scenarioPage.explanation}</h2>
-      <ul>
-        {explanation.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

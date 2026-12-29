@@ -1,3 +1,3 @@
 export { EmbedSnippet } from "./ui/EmbedSnippet";
-export { QuickEmbedCopy } from "./ui/QuickEmbedCopy";
-export { QuickPayloadCopy } from "./ui/QuickPayloadCopy";
+export { QuickTestCode } from "./ui/QuickTestCode";
+export { TestCodePanel } from "./ui/TestCodePanel";

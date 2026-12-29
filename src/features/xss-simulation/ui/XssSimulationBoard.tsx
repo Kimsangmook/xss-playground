@@ -357,7 +357,9 @@ export const XssSimulationBoard = ({ locale }: IXssSimulationBoardProps) => {
   };
 
   const goBack = () => {
-    if (window.history.length > 1) {
+    // 다른 사이트에서 바로 들어왔다면 뒤로 가지 않고 홈으로 간다.
+    const isFromHere = document.referrer.startsWith(window.location.origin);
+    if (isFromHere && window.history.length > 1) {
       window.history.back();
       return;
     }

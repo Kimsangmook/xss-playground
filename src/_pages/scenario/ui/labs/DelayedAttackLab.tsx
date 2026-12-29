@@ -4,21 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import {
   buildRedirectTarget,
   embedCode,
-  findScenario,
   RedirectPreview,
   SCENARIO_I18N,
 } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
 import { SITE_URL } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 type Action = "top-redirect" | "post-message" | "form-submit" | "open-popup";
 
 export const DelayedAttackLab = () => {
-  const scenario = findScenario("delayed-attack")!;
   const locale = useLocale();
   const { lines, push, clear } = useLog();
   const [delay, setDelay] = useState(5);
@@ -90,9 +86,6 @@ export const DelayedAttackLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="delayed-attack" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="kv">
         <div className="k">{t.text?.actionLabel}</div>
@@ -165,13 +158,6 @@ export const DelayedAttackLab = () => {
       <pre>
         {embedCode(origin, "delayed-attack", locale, t.title, { delay: 5 })}
       </pre>
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {t.explanation?.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

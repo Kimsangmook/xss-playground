@@ -20,18 +20,12 @@ export const generateMetadata = ({ params }: IProps): Metadata =>
 
 export const EmbedPage = ({ params }: IProps) => {
   const scenario = findScenario(params.slug);
-  if (!scenario) notFound();
+  if (!scenario || (scenario.surface ?? "iframe") !== "iframe") notFound();
   const requestedLocale = headers().get("x-locale") as Locale | null;
   const locale =
     requestedLocale && LOCALES.includes(requestedLocale)
       ? requestedLocale
       : DEFAULT_LOCALE;
 
-  return (
-    <EmbedScenarioRouter
-      slug={params.slug}
-      title={scenario.title}
-      locale={locale}
-    />
-  );
+  return <EmbedScenarioRouter slug={params.slug} locale={locale} />;
 };

@@ -1,16 +1,18 @@
 "use client";
 
-import { buildRedirectTarget, findScenario } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { useEffect, useRef } from "react";
+import { buildRedirectTarget } from "@/entities/scenario";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 export const TopRedirectLab = () => {
-  const scenario = findScenario("top-redirect")!;
   const { lines, push, clear } = useLog();
   const autoFireSec = 5;
-  const { locale, actions, log, explanation, scenarioPage } =
+  const timer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const { locale, actions, log, scenarioPage } =
     useScenarioBody("top-redirect");
   const target = buildRedirectTarget(
     typeof window === "undefined" ? "" : window.location.origin,
@@ -64,16 +66,12 @@ export const TopRedirectLab = () => {
 
   const scheduleAuto = () => {
     push(log("autoScheduled", { n: autoFireSec }));
-    setTimeout(() => {
-      tryTopLocation();
-    }, autoFireSec * 1000);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(tryTopLocation, autoFireSec * 1000);
   };
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="top-redirect" />
-
       <h2>{scenarioPage.actions}</h2>
       <div className="actions">
         <button className="danger" onClick={tryTopLocation}>
@@ -92,13 +90,6 @@ export const TopRedirectLab = () => {
         <button onClick={clear}>{actions("clearLog")}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{scenarioPage.explanation}</h2>
-      <ul>
-        {explanation.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

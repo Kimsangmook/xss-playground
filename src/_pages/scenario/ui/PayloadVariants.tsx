@@ -1,0 +1,56 @@
+"use client";
+
+import type { IPayloadExample } from "@/entities/scenario";
+import type { Locale } from "@/shared/config";
+import { useLocale } from "@/shared/i18n";
+import { CopyButton } from "@/shared/ui";
+
+const TEXT: Record<Locale, { title: string; intro: string; copy: string }> = {
+  ko: {
+    title: "필터를 더 시험하는 변형",
+    intro:
+      "이동하지 않고 알림창이나 화면 표시로 실행 여부만 알려 줍니다. 필터가 어떤 모양을 놓치는지 비교할 때 쓰세요.",
+    copy: "복사",
+  },
+  en: {
+    title: "Variants for testing filters",
+    intro:
+      "These do not navigate. They only show whether they ran, with an alert or a marker. Use them to compare which forms your filter misses.",
+    copy: "Copy",
+  },
+  ja: {
+    title: "フィルターを試すバリエーション",
+    intro:
+      "移動はせず、アラートや目印で実行されたかどうかだけを示します。フィルターがどの形を見逃すかを比べるときに使います。",
+    copy: "コピー",
+  },
+  zh: {
+    title: "用于测试过滤器的变体",
+    intro:
+      "这些代码不会跳转，只用弹窗或标记显示是否运行。可用来比较过滤器漏掉了哪些形式。",
+    copy: "复制",
+  },
+};
+
+interface Props {
+  payloads: IPayloadExample[];
+}
+
+export const PayloadVariants = ({ payloads }: Props) => {
+  const t = TEXT[useLocale()];
+
+  return (
+    <section className="card">
+      <h2>{t.title}</h2>
+      <p>{t.intro}</p>
+      {payloads.map(payload => (
+        <div key={payload.value}>
+          <strong>{payload.label}</strong>
+          {payload.note && <p>{payload.note}</p>}
+          <pre>{payload.value}</pre>
+          <CopyButton value={payload.value} label={t.copy} />
+        </div>
+      ))}
+    </section>
+  );
+};

@@ -1,18 +1,16 @@
 "use client";
 
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const NotificationPermissionLab = () => {
-  const scenario = findScenario("notification-permission")!;
   const { lines, push, clear } = useLog();
   const t = SCENARIO_I18N["notification-permission"][useLocale()];
 
   const tryRequest = async () => {
+    if (!("Notification" in window)) return push(t.log.noPermission);
     push(formatMessage(t.log.current, { value: Notification.permission }));
     try {
       const result = await Notification.requestPermission();
@@ -23,6 +21,7 @@ export const NotificationPermissionLab = () => {
   };
 
   const tryShow = () => {
+    if (!("Notification" in window)) return push(t.log.noPermission);
     push(formatMessage(t.log.permission, { value: Notification.permission }));
     if (Notification.permission !== "granted") {
       push(t.log.noPermission);
@@ -30,16 +29,13 @@ export const NotificationPermissionLab = () => {
     }
     new Notification(t.notification.title, {
       body: t.notification.body,
-      icon: "/favicon.ico",
+      icon: "/icon.svg",
     });
     push(t.log.fired);
   };
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="notification-permission" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
         <button className="danger" onClick={tryRequest}>
@@ -51,13 +47,6 @@ export const NotificationPermissionLab = () => {
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {(t.explanation ?? []).map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

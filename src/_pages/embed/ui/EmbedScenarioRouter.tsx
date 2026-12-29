@@ -1,36 +1,20 @@
 "use client";
 
 import type { Locale } from "@/shared/config";
-import { SCENARIO_EMBEDS } from "./scenarioEmbeds";
 import { EmbedContextProvider } from "../model/EmbedContext";
+import { SCENARIO_EMBEDS } from "./scenarioEmbeds";
 
-interface IEmbedScenarioRouterProps {
+interface Props {
   slug: string;
-  title: string;
   locale: Locale;
 }
 
-export const EmbedScenarioRouter = ({
-  slug,
-  title,
-  locale,
-}: IEmbedScenarioRouterProps) => {
-  const Comp = SCENARIO_EMBEDS[slug];
-
-  if (!Comp) {
-    return (
-      <div style={{ padding: 16 }}>
-        <strong>{title}</strong>
-        <p style={{ color: "var(--text-dim)" }}>
-          Scenario embed not implemented yet.
-        </p>
-      </div>
-    );
-  }
+export const EmbedScenarioRouter = ({ slug, locale }: Props) => {
+  const Embed = SCENARIO_EMBEDS[slug];
 
   return (
     <EmbedContextProvider slug={slug} locale={locale}>
-      <Comp />
+      <Embed />
     </EmbedContextProvider>
   );
 };

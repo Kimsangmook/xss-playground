@@ -1,14 +1,11 @@
 "use client";
 
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const SopProbeLab = () => {
-  const scenario = findScenario("sop-probe")!;
   const { lines, push, clear } = useLog();
   const t = SCENARIO_I18N["sop-probe"][useLocale()];
 
@@ -47,6 +44,7 @@ export const SopProbeLab = () => {
     try {
       localStorage.setItem("attacker-probe", "ok");
       const v = localStorage.getItem("attacker-probe");
+      localStorage.removeItem("attacker-probe");
       push(formatMessage(t.log?.ownStorage, { value: v ?? "" }));
     } catch (e) {
       push(formatMessage(t.log?.failed, { message: (e as Error).message }));
@@ -68,9 +66,6 @@ export const SopProbeLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="sop-probe" />
-
       <div className="callout">{t.text?.callout}</div>
 
       <h2>{t.actionsHeading}</h2>
@@ -91,13 +86,6 @@ export const SopProbeLab = () => {
         <button onClick={clear}>{t.buttons?.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {t.explanation?.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

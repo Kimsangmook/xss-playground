@@ -1,18 +1,11 @@
 "use client";
 
-import {
-  buildRedirectTarget,
-  findScenario,
-  SCENARIO_I18N,
-} from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { buildRedirectTarget, SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const PopupSpamLab = () => {
-  const scenario = findScenario("popup-spam")!;
   const locale = useLocale();
   const { lines, push, clear } = useLog();
   const t = SCENARIO_I18N["popup-spam"][locale];
@@ -44,7 +37,7 @@ export const PopupSpamLab = () => {
       push(
         formatMessage(t.log.floodItem, {
           n: i + 1,
-          result: w ? "opened" : "blocked",
+          result: w ? t.log.returnWindow : t.log.returnBlocked,
         })
       );
     }
@@ -52,21 +45,11 @@ export const PopupSpamLab = () => {
 
   const tryOpenerTakeover = () => {
     push(t.log.tabnab1);
-    const w = window.open("about:blank", "_blank");
-    if (!w) return push(t.log.popupBlocked);
-    try {
-      // This page opens a same-origin popup; real tabnabbing runs inside the new tab.
-      push(t.log.tabnab2);
-    } catch (e) {
-      push(formatMessage(t.log.blocked, { message: (e as Error).message }));
-    }
+    push(t.log.tabnab2);
   };
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="popup-spam" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
         <button className="danger" onClick={openSelf}>
@@ -82,13 +65,6 @@ export const PopupSpamLab = () => {
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {(t.explanation ?? []).map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

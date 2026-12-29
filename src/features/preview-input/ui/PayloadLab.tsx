@@ -1,13 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import { escapeHtml } from "@/shared/lib";
 
-interface IPayloadLabProps {
-  previewMode?: "srcdoc" | "innerHTML";
+/** 완성된 문서가 아니라 innerHTML로 넣은 조각으로 설명하는 시나리오 */
+const FRAGMENT_SCENARIOS = [
+  "dom-innerhtml-sink",
+  "event-handler-attribute",
+  "javascript-url",
+];
+
+interface Props {
+  slug: string;
 }
 
 const DEFAULT_SAMPLE = "<strong>Sample text</strong>";
@@ -114,11 +120,9 @@ const TEXT = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
-export const PayloadLab = ({ previewMode = "srcdoc" }: IPayloadLabProps) => {
-  const pathname = usePathname();
+export const PayloadLab = ({ slug }: Props) => {
   const locale = useLocale();
   const t = TEXT[locale];
-  const slug = pathname?.split("/").filter(Boolean).pop() ?? "";
   const scenarioSample = SCENARIO_SAMPLES[slug] ?? DEFAULT_SAMPLE;
   const [selectedSample, setSelectedSample] = useState(scenarioSample);
   const [input, setInput] = useState(scenarioSample);
@@ -130,7 +134,9 @@ export const PayloadLab = ({ previewMode = "srcdoc" }: IPayloadLabProps) => {
       <section className="card">
         <p>{t.scope}</p>
         <p>
-          {previewMode === "srcdoc" ? t.documentParsing : t.fragmentParsing}
+          {FRAGMENT_SCENARIOS.includes(slug)
+            ? t.fragmentParsing
+            : t.documentParsing}
         </p>
         <div className="actions">
           {[

@@ -17,7 +17,7 @@ export const renderHtml = (
   filter: FilterMode
 ) => {
   const value = applyFilter(input, filter);
-  if (context === "input") return `<input type="name" value="${value}">`;
+  if (context === "input") return `<input type="text" value="${value}">`;
   if (context === "textarea") return `<textarea>${value}</textarea>`;
   if (context === "script") {
     return `<script>\n  window.profile = ${value}\n</script>`;

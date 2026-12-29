@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { embedCode, findScenario, getScenarioI18n } from "@/entities/scenario";
-import { SITE_URL } from "@/shared/config";
+import { useState } from "react";
+import { embedCode, getScenarioI18n } from "@/entities/scenario";
 import { getDictionary, useLocale } from "@/shared/i18n";
-import { copyText } from "@/shared/lib";
+import { useSiteOrigin } from "@/shared/lib";
+import { CopyButton } from "@/shared/ui";
 
 interface IEmbedSnippetProps {
   slug: string;
@@ -47,33 +47,12 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
   const sp = dict.scenarioPage;
   const t = TEXT[locale];
 
-  const [origin, setOrigin] = useState<string>(SITE_URL);
+  const origin = useSiteOrigin();
   const [sandbox, setSandbox] =
     useState<(typeof SANDBOX_VALUES)[number]>("allow-scripts");
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-    "idle"
-  );
-  const scenario = findScenario(slug);
-  const title = getScenarioI18n(locale, slug)?.title ?? scenario?.title ?? slug;
-
-  useEffect(() => {
-    if (typeof window !== "undefined") setOrigin(window.location.origin);
-  }, []);
+  const title = getScenarioI18n(locale, slug)?.title ?? slug;
 
   const snippet = embedCode(origin, slug, locale, title, { sandbox });
-
-  const handleCopy = async () => {
-    const copied = await copyText(snippet);
-    setCopyState(copied ? "copied" : "failed");
-    window.setTimeout(() => setCopyState("idle"), 1800);
-  };
-
-  const copyLabel =
-    copyState === "copied"
-      ? sp.copied
-      : copyState === "failed"
-      ? sp.copyFailed
-      : sp.copySnippet;
 
   return (
     <div className="card" data-only-standalone>
@@ -104,9 +83,7 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
       )}
       <pre>{snippet}</pre>
       <div className="actions">
-        <button onClick={handleCopy} aria-live="polite">
-          {copyLabel}
-        </button>
+        <CopyButton value={snippet} label={sp.copySnippet} />
       </div>
     </div>
   );

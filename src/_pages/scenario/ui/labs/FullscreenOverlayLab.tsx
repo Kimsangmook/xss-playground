@@ -1,17 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { findScenario } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 export const FullscreenOverlayLab = () => {
-  const scenario = findScenario("fullscreen-overlay")!;
   const { lines, push, clear } = useLog();
   const [showOverlay, setShowOverlay] = useState(false);
-  const { actions, log, text, explanation, scenarioPage } =
+  const { actions, log, text, scenarioPage } =
     useScenarioBody("fullscreen-overlay");
 
   const tryRealFullscreen = async () => {
@@ -26,9 +22,6 @@ export const FullscreenOverlayLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="fullscreen-overlay" />
-
       <h2>{scenarioPage.actions}</h2>
       <div className="callout">{text("callout")}</div>
       <div className="actions">
@@ -70,6 +63,8 @@ export const FullscreenOverlayLab = () => {
                 {text("emailLabel")}
               </label>
               <input
+                value="demo@example.invalid"
+                readOnly
                 style={{
                   display: "block",
                   width: "100%",
@@ -88,6 +83,8 @@ export const FullscreenOverlayLab = () => {
               </label>
               <input
                 type="password"
+                value="sample-only"
+                readOnly
                 style={{
                   display: "block",
                   width: "100%",
@@ -131,13 +128,6 @@ export const FullscreenOverlayLab = () => {
           </div>
         </div>
       )}
-
-      <h2>{scenarioPage.explanation}</h2>
-      <ul>
-        {explanation.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

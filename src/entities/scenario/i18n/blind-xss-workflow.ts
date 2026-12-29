@@ -3,13 +3,13 @@ import type { IScenarioPageI18n } from "../model/types";
 
 const payloads = [
   {
-    label: "same-origin callback probe",
-    value:
-      "<img src=x onerror=\"fetch('/redirected?from=blind-xss&surface=admin-log',{mode:'no-cors'})\">",
+    label: "console marker",
+    value: "<img src=x onerror=\"console.info('xss-playground')\">",
   },
   {
-    label: "passive image beacon",
-    value: '<img src="/redirected?from=blind-xss-image" alt="blind-xss-probe">',
+    label: "page marker",
+    value:
+      "<img src=x onerror=\"this.replaceWith('XSS Playground: script ran here')\">",
   },
 ];
 
@@ -25,11 +25,11 @@ const ko: IScenarioPageI18n = {
   payloads: [
     {
       ...payloads[0],
-      note: "실제 테스트에서는 본인이 소유한 callback endpoint 로 교체해 지연 실행을 기록한다.",
+      note: "관리자 화면처럼 나중에 열리는 곳에서 콘솔에 표시가 남는지 확인합니다.",
     },
     {
       ...payloads[1],
-      note: "script 없이도 나중에 렌더링된 화면에서 외부/내부 요청이 발생하는지 확인한다.",
+      note: "콘솔을 볼 수 없는 화면이라면, 깨진 이미지 자리가 안내 문구로 바뀌는지 확인합니다.",
     },
   ],
   explanationHeading: "해설",
@@ -52,11 +52,11 @@ const en: IScenarioPageI18n = {
   payloads: [
     {
       ...payloads[0],
-      note: "Replace with a callback endpoint you own during authorized testing.",
+      note: "Open the screens that render this input later, such as an admin view, and look for the marker in the console.",
     },
     {
       ...payloads[1],
-      note: "Checks whether a later-rendered surface triggers a request even without script.",
+      note: "If you cannot open the console there, check whether the broken image is replaced with the marker text.",
     },
   ],
   explanationHeading: "Explanation",
@@ -79,11 +79,11 @@ const ja: IScenarioPageI18n = {
   payloads: [
     {
       ...payloads[0],
-      note: "許可されたテストでは自分が所有する callback endpoint に置き換えます。",
+      note: "管理画面など、後から入力を表示する画面を開き、コンソールに目印が残るか確認します。",
     },
     {
       ...payloads[1],
-      note: "script なしでも後から描画される画面で request が発生するか確認します。",
+      note: "コンソールを開けない画面では、壊れた画像が目印の文に置き換わるか確認します。",
     },
   ],
   explanationHeading: "解説",
@@ -106,11 +106,11 @@ const zh: IScenarioPageI18n = {
   payloads: [
     {
       ...payloads[0],
-      note: "授权测试时替换为你自己拥有的 callback endpoint。",
+      note: "打开稍后才显示该输入的页面（例如管理后台），查看控制台中是否出现标记。",
     },
     {
       ...payloads[1],
-      note: "检查即使没有脚本，后续渲染页面是否也会触发请求。",
+      note: "如果无法打开控制台，请查看损坏的图片是否被标记文字替换。",
     },
   ],
   explanationHeading: "说明",

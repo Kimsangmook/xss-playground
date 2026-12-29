@@ -1,14 +1,11 @@
 "use client";
 
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const HistoryPollutionLab = () => {
-  const scenario = findScenario("history-pollution")!;
   const { lines, push, clear } = useLog();
   const t = SCENARIO_I18N["history-pollution"][useLocale()];
 
@@ -24,9 +21,6 @@ export const HistoryPollutionLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="history-pollution" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
         <button onClick={() => previewEntries(10)}>
@@ -39,13 +33,6 @@ export const HistoryPollutionLab = () => {
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {(t.explanation ?? []).map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

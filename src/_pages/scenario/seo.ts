@@ -6,7 +6,7 @@ import { createSeoMetadata, getLocalizedUrl } from "@/shared/seo";
 export const createScenarioSeoMetadata = (locale: Locale, slug: string) => {
   const dict = getDictionary(locale);
   const scenario = findScenario(slug);
-  const meta = getScenarioI18n(locale, slug) ?? scenario;
+  const meta = getScenarioI18n(locale, slug);
 
   if (!scenario || !meta) return {};
 
@@ -28,7 +28,7 @@ export const createScenarioSeoMetadata = (locale: Locale, slug: string) => {
 export const createScenarioJsonLd = (locale: Locale, slug: string) => {
   const dict = getDictionary(locale);
   const scenario = findScenario(slug);
-  const meta = scenario ? getScenarioI18n(locale, slug) ?? scenario : null;
+  const meta = getScenarioI18n(locale, slug);
   const url = getLocalizedUrl(locale, `/scenarios/${slug}`);
 
   return {

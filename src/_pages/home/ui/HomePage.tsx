@@ -6,7 +6,7 @@ import {
   getScenarioI18n,
   SCENARIOS,
 } from "@/entities/scenario";
-import { QuickEmbedCopy, QuickPayloadCopy } from "@/features/copy-code";
+import { QuickTestCode } from "@/features/copy-code";
 import { isLocale, SITE_AUTHOR, SOCIAL } from "@/shared/config";
 import { getDictionary } from "@/shared/i18n";
 import { AdSlot, JsonLdScript } from "@/shared/ui";
@@ -95,7 +95,7 @@ export const HomePage = ({ params }: IProps) => {
               <div className="scenario-card-list">
                 {items.map(s => {
                   const meta = getScenarioI18n(locale, s.slug);
-                  const title = meta?.title ?? s.title;
+                  const title = meta?.title ?? s.slug;
                   const href = `/${locale}/scenarios/${s.slug}`;
                   return (
                     <article key={s.slug} className="card scenario-card">
@@ -106,17 +106,8 @@ export const HomePage = ({ params }: IProps) => {
                       <Link href={href} className="scenario-card-title">
                         <strong>{title}</strong>
                       </Link>
-                      <p>{meta?.summary ?? s.summary}</p>
-                      {(s.surface ?? "iframe") === "iframe" ? (
-                        <QuickEmbedCopy slug={s.slug} title={title} />
-                      ) : (
-                        <QuickPayloadCopy
-                          payload={
-                            (meta?.payloads ?? s.payloads)?.[0]?.value ?? ""
-                          }
-                          title={title}
-                        />
-                      )}
+                      <p>{meta?.summary}</p>
+                      <QuickTestCode slug={s.slug} />
                     </article>
                   );
                 })}

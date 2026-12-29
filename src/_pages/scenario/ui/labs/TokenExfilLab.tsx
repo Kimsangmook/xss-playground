@@ -1,14 +1,11 @@
 "use client";
 
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const TokenExfilLab = () => {
-  const scenario = findScenario("token-exfil")!;
   const { lines, push, clear } = useLog();
   const t = SCENARIO_I18N["token-exfil"][useLocale()];
 
@@ -71,9 +68,6 @@ export const TokenExfilLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="token-exfil" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
         <button onClick={runAll}>{t.buttons?.runAll}</button>
@@ -89,13 +83,6 @@ export const TokenExfilLab = () => {
         <button onClick={clear}>{t.buttons?.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {t.explanation?.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

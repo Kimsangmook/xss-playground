@@ -1,32 +1,26 @@
 "use client";
 
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const AutoDownloadLab = () => {
-  const scenario = findScenario("auto-download")!;
   const { lines, push, clear } = useLog();
   const t = SCENARIO_I18N["auto-download"][useLocale()];
 
   const tryBlobDownload = () => {
     push(t.log.tryBlob);
-    const blob = new Blob(
-      [
-        "This file was downloaded without user click.\nIf you see this, the iframe controlled your browser to download a file.",
-      ],
-      { type: "text/plain" }
-    );
+    const blob = new Blob(["XSS Playground sample file."], {
+      type: "text/plain",
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "definitely-not-malware.txt";
+    a.download = "xss-playground-sample.txt";
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     push(t.log.blobDone);
   };
 
@@ -48,9 +42,6 @@ export const AutoDownloadLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="auto-download" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="actions">
         <button className="danger" onClick={tryBlobDownload}>
@@ -63,13 +54,6 @@ export const AutoDownloadLab = () => {
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {(t.explanation ?? []).map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

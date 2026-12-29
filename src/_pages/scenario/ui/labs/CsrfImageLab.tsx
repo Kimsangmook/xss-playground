@@ -1,15 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const CsrfImageLab = () => {
-  const scenario = findScenario("csrf-image")!;
   const { lines, push, clear } = useLog();
   const [restrictImageSource, setRestrictImageSource] = useState(false);
   const t = SCENARIO_I18N["csrf-image"][useLocale()];
@@ -22,9 +19,6 @@ export const CsrfImageLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="csrf-image" />
-
       <h2>{t.actionsHeading}</h2>
       <label>
         <input
@@ -40,13 +34,6 @@ export const CsrfImageLab = () => {
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {(t.explanation ?? []).map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

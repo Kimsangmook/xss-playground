@@ -27,15 +27,15 @@ export const ScenarioHeader = ({ scenario }: IScenarioHeaderProps) => {
   const sp = dict.scenarioPage;
   const meta = getScenarioI18n(locale, scenario.slug);
   const surface = scenario.surface ?? "iframe";
-  const checks = meta?.checks ?? scenario.checks;
+  const checks = meta?.checks;
 
   return (
     <>
       <h1>
-        {meta?.title ?? scenario.title}
+        {meta?.title}
         <span className="embed-badge">{sp.embeddedBadge}</span>
       </h1>
-      <p className="summary">{meta?.summary ?? scenario.summary}</p>
+      <p className="summary">{meta?.summary}</p>
 
       {surface === "iframe" ? (
         <div className="card" data-only-standalone>

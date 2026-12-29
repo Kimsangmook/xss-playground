@@ -2,9 +2,15 @@
 
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import { PayloadScenario } from "./PayloadScenario";
+import { findScenario, getScenarioI18n } from "@/entities/scenario";
+import { EmbedSnippet, TestCodePanel } from "@/features/copy-code";
+import { PayloadLab } from "@/features/preview-input";
+import { getDictionary, useLocale } from "@/shared/i18n";
+import { CodeText } from "@/shared/ui";
+import { PayloadVariants } from "./PayloadVariants";
+import { ScenarioHeader } from "./ScenarioHeader";
 
-/** 직접 조작하는 실습이 있는 시나리오. 나머지는 PayloadScenario가 그린다. */
+/** 직접 조작하는 실습이 있는 시나리오. 나머지는 입력 미리보기를 쓴다. */
 const LABS: Record<string, ComponentType> = {
   "auto-download": dynamic(() =>
     import("./labs/AutoDownloadLab").then(m => m.AutoDownloadLab)
@@ -71,6 +77,30 @@ interface Props {
 }
 
 export const ScenarioContent = ({ slug }: Props) => {
+  const locale = useLocale();
+  const scenario = findScenario(slug)!;
+  const t = getScenarioI18n(locale, slug)!;
+  const { explanation } = getDictionary(locale).scenarioPage;
   const Lab = LABS[slug];
-  return Lab ? <Lab /> : <PayloadScenario slug={slug} />;
+
+  return (
+    <>
+      <ScenarioHeader scenario={scenario} />
+      <TestCodePanel slug={slug} />
+      {t.payloads && <PayloadVariants payloads={t.payloads} />}
+
+      {Lab ? <Lab /> : <PayloadLab slug={slug} />}
+
+      <h2>{explanation}</h2>
+      <ul>
+        {(t.explanation ?? []).map(text => (
+          <li key={text}>
+            <CodeText>{text}</CodeText>
+          </li>
+        ))}
+      </ul>
+
+      {Lab && <EmbedSnippet slug={slug} />}
+    </>
+  );
 };

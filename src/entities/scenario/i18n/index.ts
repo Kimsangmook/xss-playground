@@ -1,5 +1,4 @@
 import { type Locale } from "@/shared/config";
-import { findScenario } from "../model/scenarios";
 import type { IScenarioPageI18n } from "../model/types";
 
 import { I18N as autoDownload } from "./auto-download";
@@ -75,14 +74,4 @@ const TABLE: Record<string, Record<Locale, IScenarioPageI18n> | undefined> =
 export const getScenarioI18n = (
   locale: Locale,
   slug: string
-): IScenarioPageI18n | null => {
-  const scenario = findScenario(slug);
-  const source = TABLE[slug]?.[locale];
-  if (!source) return scenario ?? null;
-
-  return {
-    ...source,
-    checks: source.checks ?? scenario?.checks,
-    payloads: source.payloads ?? scenario?.payloads,
-  };
-};
+): IScenarioPageI18n | null => TABLE[slug]?.[locale] ?? null;

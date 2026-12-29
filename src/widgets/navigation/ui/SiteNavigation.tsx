@@ -7,6 +7,7 @@ import {
   ALL_CATEGORIES,
   getRedirectedContext,
   getScenarioI18n,
+  parseArrivalHash,
   SCENARIOS,
 } from "@/entities/scenario";
 import { type Locale, LOCALE_LABEL, LOCALES } from "@/shared/config";
@@ -60,8 +61,21 @@ function RedirectedLanguageLinks(props: ILanguageLinksProps) {
   if (source) params.set("from", source);
   if (surface) params.set("surface", surface);
   const query = params.toString();
+  const [hash, setHash] = useState("");
 
-  return <LanguageLinks {...props} search={query ? `?${query}` : ""} />;
+  // 언어를 바꿔도 실행 위치와 결과가 남도록, 확인한 값만 이어 붙인다.
+  useEffect(() => {
+    const { place, result } = parseArrivalHash(window.location.hash);
+    const values = new URLSearchParams();
+    if (place.kind === "site") values.set("at", place.origin);
+    if (place.kind === "opaque") values.set("at", "null");
+    if (result) values.set("result", result);
+    setHash(values.size > 0 ? `#${values}` : "");
+  }, []);
+
+  return (
+    <LanguageLinks {...props} search={`${query ? `?${query}` : ""}${hash}`} />
+  );
 }
 
 function NavigationLanguageLinks(props: ILanguageLinksProps) {
@@ -213,7 +227,7 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
                         const href = `${linkBase}/scenarios/${scenario.slug}`;
                         const title =
                           getScenarioI18n(locale, scenario.slug)?.title ??
-                          scenario.title;
+                          scenario.slug;
                         const active = isExactActive(href);
                         return (
                           <Link
@@ -312,7 +326,7 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
                     const href = `${linkBase}/scenarios/${scenario.slug}`;
                     const title =
                       getScenarioI18n(locale, scenario.slug)?.title ??
-                      scenario.title;
+                      scenario.slug;
                     const active = isExactActive(href);
                     return (
                       <Link

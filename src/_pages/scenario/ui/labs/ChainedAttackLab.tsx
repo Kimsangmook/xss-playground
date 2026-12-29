@@ -1,14 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  buildRedirectTarget,
-  findScenario,
-  RedirectPreview,
-} from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { buildRedirectTarget, RedirectPreview } from "@/entities/scenario";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 import { useScenarioBody } from "../../model/useScenarioBody";
 
 type Step = "idle" | "overlay" | "captured" | "redirected";
@@ -17,11 +11,10 @@ const SAMPLE_EMAIL = "learner@example.invalid";
 const REDIRECT_DELAY = 1500;
 
 export const ChainedAttackLab = () => {
-  const scenario = findScenario("chained-attack")!;
   const { lines, push, clear } = useLog();
   const [step, setStep] = useState<Step>("idle");
   const timer = useRef<number | undefined>();
-  const { locale, actions, log, text, explanation, scenarioPage } =
+  const { locale, actions, log, text, scenarioPage } =
     useScenarioBody("chained-attack");
   const target = buildRedirectTarget("", locale, "chained-attack");
 
@@ -52,9 +45,6 @@ export const ChainedAttackLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="chained-attack" />
-
       <h2>{scenarioPage.actions}</h2>
       <div className="actions">
         <button onClick={start} disabled={step !== "idle"}>
@@ -81,13 +71,6 @@ export const ChainedAttackLab = () => {
         <RedirectPreview locale={locale} target={target} />
       )}
       <Log lines={lines} />
-
-      <h2>{scenarioPage.explanation}</h2>
-      <ul>
-        {explanation.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

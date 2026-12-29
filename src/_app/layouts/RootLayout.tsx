@@ -54,6 +54,8 @@ export const RootLayout = ({ children }: { children: React.ReactNode }) => {
   const headerLocale = requestHeaders.get("x-locale") as Locale | null;
   const pathname = requestHeaders.get("x-pathname");
   const isEmbed = pathname === "/embed" || pathname?.startsWith("/embed/");
+  // 도착 화면 주소의 # 뒤에는 테스트한 사이트 주소가 있어 분석 도구에 넘기지 않는다.
+  const isArrival = /^\/[a-z]{2}\/redirected\/?$/.test(pathname ?? "");
   const lang =
     headerLocale && LOCALES.includes(headerLocale)
       ? headerLocale
@@ -66,7 +68,7 @@ export const RootLayout = ({ children }: { children: React.ReactNode }) => {
       </head>
       <body>
         {children}
-        {!isEmbed && <Analytics />}
+        {!isEmbed && !isArrival && <Analytics />}
       </body>
     </html>
   );

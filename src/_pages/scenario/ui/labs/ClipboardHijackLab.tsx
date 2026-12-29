@@ -1,14 +1,11 @@
 "use client";
 
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const ClipboardHijackLab = () => {
-  const scenario = findScenario("clipboard-hijack")!;
   const { lines, push, clear } = useLog();
   const t = SCENARIO_I18N["clipboard-hijack"][useLocale()];
 
@@ -22,9 +19,6 @@ export const ClipboardHijackLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="clipboard-hijack" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="card">{t.text.victim}</div>
       <div className="actions">
@@ -33,13 +27,6 @@ export const ClipboardHijackLab = () => {
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {(t.explanation ?? []).map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

@@ -1,15 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const FormAutoSubmitLab = () => {
-  const scenario = findScenario("form-auto-submit")!;
   const { lines, push, clear } = useLog();
   const [allowForms, setAllowForms] = useState(false);
   const t = SCENARIO_I18N["form-auto-submit"][useLocale()];
@@ -22,9 +19,6 @@ export const FormAutoSubmitLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="form-auto-submit" />
-
       <h2>{t.actionsHeading}</h2>
       <label>
         <input
@@ -41,13 +35,6 @@ export const FormAutoSubmitLab = () => {
         <button onClick={clear}>{t.buttons.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {(t.explanation ?? []).map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

@@ -1,15 +1,12 @@
 "use client";
 
 import { useRef } from "react";
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 export const AutoplayMediaLab = () => {
-  const scenario = findScenario("autoplay-media")!;
   const { lines, push, clear } = useLog();
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -66,22 +63,15 @@ export const AutoplayMediaLab = () => {
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="autoplay-media" />
-
       <h2>{t.actionsHeading}</h2>
       <video
         ref={videoRef}
-        src="https://www.w3schools.com/html/mov_bbb.mp4"
+        src="/media/sample.webm"
         controls
         playsInline
         style={{ width: 320, marginBottom: 8 }}
       />
-      <audio
-        ref={audioRef}
-        src="https://www.w3schools.com/html/horse.mp3"
-        controls
-      />
+      <audio ref={audioRef} src="/media/sample.webm" controls />
       <div className="actions">
         <button onClick={tryAutoplayVideo}>{t.buttons?.mutedVideo}</button>
         <button className="danger" onClick={tryAutoplayWithSound}>
@@ -96,13 +86,6 @@ export const AutoplayMediaLab = () => {
         <button onClick={clear}>{t.buttons?.clearLog}</button>
       </div>
       <Log lines={lines} />
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {t.explanation?.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };

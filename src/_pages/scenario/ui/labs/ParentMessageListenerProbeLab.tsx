@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { findScenario, SCENARIO_I18N } from "@/entities/scenario";
-import { EmbedSnippet } from "@/features/copy-code";
+import { useEffect, useRef, useState } from "react";
+import { SCENARIO_I18N } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import { formatMessage } from "@/shared/lib";
 import { Log, useLog } from "@/shared/ui";
-import { ScenarioHeader } from "../ScenarioHeader";
 
 const PAYLOADS: Array<{ label: string; data: unknown }> = [
   { label: "string ping", data: "ping" },
@@ -40,15 +38,15 @@ const PAYLOADS: Array<{ label: string; data: unknown }> = [
   },
   {
     label: "set theme",
-    data: { type: "SET_THEME", value: "<script>alert(1)</script>" },
+    data: { type: "SET_THEME", value: "<b>xss-playground</b>" },
   },
 ];
 
 const MAX_REPLIES = 80;
 
 export const ParentMessageListenerProbeLab = () => {
-  const scenario = findScenario("parent-message-listener-probe")!;
   const { lines, push, clear } = useLog();
+  const timers = useRef<number[]>([]);
   const [target, setTarget] = useState("*");
   const [replies, setReplies] = useState<string[]>([]);
   const t = SCENARIO_I18N["parent-message-listener-probe"][useLocale()];
@@ -70,6 +68,8 @@ export const ParentMessageListenerProbeLab = () => {
     return () => window.removeEventListener("message", handler);
   }, [t.log?.received]);
 
+  useEffect(() => () => timers.current.forEach(window.clearTimeout), []);
+
   const clearAll = () => {
     clear();
     setReplies([]);
@@ -82,16 +82,13 @@ export const ParentMessageListenerProbeLab = () => {
 
   const fireAll = () => {
     push(formatMessage(t.log?.sentAll, { count: PAYLOADS.length }));
-    PAYLOADS.forEach((p, i) =>
-      setTimeout(() => fire(p.data, p.label), i * 250)
+    timers.current = PAYLOADS.map((p, i) =>
+      window.setTimeout(() => fire(p.data, p.label), i * 250)
     );
   };
 
   return (
     <>
-      <ScenarioHeader scenario={scenario} />
-      <EmbedSnippet slug="parent-message-listener-probe" />
-
       <h2>{t.actionsHeading}</h2>
       <div className="kv">
         <div className="k">{t.text?.targetOriginLabel}</div>
@@ -118,13 +115,6 @@ export const ParentMessageListenerProbeLab = () => {
 
       <h2>{t.text?.repliesHeading}</h2>
       <pre>{replies.length === 0 ? t.text?.noReplies : replies.join("\n")}</pre>
-
-      <h2>{t.explanationHeading}</h2>
-      <ul>
-        {t.explanation?.map((html, i) => (
-          <li key={i} dangerouslySetInnerHTML={{ __html: html }} />
-        ))}
-      </ul>
     </>
   );
 };
