@@ -13,7 +13,7 @@ export interface ILearnI18n {
   summary: string;
   tocLabel: string;
   threats: { title: string; intro: string; items: IItem[] };
-  method: { title: string; steps: string[] };
+  method: { title: string; steps: string[]; skillLink: string };
   /** 출력 자리마다 지킬 원칙 하나와, 그 자리의 예시에서 확인할 것 */
   byOutput: {
     title: string;
@@ -79,6 +79,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
         "출력 위치에 맞는 테스트 코드를 하나씩 넣고, 실행됐는지와 함께 어떤 정책이 막았는지 기록합니다.",
         "사용자 화면만 보지 말고 관리자 콘솔, 알림, 메일, 로그 뷰어, 미리보기처럼 나중에 열리는 화면도 같은 코드로 확인합니다.",
       ],
+      skillLink: "AI 코딩 도구에 이 점검을 맡기는 XSS 점검 스킬",
     },
     byOutput: {
       title: "출력 자리별 방어 점검",
@@ -316,6 +317,8 @@ export const I18N: Record<Locale, ILearnI18n> = {
         "Paste context-specific payloads one by one, and record not only whether they execute but which policy blocks them.",
         "Test delayed surfaces too: admin consoles, notifications, mail, log viewers, previews, and search indexers.",
       ],
+      skillLink:
+        "Let your AI coding tool run this check with the XSS check skill",
     },
     byOutput: {
       title: "Defense checks by output position",
@@ -553,6 +556,8 @@ export const I18N: Record<Locale, ILearnI18n> = {
         "出力位置に合ったテストコードを一つずつ入れ、実行されたかどうかと、どのポリシーが止めたかを記録します。",
         "ユーザー画面だけでなく、管理画面、通知、メール、ログ、プレビューなど後から開く画面も同じコードで確認します。",
       ],
+      skillLink:
+        "AI コーディングツールにこのチェックを任せる XSS チェックスキル",
     },
     byOutput: {
       title: "出力場所ごとの防御チェック",
@@ -790,6 +795,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
         "逐个放入与输出位置相符的测试代码，记录是否运行，以及由哪条策略拦截。",
         "不要只看用户页面，还要用同样的代码检查管理后台、通知、邮件、日志、预览等稍后打开的页面。",
       ],
+      skillLink: "让 AI 编程工具做这项检查的 XSS 检查技能",
     },
     byOutput: {
       title: "按输出位置检查防护",

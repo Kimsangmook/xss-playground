@@ -72,6 +72,9 @@ export const LearnPage = ({ params }: IProps) => {
               <li key={step}>{step}</li>
             ))}
           </ol>
+          <p>
+            <Link href={`/${locale}/skills`}>{t.method.skillLink}</Link>
+          </p>
         </section>
 
         <section id="by-output" aria-labelledby="by-output-title">

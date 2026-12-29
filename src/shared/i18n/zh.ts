@@ -24,6 +24,7 @@ export const zh: IDictionary = {
     simulator: "模拟器",
     examples: "场景",
     learn: "学习笔记",
+    skills: "技能",
     forum: "论坛",
     github: "GitHub",
     openMenu: "打开菜单",
