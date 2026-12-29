@@ -351,37 +351,33 @@
   }
 }
 
-/* 시뮬레이터: 메뉴 아래 남은 높이를 무대가 모두 쓴다. */
-body.simulation-route .main {
+/* 시뮬레이터: 메뉴 아래 남은 높이를 무대가 모두 쓴다.
+   첫 화면부터 적용되도록 스크립트로 클래스를 붙이지 않고 :has로 고른다.
+   메뉴의 폭과 여백은 다른 화면과 같게 둔다. 바꾸면 들어올 때 메뉴가 옆으로 움직인다. */
+body:has([data-simulator]) .main {
   max-width: none;
   padding: 0;
 }
 
 /* 시뮬레이터는 화면을 끝까지 쓴다. */
-body.simulation-route .site-footer {
+body:has([data-simulator]) .site-footer {
   display: none;
 }
 
 @media (min-width: 1100px) {
-  body.simulation-route {
+  body:has([data-simulator]) {
     overflow: hidden;
   }
-  body.simulation-route .layout {
+  body:has([data-simulator]) .layout {
     display: flex;
     flex-direction: column;
     height: 100dvh;
     min-height: 0;
   }
-  body.simulation-route .main {
+  body:has([data-simulator]) .main {
     display: flex;
     flex: 1;
     flex-direction: column;
     min-height: 0;
-  }
-  body.simulation-route .site-nav-bar,
-  body.simulation-route .examples-grid {
-    max-width: none;
-    padding-right: var(--sp-4);
-    padding-left: var(--sp-4);
   }
 }

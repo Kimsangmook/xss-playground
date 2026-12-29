@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { chromium, expect, type Page, test } from "@playwright/test";
 import { getScenarioI18n, SCENARIOS } from "../src/entities/scenario";
 
 const titleOf = (slug: string) => getScenarioI18n("ko", slug)!.title;
@@ -151,4 +151,35 @@ test("좁은 화면에서도 검색 창이 화면 안에 들어온다", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth
     )
   ).toBe(true);
+});
+
+test("시뮬레이터에 들어가도 메뉴가 움직이지 않는다", async ({ baseURL }) => {
+  // 기본 설정은 스크롤바를 숨긴다. 자리를 차지하는 스크롤바로 확인한다.
+  const browser = await chromium.launch({
+    ignoreDefaultArgs: ["--hide-scrollbars"],
+  });
+  const edges = (page: Page) =>
+    page.evaluate(() => {
+      const box = (selector: string) =>
+        document.querySelector(selector)!.getBoundingClientRect();
+      return {
+        left: box(".site-nav-bar .site-brand").left,
+        right: box(".site-language").right,
+        height: box(".site-nav").height,
+      };
+    });
+
+  try {
+    for (const width of [1050, 1280, 1920]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      await page.goto(`${baseURL}/ko/learn`);
+      const before = await edges(page);
+      await page.locator('.site-nav-links a[href="/ko/simulator"]').click();
+      await expect(page.locator("[data-simulator]")).toBeVisible();
+      expect(await edges(page), `${width}px`).toEqual(before);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
 });

@@ -2,6 +2,10 @@
  * 임베드 모드: iframe 안에서 열렸을 때(html.embed)와 /embed/* 주소(body.embed-route).
  * 메뉴를 숨기고 좁은 틀에 맞춘다.
  */
+html.embed,
+html:has(body.embed-route) {
+  scrollbar-gutter: auto;
+}
 html.embed .site-nav,
 body.embed-route .site-nav,
 html.embed .site-footer {
