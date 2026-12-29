@@ -47,7 +47,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       descriptions: {
         skill: "점검 방법이 담긴 스킬입니다. 이 파일 하나로 동작합니다.",
         agent:
-          "Claude Code용 읽기 전용 에이전트입니다. 코드는 고치지 않고 보고서만 냅니다.",
+          "Claude Code용 읽기 전용 에이전트입니다. SKILL.md와 함께 쓰고, 코드는 고치지 않습니다.",
       },
       copy: "복사",
       download: "다운로드",
@@ -82,7 +82,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
         },
         {
           title: "도착 화면",
-          body: "코드가 실행되면 XSS Playground의 도착 화면이 열려, 어떤 시나리오가 어디서 실행됐는지 보여 줍니다.",
+          body: "코드가 실행되면 XSS Playground의 도착 화면이 열리거나 그곳으로 가는 링크가 생깁니다.",
         },
         {
           title: "막는 법",
@@ -97,7 +97,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "XSS만 봅니다. AI가 코드를 읽고 판단하므로 놓치거나 틀릴 수 있습니다.",
         "작은 예제로 시험했을 때는 스킬 없이도 취약점을 모두 찾았습니다. 달라지는 것은 일정한 형식의 보고서와 테스트 방법입니다.",
-        "테스트 코드는 쿠키, 저장소, 입력값을 읽거나 보내지 않습니다. 소스 코드와 점검 결과도 어디로 보내지 않습니다.",
+        "테스트 코드는 쿠키, 저장소, 입력값을 읽거나 보내지 않습니다. 소스 코드와 점검 결과도 XSS Playground로 보내지 않습니다. AI 도구가 코드를 다루는 방식은 그 도구의 정책을 따릅니다.",
         "도착 화면을 열면 브라우저가 xss-playground.com에 요청을 보내고, 테스트한 곳의 주소(예: http://localhost:3000)가 Referer로 전달될 수 있습니다. 내부 주소를 내보내면 안 될 때는 “LOCAL 방식으로 확인해 줘”라고 요청하세요. 어디에도 연결하지 않습니다.",
         "권한이 있는 로컬, 개발, 스테이징 환경에서만 테스트하세요. 운영 서버나 다른 사람의 서비스에는 쓰지 않습니다.",
       ],
@@ -118,7 +118,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
         skill:
           "The skill that holds the method. This one file is all it needs.",
         agent:
-          "A read-only agent for Claude Code. It reports and never edits code.",
+          "A read-only agent for Claude Code. It needs SKILL.md and never edits code.",
       },
       copy: "Copy",
       download: "Download",
@@ -153,7 +153,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
         },
         {
           title: "Confirmation page",
-          body: "If the code runs, the XSS Playground confirmation page opens and shows which scenario ran and where.",
+          body: "If the code runs, the XSS Playground confirmation page opens, or a link to it appears.",
         },
         {
           title: "Fix",
@@ -168,7 +168,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "It covers XSS only. A model reads the code and decides, so it can miss things or be wrong.",
         "In a small trial, the model found every issue without the skill too. What changes is a consistent report and a way to test.",
-        "Test codes never read or send cookies, storage, or input. Source code and findings are not sent anywhere either.",
+        "Test codes never read or send cookies, storage, or input. Source code and findings are not sent to XSS Playground either. How your AI tool handles code follows that tool’s own policy.",
         "Opening the confirmation page is a request to xss-playground.com, and the address you tested (for example http://localhost:3000) can be sent in the Referer header. If an internal address must not leave, ask it to “confirm with the LOCAL effect”. That contacts nothing.",
         "Test only in a local, dev, or staging environment you are authorized to test. Never on production or someone else’s service.",
       ],
@@ -189,7 +189,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
         skill:
           "チェック方法をまとめたスキルです。このファイル 1 つで動きます。",
         agent:
-          "Claude Code 用の読み取り専用エージェントです。コードは直さず、レポートだけを出します。",
+          "Claude Code 用の読み取り専用エージェントです。SKILL.md と一緒に使い、コードは直しません。",
       },
       copy: "コピー",
       download: "ダウンロード",
@@ -224,7 +224,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
         },
         {
           title: "確認ページ",
-          body: "コードが実行されると XSS Playground の確認ページが開き、どのシナリオがどこで実行されたかを表示します。",
+          body: "コードが実行されると XSS Playground の確認ページが開くか、そこへのリンクが表示されます。",
         },
         {
           title: "防ぎ方",
@@ -239,7 +239,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "対象は XSS だけです。AI がコードを読んで判断するため、見落としや誤りがありえます。",
         "小さなサンプルで試したときは、スキルなしでも脆弱性をすべて見つけました。変わるのは、形式のそろったレポートとテストの方法です。",
-        "テストコードは Cookie、ストレージ、入力内容を読んだり送ったりしません。ソースコードとチェック結果もどこにも送りません。",
+        "テストコードは Cookie、ストレージ、入力内容を読んだり送ったりしません。ソースコードとチェック結果も XSS Playground には送りません。AI ツールでのコードの扱いは、そのツールのポリシーに従います。",
         "確認ページを開くとブラウザーが xss-playground.com にリクエストを送り、テストした場所のアドレス（例: http://localhost:3000）が Referer で伝わることがあります。内部のアドレスを外に出せないときは「LOCAL 方式で確認して」と頼んでください。どこにも接続しません。",
         "権限のあるローカル、開発、ステージング環境でだけテストしてください。本番環境や他人のサービスには使いません。",
       ],
@@ -258,7 +258,8 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       title: "文件",
       descriptions: {
         skill: "写有检查方法的技能。只要这一个文件就能用。",
-        agent: "用于 Claude Code 的只读代理。不修改代码，只输出报告。",
+        agent:
+          "用于 Claude Code 的只读代理。需要和 SKILL.md 一起使用，不修改代码。",
       },
       copy: "复制",
       download: "下载",
@@ -293,7 +294,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
         },
         {
           title: "确认页面",
-          body: "代码执行后会打开 XSS Playground 的确认页面，显示哪个场景在哪里执行了。",
+          body: "代码执行后会打开 XSS Playground 的确认页面，或者出现通往该页面的链接。",
         },
         {
           title: "防护方法",
@@ -308,7 +309,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "只检查 XSS。由 AI 阅读代码并判断，所以可能遗漏或出错。",
         "用小型示例试验时，不用技能也找出了全部漏洞。不同之处在于格式统一的报告和测试方法。",
-        "测试代码不会读取或发送 Cookie、存储和输入内容。源代码和检查结果也不会发送到任何地方。",
+        "测试代码不会读取或发送 Cookie、存储和输入内容。源代码和检查结果也不会发送给 XSS Playground。AI 工具如何处理代码，以该工具的政策为准。",
         "打开确认页面时，浏览器会向 xss-playground.com 发送请求，被测试位置的地址（例如 http://localhost:3000）可能通过 Referer 传过去。内部地址不能外传时，请让它“用 LOCAL 方式确认”。这种方式不连接任何地方。",
         "只在你有权限的本地、开发或预发布环境中测试。不要用于生产环境或他人的服务。",
       ],

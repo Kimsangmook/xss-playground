@@ -91,7 +91,8 @@ Use the xss-reviewer agent on the files changed in this branch.
 테스트 코드는 쿠키, 저장소, 입력값을 읽거나 보내지 않습니다. 실행되면
 xss-playground.com의 도착 화면으로 이동하거나 그곳으로 가는 링크를 남기고,
 도착 화면은 시나리오 이름, 실행된 곳의 origin, 결과만 받아 글자로 보여 줍니다.
-점검한 소스 코드와 발견 내용은 어디로도 보내지 않습니다.
+점검한 소스 코드와 발견 내용은 XSS Playground로 보내지 않습니다. AI 도구가 코드를
+다루는 방식은 그 도구의 정책을 따릅니다.
 
 다만 도착 화면을 열면 브라우저가 xss-playground.com에 요청을 보냅니다. 이때
 테스트한 곳의 주소(예: `http://localhost:3000`, 사내 개발 서버 주소)가
@@ -102,8 +103,8 @@ xss-playground.com의 도착 화면으로 이동하거나 그곳으로 가는 �
 Test codes never read or send cookies, storage, or input. When one runs, it
 opens (or links to) the confirmation page on xss-playground.com, which receives
 only the scenario name, the origin where it ran, and the result. Source code
-and findings are not sent anywhere. Opening that page
-is a normal web request, so your dev origin (for example
+and findings are not sent to XSS Playground; how your AI tool handles code
+follows that tool's own policy. Opening that page is a normal web request, so your dev origin (for example
 `http://localhost:3000` or an internal hostname) can reach the site in the
 `Referer` header. If you do not want that, ask for the fully local `LOCAL`
 effect, which contacts nothing.

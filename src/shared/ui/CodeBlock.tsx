@@ -50,7 +50,7 @@ export const CodeBlock = ({
   const t = TEXT[useLocale()];
   const id = useId();
   const [expanded, setExpanded] = useState(false);
-  const lineCount = children.split("\n").length;
+  const lineCount = children.replace(/\n$/, "").split("\n").length;
   const foldable = maxLines !== undefined && lineCount > maxLines;
   const folded = foldable && !expanded;
   const framed = Boolean(label || copyLabel || foldable);

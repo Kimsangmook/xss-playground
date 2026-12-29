@@ -116,7 +116,8 @@ path you traced.
 
 Write the report in the user's language, in this shape. Leave a section empty
 with "None" instead of padding it. If nothing survives step 4, say so and list
-what you checked.
+what you checked. Use the words developers use in that language; in Korean, for
+example, keep "sanitize" as it is instead of translating it.
 
 ```markdown
 ## XSS check: <scope>
@@ -250,6 +251,14 @@ them.
 
 When the input is only the URL itself (a profile link field, a `next=`
 parameter), submit just the `javascript:void(…)` part.
+
+Two contexts need the same code in a different wrapper. Say in the report that
+you changed it:
+
+- Unquoted attribute: `x autofocus onfocus={EFFECT}`, with every space inside
+  the effect's strings written as `\x20`.
+- JSON written raw into a `<script>` block, where quotes are escaped but `<` is
+  not: `</script><script>{EFFECT}</script>` with the `js-context-breakout` slug.
 
 Each scenario has a page with the same copyable code, what to expect, and how
 to stop it: `https://xss-playground.com/en/scenarios/{slug}`, with the defenses
