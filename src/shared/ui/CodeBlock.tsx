@@ -3,6 +3,7 @@
 import {
   type CSSProperties,
   type HTMLAttributes,
+  type ReactNode,
   useId,
   useState,
 } from "react";
@@ -29,6 +30,8 @@ interface Props extends HTMLAttributes<HTMLPreElement> {
   label?: string;
   /** 주면 머리줄에 복사 단추를 둔다. */
   copyLabel?: string;
+  /** 머리줄에서 복사 단추 앞에 두는 것. 내려받기 링크처럼 이 코드에 딸린 동작이다. */
+  actions?: ReactNode;
   /** 이 줄 수보다 길면 접고 “모두 보기”를 둔다. */
   maxLines?: number;
 }
@@ -39,6 +42,7 @@ export const CodeBlock = ({
   scroll = false,
   label,
   copyLabel,
+  actions,
   maxLines,
   className,
   ...rest
@@ -81,15 +85,18 @@ export const CodeBlock = ({
       {(label || copyLabel) && (
         <div className={styles.head}>
           <span className={styles.label}>{label}</span>
-          {copyLabel && (
-            <CopyButton
-              value={children}
-              label={copyLabel}
-              variant="quiet"
-              size="sm"
-              compact
-            />
-          )}
+          <span className={styles.actions}>
+            {actions}
+            {copyLabel && (
+              <CopyButton
+                value={children}
+                label={copyLabel}
+                variant="quiet"
+                size="sm"
+                compact
+              />
+            )}
+          </span>
         </div>
       )}
       {pre}

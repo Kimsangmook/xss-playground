@@ -6,6 +6,7 @@ const PATHS = {
   close: "m4 4 8 8m0-8-8 8",
   search: "M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.6-1.4L14 14",
   chevron: "m4 6 4 4 4-4",
+  download: "M8 2.5v8m0 0L4.75 7.25M8 10.5l3.25-3.25M3 13.5h10",
 } as const;
 
 interface Props extends SVGAttributes<SVGSVGElement> {

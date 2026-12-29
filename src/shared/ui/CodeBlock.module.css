@@ -47,6 +47,13 @@
   white-space: nowrap;
 }
 
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
 .frame .inFrame {
   margin: 0;
   border: 0;
