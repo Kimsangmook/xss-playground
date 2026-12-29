@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  type KeyboardEvent,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/shared/config";
 import { Button, Kbd, moveFocus, SegmentedControl } from "@/shared/ui";
 import { SIM_TEXT } from "../i18n";
@@ -61,11 +55,6 @@ export const XssSimulationBoard = ({ locale }: Props) => {
   // 실행은 누를 때만 한다. 코드나 설정이 바뀌면 지난 결과를 지운다.
   const [run, setRun] = useState<IRunState | null>(null);
   const resultRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    document.body.classList.add("simulation-route");
-    return () => document.body.classList.remove("simulation-route");
-  }, []);
 
   const build = (target: ISimSettings, key: string, nonce: string) =>
     buildPage(code, target, { locale, text: text.page, key, nonce });
@@ -132,6 +121,7 @@ export const XssSimulationBoard = ({ locale }: Props) => {
 
   return (
     <div
+      data-simulator
       className={compare ? `${styles.board} ${styles.comparing}` : styles.board}
       onKeyDownCapture={onShortcut}
     >

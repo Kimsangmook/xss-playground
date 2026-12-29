@@ -20,6 +20,8 @@ body {
 }
 
 html {
+  /* 스크롤이 없는 화면(시뮬레이터, 검색 창)에서도 스크롤바 자리를 비워 메뉴가 움직이지 않게 한다. */
+  scrollbar-gutter: stable;
   scroll-padding-top: calc(var(--nav-height) + var(--sp-4));
 }
 
@@ -268,7 +270,6 @@ main:focus {
 /* 검색 창이 열린 동안 뒤 화면은 스크롤하지 않는다. */
 html:has(dialog[open]) {
   overflow: hidden;
-  scrollbar-gutter: stable;
 }
 
 /* 손가락으로 누르는 기기. 단추와 입력 칸을 누르기 쉬운 크기로 키우고,
