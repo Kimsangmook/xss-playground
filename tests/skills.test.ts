@@ -216,11 +216,9 @@ describe("공유용 스킬", () => {
     // 화면과 안내에 적은 설치 명령이 실제 이름과 같다.
     const command = `/plugin install ${plugin.name} --marketplace ${PLUGIN_REPO}`;
     expect(PLUGIN_COMMAND).toBe(command);
-    expect(read(path.join(SKILLS, "README.md"))).toContain(command);
     expect(CODEX_COMMAND).toBe(
       `codex plugin marketplace add ${PLUGIN_REPO}\ncodex plugin add ${plugin.name}@${market.name}`
     );
-    expect(read(path.join(SKILLS, "README.md"))).toContain(CODEX_COMMAND);
     expect(plugin.repository).toBe(`https://github.com/${PLUGIN_REPO}`);
   });
 
@@ -238,6 +236,20 @@ describe("공유용 스킬", () => {
       "agents/xss-reviewer.md",
       "xss-check/SKILL.md",
     ]);
+  });
+
+  it("플러그인 글에 설치 명령과 변수, 문자 참조를 넣지 않는다", () => {
+    // 공식 디렉터리는 플러그인 안의 글에서 명령어와 변수를 찾으면 거절한다.
+    const refused =
+      /\b(npm|npx|yarn|pnpm|curl|wget|echo|bash|codex plugin)\b|\/plugin |\$[\w{(]|&#\w+;|\.mcp\.json/;
+    const found = MARKDOWN.filter(file => file.startsWith(SKILLS)).flatMap(
+      file =>
+        read(file)
+          .split("\n")
+          .filter(line => refused.test(line))
+          .map(line => `${path.relative(ROOT, file)}: ${line}`)
+    );
+    expect(found).toEqual([]);
   });
 
   it("화면이 읽는 두 파일을 배포 묶음에 넣는다", () => {
