@@ -61,16 +61,15 @@ examples; use the ones this project's language and framework use.
 - **HTML built in server code.** List the route handlers and open each one that answers with something other than JSON, a redirect, or a template you already listed. Include error and not-found handlers, which often repeat the path or the message, and JSONP callbacks. A page written as a string often holds a `<script>` block. Examples: `res.send(`, `res.write(`, `res.end(`, `new Response(`, `text/html`, `HTMLResponse`, `HttpResponse(`, `make_response(`, `echo`, `<?=`, `getWriter()`, `@ResponseBody`, `fmt.Fprint`, `w.Write(`, `text/template`.
 - **Files the server sends back.** Open the upload and download handlers. Note who chooses the `Content-Type`, and whether a user's SVG or HTML file opens on the application's own origin. See "Uploaded files" in [Output contexts](#output-contexts).
 - **HTML the server renders itself.** PDF, screenshot, and email-preview code that loads user HTML in a headless browser runs the script on the server, where it may reach internal addresses. Examples: `setContent(`, `wkhtmltopdf`. Name the server as the affected party, and confirm by reading only.
-- **Values that leave through an API.** When the client that renders them is not in this project, a JSON response is neither a finding nor proof of safety. List the fields that can hold HTML, Markdown, or a URL and come back as stored under "Needs confirmation", and name the client code that would settle it. Do not advise HTML-encoding stored data or JSON; that belongs where the value is rendered.
+- **Values that leave through an API** (REST, GraphQL, gRPC, WebSocket). Start from the contract: the routes, the GraphQL schema and its resolvers, the `.proto` files. Follow each text field from the write (a mutation argument, a request body) to the read (a query field, a subscription event). A declared type such as GraphQL `String` does not restrict content; a custom scalar such as `HTML` or `URL` counts only if its parsing code does. Examples: `typeDefs`, `Mutation`, `@Resolver`, `@strawberry`, `graphene`, `parseValue`.
+  - If the client is in this project, find the queries that ask for the field (`gql`, `useQuery`, fragments) and trace it to every place that renders it.
+  - If it is not, a JSON response is neither a finding nor proof of safety. List the fields that can hold HTML, Markdown, or a URL and come back as stored under "Needs confirmation", and name the client code that would settle it. Do not advise HTML-encoding stored data or JSON; that belongs where the value is rendered.
 - **Element or attribute names taken from data.** Look for a variable where a tag or attribute name goes, in page builders, Markdown and rich-text renderers, email templates, and "render as" components. Examples: `createElement(tag`, `` `<${tag}` ``, `setAttribute(name`, spread attributes, and functions that turn stored nodes into elements (`toDOM`, `renderHTML`, `createDOM`). Read all such functions, including the ones for plain text blocks. They are short: one search with a few lines of context shows many at once.
 
 Keep the list of hits: each one ends up in the report as a finding, needing
 confirmation, cleared, or not reviewed.
 
-Sources are anything another person can set: URL path, query, and fragment,
-form fields, headers, `postMessage` data, `window.name`, `document.referrer`,
-uploaded files, and stored content (database rows, API responses, CMS or
-Markdown content, another user's profile).
+Sources are anything another person can set: URL path, query, and fragment, form fields, GraphQL variables, headers, `postMessage` data, `window.name`, `document.referrer`, uploaded files, and stored content (database rows, API responses, CMS or Markdown content, another user's profile).
 
 ### 3. Trace each sink back
 
