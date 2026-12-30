@@ -58,6 +58,16 @@ for (const [locale, title] of Object.entries(TITLES)) {
     );
     await expect(page.locator("ins.adsbygoogle")).toHaveCount(0);
 
+    await expect(page.getByTestId("plugin-command")).toHaveText(
+      "/plugin install xss-playground --marketplace kimsangmook/xss-playground"
+    );
+    await expect(page.getByTestId("codex-command")).toHaveText(
+      /^codex plugin marketplace add kimsangmook\/xss-playground\s+codex plugin add xss-playground@xss-playground$/
+    );
+    await expect(page.getByTestId("skills-cli-command")).toHaveText(
+      "npx skills add kimsangmook/xss-playground"
+    );
+
     // 두 파일의 원문과 받는 명령이 화면에 글자로 있다.
     for (const file of FILES) {
       const card = page.getByTestId(`file-${file.id}`);
@@ -127,6 +137,8 @@ test("원문을 복사하고 내려받아도 화면이 움직이지 않는다", 
 
   for (const file of FILES) {
     const card = page.getByTestId(`file-${file.id}`);
+    // 누를 때 화면이 스크롤되면 자리가 달라 보이므로 먼저 옮겨 둔다.
+    await card.getByRole("button", { name: "복사" }).scrollIntoViewIfNeeded();
     const before = await card.boundingBox();
     const next = await page.locator("#install").boundingBox();
 
@@ -203,6 +215,15 @@ test("다운로드와 복사를 방법별로 GA에 남기고 복사한 글은 �
     .click();
   add("skill_copy", "prompt-1", "button");
   await expect.poll(calls).toEqual(expected);
+});
+
+test("홈에서 스킬 화면으로 간다", async ({ page }) => {
+  await page.goto("/ko");
+  await page
+    .locator("#defense-scenarios")
+    .getByRole("link", { name: "AI 코딩 도구로 내 코드 점검하기" })
+    .click();
+  await expect(page).toHaveURL(/\/ko\/skills$/);
 });
 
 test("메뉴와 학습 노트에서 스킬 화면으로 간다", async ({ page }) => {

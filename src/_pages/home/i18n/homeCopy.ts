@@ -23,6 +23,8 @@ interface IHomeCopy {
   defenseIntro: string;
   /** 학습 노트의 해당 구역으로 가는 링크. hash는 학습 노트의 id와 같다. */
   defenseLinks: { hash: string; label: string }[];
+  /** 스킬 화면으로 가는 링크 */
+  skillLink: string;
 }
 
 export const homeCopy: Record<Locale, IHomeCopy> = {
@@ -73,6 +75,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       { hash: "threats", label: "XSS 위협 요약" },
       { hash: "sanitize", label: "HTML sanitize 실무 가이드" },
     ],
+    skillLink: "AI 코딩 도구로 내 코드 점검하기",
   },
   en: {
     title: "Copy an XSS test code and run it in your own project",
@@ -121,6 +124,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       { hash: "threats", label: "XSS threat map" },
       { hash: "sanitize", label: "Practical Sanitization" },
     ],
+    skillLink: "Check your code with an AI coding tool",
   },
   ja: {
     title: "XSS テストコードをコピーして、自分のプロジェクトで実行します",
@@ -169,6 +173,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       { hash: "threats", label: "XSS の主な脅威" },
       { hash: "sanitize", label: "HTML サニタイズの実務ガイド" },
     ],
+    skillLink: "AI コーディングツールで自分のコードをチェックする",
   },
   zh: {
     title: "复制 XSS 测试代码，在您自己的项目中运行",
@@ -203,5 +208,6 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       { hash: "threats", label: "XSS 主要威胁" },
       { hash: "sanitize", label: "HTML 净化实践指南" },
     ],
+    skillLink: "用 AI 编程工具检查自己的代码",
   },
 };

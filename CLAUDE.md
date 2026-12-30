@@ -27,7 +27,9 @@ simulator that really runs attack code inside an isolated sandbox iframe.
 - Shareable XSS check skill (MIT): `skills/` is the single source of two files,
   `xss-check/SKILL.md` and `agents/xss-reviewer.md`. `src/_pages/skills/` shows
   them at `/{locale}/skills` and serves them as plain text at
-  `/skills/xss-check/SKILL.md` and `/skills/agents/xss-reviewer.md`
+  `/skills/xss-check/SKILL.md` and `/skills/agents/xss-reviewer.md`. The same
+  folder is a Claude plugin, listed by `.claude-plugin/marketplace.json`. Keep
+  the version in `skills/.claude-plugin/plugin.json` equal to the skill's
 
 ## Claude Code Automation
 

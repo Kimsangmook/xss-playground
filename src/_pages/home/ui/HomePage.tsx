@@ -142,6 +142,12 @@ export const HomePage = ({ params }: Props) => {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href={`/${locale}/skills`}>
+              {copy.skillLink}
+              <Icon name="chevron" />
+            </Link>
+          </li>
         </ul>
       </section>
 

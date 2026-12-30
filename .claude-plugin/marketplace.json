@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "xss-playground",
+  "description": "XSS check skill and read-only reviewer agent from XSS Playground",
+  "owner": { "name": "XSS Playground", "url": "https://xss-playground.com" },
+  "plugins": [
+    {
+      "name": "xss-playground",
+      "source": "./skills",
+      "category": "security",
+      "tags": ["xss", "security", "code-review"]
+    }
+  ]
+}

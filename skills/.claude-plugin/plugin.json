@@ -1,0 +1,12 @@
+{
+  "name": "xss-playground",
+  "displayName": "XSS Playground",
+  "version": "0.3.0",
+  "description": "Checks web code for cross-site scripting (XSS): traces untrusted input to where it is rendered, drops false positives, and gives a harmless test code and a fix for each finding.",
+  "author": { "name": "XSS Playground", "url": "https://xss-playground.com" },
+  "homepage": "https://xss-playground.com/en/skills",
+  "repository": "https://github.com/kimsangmook/xss-playground",
+  "license": "MIT",
+  "keywords": ["xss", "security", "code-review", "web-security", "owasp"],
+  "skills": ["./xss-check"]
+}
