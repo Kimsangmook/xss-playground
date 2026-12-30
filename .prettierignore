@@ -12,3 +12,4 @@ yarn.lock
 playwright-report/
 test-results/
 skills/evals/**/cases/
+public/naver*.html

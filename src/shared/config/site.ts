@@ -38,7 +38,10 @@ export const BAIDU = {
 
 /** Naver / Yandex / Bing 등 추가 검색엔진 verification 슬롯 */
 export const SEARCH_ENGINES = {
-  naver: process.env.NEXT_PUBLIC_NAVER_VERIFICATION ?? "",
+  // 소유 확인 값은 HTML에 그대로 공개되는 값이다. public/naver*.html과 함께 지우지 않는다.
+  naver:
+    process.env.NEXT_PUBLIC_NAVER_VERIFICATION ??
+    "e6b27a9e22510109c7685fba10523f498bd13505",
   yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION ?? "",
   bing: process.env.NEXT_PUBLIC_BING_VERIFICATION ?? "",
 };

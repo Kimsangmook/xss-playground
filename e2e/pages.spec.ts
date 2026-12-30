@@ -169,3 +169,13 @@ test("테스트용 화면만 검색 결과에서 빠진다", async ({ request })
       canonical: true,
     });
 });
+
+test("네이버 소유 확인 태그와 파일이 있다", async ({ request }) => {
+  const file = "naverc2da99504f10472528aa3582ae1cf7d7.html";
+  const response = await request.get(`/${file}`, { maxRedirects: 0 });
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toBe(`naver-site-verification: ${file}`);
+  expect(await (await request.get("/")).text()).toMatch(
+    /<meta name="naver-site-verification" content="\w{40}"/
+  );
+});
