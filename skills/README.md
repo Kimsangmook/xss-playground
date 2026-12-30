@@ -14,7 +14,6 @@ On the site: <https://xss-playground.com/en/skills>
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | `xss-check/SKILL.md`     | [Agent Skills](https://agentskills.io) 규격의 스킬. 이 파일 하나로 동작합니다. / The skill. This one file is all it needs. |
 | `agents/xss-reviewer.md` | Claude Code용 읽기 전용 하위 에이전트. 스킬을 불러와 씁니다. / Read-only subagent for Claude Code. It loads the skill.     |
-| `.claude-plugin/`        | 위 두 파일을 Claude 플러그인으로 묶는 정보. / Packages the two files as a Claude plugin.                                   |
 | `LICENSE`                | 이 폴더에만 적용되는 MIT 라이선스. / MIT, for this folder only.                                                            |
 
 ## 하는 일 / What it does
@@ -47,63 +46,20 @@ the fix is explained. It fixes code only when asked.
 
 ## 설치 / Install
 
-**Claude Code 플러그인 / plugin**
+도구별 설치 방법은 [스킬 화면](https://xss-playground.com/ko/skills)에 있습니다.
+플러그인으로 설치하면 스킬과 에이전트가 함께 들어갑니다. 에이전트는 Claude Code
+에서만 동작하고, 다른 도구에서는 스킬만 동작합니다.
 
-```text
-/plugin install xss-playground --marketplace kimsangmook/xss-playground
-```
-
-스킬과 에이전트가 함께 설치됩니다. "XSS 점검해 줘"라고 요청하거나
-`/xss-playground:xss-check`를 입력합니다. Claude Code 2.1.275 이상이 필요합니다.
-새 버전은 터미널에서 `claude plugin update xss-playground@xss-playground`로
-받습니다.
-
-This installs the skill and the agent. Ask for an XSS check, or enter
-`/xss-playground:xss-check`. It needs Claude Code 2.1.275 or later. To update, run
-`claude plugin update xss-playground@xss-playground` in your shell.
-
-**claude.ai, Cowork**
-
-Customize > Plugins > Add marketplace에 `kimsangmook/xss-playground`를 넣고 XSS
-Playground를 추가합니다. claude.ai 채팅에서는 스킬만 동작합니다.
-
-Under Customize > Plugins, choose Add marketplace, enter
-`kimsangmook/xss-playground`, and add XSS Playground. In claude.ai chat, only the
-skill works.
-
-**OpenAI Codex, ChatGPT**
-
-```bash
-codex plugin marketplace add kimsangmook/xss-playground
-codex plugin add xss-playground@xss-playground
-```
-
-Codex CLI가 같은 플러그인을 그대로 읽습니다. 새 세션에서 "XSS 점검해 줘"라고
-요청하세요. 에이전트는 Claude 전용이라 Codex에서는 스킬만 동작합니다. ChatGPT는
-스킬 업로드가 열린 계정에서 `SKILL.md`를 추가할 수 있습니다
-([OpenAI 안내](https://help.openai.com/en/articles/20001066)).
-
-Codex CLI reads the same plugin as is. Ask for an XSS check in a new session. The
-agent is for Claude only, so Codex gets the skill alone. In ChatGPT, accounts with
-skill upload can add `SKILL.md`
-([OpenAI help](https://help.openai.com/en/articles/20001066)).
-
-**다른 도구와 파일로 넣기 / Other tools and manual setup**
-
-Cursor 같은 다른 도구에 넣는 방법과 파일 두 개를 직접 받는 방법은
-[스킬 화면](https://xss-playground.com/ko/skills)에 있습니다. 에이전트 파일은
-Claude Code 전용입니다.
-
-For Cursor and other tools, or to add the two files yourself, see the
-[skills page](https://xss-playground.com/en/skills). The agent file is for Claude
-Code only.
+How to install it in each tool is on the
+[skills page](https://xss-playground.com/en/skills). The plugin holds the skill and
+the agent. The agent works in Claude Code only; other tools get the skill alone.
 
 ## 쓰는 예 / Examples
 
 ```text
 이 프로젝트 XSS 점검해 줘.
 이번 PR에서 바뀐 파일만 XSS 점검해 줘.
-댓글 기능 XSS 점검하고, http://localhost:3000 에서 실제로 실행되는지도 확인해 줘.
+댓글 기능 XSS 점검하고, 로컬 개발 서버에서 실제로 실행되는지도 확인해 줘.
 방금 고친 게 맞는지 같은 테스트 코드로 다시 확인해 줘.
 ```
 
@@ -121,7 +77,7 @@ xss-playground.com의 도착 화면으로 이동하거나 그곳으로 가는 �
 다루는 방식은 그 도구의 정책을 따릅니다.
 
 다만 도착 화면을 열면 브라우저가 xss-playground.com에 요청을 보냅니다. 이때
-테스트한 곳의 주소(예: `http://localhost:3000`, 사내 개발 서버 주소)가
+테스트한 곳의 주소(예: 로컬 서버나 사내 개발 서버 주소)가
 `Referer`로 전달될 수 있습니다. 내부 주소를 밖으로 내보내고 싶지 않으면
 스킬에 들어 있는 완전 로컬 방식(`LOCAL`)을 쓰라고 요청하세요. 외부로 아무것도
 보내지 않습니다.
@@ -130,8 +86,8 @@ Test codes never read or send cookies, storage, or input. When one runs, it
 opens (or links to) the confirmation page on xss-playground.com, which receives
 only the scenario name, the origin where it ran, and the result. Source code
 and findings are not sent to XSS Playground; how your AI tool handles code
-follows that tool's own policy. Opening that page is a normal web request, so your dev origin (for example
-`http://localhost:3000` or an internal hostname) can reach the site in the
+follows that tool's own policy. Opening that page is a normal web request, so your dev origin (for example a
+local server or an internal hostname) can reach the site in the
 `Referer` header. If you do not want that, ask for the fully local `LOCAL`
 effect, which contacts nothing.
 
