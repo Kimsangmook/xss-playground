@@ -100,14 +100,14 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       after: "Claude Code 2.1.275보다 낮은 버전은 먼저 업데이트하세요.",
       commandLabel: "터미널",
       copy: "복사",
-      web: "claude.ai와 Cowork에서는 사용자 지정 > 플러그인의 마켓플레이스 추가에 아래 저장소 이름을 넣고 XSS Playground를 추가합니다. claude.ai 채팅에서는 스킬만 동작합니다.",
+      web: "claude.ai와 Cowork에서는 사용자 지정 > 플러그인에서 추가 > 마켓플레이스 추가를 고르고 아래 저장소를 넣은 뒤 XSS Playground를 설치합니다. 저장소에서 바로 설치하며 모든 요금제에서 됩니다. 회사 계정은 관리자가 막아 두었을 수 있습니다. claude.ai 채팅에서는 스킬만 동작합니다.",
       webLabel: "저장소",
       codex: "OpenAI Codex는 터미널에서 아래 명령을 실행합니다.",
       codexAfter: "설치한 뒤 새 세션을 여세요. Codex에서는 스킬만 동작합니다.",
       other:
         "Cursor처럼 Agent Skills를 지원하는 도구에는 공개 도구인 skills CLI로 설치합니다. 이 도구는 익명 설치 통계를 skills.sh로 보냅니다.",
       chatgpt:
-        "ChatGPT는 스킬 업로드가 열린 계정에서 SKILL.md를 받아 추가합니다.",
+        "ChatGPT는 Business, Enterprise, Healthcare, Edu 요금제에서 관리자가 스킬 업로드를 허용한 경우 SKILL.md를 받아 추가합니다.",
       chatgptFile: "SKILL.md 받기",
       chatgptLink: "ChatGPT 스킬 안내",
     },
@@ -224,7 +224,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       after: "If your Claude Code is older than 2.1.275, update it first.",
       commandLabel: "Terminal",
       copy: "Copy",
-      web: "In claude.ai and Cowork, go to Customize > Plugins, choose Add marketplace, enter this repository, and add XSS Playground. In claude.ai chat, only the skill works.",
+      web: "In claude.ai and Cowork, go to Customize > Plugins, choose Add > Add marketplace, enter this repository, and install XSS Playground. It installs straight from the repository, on any plan. On a work account, your admin may have restricted this. In claude.ai chat, only the skill works.",
       webLabel: "Repository",
       codex: "For OpenAI Codex, run this in your terminal.",
       codexAfter:
@@ -232,7 +232,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       other:
         "For Cursor and other tools that support Agent Skills, install with the public skills CLI. That CLI sends anonymous install statistics to skills.sh.",
       chatgpt:
-        "In ChatGPT, accounts with skill upload can add the SKILL.md file.",
+        "In ChatGPT, you can add the SKILL.md file on Business, Enterprise, Healthcare, and Edu plans if your admin allows skill uploads.",
       chatgptFile: "Get SKILL.md",
       chatgptLink: "ChatGPT skills help",
     },
@@ -349,7 +349,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       after: "Claude Code が 2.1.275 より古い場合は、先に更新してください。",
       commandLabel: "ターミナル",
       copy: "コピー",
-      web: "claude.ai と Cowork では、カスタマイズ > プラグインのマーケットプレイス追加に次のリポジトリ名を入れ、XSS Playground を追加します。claude.ai のチャットではスキルだけが動きます。",
+      web: "claude.ai と Cowork では、カスタマイズ > プラグインで 追加 > マーケットプレイスを追加 を選び、次のリポジトリを入れて XSS Playground をインストールします。リポジトリから直接入り、すべてのプランで使えます。会社のアカウントでは管理者が制限していることがあります。claude.ai のチャットではスキルだけが動きます。",
       webLabel: "リポジトリ",
       codex: "OpenAI Codex では、ターミナルで次のコマンドを実行します。",
       codexAfter:
@@ -357,7 +357,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       other:
         "Cursor など Agent Skills に対応したツールには、公開ツールの skills CLI で入れます。この CLI は匿名のインストール統計を skills.sh に送ります。",
       chatgpt:
-        "ChatGPT では、スキルのアップロードが使えるアカウントなら SKILL.md を追加できます。",
+        "ChatGPT では、Business、Enterprise、Healthcare、Edu プランで管理者がスキルのアップロードを許可していれば、SKILL.md を追加できます。",
       chatgptFile: "SKILL.md を入手",
       chatgptLink: "ChatGPT スキルの案内",
     },
@@ -473,13 +473,14 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       after: "如果 Claude Code 版本低于 2.1.275，请先更新。",
       commandLabel: "终端",
       copy: "复制",
-      web: "在 claude.ai 和 Cowork 中，打开“自定义 > 插件”，选择添加市场，填入下面的仓库名，然后添加 XSS Playground。在 claude.ai 聊天中只有技能可用。",
+      web: "在 claude.ai 和 Cowork 中，打开“自定义 > 插件”，选择“添加 > 添加市场”，填入下面的仓库，然后安装 XSS Playground。插件直接从仓库安装，所有套餐都可以使用。公司账号可能受到管理员限制。在 claude.ai 聊天中只有技能可用。",
       webLabel: "仓库",
       codex: "使用 OpenAI Codex 时，在终端运行下面的命令。",
       codexAfter: "安装后请打开新会话。在 Codex 中只有技能可用。",
       other:
         "对于 Cursor 等支持 Agent Skills 的工具，用公开的 skills CLI 安装。该 CLI 会向 skills.sh 发送匿名安装统计。",
-      chatgpt: "在 ChatGPT 中，可以上传技能的账号能够添加 SKILL.md。",
+      chatgpt:
+        "在 ChatGPT 中，Business、Enterprise、Healthcare、Edu 套餐在管理员允许上传技能时可以添加 SKILL.md。",
       chatgptFile: "获取 SKILL.md",
       chatgptLink: "ChatGPT 技能说明",
     },
