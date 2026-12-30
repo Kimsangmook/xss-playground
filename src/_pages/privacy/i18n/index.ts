@@ -40,7 +40,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "방문 분석",
         body: [
-          "어떤 화면이 많이 쓰이는지 알기 위해 Google Analytics를 씁니다. 이 과정에서 쿠키가 저장될 수 있습니다.",
+          "어떤 화면이 많이 쓰이는지 알기 위해 Google Analytics를 씁니다. 스킬 화면에서는 어떤 파일이나 명령을 다운로드하거나 복사했는지도 기록하며, 복사한 글 자체는 보내지 않습니다. 이 과정에서 쿠키가 저장될 수 있습니다.",
         ],
         links: [{ label: "Google Analytics 사용 거부하기", href: GA_OPT_OUT }],
       },
@@ -69,7 +69,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         links: [{ label: "GitHub 이슈", href: ISSUES }],
       },
     ],
-    updated: "2026년 12월 29일부터 적용합니다.",
+    updated: "2026년 12월 30일부터 적용합니다.",
   },
   en: {
     title: "Privacy",
@@ -94,7 +94,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "Analytics",
         body: [
-          "We use Google Analytics to learn which pages people use. It may store cookies.",
+          "We use Google Analytics to learn which pages people use. On the skills page, we also record which file or command was downloaded or copied, but not the copied text itself. It may store cookies.",
         ],
         links: [{ label: "Opt out of Google Analytics", href: GA_OPT_OUT }],
       },
@@ -123,7 +123,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         links: [{ label: "GitHub Issues", href: ISSUES }],
       },
     ],
-    updated: "Effective December 29, 2026.",
+    updated: "Effective December 30, 2026.",
   },
   ja: {
     title: "プライバシー",
@@ -148,7 +148,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "アクセス解析",
         body: [
-          "どのページがよく使われるかを知るために Google Analytics を使います。その際に Cookie が保存されることがあります。",
+          "どのページがよく使われるかを知るために Google Analytics を使います。スキルのページでは、どのファイルやコマンドがダウンロードまたはコピーされたかも記録しますが、コピーした文章そのものは送信しません。その際に Cookie が保存されることがあります。",
         ],
         links: [{ label: "Google Analytics を無効にする", href: GA_OPT_OUT }],
       },
@@ -177,7 +177,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         links: [{ label: "GitHub の Issue", href: ISSUES }],
       },
     ],
-    updated: "2026 年 12 月 29 日から適用します。",
+    updated: "2026 年 12 月 30 日から適用します。",
   },
   zh: {
     title: "隐私说明",
@@ -201,7 +201,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "访问分析",
         body: [
-          "我们使用 Google Analytics 了解哪些页面更常用，过程中可能会保存 Cookie。",
+          "我们使用 Google Analytics 了解哪些页面更常用。在技能页面，我们还会记录下载或复制了哪个文件或命令，但不会发送复制的文字本身。过程中可能会保存 Cookie。",
         ],
         links: [{ label: "停用 Google Analytics", href: GA_OPT_OUT }],
       },
@@ -230,6 +230,6 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
         links: [{ label: "GitHub Issue", href: ISSUES }],
       },
     ],
-    updated: "自 2026 年 12 月 29 日起生效。",
+    updated: "自 2026 年 12 月 30 日起生效。",
   },
 };

@@ -48,9 +48,18 @@ interface Props {
   size?: "sm" | "md" | "lg";
   /** 좁은 화면에서 글자를 숨기고 아이콘만 남긴다. 이름은 그대로 읽힌다. */
   compact?: boolean;
+  /** 복사에 성공했을 때만 부른다. */
+  onCopied?: () => void;
 }
 
-export const CopyButton = ({ value, label, variant, size, compact }: Props) => {
+export const CopyButton = ({
+  value,
+  label,
+  variant,
+  size,
+  compact,
+  onCopied,
+}: Props) => {
   const t = TEXT[useLocale()];
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number>();
@@ -58,7 +67,9 @@ export const CopyButton = ({ value, label, variant, size, compact }: Props) => {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const handleCopy = async () => {
-    setState((await copyText(value)) ? "copied" : "failed");
+    const copied = await copyText(value);
+    setState(copied ? "copied" : "failed");
+    if (copied) onCopied?.();
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setState("idle"), RESET_DELAY);
   };
