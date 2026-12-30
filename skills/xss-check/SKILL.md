@@ -1,11 +1,11 @@
 ---
 name: xss-check
-description: Checks web code for cross-site scripting (XSS). Traces untrusted input to the place it is rendered, drops false positives, and, in a local or dev environment the user is authorized to test, confirms with harmless XSS Playground test codes whether a payload executed, was rendered as text, or was blocked. Use when asked for an XSS check, review, or audit (XSS 점검, 보안 점검), when reviewing code that renders user input, HTML, Markdown, URLs, or uploaded files, or when validating an XSS fix.
+description: Checks front-end and server code for cross-site scripting (XSS). Traces untrusted input to the place it is rendered, drops false positives, and, in a local or dev environment the user is authorized to test, confirms with harmless XSS Playground test codes whether a payload executed, was rendered as text, or was blocked. Use when asked for an XSS check, review, or audit (XSS 점검, 보안 점검), when reviewing code that renders user input, HTML, Markdown, URLs, or uploaded files, or when validating an XSS fix.
 license: MIT
 metadata:
   author: XSS Playground
   homepage: https://xss-playground.com
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # XSS check
@@ -38,7 +38,8 @@ browser, prove or disprove each one, and report only what holds up.
 
 State what you will cover (repository, diff, feature) and how (source only, or
 source plus live check on which URL). Ask only if you cannot tell. Start the
-source review without waiting for an answer about the live check.
+source review without waiting for an answer about the live check. Cover
+server code as well as browser code, and report which of the two is present.
 
 ### 2. List sinks and sources
 
@@ -53,24 +54,15 @@ dangerouslySetInnerHTML|v-html|\{@html|innerHTML|outerHTML|insertAdjacentHTML|do
 Also list templates that put values in `href`, `src`, `style`, `on*`
 attributes, or inside `<script>` and `<style>` blocks.
 
-Then look for two kinds of output the pattern above misses. Not every project
-has them: when a search finds nothing, write "not present" in the report and
-move on. The names below are examples; use the ones this project's language and
-framework use.
+Then look for the kinds of output the pattern above misses. When a search finds
+nothing, write "not present" in the report and move on. The names below are
+examples; use the ones this project's language and framework use.
 
-- **HTML built in server code.** List the route handlers and open each one that
-  answers with something other than JSON, a redirect, or a template you already
-  listed. A page written as a string often holds a `<script>` block.
-  Examples: `res.send(`, `res.write(`, `res.end(`, `new Response(`,
-  `text/html`, `HTMLResponse`, `HttpResponse(`, `make_response(`, `echo`.
-- **Element or attribute names taken from data.** Look for a variable where a
-  tag or attribute name goes, in page builders, Markdown and rich-text
-  renderers, email templates, and "render as" components.
-  Examples: `createElement(tag`, `` `<${tag}` ``, `setAttribute(name`, spread
-  attributes, and functions that turn stored nodes into elements (`toDOM`,
-  `renderHTML`, `createDOM`). Read all such functions, including the ones for
-  plain text blocks. They are short: one search with a few lines of context
-  shows many at once.
+- **HTML built in server code.** List the route handlers and open each one that answers with something other than JSON, a redirect, or a template you already listed. Include error and not-found handlers, which often repeat the path or the message, and JSONP callbacks. A page written as a string often holds a `<script>` block. Examples: `res.send(`, `res.write(`, `res.end(`, `new Response(`, `text/html`, `HTMLResponse`, `HttpResponse(`, `make_response(`, `echo`, `<?=`, `getWriter()`, `@ResponseBody`, `fmt.Fprint`, `w.Write(`, `text/template`.
+- **Files the server sends back.** Open the upload and download handlers. Note who chooses the `Content-Type`, and whether a user's SVG or HTML file opens on the application's own origin. See "Uploaded files" in [Output contexts](#output-contexts).
+- **HTML the server renders itself.** PDF, screenshot, and email-preview code that loads user HTML in a headless browser runs the script on the server, where it may reach internal addresses. Examples: `setContent(`, `wkhtmltopdf`. Name the server as the affected party, and confirm by reading only.
+- **Values that leave through an API.** When the client that renders them is not in this project, a JSON response is neither a finding nor proof of safety. List the fields that can hold HTML, Markdown, or a URL and come back as stored under "Needs confirmation", and name the client code that would settle it. Do not advise HTML-encoding stored data or JSON; that belongs where the value is rendered.
+- **Element or attribute names taken from data.** Look for a variable where a tag or attribute name goes, in page builders, Markdown and rich-text renderers, email templates, and "render as" components. Examples: `createElement(tag`, `` `<${tag}` ``, `setAttribute(name`, spread attributes, and functions that turn stored nodes into elements (`toDOM`, `renderHTML`, `createDOM`). Read all such functions, including the ones for plain text blocks. They are short: one search with a few lines of context shows many at once.
 
 Keep the list of hits: each one ends up in the report as a finding, needing
 confirmation, cleared, or not reviewed.
@@ -436,10 +428,10 @@ Sources: [MDN innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Elemen
 
 ## Frameworks and libraries
 
-What each one escapes by default, and the escape hatches to search for. Facts
-were checked against the linked official pages on 2026-12-29. Defaults change
-between versions: when a verdict depends on one, read the version in the
-project's lockfile and confirm against its documentation.
+What each one escapes by default, and the escape hatches to search for, checked
+against the linked pages on 2026-12-29 and 30. Defaults change between versions:
+when a verdict depends on one, read the version in the project's lockfile and
+confirm against its documentation.
 
 Default escaping covers HTML text and quoted attributes only. In every
 framework below, a user-controlled URL, a value inside `<script>` or `<style>`,
@@ -457,28 +449,37 @@ and a user-controlled template are separate questions.
 - **Angular**: `[innerHTML]` is sanitized (script elements are removed), so it is not a finding by itself. A `bypassSecurityTrustHtml`, `…Script`, `…Style`, `…Url`, or `…ResourceUrl` call on input is. Built-in DOM APIs are not protected unless Trusted Types is enforced. ([security guide](https://angular.dev/best-practices/security))
 - **Svelte**: ([basic markup](https://svelte.dev/docs/svelte/basic-markup), [`{@html}`](https://svelte.dev/docs/svelte/@html))
 
-| Engine             | Escaped                           | Raw output to search for                               |
-| ------------------ | --------------------------------- | ------------------------------------------------------ |
-| Rails ERB          | `<%= %>`                          | `raw`, `.html_safe`, `<%==`                            |
-| Django             | `{{ }}` (autoescape on)           | `\|safe`, `mark_safe`, `{% autoescape off %}`          |
-| Jinja2 without app | Nothing unless autoescape is set  | Check `Environment(autoescape=…)` first                |
-| Flask (Jinja2)     | `{{ }}` in `.html/.htm/.xml/.svg` | `\|safe`, `Markup(…)`, templates with other extensions |
-| Laravel Blade      | `{{ }}`                           | `{!! !!}`, `HtmlString`                                |
-| EJS                | `<%= %>`                          | `<%- %>`                                               |
-| Handlebars         | `{{ }}`                           | `{{{ }}}`, `SafeString`                                |
-| Pug                | `=`, `#{}`                        | `!=`, `!{}`                                            |
-| ASP.NET Razor      | `@value`                          | `Html.Raw`, `HtmlString`                               |
-| Thymeleaf          | `th:text`, `[[…]]`                | `th:utext`, `[(…)]`                                    |
+| Engine             | Escaped                           | Raw output to search for                                        |
+| ------------------ | --------------------------------- | --------------------------------------------------------------- |
+| Rails ERB          | `<%= %>`                          | `raw`, `.html_safe`, `<%==`                                     |
+| Django             | `{{ }}` (autoescape on)           | `\|safe`, `mark_safe`, `{% autoescape off %}`                   |
+| Jinja2 without app | Nothing unless autoescape is set  | Check `Environment(autoescape=…)` first                         |
+| Flask (Jinja2)     | `{{ }}` in `.html/.htm/.xml/.svg` | `\|safe`, `Markup(…)`, templates with other extensions          |
+| Laravel Blade      | `{{ }}`                           | `{!! !!}`, `HtmlString`                                         |
+| EJS                | `<%= %>`                          | `<%- %>`                                                        |
+| Handlebars         | `{{ }}`                           | `{{{ }}}`, `SafeString`                                         |
+| Pug                | `=`, `#{}`                        | `!=`, `!{}`                                                     |
+| ASP.NET Razor      | `@value`                          | `Html.Raw`, `HtmlString`                                        |
+| Thymeleaf          | `th:text`, `[[…]]`                | `th:utext`, `[(…)]`                                             |
+| JSP                | `<c:out>`, `fn:escapeXml` only    | `<%= %>`, bare `${…}` in the page, `escapeXml="false"`          |
+| Go `html/template` | `{{ }}`, by context               | `template.HTML`, `template.JS`, `template.URL`, `text/template` |
+| Twig               | `{{ }}`                           | `\|raw`, `{% autoescape false %}`                               |
+| FreeMarker         | `${…}` in `.ftlh`, `.ftlx`        | `?no_esc`, `<#noautoesc>`, `.ftl` templates                     |
+| Velocity           | Nothing by default                | Any `$value` without `$esc.html(…)`                             |
+| Plain PHP          | Nothing                           | `echo`, `<?=` without `htmlspecialchars`                        |
 
 - **Rails**: `html_safe` escapes nothing; it only marks the string as trusted. `sanitize` with an explicit tag and attribute list is the allowlist helper. ([Output Safety](https://guides.rubyonrails.org/active_support_core_extensions.html#output-safety), [`raw`](https://api.rubyonrails.org/classes/ActionView/Helpers/OutputSafetyHelper.html), [security guide](https://guides.rubyonrails.org/security.html))
 - **Django**: autoescape covers `<`, `>`, `'`, `"`, `&`, so unquoted attributes stay injectable. `escapejs` does not make a value safe in template literals; pass data with `json_script`. Build HTML in Python with `format_html`, not string formatting plus `mark_safe`. ([templates](https://docs.djangoproject.com/en/stable/ref/templates/language/#automatic-html-escaping), [built-in filters](https://docs.djangoproject.com/en/stable/ref/templates/builtins/), [security](https://docs.djangoproject.com/en/stable/topics/security/#cross-site-scripting-xss-protection))
 - **Jinja2 / Flask**: plain Jinja2 does not autoescape unless configured. Flask turns it on for `render_template()` with `.html`, `.htm`, `.xml`, `.xhtml`, `.svg`, and for `render_template_string()`. `|tojson` output is meant for `<script>` blocks; in a double-quoted attribute it needs single quotes or `|forceescape`. ([Jinja API](https://jinja.palletsprojects.com/en/stable/api/#autoescaping), [Flask templating](https://flask.palletsprojects.com/en/stable/templating/), [`tojson`](https://jinja.palletsprojects.com/en/stable/templates/#jinja-filters.tojson))
 - **Blade**: `{{ }}` goes through `htmlspecialchars`. Use `Js::from` to pass data to JavaScript. ([Blade](https://laravel.com/docs/blade#displaying-data))
-- **EJS**: ([tags](https://github.com/mde/ejs#tags))
 - **Handlebars**: does not escape for JavaScript strings; a helper that returns `SafeString` must escape its own arguments. ([HTML escaping](https://handlebarsjs.com/guide/#html-escaping))
-- **Pug**: ([code](https://pugjs.org/language/code.html), [interpolation](https://pugjs.org/language/interpolation.html))
 - **Razor**: do not write untrusted values into JavaScript with `@`; put them in a `data-*` attribute and read them from script. ([prevent XSS](https://learn.microsoft.com/en-us/aspnet/core/security/cross-site-scripting))
-- **Thymeleaf**: ([using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#unescaped-text))
+- **JSP**: `${…}` written straight into the page is not escaped; `<c:out>` escapes unless `escapeXml="false"`. ([Jakarta Tags](https://jakarta.ee/specifications/tags/2.0/jakarta-tags-spec-2.0.html))
+- **Go**: `text/template` has the same syntax and escapes nothing, so check the import. A handler that sets no `Content-Type` gets one guessed from the first 512 bytes, so text that starts like HTML is served as HTML. ([`html/template`](https://pkg.go.dev/html/template), [`net/http`](https://pkg.go.dev/net/http#ResponseWriter))
+- **FreeMarker**: the `.ftlh` rule needs `recognize_standard_file_extensions`, on by default only when `incompatible_improvements` is 2.3.24 or higher. ([output formats](https://freemarker.apache.org/docs/pgui_config_outputformatsautoesc.html))
+- **PHP**: before 8.1, `htmlspecialchars` left `'` unescaped unless `ENT_QUOTES` was passed. ([manual](https://www.php.net/manual/en/function.htmlspecialchars.php))
+- **Express**: `res.send` with a string answers as `text/html` unless a type is set. ([`res.send`](https://expressjs.com/en/5x/api/response/))
+- **More documentation**: [EJS](https://github.com/mde/ejs#tags), Pug [code](https://pugjs.org/language/code.html) and [interpolation](https://pugjs.org/language/interpolation.html), [Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#unescaped-text), [Twig](https://twig.symfony.com/doc/3.x/templates.html), [Velocity `EscapeTool`](https://velocity.apache.org/tools/2.0/apidocs/org/apache/velocity/tools/generic/EscapeTool.html)
 
 Markdown, rich-text, and sanitizer libraries:
 
@@ -493,5 +494,5 @@ Markdown, rich-text, and sanitizer libraries:
 Search pattern for server-side escape hatches:
 
 ```
-html_safe|\braw\(|<%==|<%-|\|\s*safe\b|mark_safe|autoescape|Markup\(|\{!!|\{\{\{|SafeString|!\{|Html\.Raw|HtmlString|th:utext|\[\(|bypassSecurityTrust
+html_safe|\braw\(|<%==|<%-|\|\s*safe\b|mark_safe|autoescape|Markup\(|\{!!|\{\{\{|SafeString|!\{|Html\.Raw|HtmlString|th:utext|\[\(|bypassSecurityTrust|escapeXml|template\.(HTML|JS|URL)|text/template|\|\s*raw\b|no_?(auto)?esc|<\?=|\becho\b
 ```

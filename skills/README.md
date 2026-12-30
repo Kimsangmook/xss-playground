@@ -21,7 +21,9 @@ On the site: <https://xss-playground.com/en/skills>
 
 1. 점검 범위를 정합니다.
 2. 입력이 들어오는 곳과 화면에 출력되는 곳을 찾습니다. 서버 코드가 문자열로
-   만드는 HTML과, 데이터로 정해지는 태그·속성 이름도 봅니다.
+   만드는 HTML과, 데이터로 정해지는 태그·속성 이름도 봅니다. 백엔드만 있는
+   프로젝트에서도 씁니다. JSON API라면 HTML이 담긴 채 나가는 필드를 "확인
+   필요"로 적습니다.
 3. 출력되는 곳에서 입력까지 거꾸로 따라갑니다.
 4. 반대 입장에서 따져 오탐을 거릅니다.
 5. 허가받은 로컬·개발 환경이 있으면 [XSS Playground](https://xss-playground.com)의
@@ -33,7 +35,9 @@ On the site: <https://xss-playground.com/en/skills>
 7. 요청받았을 때만 고치고 같은 코드로 다시 확인합니다.
 
 The skill scopes the check, lists sinks and sources (including HTML built in
-server code and element or attribute names taken from data), traces each sink
+server code and element or attribute names taken from data; for a JSON-only
+back end, fields that go out with HTML in them are listed as needing
+confirmation), traces each sink
 back to its input, argues against each candidate to drop false positives,
 optionally confirms in an authorized local or dev build with harmless XSS
 Playground test codes (**executed / rendered as text / blocked / not
@@ -138,19 +142,22 @@ effect, which contacts nothing.
   안전하다는 보증은 아닙니다.
 - 실제 확인은 본인이 권한을 가진 로컬·개발 환경에서만 합니다. 운영 서버나
   타인의 서비스에는 쓰지 않습니다.
-- 프레임워크 동작은 2026-12-29에 공식 문서로 확인한 내용입니다. 버전에 따라
+- 프레임워크 동작은 2026-12-29~30에 공식 문서로 확인한 내용입니다. 버전에 따라
   달라질 수 있습니다.
 - 작은 예제로 한 첫 시험에서는 스킬이 없어도 취약점을 모두 찾았습니다. 차이는
   보고서의 형식이었습니다. 예제를 늘린 시험에서도 0.2.0과 0.3.0의 차이는
-  드러나지 않았습니다. 결과와 평가 방법은
+  드러나지 않았습니다. 0.4.0에서 넣은 백엔드 항목(JSP, Go, PHP, JSON API 등)은
+  아직 예제로 시험하지 않았습니다. 결과와 평가 방법은
   [평가 기록](https://github.com/kimsangmook/xss-playground/blob/main/evals/xss-check/README.md)에 있습니다.
 
 It covers XSS only. It is a model reading code, so it can miss things or be
 wrong; "no findings" is not a guarantee. Live checks are for environments you
 are authorized to test. Framework facts were checked against official
-documentation on 2026-12-29. In a first small trial the model
+documentation on 2026-12-29 and 30. In a first small trial the model
 found every issue with or without the skill; the difference was the report. A
-later trial on a larger set showed no difference between 0.2.0 and 0.3.0. See
+later trial on a larger set showed no difference between 0.2.0 and 0.3.0. The
+back-end items added in 0.4.0 (JSP, Go, PHP, JSON APIs, and others) have not been
+tried on cases yet. See
 the [evaluation notes](https://github.com/kimsangmook/xss-playground/blob/main/evals/xss-check/README.md).
 
 ## 참고한 자료 / Sources
