@@ -17,7 +17,7 @@ trial" and "0.3.0 trial" below for the results so far.
    내용이 보이지 않게 하기 위해서입니다.
 
    ```bash
-   cp -R skills/evals/xss-check/cases /tmp/team-notes
+   cp -R evals/xss-check/cases /tmp/team-notes
    ```
 
 2. 같은 모델, 같은 설정으로 두 조건을 각각 3번 이상 실행합니다.
