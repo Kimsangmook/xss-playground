@@ -99,6 +99,7 @@
 
 - 사이트는 두 파일을 `_pages/skills`에서 빌드할 때 읽어 `/{locale}/skills` 화면에 글자로 보여 주고, `/skills/xss-check/SKILL.md`, `/skills/agents/xss-reviewer.md` 주소로 원문(`text/plain`, `nosniff`)을 내줍니다. 원본은 `skills/`뿐이고 복사본을 두지 않습니다.
 - 내주는 파일은 `_pages/skills/model/files.ts`의 두 개로 고정합니다. 요청에서 온 값으로 경로를 만들지 않습니다. 주소에 점이 있어 `middleware.ts`가 언어 주소로 보내지 않습니다.
+- 스킬 화면에서 받아 간 방법은 GA 이벤트로 남깁니다. 다운로드는 `skill_download`, 복사는 `skill_copy`이고, `file_name`(`SKILL.md`, `xss-reviewer.md`, `install-command`, `prompt-1`…)과 `method`(`button`은 단추, `selection`은 직접 선택한 복사)를 붙입니다. 복사한 글은 보내지 않습니다. `curl`로 받은 것은 브라우저를 거치지 않아 남지 않습니다.
 - 스킬 화면에는 광고를 두지 않고, 스킬이 없을 때보다 잘 찾는다고 적지 않습니다. 첫 시험에서 찾는 능력은 차이가 없었습니다(`skills/evals/xss-check/README.md`).
 - 스킬의 실제 확인은 XSS Playground 테스트 코드가 기본입니다. 발견마다 테스트 코드와 시나리오 주소(`/{locale}/scenarios/{slug}`, 막는 법은 `#defense`)를 보고서에 넣게 합니다. 주소에 추적용 값을 붙이지 않고, 소스 코드와 발견 내용은 우리 사이트를 포함해 어디로도 보내지 않게 합니다.
 - `SKILL.md`의 연결표에 있는 테스트 코드는 `testCodes.ts`가 만드는 코드와 네 언어 모두 같아야 합니다. 시나리오나 코드를 바꾸면 `tests/skills.test.ts`가 어긋난 곳을 알려 줍니다.

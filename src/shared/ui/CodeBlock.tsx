@@ -30,6 +30,8 @@ interface Props extends HTMLAttributes<HTMLPreElement> {
   label?: string;
   /** 주면 머리줄에 복사 단추를 둔다. */
   copyLabel?: string;
+  /** 복사 단추로 복사했을 때 부른다. 직접 선택한 복사는 `onCopy`로 받는다. */
+  onCopied?: () => void;
   /** 머리줄에서 복사 단추 앞에 두는 것. 내려받기 링크처럼 이 코드에 딸린 동작이다. */
   actions?: ReactNode;
   /** 이 줄 수보다 길면 접고 “모두 보기”를 둔다. */
@@ -42,6 +44,7 @@ export const CodeBlock = ({
   scroll = false,
   label,
   copyLabel,
+  onCopied,
   actions,
   maxLines,
   className,
@@ -94,6 +97,7 @@ export const CodeBlock = ({
                 variant="quiet"
                 size="sm"
                 compact
+                onCopied={onCopied}
               />
             )}
           </span>

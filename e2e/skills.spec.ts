@@ -154,6 +154,57 @@ test("원문을 복사하고 내려받아도 화면이 움직이지 않는다", 
   expect(box!.height).toBeLessThanOrEqual(322);
 });
 
+test("다운로드와 복사를 방법별로 GA에 남기고 복사한 글은 보내지 않는다", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.addInitScript(() => {
+    const calls: unknown[][] = [];
+    Object.assign(window, {
+      gaCalls: calls,
+      gtag: (...args: unknown[]) => calls.push(args),
+    });
+  });
+  await page.goto("/ko/skills");
+  const calls = () =>
+    page.evaluate(
+      () => (window as unknown as { gaCalls: unknown[][] }).gaCalls
+    );
+  const expected: unknown[][] = [];
+  const add = (name: string, file_name: string, method: string) =>
+    expected.push(["event", name, { file_name, method }]);
+
+  for (const file of FILES) {
+    const card = page.getByTestId(`file-${file.id}`);
+    await Promise.all([
+      page.waitForEvent("download"),
+      card.getByRole("link", { name: "다운로드" }).click(),
+    ]);
+    add("skill_download", file.name, "button");
+    await card.getByRole("button", { name: "복사" }).click();
+    add("skill_copy", file.name, "button");
+    await expect.poll(calls).toEqual(expected);
+  }
+
+  // 선택한 글이 없으면 남기지 않고, 직접 선택해 복사하면 남긴다.
+  const command = page.getByTestId("install-command");
+  await command.focus();
+  await page.keyboard.press("ControlOrMeta+C");
+  await command.selectText();
+  await page.keyboard.press("ControlOrMeta+C");
+  add("skill_copy", "install-command", "selection");
+  await expect.poll(calls).toEqual(expected);
+
+  await page
+    .locator('section[aria-labelledby="prompts-title"]')
+    .getByRole("button", { name: "복사" })
+    .first()
+    .click();
+  add("skill_copy", "prompt-1", "button");
+  await expect.poll(calls).toEqual(expected);
+});
+
 test("메뉴와 학습 노트에서 스킬 화면으로 간다", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/ko/learn");

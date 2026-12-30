@@ -2,19 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, SOCIAL } from "@/shared/config";
-import {
-  ButtonLink,
-  Callout,
-  CodeBlock,
-  Icon,
-  JsonLdScript,
-  Page,
-} from "@/shared/ui";
+import { Callout, JsonLdScript, Page } from "@/shared/ui";
 import { readSharedFile } from "../api/sharedFile";
 import { I18N } from "../i18n";
 import { INSTALL_COMMAND, SHARED_FILE_IDS, SHARED_FILES } from "../model/files";
 import { createSkillsJsonLd, createSkillsSeoMetadata } from "../seo";
 import styles from "./Skills.module.css";
+import { TrackedCodeBlock } from "./TrackedCodeBlock";
 
 interface IProps {
   params: { locale: string };
@@ -52,26 +46,20 @@ export const SkillsPage = ({ params }: IProps) => {
               <div key={id} className={styles.file} data-testid={`file-${id}`}>
                 <h3>{file.name}</h3>
                 <p>{t.files.descriptions[id]}</p>
-                <CodeBlock
+                <TrackedCodeBlock
                   label={file.installPath}
                   copyLabel={t.files.copy}
                   maxLines={PREVIEW_LINES}
                   scroll
-                  actions={
-                    <ButtonLink
-                      href={file.url}
-                      download={file.name}
-                      variant="quiet"
-                      size="sm"
-                      className={styles.download}
-                    >
-                      <Icon name="download" />
-                      <span>{t.files.download}</span>
-                    </ButtonLink>
-                  }
+                  trackingName={file.name}
+                  download={{
+                    href: file.url,
+                    name: file.name,
+                    label: t.files.download,
+                  }}
                 >
                   {readSharedFile(id)}
-                </CodeBlock>
+                </TrackedCodeBlock>
               </div>
             );
           })}
@@ -80,27 +68,29 @@ export const SkillsPage = ({ params }: IProps) => {
         <section id="install" aria-labelledby="install-title">
           <h2 id="install-title">{t.install.title}</h2>
           <p>{t.install.lead}</p>
-          <CodeBlock
+          <TrackedCodeBlock
             label={t.install.commandLabel}
             copyLabel={t.install.copy}
             wrap={false}
+            trackingName="install-command"
             data-testid="install-command"
           >
             {INSTALL_COMMAND}
-          </CodeBlock>
+          </TrackedCodeBlock>
           <p>{t.install.other}</p>
         </section>
 
         <section aria-labelledby="prompts-title">
           <h2 id="prompts-title">{t.prompts.title}</h2>
-          {t.prompts.items.map(prompt => (
-            <CodeBlock
+          {t.prompts.items.map((prompt, index) => (
+            <TrackedCodeBlock
               key={prompt}
               label={t.prompts.label}
               copyLabel={t.prompts.copy}
+              trackingName={`prompt-${index + 1}`}
             >
               {prompt}
-            </CodeBlock>
+            </TrackedCodeBlock>
           ))}
         </section>
 
