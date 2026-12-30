@@ -144,6 +144,11 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
   const navItems: INavItem[] = [
     { href: linkBase, label: dict.nav.home, active: isExactActive(linkBase) },
     {
+      href: `${linkBase}/check`,
+      label: dict.nav.check,
+      active: isSectionActive(`${linkBase}/check`),
+    },
+    {
       href: `${linkBase}/learn`,
       label: dict.nav.learn,
       active: isSectionActive(`${linkBase}/learn`),
@@ -218,9 +223,13 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
               <Link
                 key={item.href}
                 href={item.href}
-                className={
-                  item.active ? "site-nav-link active" : "site-nav-link"
-                }
+                className={[
+                  "site-nav-link",
+                  item.active && "active",
+                  item.href === linkBase && "site-nav-home",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 aria-current={item.active ? "page" : undefined}
                 onClick={item.onOpen}
               >

@@ -24,6 +24,7 @@ export interface IRedirectedI18n {
   nextSteps: string[];
   backScenario: string;
   backHome: string;
+  askAi: string;
   privacy: string;
 }
 
@@ -71,6 +72,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     ],
     backScenario: "시나리오와 방어 방법 보기",
     backHome: "시나리오 고르기",
+    askAi: "AI 도구로 원인 코드 찾기",
     privacy:
       "실행된 곳은 주소의 # 뒤에서 읽어 이 브라우저에만 보여 줍니다. 이 화면에서는 방문 분석과 광고를 쓰지 않습니다. 일반 링크처럼 브라우저가 이전 페이지 주소를 보낼 수 있습니다.",
   },
@@ -117,6 +119,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     ],
     backScenario: "See the scenario and defenses",
     backHome: "Choose a scenario",
+    askAi: "Find the cause with an AI tool",
     privacy:
       "The location is read from the part of the URL after # and shown only in this browser. This page uses no analytics or ads. As with any link, your browser may send the previous page’s address.",
   },
@@ -163,6 +166,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     ],
     backScenario: "シナリオと防御方法を見る",
     backHome: "シナリオを選ぶ",
+    askAi: "AI ツールで原因のコードを探す",
     privacy:
       "実行された場所は URL の # より後ろから読み取り、このブラウザーにだけ表示します。このページではアクセス解析も広告も使いません。通常のリンクと同じく、ブラウザーが直前のページのアドレスを送ることがあります。",
   },
@@ -204,6 +208,7 @@ export const I18N: Record<Locale, IRedirectedI18n> = {
     ],
     backScenario: "查看场景与防护方法",
     backHome: "选择场景",
+    askAi: "用 AI 工具查找原因代码",
     privacy:
       "运行位置取自网址中 # 之后的部分，只在此浏览器中显示。此页面不使用访问分析和广告。与普通链接一样，浏览器可能会发送上一页的地址。",
   },

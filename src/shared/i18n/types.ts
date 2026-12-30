@@ -11,6 +11,7 @@ export interface IDictionary {
     primary: string;
     languages: string;
     home: string;
+    check: string;
     simulator: string;
     examples: string;
     learn: string;

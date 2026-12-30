@@ -6,14 +6,14 @@
 
 위층만 아래층을 가져올 수 있습니다.
 
-| 층         | 두는 것                                       | 현재 조각                                                                                     |
-| ---------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                                  |
-| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `learn`, `skills`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
-| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                               |
-| `features` | 사용자가 하는 동작                            | `copy-code`, `open-simulator`, `preview-input`, `xss-simulation`                              |
-| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                                |
-| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                          |
+| 층         | 두는 것                                       | 현재 조각                                                                                              |
+| ---------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                                           |
+| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `check`, `learn`, `skills`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
+| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                                        |
+| `features` | 사용자가 하는 동작                            | `copy-code`, `open-simulator`, `preview-input`, `xss-simulation`                                       |
+| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                                         |
+| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                                   |
 
 `_app`과 `_pages`에 밑줄이 붙은 이유는 Next.js가 `src/app`, `src/pages`를 라우터 폴더로 읽기 때문입니다.
 
@@ -47,6 +47,14 @@
 | `move`    | 실행되면 바로 도착 화면으로 이동                      |
 | `click`   | 사용자가 눌러야 이동                                  |
 | `observe` | 이동하지 않고 제자리에 도착 화면으로 가는 링크를 남김 |
+
+## 점검 화면
+
+`/{locale}/check`는 서비스에 있는 기능(댓글, 검색, 링크 입력칸 등)을 고르면 그 자리에 맞는 테스트 코드를 주고, 표시한 결과로 막는 법과 AI 도구에 붙여 넣을 요청을 만듭니다.
+
+- 기능과 시나리오의 짝은 `_pages/check/model/checks.ts`에 있습니다. 코드는 새로 쓰지 않고 `createTestCode`가 만든 것을 씁니다. 저장되는 자리가 많아 "링크만 남기기"를 먼저 고릅니다.
+- 표시한 결과는 화면의 상태로만 둡니다. 저장하거나 GA로 보내지 않습니다.
+- 실행되지 않았다고 안전하다고 적지 않습니다. 넣어 본 자리에서만 확인한 결과라고 알립니다.
 
 ## 시나리오 추가
 
@@ -127,15 +135,16 @@
 
 주요 행동은 `shared/lib`의 `trackEvent`로 GA에 남깁니다.
 
-| 이벤트                         | 남기는 때                              | 붙이는 값                                                                      |
-| ------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------ |
-| `test_code_copy`               | 테스트 코드 복사                       | `scenario`, `mode`, `place`(`list` 홈 목록, `scenario` 상세 화면), `method`    |
-| `test_code_download`           | 테스트 코드 파일 다운로드              | `scenario`, `mode`                                                             |
-| `variant_copy`                 | 필터 시험용 변형 코드 복사             | `scenario`, `method`                                                           |
-| `embed_code_copy`              | 임베드용 iframe 코드 복사              | `scenario`, `method`                                                           |
-| `simulator_open`               | 우리 화면의 링크로 시뮬레이터에 들어감 | `place`(`home_hero`, `navigation`, `skills_flow`)                              |
-| `simulator_run`                | 시뮬레이터 실행(단추, 단축키)          | `example`(고른 예시), `code_edited`(`yes`, `no`), `flow`, `context`, `defense` |
-| `skill_download`, `skill_copy` | 스킬 받아 가기                         | "공유용 스킬" 참고                                                             |
+| 이벤트                         | 남기는 때                              | 붙이는 값                                                                                      |
+| ------------------------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `test_code_copy`               | 테스트 코드 복사                       | `scenario`, `mode`, `place`(`list` 홈 목록, `scenario` 상세 화면, `check` 점검 화면), `method` |
+| `test_code_download`           | 테스트 코드 파일 다운로드              | `scenario`, `mode`                                                                             |
+| `check_prompt_copy`            | 점검 화면의 AI 요청 복사               | `method`                                                                                       |
+| `variant_copy`                 | 필터 시험용 변형 코드 복사             | `scenario`, `method`                                                                           |
+| `embed_code_copy`              | 임베드용 iframe 코드 복사              | `scenario`, `method`                                                                           |
+| `simulator_open`               | 우리 화면의 링크로 시뮬레이터에 들어감 | `place`(`home_hero`, `navigation`, `skills_flow`)                                              |
+| `simulator_run`                | 시뮬레이터 실행(단추, 단축키)          | `example`(고른 예시), `code_edited`(`yes`, `no`), `flow`, `context`, `defense`                 |
+| `skill_download`, `skill_copy` | 스킬 받아 가기                         | "공유용 스킬" 참고                                                                             |
 
 - `method`는 `button`(복사 단추)이나 `selection`(직접 선택한 복사)입니다.
 - 코드에 정해 둔 이름만 보냅니다. 복사한 글, 시뮬레이터에 적은 코드, 실행 결과, 검색어는 보내지 않습니다.

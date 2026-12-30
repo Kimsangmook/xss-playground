@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRedirectedContext, getScenarioI18n } from "@/entities/scenario";
 import { isLocale } from "@/shared/config";
@@ -69,6 +70,7 @@ export const RedirectedPage = ({ params, searchParams = {} }: Props) => {
               {t.backHome}
             </ButtonLink>
           </div>
+          <Link href={`/${locale}/skills`}>{t.askAi}</Link>
         </Card>
       </div>
       <p className={styles.privacy}>{t.privacy}</p>

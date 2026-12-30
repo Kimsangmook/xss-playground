@@ -85,13 +85,16 @@ export const HomePage = ({ params }: Props) => {
           <h1 id="home-title">{copy.title}</h1>
           <p>{copy.intro}</p>
           <div className={styles.heroActions}>
-            <ButtonLink variant="primary" size="lg" href="#scenarios">
-              {copy.pick}
+            <ButtonLink variant="primary" size="lg" href={`/${locale}/check`}>
+              {copy.check}
             </ButtonLink>
             <SimulatorLink button locale={locale} place="home_hero">
               {copy.simulator}
             </SimulatorLink>
           </div>
+          <Link href={`/${locale}/skills`} className={styles.heroLink}>
+            {copy.skillLink}
+          </Link>
         </div>
         <div className={styles.steps}>
           <h2>{copy.stepsTitle}</h2>

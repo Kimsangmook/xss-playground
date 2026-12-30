@@ -36,6 +36,11 @@
   margin-top: var(--sp-5);
 }
 
+.heroLink {
+  display: inline-block;
+  margin-top: var(--sp-4);
+}
+
 .hero .steps h2 {
   margin: 0 0 var(--sp-3);
   color: var(--text-dim);

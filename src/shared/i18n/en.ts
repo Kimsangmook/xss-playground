@@ -25,6 +25,7 @@ export const en: IDictionary = {
     primary: "Main navigation",
     languages: "Language",
     home: "Home",
+    check: "Check",
     simulator: "Simulator",
     examples: "Scenarios",
     learn: "Learn",

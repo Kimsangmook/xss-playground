@@ -121,7 +121,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
-  margin-top: var(--sp-5);
+  margin: var(--sp-5) 0 var(--sp-4);
 }
 
 .layout + .privacy {

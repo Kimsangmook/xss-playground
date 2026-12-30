@@ -1,0 +1,141 @@
+.check h2 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-xl);
+}
+
+.check section,
+.picker {
+  margin-top: var(--sp-8);
+}
+
+.check section > p,
+.picker > p,
+.item > p {
+  color: var(--text-dim);
+}
+
+.picker {
+  min-width: 0;
+  margin-right: 0;
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker legend {
+  padding: 0;
+}
+
+.picker > p {
+  margin: 0;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+  cursor: pointer;
+  transition: border-color var(--motion-hover);
+}
+
+.feature:has(:checked) {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.feature:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.feature input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.feature input:focus-visible {
+  outline: none;
+}
+
+.feature > span {
+  display: grid;
+  min-width: 0;
+}
+
+.feature > span > span {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+
+@media (hover: hover) {
+  .feature:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.check .items,
+.check .fixes {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check .item {
+  margin: 0;
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--border);
+}
+
+.item h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.item > p {
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+.item .download {
+  margin-top: var(--sp-3);
+}
+
+.item .note {
+  margin-top: var(--sp-3);
+}
+
+.check .fixes li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.check .privacy {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}

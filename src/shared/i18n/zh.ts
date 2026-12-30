@@ -25,6 +25,7 @@ export const zh: IDictionary = {
     primary: "主导航",
     languages: "语言",
     home: "首页",
+    check: "检查",
     simulator: "模拟器",
     examples: "场景",
     learn: "学习笔记",

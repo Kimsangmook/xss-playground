@@ -286,7 +286,7 @@ test("메뉴와 학습 노트에서 스킬 화면으로 간다", async ({ page }
   await expect(page).toHaveURL(/\/ko\/skills$/);
 });
 
-for (const width of [1040, 1080, 1440]) {
+for (const width of [1040, 1080, 1280, 1400, 1440]) {
   test(`${width}px: 메뉴가 네 언어에서 한 줄에 들어가고 검색 칸과 겹치지 않는다`, async ({
     page,
   }) => {
@@ -307,7 +307,8 @@ for (const width of [1040, 1080, 1440]) {
       });
       expect(gap.overflow, locale).toBe(0);
       expect(gap.toSearch, locale).toBeGreaterThanOrEqual(8);
-      expect(gap.page, locale).toBe(0);
+      // 스크롤바가 자리를 차지하는 환경에서는 음수가 된다.
+      expect(gap.page, locale).toBeLessThanOrEqual(0);
     }
   });
 }
