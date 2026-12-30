@@ -162,7 +162,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       steps: [
         {
           title: "점검",
-          body: "입력이 화면에 출력되는 곳까지 코드를 따라가고 오탐을 거릅니다.",
+          body: "화면 코드와 서버 코드에서 입력이 출력되는 곳까지 따라가고 오탐을 거릅니다. 화면 코드가 없는 API는 HTML이 담겨 나갈 수 있는 값을 “확인 필요”로 적습니다.",
         },
         {
           title: "테스트 코드",
@@ -287,7 +287,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       steps: [
         {
           title: "Check",
-          body: "It traces input to the place it is rendered and drops false positives.",
+          body: "It traces input to the place it is rendered, in front-end and server code, and drops false positives. For an API with no client code, it lists values that can carry HTML as “needs confirmation”.",
         },
         {
           title: "Test code",
@@ -412,7 +412,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       steps: [
         {
           title: "チェック",
-          body: "入力が画面に出力される場所までコードをたどり、誤検知を除きます。",
+          body: "画面とサーバーのコードで、入力が出力される場所までたどり、誤検知を除きます。画面のコードがない API では、HTML を含みうる値を「要確認」に挙げます。",
         },
         {
           title: "テストコード",
@@ -533,7 +533,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       steps: [
         {
           title: "检查",
-          body: "沿着代码追踪输入到页面输出的位置，并排除误报。",
+          body: "在前端和服务器代码中追踪输入到输出的位置，并排除误报。对于没有前端代码的 API，会把可能带有 HTML 的值列为“需要确认”。",
         },
         {
           title: "测试代码",
