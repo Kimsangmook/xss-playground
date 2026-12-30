@@ -4,10 +4,14 @@ export const en: IDictionary = {
   site: {
     name: "XSS Playground",
     tagline: "XSS data flows and defense scenarios",
+    title: "XSS Test Site - Safe Test Codes and Simulator",
     description:
-      "An open playground for learning stored, reflected, and DOM-based XSS data flows and rendering defenses through simulations.",
+      "A free site for testing XSS safely. Copy a test code for each scenario, see whether it runs in your own development environment, and compare stored, reflected, and DOM-based XSS with their defenses in the simulator.",
     keywords: [
       "XSS testing",
+      "XSS test site",
+      "XSS test code",
+      "XSS practice",
       "iframe security",
       "web security",
       "postMessage validation",

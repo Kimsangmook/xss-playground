@@ -24,15 +24,28 @@ const OG_LOCALE: Record<Locale, string> = {
   zh: "zh_CN",
 };
 
-const SITE_IMAGE_PATH = "/profile.jpg";
+/** 링크를 공유할 때 보이는 1200x630 그림 */
+const SITE_IMAGE = { path: "/og.png", width: 1200, height: 630 };
 
 const getSiteUrl = (path = "") => `${SITE_URL}${path}`;
 
 export const getLocalizedUrl = (locale: Locale, path = "") =>
   `${SITE_URL}/${locale}${path}`;
 
-export const getImageUrl = (path = SITE_IMAGE_PATH) =>
-  path.startsWith("http") ? path : getSiteUrl(path);
+export const getImageUrl = () => getSiteUrl(SITE_IMAGE.path);
+
+const getOgImage = (alt: string) => ({
+  url: getImageUrl(),
+  width: SITE_IMAGE.width,
+  height: SITE_IMAGE.height,
+  alt,
+});
+
+/** 홈의 검색 제목. 찾는 말("XSS 테스트 사이트")을 앞에, 이름을 뒤에 둔다. */
+export const getSiteTitle = (locale: Locale) => {
+  const { site } = getDictionary(locale);
+  return `${site.title} | ${site.name}`;
+};
 
 export const getRobots = (robots: TRobots): Metadata["robots"] => ({
   index: robots.includes("index") && !robots.includes("noindex"),
@@ -72,7 +85,7 @@ const getTitle = ({
   const dict = getDictionary(locale);
   if (absoluteTitle) return absoluteTitle;
   if (!title || title === dict.site.name) {
-    return `${dict.site.name} - ${dict.site.tagline}`;
+    return getSiteTitle(locale);
   }
   return `${title} | ${dict.site.name}`;
 };
@@ -113,7 +126,6 @@ interface ISeoMetadataProps {
   absoluteTitle?: string;
   description?: string;
   keywords?: string[];
-  imagePath?: string;
   robots?: TRobots;
 }
 
@@ -124,23 +136,21 @@ export const createSeoMetadata = ({
   absoluteTitle,
   description,
   keywords,
-  imagePath = SITE_IMAGE_PATH,
   robots = "index, follow",
 }: ISeoMetadataProps): Metadata => {
   const dict = getDictionary(locale);
   const resolvedTitle = getTitle({ locale, title, absoluteTitle });
   const resolvedDescription = description ?? dict.site.description;
   const url = getLocalizedUrl(locale, path);
-  const imageUrl = getImageUrl(imagePath);
 
   return {
     title: { absolute: resolvedTitle },
     description: resolvedDescription,
     keywords: keywords ?? dict.site.keywords,
-    alternates: {
-      canonical: url,
-      languages: buildLanguageAlternates(path),
-    },
+    // 색인하지 않는 화면에 대표 주소와 언어 짝을 알리면 noindex와 신호가 엇갈린다.
+    alternates: robots.startsWith("noindex")
+      ? undefined
+      : { canonical: url, languages: buildLanguageAlternates(path) },
     openGraph: {
       title: resolvedTitle,
       description: resolvedDescription,
@@ -149,13 +159,13 @@ export const createSeoMetadata = ({
       locale: OG_LOCALE[locale],
       alternateLocale: LOCALES.filter(l => l !== locale).map(l => OG_LOCALE[l]),
       type: "website",
-      images: [{ url: imageUrl }],
+      images: [getOgImage(resolvedTitle)],
     },
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
       description: resolvedDescription,
-      images: [imageUrl],
+      images: [getImageUrl()],
     },
     robots: getRobots(robots),
   };
@@ -183,7 +193,7 @@ export const createLocaleBaseMetadata = (locale: Locale): Metadata => {
 
   return {
     title: {
-      default: `${dict.site.name} - ${dict.site.tagline}`,
+      default: getSiteTitle(locale),
       template: `%s | ${dict.site.name}`,
     },
     description: dict.site.description,
@@ -198,7 +208,7 @@ export const createLocaleBaseMetadata = (locale: Locale): Metadata => {
       locale: OG_LOCALE[locale],
       alternateLocale: LOCALES.filter(l => l !== locale).map(l => OG_LOCALE[l]),
       type: "website",
-      images: [{ url: getImageUrl() }],
+      images: [getOgImage(getSiteTitle(locale))],
     },
     twitter: {
       card: "summary_large_image",

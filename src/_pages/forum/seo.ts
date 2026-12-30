@@ -41,7 +41,7 @@ export const createForumJsonLd = (locale: Locale) => {
   const metadata = createForumSeoMetadata(locale);
   return {
     "@context": "https://schema.org",
-    "@type": "DiscussionForumPosting",
+    "@type": "CollectionPage",
     name: getAbsoluteMetadataTitle(metadata, "XSS Defense Forum"),
     url: getLocalizedUrl(locale, "/forum"),
     description: metadata.description,

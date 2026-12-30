@@ -2,6 +2,9 @@
 // 그 전에는 채워질 광고가 없어 광고 칸과 스크립트를 아예 내보내지 않는다.
 const ADSENSE_APPROVED = false;
 
+// 테스트용 화면은 검색 결과에 올리지 않는다. HTML의 noindex 메타와 같은 뜻의 헤더다.
+const NOINDEX = { key: "X-Robots-Tag", value: "noindex, nofollow" };
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -45,8 +48,10 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: "frame-ancestors 'self' *;",
           },
+          NOINDEX,
         ],
       },
+      { source: "/:locale(ko|en|ja|zh)/redirected", headers: [NOINDEX] },
     ];
   },
   // 기존 /[locale]/embed-helper 경로를 시뮬레이터 신규 경로로 영구 redirect.

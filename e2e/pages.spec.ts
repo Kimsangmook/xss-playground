@@ -145,3 +145,27 @@ test("고른 언어를 기억하고, 주소의 언어가 다르면 고른 언어
   await page.goto("/ko/learn");
   await expect(page).toHaveURL(/\/ko\/learn$/);
 });
+
+test("테스트용 화면만 검색 결과에서 빠진다", async ({ request }) => {
+  const read = async (path: string) => {
+    const response = await request.get(path);
+    const html = await response.text();
+    return {
+      header: response.headers()["x-robots-tag"] ?? "",
+      meta: /<meta name="robots" content="([^"]*)"/.exec(html)?.[1] ?? "",
+      canonical: html.includes('rel="canonical"'),
+    };
+  };
+  for (const path of ["/embed/top-redirect", "/ko/redirected?from=sop-probe"])
+    expect(await read(path), path).toEqual({
+      header: "noindex, nofollow",
+      meta: "noindex, nofollow",
+      canonical: false,
+    });
+  for (const path of ["/ko", "/ko/scenarios/top-redirect", "/ko/simulator"])
+    expect(await read(path), path).toEqual({
+      header: "",
+      meta: "index, follow",
+      canonical: true,
+    });
+});
