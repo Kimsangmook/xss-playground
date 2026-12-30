@@ -18,6 +18,12 @@ import { VerdictIcon } from "./VerdictIcon";
 /** 이 시간 동안 iframe이 답하지 않으면 멈춘 것으로 본다. */
 const HANG_MS = 4000;
 const PING_MS = 1000;
+/**
+ * 멈춘 iframe을 치운 뒤 브라우저가 그 프로세스를 끝낼 때까지 기다리는 시간.
+ * 바로 새 iframe을 만들면 멈춘 프로세스에 다시 들어가 함께 멈춘다.
+ */
+const RELEASE_MS = 1000;
+let releasedAt = 0;
 
 export interface IRun {
   /** 실행마다 다른 이름 */
@@ -84,10 +90,21 @@ const Session = ({ text, run, url }: ISessionProps) => {
     [run, text.frameTitle]
   );
   const live = run !== null && status === "running";
+  const [released, setReleased] = useState(() => Date.now() >= releasedAt);
+  const mounted = live && released;
   const key = run?.key;
 
   useEffect(() => {
-    if (!key || !live) return;
+    if (released) return;
+    const timer = window.setTimeout(
+      () => setReleased(true),
+      releasedAt - Date.now()
+    );
+    return () => window.clearTimeout(timer);
+  }, [released]);
+
+  useEffect(() => {
+    if (!key || !mounted) return;
     lastSeen.current = Date.now();
 
     const onMessage = (event: MessageEvent) => {
@@ -113,6 +130,7 @@ const Session = ({ text, run, url }: ISessionProps) => {
       // 가려진 탭은 타이머가 느려져 멈춘 것처럼 보일 수 있다.
       if (document.hidden) return;
       if (Date.now() - lastSeen.current > HANG_MS) {
+        releasedAt = Date.now() + RELEASE_MS;
         setStatus("hung");
         return;
       }
@@ -126,7 +144,7 @@ const Session = ({ text, run, url }: ISessionProps) => {
       window.removeEventListener("message", onMessage);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [key, live]);
+  }, [key, mounted]);
 
   useEffect(() => {
     const log = logRef.current;
@@ -177,7 +195,7 @@ const Session = ({ text, run, url }: ISessionProps) => {
       </div>
 
       <div className={styles.viewport}>
-        {live && shell ? (
+        {mounted && shell ? (
           <iframe
             ref={frameRef}
             className={styles.frame}
