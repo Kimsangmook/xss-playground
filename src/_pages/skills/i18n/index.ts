@@ -71,7 +71,7 @@ export interface ISkillsI18n {
 
 export const I18N: Record<Locale, ISkillsI18n> = {
   ko: {
-    seoTitle: "Claude Code와 Codex용 XSS 점검 스킬",
+    seoTitle: "Claude Code와 Codex용 XSS 점검 스킬·플러그인",
     seoDescription:
       "Claude Code, Codex, Cursor 같은 AI 코딩 도구로 내 코드의 XSS 취약점을 점검하는 무료 오픈소스 스킬입니다. 플러그인 명령 한 줄로 설치하고, 찾은 곳마다 테스트 코드와 막는 법을 받습니다.",
     title: "XSS 점검 스킬",
@@ -194,7 +194,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
   },
   en: {
-    seoTitle: "XSS Check Skill for Claude Code and Codex",
+    seoTitle: "XSS Check Skill and Plugin for Claude Code and Codex",
     seoDescription:
       "A free, open-source skill that checks your code for XSS with Claude Code, Codex, Cursor, and other AI coding tools. Install the plugin with one command and get a test code and a fix for each finding.",
     title: "XSS check skill",
@@ -319,7 +319,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
   },
   ja: {
-    seoTitle: "Claude Code と Codex 用 XSS チェックスキル",
+    seoTitle: "Claude Code と Codex 用 XSS チェックスキル・プラグイン",
     seoDescription:
       "Claude Code、Codex、Cursor などの AI コーディングツールで、自分のコードの XSS 脆弱性をチェックする無料のオープンソーススキルです。プラグインはコマンド 1 行で入り、見つけた箇所ごとにテストコードと防ぎ方を示します。",
     title: "XSS チェックスキル",
@@ -444,7 +444,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
   },
   zh: {
-    seoTitle: "适用于 Claude Code 和 Codex 的 XSS 检查技能",
+    seoTitle: "适用于 Claude Code 和 Codex 的 XSS 检查技能与插件",
     seoDescription:
       "免费开源的技能，让 Claude Code、Codex、Cursor 等 AI 编程工具检查你代码中的 XSS 漏洞。插件用一条命令即可安装，并为每处发现给出测试代码和防护方法。",
     title: "XSS 检查技能",
