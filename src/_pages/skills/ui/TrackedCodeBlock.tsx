@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { trackEvent } from "@/shared/lib";
+import { copyHandlers, trackEvent } from "@/shared/lib";
 import { ButtonLink, CodeBlock, Icon } from "@/shared/ui";
 import styles from "./Skills.module.css";
 
@@ -24,18 +24,12 @@ export const TrackedCodeBlock = ({
   download,
   ...rest
 }: Props) => {
-  const trackCopy = (method: "button" | "selection") =>
-    trackEvent("skill_copy", { file_name: trackingName, method });
-
   return (
     <CodeBlock
       {...rest}
-      onCopied={() => trackCopy("button")}
-      onCopy={() => {
-        // 선택한 글 없이 누른 Ctrl+C는 복사된 것이 없다.
-        if (window.getSelection()?.isCollapsed === false)
-          trackCopy("selection");
-      }}
+      {...copyHandlers(method =>
+        trackEvent("skill_copy", { file_name: trackingName, method })
+      )}
       actions={
         download && (
           <ButtonLink

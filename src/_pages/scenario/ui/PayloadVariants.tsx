@@ -3,6 +3,7 @@
 import type { IPayloadExample } from "@/entities/scenario";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
+import { copyHandlers, trackEvent } from "@/shared/lib";
 import { CodeBlock, Disclosure } from "@/shared/ui";
 import styles from "./Scenario.module.css";
 
@@ -42,10 +43,11 @@ const TEXT: Record<
 
 /** 필터를 더 시험하는 변형 코드. 가끔만 쓰므로 접어 둔다. */
 interface Props {
+  slug: string;
   payloads: IPayloadExample[];
 }
 
-export const PayloadVariants = ({ payloads }: Props) => {
+export const PayloadVariants = ({ slug, payloads }: Props) => {
   const t = TEXT[useLocale()];
 
   return (
@@ -59,7 +61,13 @@ export const PayloadVariants = ({ payloads }: Props) => {
       <ul className={styles.variants}>
         {payloads.map(payload => (
           <li key={payload.value}>
-            <CodeBlock label={payload.label} copyLabel={t.copy}>
+            <CodeBlock
+              label={payload.label}
+              copyLabel={t.copy}
+              {...copyHandlers(method =>
+                trackEvent("variant_copy", { scenario: slug, method })
+              )}
+            >
               {payload.value}
             </CodeBlock>
             {payload.note && <p>{payload.note}</p>}

@@ -121,7 +121,7 @@ export const ScenarioContent = ({ slug }: Props) => {
           </div>
 
           {/* 가끔만 쓰는 것은 접는다. 내용은 서버 HTML에 그대로 남는다. */}
-          {t.payloads && <PayloadVariants payloads={t.payloads} />}
+          {t.payloads && <PayloadVariants slug={slug} payloads={t.payloads} />}
           {Lab ? (
             <Disclosure
               id="embed"

@@ -2,7 +2,7 @@
 
 import { createTestCode } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
-import { useSiteOrigin } from "@/shared/lib";
+import { trackEvent, useSiteOrigin } from "@/shared/lib";
 import { CopyButton } from "@/shared/ui";
 import { TEST_CODE_I18N } from "../i18n";
 
@@ -21,7 +21,19 @@ export const QuickTestCode = ({ slug }: Props) => {
   return (
     <>
       <span>{t.modes[mode].name}</span>
-      <CopyButton value={code} label={t.quickCopy} size="sm" />
+      <CopyButton
+        value={code}
+        label={t.quickCopy}
+        size="sm"
+        onCopied={() =>
+          trackEvent("test_code_copy", {
+            scenario: slug,
+            mode,
+            place: "list",
+            method: "button",
+          })
+        }
+      />
     </>
   );
 };

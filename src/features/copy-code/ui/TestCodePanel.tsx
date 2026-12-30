@@ -8,7 +8,7 @@ import {
   TEST_GUIDE,
 } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
-import { useSiteOrigin } from "@/shared/lib";
+import { copyHandlers, trackEvent, useSiteOrigin } from "@/shared/lib";
 import {
   Button,
   Callout,
@@ -43,6 +43,15 @@ export const TestCodePanel = ({ slug }: Props) => {
   const { mode, code } = variants[selected] ?? variants[0];
   const isFile = placement === "svgFile";
 
+  const { onCopied, onCopy } = copyHandlers(method =>
+    trackEvent("test_code_copy", {
+      scenario: slug,
+      mode,
+      place: "scenario",
+      method,
+    })
+  );
+
   const handleDownload = () => {
     const file = createTestFile(placement, code);
     const url = URL.createObjectURL(
@@ -53,6 +62,7 @@ export const TestCodePanel = ({ slug }: Props) => {
     link.download = file.name;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    trackEvent("test_code_download", { scenario: slug, mode });
   };
 
   return (
@@ -84,11 +94,18 @@ export const TestCodePanel = ({ slug }: Props) => {
         data-testid="test-code"
         label={isFile ? createTestFile(placement, code).name : t.codeLabel}
         maxLines={MAX_LINES}
+        onCopy={onCopy}
       >
         {code}
       </CodeBlock>
       <div className={styles.actions}>
-        <CopyButton value={code} label={t.copy} variant="primary" size="lg" />
+        <CopyButton
+          value={code}
+          label={t.copy}
+          variant="primary"
+          size="lg"
+          onCopied={onCopied}
+        />
         <Button size="lg" onClick={handleDownload}>
           {t.download}
         </Button>

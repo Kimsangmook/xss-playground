@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { embedCode, getScenarioI18n } from "@/entities/scenario";
 import { getDictionary, useLocale } from "@/shared/i18n";
-import { useSiteOrigin } from "@/shared/lib";
+import { copyHandlers, trackEvent, useSiteOrigin } from "@/shared/lib";
 import { Callout, CodeBlock, SegmentedControl } from "@/shared/ui";
 import styles from "./CopyCode.module.css";
 
@@ -73,7 +73,13 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
         />
       </div>
       {sandbox === "" && <Callout>{t.lockedNote}</Callout>}
-      <CodeBlock label="HTML" copyLabel={sp.copySnippet}>
+      <CodeBlock
+        label="HTML"
+        copyLabel={sp.copySnippet}
+        {...copyHandlers(method =>
+          trackEvent("embed_code_copy", { scenario: slug, method })
+        )}
+      >
         {snippet}
       </CodeBlock>
     </>
