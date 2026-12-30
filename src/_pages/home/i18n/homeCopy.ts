@@ -27,7 +27,7 @@ interface IHomeCopy {
 
 export const homeCopy: Record<Locale, IHomeCopy> = {
   ko: {
-    title: "테스트 코드를 복사해 내 프로젝트에서 실행해 봅니다",
+    title: "XSS 테스트 코드를 복사해 내 프로젝트에서 실행해 봅니다",
     intro:
       "시나리오를 골라 코드를 복사하고, 권한이 있는 개발 환경에 넣습니다. 코드가 실행되면 안전한 확인 화면으로 이동해 어디서 실행됐는지 알려 줍니다.",
     pick: "시나리오 고르기",
@@ -75,7 +75,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     ],
   },
   en: {
-    title: "Copy a test code and run it in your own project",
+    title: "Copy an XSS test code and run it in your own project",
     intro:
       "Pick a scenario, copy its code, and place it in a development environment you are authorized to test. If the code runs, you land on a safe confirmation page that shows where it ran.",
     pick: "Choose a scenario",
@@ -123,7 +123,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     ],
   },
   ja: {
-    title: "テストコードをコピーして、自分のプロジェクトで実行します",
+    title: "XSS テストコードをコピーして、自分のプロジェクトで実行します",
     intro:
       "シナリオを選んでコードをコピーし、テストの権限がある開発環境に入れます。コードが実行されると安全な確認ページに移動し、どこで実行されたかを表示します。",
     pick: "シナリオを選ぶ",
@@ -171,7 +171,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     ],
   },
   zh: {
-    title: "复制测试代码，在您自己的项目中运行",
+    title: "复制 XSS 测试代码，在您自己的项目中运行",
     intro:
       "选择场景并复制代码，放入您有权测试的开发环境。代码运行后会跳转到安全的确认页面，并显示运行位置。",
     pick: "选择场景",

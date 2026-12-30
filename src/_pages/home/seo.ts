@@ -1,12 +1,17 @@
 import { type Locale, SITE_AUTHOR } from "@/shared/config";
 import { getDictionary } from "@/shared/i18n";
-import { createSeoMetadata, getImageUrl, getLocalizedUrl } from "@/shared/seo";
+import {
+  createSeoMetadata,
+  getImageUrl,
+  getLocalizedUrl,
+  getSiteTitle,
+} from "@/shared/seo";
 
 export const createHomeSeoMetadata = (locale: Locale) => {
   const dict = getDictionary(locale);
   return createSeoMetadata({
     locale,
-    absoluteTitle: `${dict.site.name} - ${dict.site.tagline}`,
+    absoluteTitle: getSiteTitle(locale),
     description: dict.site.description,
   });
 };

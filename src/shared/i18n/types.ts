@@ -2,6 +2,8 @@ export interface IDictionary {
   site: {
     name: string;
     tagline: string;
+    /** 홈의 검색 제목. 사이트 이름 앞에 붙는다. */
+    title: string;
     description: string;
     keywords: string[];
   };

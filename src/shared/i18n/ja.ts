@@ -4,10 +4,14 @@ export const ja: IDictionary = {
   site: {
     name: "XSS Playground",
     tagline: "XSS のデータフローと対策シナリオ",
+    title: "XSS テストサイト - 安全なテストコードとシミュレーター",
     description:
-      "シミュレーションを通じて、蓄積型・反射型・DOM ベースの XSS のデータフローと描画時の対策を学ぶ公開プレイグラウンドです。",
+      "XSS の脆弱性を安全に確認できる無料のテストサイトです。シナリオごとの XSS テストコードをコピーして自分の開発環境で実行されるかを確かめ、シミュレーターで蓄積型・反射型・DOM ベースの XSS と対策を比較できます。",
     keywords: [
       "XSS テスト",
+      "XSS テストサイト",
+      "XSS テストコード",
+      "XSS 練習",
       "iframe セキュリティ",
       "Web セキュリティ",
       "postMessage 検証",

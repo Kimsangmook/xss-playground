@@ -4,10 +4,14 @@ export const ko: IDictionary = {
   site: {
     name: "XSS Playground",
     tagline: "XSS 데이터 흐름과 방어 시나리오",
+    title: "XSS 테스트 사이트 - 안전한 테스트 코드와 시뮬레이터",
     description:
-      "저장형·반사형·DOM 기반 XSS의 흐름과 렌더링 방어를 모의 시나리오로 학습할 수 있는 공개 플레이그라운드입니다.",
+      "XSS 취약점을 안전하게 확인하는 무료 테스트 사이트입니다. 시나리오별 XSS 테스트 코드를 복사해 내 개발 환경에서 실행되는지 보고, 시뮬레이터에서 저장형·반사형·DOM 기반 XSS와 방어 방법을 비교해 보세요.",
     keywords: [
       "XSS 테스트",
+      "XSS 테스트 사이트",
+      "XSS 테스트 코드",
+      "XSS 연습",
       "iframe 보안",
       "웹 보안",
       "postMessage 검증",

@@ -9,14 +9,13 @@ const languageAlternates = (path = "") =>
   ]);
 
 export const sitemap = (): MetadataRoute.Sitemap => {
-  const now = new Date();
+  // lastModified는 넣지 않는다. 배포 시각은 글이 바뀐 때가 아니라 검색엔진이 믿지 않는다.
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of LOCALES) {
     // 홈
     entries.push({
       url: `${SITE_URL}/${locale}`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
       alternates: { languages: languageAlternates() },
@@ -25,7 +24,6 @@ export const sitemap = (): MetadataRoute.Sitemap => {
     // simulator (XSS Simulation Board)
     entries.push({
       url: `${SITE_URL}/${locale}/simulator`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: {
@@ -41,7 +39,6 @@ export const sitemap = (): MetadataRoute.Sitemap => {
     ]) {
       entries.push({
         url: `${SITE_URL}/${locale}${page.path}`,
-        lastModified: now,
         changeFrequency: "monthly",
         priority: page.priority,
         alternates: {
@@ -54,7 +51,6 @@ export const sitemap = (): MetadataRoute.Sitemap => {
     for (const s of SCENARIOS) {
       entries.push({
         url: `${SITE_URL}/${locale}/scenarios/${s.slug}`,
-        lastModified: now,
         changeFrequency: "monthly",
         priority: 0.8,
         alternates: {

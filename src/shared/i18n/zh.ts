@@ -4,10 +4,14 @@ export const zh: IDictionary = {
   site: {
     name: "XSS Playground",
     tagline: "XSS 数据流与防护场景",
+    title: "XSS 测试网站 - 安全的测试代码与模拟器",
     description:
-      "通过模拟场景学习存储型、反射型和 DOM 型 XSS 的数据流及渲染防护的公开平台。",
+      "免费、安全的 XSS 测试网站。复制各场景的 XSS 测试代码，确认它在您的开发环境中是否会运行，并在模拟器中比较存储型、反射型和 DOM 型 XSS 及其防护方法。",
     keywords: [
       "XSS 测试",
+      "XSS 测试网站",
+      "XSS 测试代码",
+      "XSS 练习",
       "iframe 安全",
       "Web 安全",
       "postMessage 校验",
