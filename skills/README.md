@@ -10,13 +10,12 @@ On the site: <https://xss-playground.com/en/skills>
 
 ## 들어 있는 것 / What is here
 
-| 경로                     | 내용                                                                                                                                |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `xss-check/SKILL.md`     | [Agent Skills](https://agentskills.io) 규격의 스킬. 이 파일 하나로 동작합니다. / The skill. This one file is all it needs.          |
-| `agents/xss-reviewer.md` | Claude Code용 읽기 전용 하위 에이전트. 스킬을 불러와 씁니다. / Read-only subagent for Claude Code. It loads the skill.              |
-| `.claude-plugin/`        | 위 두 파일을 Claude 플러그인으로 묶는 정보. / Packages the two files as a Claude plugin.                                            |
-| `evals/xss-check/`       | 스킬을 평가할 때 쓰는 예제와 채점 기준. 설치할 필요는 없습니다. / Cases and scoring for evaluating the skill. Not needed to use it. |
-| `LICENSE`                | 이 폴더에만 적용되는 MIT 라이선스. / MIT, for this folder only.                                                                     |
+| 경로                     | 내용                                                                                                                       |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `xss-check/SKILL.md`     | [Agent Skills](https://agentskills.io) 규격의 스킬. 이 파일 하나로 동작합니다. / The skill. This one file is all it needs. |
+| `agents/xss-reviewer.md` | Claude Code용 읽기 전용 하위 에이전트. 스킬을 불러와 씁니다. / Read-only subagent for Claude Code. It loads the skill.     |
+| `.claude-plugin/`        | 위 두 파일을 Claude 플러그인으로 묶는 정보. / Packages the two files as a Claude plugin.                                   |
+| `LICENSE`                | 이 폴더에만 적용되는 MIT 라이선스. / MIT, for this folder only.                                                            |
 
 ## 하는 일 / What it does
 
@@ -85,46 +84,15 @@ agent is for Claude only, so Codex gets the skill alone. In ChatGPT, accounts wi
 skill upload can add `SKILL.md`
 ([OpenAI help](https://help.openai.com/en/articles/20001066)).
 
-**파일 두 개만 받기 / Just the two files**
+**다른 도구와 파일로 넣기 / Other tools and manual setup**
 
-```bash
-# 이 프로젝트에서만 / this project only
-mkdir -p .claude/skills/xss-check .claude/agents
-curl -fsSL https://xss-playground.com/skills/xss-check/SKILL.md -o .claude/skills/xss-check/SKILL.md
-curl -fsSL https://xss-playground.com/skills/agents/xss-reviewer.md -o .claude/agents/xss-reviewer.md
-```
+Cursor 같은 다른 도구에 넣는 방법과 파일 두 개를 직접 받는 방법은
+[스킬 화면](https://xss-playground.com/ko/skills)에 있습니다. 에이전트 파일은
+Claude Code 전용입니다.
 
-내 모든 프로젝트에서 쓰려면 `.claude`를 `~/.claude`로 바꿉니다. 저장소에서
-직접 복사해도 같습니다(`skills/xss-check/SKILL.md`,
-`skills/agents/xss-reviewer.md`).
-
-For all your projects, use `~/.claude` in place of `.claude`. Copying the same
-two files from this repository works too.
-
-**다른 도구 / Other tools**
-
-```bash
-npx skills add kimsangmook/xss-playground
-```
-
-공개 도구인 [skills CLI](https://github.com/vercel-labs/skills)가 스킬을 도구의
-폴더에 넣어 줍니다. 이 CLI는 익명 설치 통계를 skills.sh로 보냅니다. 직접 넣어도
-됩니다.
-
-The public [skills CLI](https://github.com/vercel-labs/skills) puts the skill in
-your tool's folder. It sends anonymous install statistics to skills.sh. You can
-also place the file yourself.
-
-Agent Skills를 지원하는 도구는 `SKILL.md`를 그 도구의 스킬 폴더 아래
-`xss-check/SKILL.md`로 둡니다. 폴더 위치는 도구마다 다르므로 각 도구의 문서를
-확인하세요. 스킬을 지원하지 않는 도구에서는 파일을 프로젝트에 두고
-"`SKILL.md`를 읽고 따라 줘"라고 요청하면 됩니다. 에이전트 파일은 Claude Code
-전용입니다.
-
-For a tool that supports Agent Skills, save `SKILL.md` as `xss-check/SKILL.md`
-in that tool's skills directory (check its documentation for the path). For a
-tool that does not, keep the file in your project and ask the agent to read
-`SKILL.md` and follow it. The agent file is for Claude Code only.
+For Cursor and other tools, or to add the two files yourself, see the
+[skills page](https://xss-playground.com/en/skills). The agent file is for Claude
+Code only.
 
 ## 쓰는 예 / Examples
 
@@ -175,7 +143,7 @@ effect, which contacts nothing.
 - 작은 예제로 한 첫 시험에서는 스킬이 없어도 취약점을 모두 찾았습니다. 차이는
   보고서의 형식이었습니다. 예제를 늘린 시험에서도 0.2.0과 0.3.0의 차이는
   드러나지 않았습니다. 결과와 평가 방법은
-  [evals/xss-check/README.md](evals/xss-check/README.md)에 있습니다.
+  [평가 기록](https://github.com/kimsangmook/xss-playground/blob/main/evals/xss-check/README.md)에 있습니다.
 
 It covers XSS only. It is a model reading code, so it can miss things or be
 wrong; "no findings" is not a guarantee. Live checks are for environments you
@@ -183,7 +151,7 @@ are authorized to test. Framework facts were checked against official
 documentation on 2026-12-29. In a first small trial the model
 found every issue with or without the skill; the difference was the report. A
 later trial on a larger set showed no difference between 0.2.0 and 0.3.0. See
-[evals/xss-check/README.md](evals/xss-check/README.md).
+the [evaluation notes](https://github.com/kimsangmook/xss-playground/blob/main/evals/xss-check/README.md).
 
 ## 참고한 자료 / Sources
 

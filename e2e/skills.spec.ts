@@ -119,7 +119,7 @@ test("정해 둔 두 파일 말고는 내주지 않는다", async ({ request }) 
     "/skills/LICENSE",
     "/skills/xss-check/README.md",
     "/skills/agents/..%2F..%2Fpackage.json",
-    "/skills/evals/xss-check/answer-key.md",
+    "/evals/xss-check/answer-key.md",
   ]) {
     // 점이 없는 주소는 언어 주소로 넘어간 뒤에 404가 된다.
     const response = await request.get(url);

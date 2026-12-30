@@ -13,7 +13,8 @@ import nextConfig from "../next.config";
 
 const ROOT = path.resolve(__dirname, "..");
 const SKILLS = path.join(ROOT, "skills");
-const CASES = path.join(SKILLS, "evals/xss-check/cases");
+const EVALS = path.join(ROOT, "evals/xss-check");
+const CASES = path.join(EVALS, "cases");
 
 const read = (file: string) => readFileSync(file, "utf8");
 
@@ -40,7 +41,9 @@ const SKILL_DIRS = readdirSync(SKILLS, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(entry => path.join(SKILLS, entry.name))
   .filter(dir => existsSync(path.join(dir, "SKILL.md")));
-const MARKDOWN = walk(SKILLS).filter(file => file.endsWith(".md"));
+const MARKDOWN = [...walk(SKILLS), ...walk(EVALS)].filter(file =>
+  file.endsWith(".md")
+);
 /** 스킬은 파일 하나로 동작한다. 연결표도 이 파일에서 읽는다. */
 const SKILL = read(path.join(SKILLS, "xss-check/SKILL.md"));
 /** 사용자가 받아 가는 두 파일 */
@@ -221,6 +224,22 @@ describe("공유용 스킬", () => {
     expect(plugin.repository).toBe(`https://github.com/${PLUGIN_REPO}`);
   });
 
+  it("플러그인 폴더에는 문서와 플러그인 정보만 있다", () => {
+    // 공식 디렉터리는 코드 파일이 든 플러그인을 받지 않는다. 예제는 evals/에 둔다.
+    expect(
+      walk(SKILLS)
+        .map(file => path.relative(SKILLS, file))
+        .sort()
+    ).toEqual([
+      ".claude-plugin/icon.png",
+      ".claude-plugin/plugin.json",
+      "LICENSE",
+      "README.md",
+      "agents/xss-reviewer.md",
+      "xss-check/SKILL.md",
+    ]);
+  });
+
   it("화면이 읽는 두 파일을 배포 묶음에 넣는다", () => {
     // 로컬에는 skills/가 늘 있어 빠져도 티가 나지 않고, 배포에서만 500이 난다.
     const included =
@@ -235,9 +254,16 @@ describe("공유용 스킬", () => {
     const { name, description, tools } = frontmatter(file);
     expect(name).toBe("xss-reviewer");
     expect(description.length).toBeGreaterThan(0);
-    expect(tools.split(/,\s*/).sort()).toEqual(["Glob", "Grep", "Read"]);
-    const preloaded = /^skills:\n((?:\s+- .+\n)+)/m.exec(read(file))?.[1] ?? "";
-    expect(preloaded.trim().split("\n")).toEqual(["- xss-check"]);
+    expect(tools.split(/,\s*/).sort()).toEqual([
+      "Glob",
+      "Grep",
+      "Read",
+      "Skill",
+    ]);
+    // 디렉터리가 `skills:` 항목을 받지 않아 본문에서 스킬을 불러오게 한다.
+    expect(read(file)).not.toMatch(/^skills:/m);
+    expect(read(file)).toMatch(/First load the `xss-check` skill/);
+    expect(read(file)).toContain("`xss-playground:xss-check`");
     // 발견마다 시나리오 주소를 주고, 코드는 그 화면에서 복사하게 한다.
     expect(read(file)).toMatch(/Test code per output context/);
     expect(read(file)).toContain(`${SITE_URL}/en/scenarios/{slug}`);
@@ -246,7 +272,7 @@ describe("공유용 스킬", () => {
   });
 
   it("정답표가 가리키는 예제 파일과 줄이 있다", () => {
-    const key = read(path.join(SKILLS, "evals/xss-check/answer-key.md"));
+    const key = read(path.join(EVALS, "answer-key.md"));
     const ids = [...key.matchAll(/^\| ([VS]\d+)\s*\|/gm)].map(([, id]) => id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.filter(id => id.startsWith("V")).length).toBe(14);

@@ -64,6 +64,6 @@
     "dist/",
     "next-env.d.ts",
     "tsconfig.tsbuildinfo",
-    "skills/evals/**/cases/"
+    "evals/**/cases/"
   ]
 }
