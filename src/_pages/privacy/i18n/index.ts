@@ -40,7 +40,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "방문 분석",
         body: [
-          "어떤 화면이 많이 쓰이는지 알기 위해 Google Analytics를 씁니다. 스킬 화면에서는 어떤 파일이나 명령을 다운로드하거나 복사했는지도 기록하며, 복사한 글 자체는 보내지 않습니다. 이 과정에서 쿠키가 저장될 수 있습니다.",
+          "어떤 화면이 많이 쓰이는지 알기 위해 Google Analytics를 씁니다. 어떤 시나리오의 코드나 스킬 파일, 명령을 복사하거나 다운로드했는지, 어느 링크로 시뮬레이터를 열었는지, 시뮬레이터를 어떤 예시와 설정으로 실행했는지도 기록합니다. 복사한 글과 시뮬레이터에 적은 코드, 실행 결과는 보내지 않습니다. 이 과정에서 쿠키가 저장될 수 있습니다.",
         ],
         links: [{ label: "Google Analytics 사용 거부하기", href: GA_OPT_OUT }],
       },
@@ -94,7 +94,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "Analytics",
         body: [
-          "We use Google Analytics to learn which pages people use. On the skills page, we also record which file or command was downloaded or copied, but not the copied text itself. It may store cookies.",
+          "We use Google Analytics to learn which pages people use. We also record which scenario’s code, skill file, or command was copied or downloaded, which link opened the simulator, and which example and settings the simulator was run with. We do not send the copied text, the code you type in the simulator, or its results. It may store cookies.",
         ],
         links: [{ label: "Opt out of Google Analytics", href: GA_OPT_OUT }],
       },
@@ -148,7 +148,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "アクセス解析",
         body: [
-          "どのページがよく使われるかを知るために Google Analytics を使います。スキルのページでは、どのファイルやコマンドがダウンロードまたはコピーされたかも記録しますが、コピーした文章そのものは送信しません。その際に Cookie が保存されることがあります。",
+          "どのページがよく使われるかを知るために Google Analytics を使います。どのシナリオのコードやスキルのファイル、コマンドがコピーまたはダウンロードされたか、どのリンクからシミュレーターが開かれたか、どの例と設定でシミュレーターが実行されたかも記録します。コピーした文章、シミュレーターに入力したコード、実行結果は送信しません。その際に Cookie が保存されることがあります。",
         ],
         links: [{ label: "Google Analytics を無効にする", href: GA_OPT_OUT }],
       },
@@ -201,7 +201,7 @@ export const I18N: Record<Locale, IPrivacyI18n> = {
       {
         title: "访问分析",
         body: [
-          "我们使用 Google Analytics 了解哪些页面更常用。在技能页面，我们还会记录下载或复制了哪个文件或命令，但不会发送复制的文字本身。过程中可能会保存 Cookie。",
+          "我们使用 Google Analytics 了解哪些页面更常用。我们还会记录复制或下载了哪个场景的代码、技能文件或命令，通过哪个链接打开了模拟器，以及使用哪个示例和设置运行了模拟器。我们不会发送复制的文字、在模拟器中输入的代码或运行结果。过程中可能会保存 Cookie。",
         ],
         links: [{ label: "停用 Google Analytics", href: GA_OPT_OUT }],
       },

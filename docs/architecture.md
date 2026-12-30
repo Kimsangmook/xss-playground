@@ -11,7 +11,7 @@
 | `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                                  |
 | `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `learn`, `skills`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
 | `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                               |
-| `features` | 사용자가 하는 동작                            | `copy-code`, `preview-input`, `xss-simulation`                                                |
+| `features` | 사용자가 하는 동작                            | `copy-code`, `open-simulator`, `preview-input`, `xss-simulation`                              |
 | `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                                |
 | `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                          |
 
@@ -122,6 +122,25 @@
 - 상태는 색만으로 알리지 않습니다. 체크, 손잡이 위치, 막대 같은 모양을 함께 씁니다.
 - 시나리오 검색 창은 `/` 키로 엽니다. 브라우저가 쓰는 Ctrl+K, ⌘K는 가로채지 않습니다.
 - PC(1366, 1440, 1920px)를 먼저 맞추고 모바일에서 가로로 넘치지 않는지 확인합니다.
+
+## 방문 분석
+
+주요 행동은 `shared/lib`의 `trackEvent`로 GA에 남깁니다.
+
+| 이벤트                         | 남기는 때                              | 붙이는 값                                                                      |
+| ------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------ |
+| `test_code_copy`               | 테스트 코드 복사                       | `scenario`, `mode`, `place`(`list` 홈 목록, `scenario` 상세 화면), `method`    |
+| `test_code_download`           | 테스트 코드 파일 다운로드              | `scenario`, `mode`                                                             |
+| `variant_copy`                 | 필터 시험용 변형 코드 복사             | `scenario`, `method`                                                           |
+| `embed_code_copy`              | 임베드용 iframe 코드 복사              | `scenario`, `method`                                                           |
+| `simulator_open`               | 우리 화면의 링크로 시뮬레이터에 들어감 | `place`(`home_hero`, `navigation`, `skills_flow`)                              |
+| `simulator_run`                | 시뮬레이터 실행(단추, 단축키)          | `example`(고른 예시), `code_edited`(`yes`, `no`), `flow`, `context`, `defense` |
+| `skill_download`, `skill_copy` | 스킬 받아 가기                         | "공유용 스킬" 참고                                                             |
+
+- `method`는 `button`(복사 단추)이나 `selection`(직접 선택한 복사)입니다.
+- 코드에 정해 둔 이름만 보냅니다. 복사한 글, 시뮬레이터에 적은 코드, 실행 결과, 검색어는 보내지 않습니다.
+- `/embed/*`와 도착 화면에는 GA가 없어 아무것도 남지 않습니다.
+- 이벤트를 더하거나 바꾸면 위 표와 개인정보처리방침의 네 언어 문구, `e2e/analytics.spec.ts`를 함께 고칩니다.
 
 ## 광고
 

@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/shared/config";
+import { trackEvent } from "@/shared/lib";
 import { Button, Kbd, moveFocus, SegmentedControl } from "@/shared/ui";
 import { SIM_TEXT } from "../i18n";
 import { buildPage } from "../lib/buildPage";
@@ -95,6 +96,12 @@ export const XssSimulationBoard = ({ locale }: Props) => {
       key,
       current: build(settings, key, nonce),
       safe: build({ ...settings, defense: "escape" }, `${key}_safe`, nonce),
+    });
+    // 고른 항목의 이름만 남긴다. 적은 코드와 실행 결과는 보내지 않는다.
+    trackEvent("simulator_run", {
+      example: preset.id,
+      code_edited: code === preset.payload ? "no" : "yes",
+      ...settings,
     });
     // 한 줄로 쌓이는 좁은 화면에서는 결과가 아래에 있어 그리로 옮겨 준다.
     if (window.matchMedia("(max-width: 1099px)").matches) {

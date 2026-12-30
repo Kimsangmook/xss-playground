@@ -1,3 +1,4 @@
+export { copyHandlers, type TCopyMethod } from "./copyHandlers";
 export { copyText } from "./copyText";
 export { escapeHtml } from "./escapeHtml";
 export { formatMessage } from "./formatMessage";

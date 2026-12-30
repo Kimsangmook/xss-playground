@@ -6,6 +6,7 @@ import {
   getScenarioI18n,
   SCENARIOS,
 } from "@/entities/scenario";
+import { SimulatorLink } from "@/features/open-simulator";
 import { isLocale, SITE_AUTHOR, SOCIAL } from "@/shared/config";
 import { getDictionary } from "@/shared/i18n";
 import {
@@ -87,9 +88,9 @@ export const HomePage = ({ params }: Props) => {
             <ButtonLink variant="primary" size="lg" href="#scenarios">
               {copy.pick}
             </ButtonLink>
-            <ButtonLink size="lg" href={`/${locale}/simulator`}>
+            <SimulatorLink button locale={locale} place="home_hero">
               {copy.simulator}
-            </ButtonLink>
+            </SimulatorLink>
           </div>
         </div>
         <div className={styles.steps}>

@@ -17,6 +17,7 @@ import {
   parseArrivalHash,
   SCENARIOS,
 } from "@/entities/scenario";
+import { trackSimulatorOpen } from "@/features/open-simulator";
 import {
   type Locale,
   LOCALE_COOKIE,
@@ -32,6 +33,14 @@ import { ScenarioSearch } from "./ScenarioSearch";
 interface IProps {
   locale: Locale;
   dict: IDictionary;
+}
+
+interface INavItem {
+  href: string;
+  label: string;
+  active: boolean;
+  /** 링크를 눌렀을 때 GA에 남길 것이 있으면 준다. */
+  onOpen?: () => void;
 }
 
 interface ILanguageLinksProps {
@@ -132,7 +141,7 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
     pathname === href || pathname.startsWith(`${href}/`);
   const isExamplesActive = pathname.startsWith(`${linkBase}/scenarios`);
 
-  const navItems = [
+  const navItems: INavItem[] = [
     { href: linkBase, label: dict.nav.home, active: isExactActive(linkBase) },
     {
       href: `${linkBase}/learn`,
@@ -143,6 +152,7 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
       href: `${linkBase}/simulator`,
       label: dict.nav.simulator,
       active: isSectionActive(`${linkBase}/simulator`),
+      onOpen: () => trackSimulatorOpen("navigation"),
     },
     {
       href: `${linkBase}/skills`,
@@ -212,6 +222,7 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
                   item.active ? "site-nav-link active" : "site-nav-link"
                 }
                 aria-current={item.active ? "page" : undefined}
+                onClick={item.onOpen}
               >
                 {item.label}
               </Link>
@@ -363,7 +374,10 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
                     item.active ? "mobile-nav-link active" : "mobile-nav-link"
                   }
                   aria-current={item.active ? "page" : undefined}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => {
+                    item.onOpen?.();
+                    setMobileOpen(false);
+                  }}
                 >
                   {item.label}
                 </Link>

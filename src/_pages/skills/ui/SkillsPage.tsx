@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SimulatorLink } from "@/features/open-simulator";
 import { isLocale, SOCIAL } from "@/shared/config";
 import { Badge, Callout, Disclosure, JsonLdScript, Page } from "@/shared/ui";
 import { readSharedFile } from "../api/sharedFile";
@@ -184,7 +185,9 @@ export const SkillsPage = ({ params }: IProps) => {
           </ol>
           <p className={styles.links}>
             <Link href={`/${locale}#scenarios`}>{t.flow.scenarios}</Link>
-            <Link href={`/${locale}/simulator`}>{t.flow.simulator}</Link>
+            <SimulatorLink locale={locale} place="skills_flow">
+              {t.flow.simulator}
+            </SimulatorLink>
           </p>
         </section>
 
