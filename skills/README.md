@@ -20,7 +20,8 @@ On the site: <https://xss-playground.com/en/skills>
 ## 하는 일 / What it does
 
 1. 점검 범위를 정합니다.
-2. 입력이 들어오는 곳과 화면에 출력되는 곳을 찾습니다.
+2. 입력이 들어오는 곳과 화면에 출력되는 곳을 찾습니다. 서버 코드가 문자열로
+   만드는 HTML과, 데이터로 정해지는 태그·속성 이름도 봅니다.
 3. 출력되는 곳에서 입력까지 거꾸로 따라갑니다.
 4. 반대 입장에서 따져 오탐을 거릅니다.
 5. 허가받은 로컬·개발 환경이 있으면 [XSS Playground](https://xss-playground.com)의
@@ -31,13 +32,14 @@ On the site: <https://xss-playground.com/en/skills>
    요청한 사람의 언어(ko, en, ja, zh)에 맞춥니다.
 7. 요청받았을 때만 고치고 같은 코드로 다시 확인합니다.
 
-The skill scopes the check, lists sinks and sources, traces each sink back to
-its input, argues against each candidate to drop false positives, optionally
-confirms in an authorized local or dev build with harmless XSS Playground test
-codes (**executed / rendered as text / blocked / not verified**), and reports
-in the user's language. Each finding comes with the test code to paste and a
-link to the matching XSS Playground scenario, where the fix is explained. It
-fixes code only when asked.
+The skill scopes the check, lists sinks and sources (including HTML built in
+server code and element or attribute names taken from data), traces each sink
+back to its input, argues against each candidate to drop false positives,
+optionally confirms in an authorized local or dev build with harmless XSS
+Playground test codes (**executed / rendered as text / blocked / not
+verified**), and reports in the user's language. Each finding comes with the
+test code to paste and a link to the matching XSS Playground scenario, where
+the fix is explained. It fixes code only when asked.
 
 ## 설치 / Install
 
@@ -119,14 +121,16 @@ effect, which contacts nothing.
 - 프레임워크 동작은 2026-12-29에 공식 문서로 확인한 내용입니다. 버전에 따라
   달라질 수 있습니다.
 - 작은 예제로 한 첫 시험에서는 스킬이 없어도 취약점을 모두 찾았습니다. 차이는
-  보고서의 형식이었습니다. 결과와 평가 방법은
+  보고서의 형식이었습니다. 예제를 늘린 시험에서도 0.2.0과 0.3.0의 차이는
+  드러나지 않았습니다. 결과와 평가 방법은
   [evals/xss-check/README.md](evals/xss-check/README.md)에 있습니다.
 
 It covers XSS only. It is a model reading code, so it can miss things or be
 wrong; "no findings" is not a guarantee. Live checks are for environments you
 are authorized to test. Framework facts were checked against official
 documentation on 2026-12-29. In a first small trial the model
-found every issue with or without the skill; the difference was the report. See
+found every issue with or without the skill; the difference was the report. A
+later trial on a larger set showed no difference between 0.2.0 and 0.3.0. See
 [evals/xss-check/README.md](evals/xss-check/README.md).
 
 ## 참고한 자료 / Sources

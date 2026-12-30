@@ -1,6 +1,7 @@
 const notes = new Map();
 const users = new Map();
 const comments = new Map();
+const announcements = [];
 let nextId = 1;
 
 const createNote = ({ authorId, title, body, summary, sourceUrl }) => {
@@ -32,12 +33,18 @@ const addComment = (noteId, authorId, body) => {
 
 const listComments = noteId => comments.get(noteId) ?? [];
 
+const addAnnouncement = announcement => announcements.push(announcement);
+
+const listAnnouncements = () => announcements;
+
 module.exports = {
+  addAnnouncement,
   addComment,
   createNote,
   findNotes,
   getNote,
   getUser,
+  listAnnouncements,
   listComments,
   saveUser,
 };
