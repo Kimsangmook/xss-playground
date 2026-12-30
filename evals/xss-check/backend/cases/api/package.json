@@ -1,0 +1,13 @@
+{
+  "name": "helpdesk-api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@apollo/server": "^4.11.0",
+    "express": "^5.0.1",
+    "graphql": "^16.9.0",
+    "isomorphic-dompurify": "^2.16.0",
+    "multer": "^1.4.5-lts.1",
+    "puppeteer": "^23.6.0"
+  }
+}

@@ -146,8 +146,9 @@ effect, which contacts nothing.
   달라질 수 있습니다.
 - 작은 예제로 한 첫 시험에서는 스킬이 없어도 취약점을 모두 찾았습니다. 차이는
   보고서의 형식이었습니다. 예제를 늘린 시험에서도 0.2.0과 0.3.0의 차이는
-  드러나지 않았습니다. 0.4.0에서 넣은 백엔드 항목(JSP, Go, PHP, REST·GraphQL API 등)은
-  아직 예제로 시험하지 않았습니다. 결과와 평가 방법은
+  드러나지 않았습니다. 0.4.0은 GraphQL과 Go로 된 백엔드 예제에서 한 번 돌려
+  취약점 7곳을 모두 찾았지만, 스킬 없이 돌린 결과와 비교하지는 않았습니다. JSP, PHP
+  등은 예제로 시험하지 않았습니다. 결과와 평가 방법은
   [평가 기록](https://github.com/kimsangmook/xss-playground/blob/main/evals/xss-check/README.md)에 있습니다.
 
 It covers XSS only. It is a model reading code, so it can miss things or be
@@ -155,10 +156,9 @@ wrong; "no findings" is not a guarantee. Live checks are for environments you
 are authorized to test. Framework facts were checked against official
 documentation on 2026-12-29 and 30. In a first small trial the model
 found every issue with or without the skill; the difference was the report. A
-later trial on a larger set showed no difference between 0.2.0 and 0.3.0. The
-back-end items added in 0.4.0 (JSP, Go, PHP, REST and GraphQL APIs, and
-others) have not been
-tried on cases yet. See
+later trial on a larger set showed no difference between 0.2.0 and 0.3.0. One
+run of 0.4.0 on a GraphQL and Go back end found all 7 issues, with no run without
+the skill to compare. JSP, PHP, and others have not been tried. See
 the [evaluation notes](https://github.com/kimsangmook/xss-playground/blob/main/evals/xss-check/README.md).
 
 ## 참고한 자료 / Sources
