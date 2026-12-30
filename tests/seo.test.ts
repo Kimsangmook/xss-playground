@@ -3,6 +3,7 @@ import { sitemap } from "@/_app/metadata";
 import { createHomeSeoMetadata } from "@/_pages/home/seo";
 import { createRedirectedSeoMetadata } from "@/_pages/redirected/seo";
 import { createScenarioSeoMetadata } from "@/_pages/scenario/seo";
+import { createSkillsSeoMetadata } from "@/_pages/skills/seo";
 import { SCENARIOS } from "@/entities/scenario";
 import { LOCALES, SITE_URL } from "@/shared/config";
 import { getAbsoluteMetadataTitle } from "@/shared/seo";
@@ -24,6 +25,15 @@ describe("검색 노출", () => {
         expect(titleOf(page)).toContain(word);
       });
       expect(new Set(pages.map(titleOf)).size).toBe(pages.length);
+    });
+  });
+
+  it("스킬 화면은 색인하고, 제목에 XSS와 도구 이름이 있다", () => {
+    LOCALES.forEach(locale => {
+      const page = createSkillsSeoMetadata(locale);
+      expect(page.robots).toMatchObject({ index: true, follow: true });
+      expect(titleOf(page)).toMatch(/XSS/);
+      expect(titleOf(page)).toMatch(/Claude Code.*Codex/);
     });
   });
 

@@ -30,6 +30,21 @@ export const SHARED_FILES: Record<TSharedFileId, ISharedFile> = {
 
 export const SHARED_FILE_IDS: TSharedFileId[] = ["skill", "agent"];
 
+/** `.claude-plugin/marketplace.json`이 있는 저장소. claude.ai의 마켓플레이스 추가 칸에도 이 이름을 넣는다. */
+export const PLUGIN_REPO = "kimsangmook/xss-playground";
+
+/** Claude Code 안에서 실행하면 저장소를 더하고 플러그인을 설치하는 명령 */
+export const PLUGIN_COMMAND = `/plugin install xss-playground --marketplace ${PLUGIN_REPO}`;
+
+/** OpenAI Codex CLI에 같은 플러그인을 설치하는 명령. Codex도 `.claude-plugin/`을 읽는다. */
+export const CODEX_COMMAND = [
+  `codex plugin marketplace add ${PLUGIN_REPO}`,
+  "codex plugin add xss-playground@xss-playground",
+].join("\n");
+
+/** Agent Skills를 지원하는 다른 도구에 스킬만 설치하는 명령 */
+export const SKILLS_CLI_COMMAND = `npx skills add ${PLUGIN_REPO}`;
+
 /** 프로젝트 폴더에서 실행하면 두 파일을 제자리에 받는 명령 */
 export const INSTALL_COMMAND = [
   "mkdir -p .claude/skills/xss-check .claude/agents",

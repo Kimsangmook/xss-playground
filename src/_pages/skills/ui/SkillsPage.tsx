@@ -5,7 +5,15 @@ import { isLocale, SOCIAL } from "@/shared/config";
 import { Callout, JsonLdScript, Page } from "@/shared/ui";
 import { readSharedFile } from "../api/sharedFile";
 import { I18N } from "../i18n";
-import { INSTALL_COMMAND, SHARED_FILE_IDS, SHARED_FILES } from "../model/files";
+import {
+  CODEX_COMMAND,
+  INSTALL_COMMAND,
+  PLUGIN_COMMAND,
+  PLUGIN_REPO,
+  SHARED_FILE_IDS,
+  SHARED_FILES,
+  SKILLS_CLI_COMMAND,
+} from "../model/files";
 import { createSkillsJsonLd, createSkillsSeoMetadata } from "../seo";
 import styles from "./Skills.module.css";
 import { TrackedCodeBlock } from "./TrackedCodeBlock";
@@ -38,8 +46,76 @@ export const SkillsPage = ({ params }: IProps) => {
         <h1>{t.title}</h1>
         <p className="summary">{t.summary}</p>
 
+        <section id="install" aria-labelledby="install-title">
+          <h2 id="install-title">{t.install.title}</h2>
+          <h3>Claude Code</h3>
+          <p>{t.install.lead}</p>
+          <TrackedCodeBlock
+            label="Claude Code"
+            copyLabel={t.install.copy}
+            wrap={false}
+            trackingName="plugin-command"
+            data-testid="plugin-command"
+          >
+            {PLUGIN_COMMAND}
+          </TrackedCodeBlock>
+          <p>{t.install.after}</p>
+          <h3>{t.install.webTitle}</h3>
+          <p>{t.install.web}</p>
+          <TrackedCodeBlock
+            label={t.install.webLabel}
+            copyLabel={t.install.copy}
+            trackingName="plugin-repo"
+          >
+            {PLUGIN_REPO}
+          </TrackedCodeBlock>
+          <h3>OpenAI Codex, ChatGPT</h3>
+          <p>{t.install.codex}</p>
+          <TrackedCodeBlock
+            label={t.install.commandLabel}
+            copyLabel={t.install.copy}
+            wrap={false}
+            trackingName="codex-command"
+            data-testid="codex-command"
+          >
+            {CODEX_COMMAND}
+          </TrackedCodeBlock>
+          <p>
+            {t.install.chatgpt}{" "}
+            <a
+              href="https://help.openai.com/en/articles/20001066"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.install.chatgptLink}
+            </a>
+          </p>
+          <h3>{t.install.otherTitle}</h3>
+          <p>{t.install.other}</p>
+          <TrackedCodeBlock
+            label={t.install.commandLabel}
+            copyLabel={t.install.copy}
+            wrap={false}
+            trackingName="skills-cli-command"
+            data-testid="skills-cli-command"
+          >
+            {SKILLS_CLI_COMMAND}
+          </TrackedCodeBlock>
+        </section>
+
         <section aria-labelledby="files-title">
           <h2 id="files-title">{t.files.title}</h2>
+          <p>{t.files.manual}</p>
+          <TrackedCodeBlock
+            label={t.install.commandLabel}
+            copyLabel={t.install.copy}
+            wrap={false}
+            trackingName="install-command"
+            data-testid="install-command"
+          >
+            {INSTALL_COMMAND}
+          </TrackedCodeBlock>
+          <p>{t.files.manualOther}</p>
           {SHARED_FILE_IDS.map(id => {
             const file = SHARED_FILES[id];
             return (
@@ -63,21 +139,6 @@ export const SkillsPage = ({ params }: IProps) => {
               </div>
             );
           })}
-        </section>
-
-        <section id="install" aria-labelledby="install-title">
-          <h2 id="install-title">{t.install.title}</h2>
-          <p>{t.install.lead}</p>
-          <TrackedCodeBlock
-            label={t.install.commandLabel}
-            copyLabel={t.install.copy}
-            wrap={false}
-            trackingName="install-command"
-            data-testid="install-command"
-          >
-            {INSTALL_COMMAND}
-          </TrackedCodeBlock>
-          <p>{t.install.other}</p>
         </section>
 
         <section aria-labelledby="prompts-title">

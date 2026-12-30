@@ -15,6 +15,19 @@
   color: var(--text-dim);
 }
 
+.article section > h3 {
+  margin: var(--sp-6) 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.article section > h2 + h3 {
+  margin-top: 0;
+}
+
+.file {
+  margin-top: var(--sp-6);
+}
+
 .file + .file {
   margin-top: var(--sp-6);
 }

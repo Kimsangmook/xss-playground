@@ -16,13 +16,23 @@ export interface ISkillsI18n {
     descriptions: Record<TSharedFileId, string>;
     copy: string;
     download: string;
+    manual: string;
+    manualOther: string;
   };
   install: {
     title: string;
     lead: string;
-    commandLabel: string;
+    after: string;
     copy: string;
+    webTitle: string;
+    web: string;
+    webLabel: string;
+    codex: string;
+    chatgpt: string;
+    chatgptLink: string;
+    otherTitle: string;
     other: string;
+    commandLabel: string;
   };
   prompts: { title: string; label: string; copy: string; items: string[] };
   flow: {
@@ -36,14 +46,14 @@ export interface ISkillsI18n {
 
 export const I18N: Record<Locale, ISkillsI18n> = {
   ko: {
-    seoTitle: "XSS 점검 스킬과 에이전트",
+    seoTitle: "Claude Code와 Codex용 XSS 점검 스킬",
     seoDescription:
-      "AI 코딩 도구가 내 코드의 XSS를 점검하고, 찾은 곳마다 XSS Playground 테스트 코드와 막는 법을 알려 주는 스킬과 Claude Code 에이전트입니다. 파일 두 개를 받아 씁니다.",
+      "Claude Code, Codex, Cursor 같은 AI 코딩 도구로 내 코드의 XSS 취약점을 점검하는 무료 오픈소스 스킬입니다. 플러그인 명령 한 줄로 설치하고, 찾은 곳마다 테스트 코드와 막는 법을 받습니다.",
     title: "XSS 점검 스킬",
     summary:
-      "AI 코딩 도구가 내 코드에서 XSS를 찾고, 찾은 곳마다 넣어 볼 테스트 코드와 막는 법을 알려 줍니다. 파일 두 개만 받으면 됩니다.",
+      "AI 코딩 도구가 내 코드에서 XSS를 찾고, 찾은 곳마다 넣어 볼 테스트 코드와 막는 법을 알려 줍니다. Claude Code에서는 명령 한 줄로 설치합니다.",
     files: {
-      title: "파일",
+      title: "파일로 직접 설치",
       descriptions: {
         skill: "점검 방법이 담긴 스킬입니다. 이 파일 하나로 동작합니다.",
         agent:
@@ -51,14 +61,29 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "복사",
       download: "다운로드",
+      manual:
+        "플러그인을 쓰지 않으려면 파일 두 개를 직접 넣습니다. Claude Code는 프로젝트 폴더에서 아래 명령을 실행합니다. 모든 프로젝트에서 쓰려면 .claude를 ~/.claude로 바꾸세요.",
+      manualOther:
+        "스킬을 지원하지 않는 도구에서는 SKILL.md를 프로젝트에 두고 “SKILL.md 읽고 따라 줘”라고 요청하세요.",
     },
     install: {
       title: "설치",
-      lead: "Claude Code는 프로젝트 폴더에서 아래 명령을 실행합니다. 모든 프로젝트에서 쓰려면 .claude를 ~/.claude로 바꾸세요.",
+      lead: "스킬과 읽기 전용 에이전트를 플러그인 하나로 설치합니다. Claude Code에서 아래 명령을 입력하세요.",
+      after:
+        "설치한 뒤 “XSS 점검해 줘”라고 요청하거나 /xss-playground:xss-check를 입력합니다. Claude Code 2.1.275보다 낮은 버전은 먼저 업데이트하세요.",
       commandLabel: "터미널",
       copy: "복사",
+      webTitle: "claude.ai와 Cowork",
+      web: "사용자 지정 > 플러그인의 마켓플레이스 추가에 아래 저장소 이름을 넣고 XSS Playground를 추가합니다. claude.ai 채팅에서는 스킬만 동작합니다.",
+      webLabel: "저장소",
+      codex:
+        "터미널에서 아래 명령으로 같은 플러그인을 설치하고, 새 세션에서 “XSS 점검해 줘”라고 요청합니다. Codex에서는 스킬만 동작합니다.",
+      chatgpt:
+        "ChatGPT는 스킬 업로드가 열린 계정에서 아래 SKILL.md를 받아 추가할 수 있습니다.",
+      chatgptLink: "ChatGPT 스킬 안내",
+      otherTitle: "Cursor와 다른 도구",
       other:
-        "다른 도구는 SKILL.md를 그 도구의 스킬 폴더에 넣거나, 프로젝트에 두고 “SKILL.md 읽고 따라 줘”라고 요청하세요.",
+        "Agent Skills를 지원하는 도구에는 공개 도구인 skills CLI로 스킬을 넣을 수 있습니다. 이 도구는 익명 설치 통계를 skills.sh로 보냅니다.",
     },
     prompts: {
       title: "요청 예시",
@@ -106,14 +131,14 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
   },
   en: {
-    seoTitle: "XSS Check Skill and Agent",
+    seoTitle: "XSS Check Skill for Claude Code and Codex",
     seoDescription:
-      "A skill and a Claude Code agent that let an AI coding tool check your code for XSS and give an XSS Playground test code and a fix for each finding. Two files to download.",
+      "A free, open-source skill that checks your code for XSS with Claude Code, Codex, Cursor, and other AI coding tools. Install the plugin with one command and get a test code and a fix for each finding.",
     title: "XSS check skill",
     summary:
-      "Your AI coding tool finds XSS in your code and gives a test code and a fix for each finding. Two files.",
+      "Your AI coding tool finds XSS in your code and gives a test code and a fix for each finding. In Claude Code, it installs with one command.",
     files: {
-      title: "Files",
+      title: "Install the files yourself",
       descriptions: {
         skill:
           "The skill that holds the method. This one file is all it needs.",
@@ -122,14 +147,29 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "Copy",
       download: "Download",
+      manual:
+        "To skip the plugin, add the two files yourself. For Claude Code, run this in your project folder. To use it in every project, replace .claude with ~/.claude.",
+      manualOther:
+        "For tools without skill support, keep SKILL.md in your project and ask the tool to “read SKILL.md and follow it”.",
     },
     install: {
       title: "Install",
-      lead: "For Claude Code, run this in your project folder. To use it in every project, replace .claude with ~/.claude.",
+      lead: "One plugin installs the skill and the read-only agent. Enter this in Claude Code.",
+      after:
+        "Then ask “Check this project for XSS”, or enter /xss-playground:xss-check. If your Claude Code is older than 2.1.275, update it first.",
       commandLabel: "Terminal",
       copy: "Copy",
+      webTitle: "claude.ai and Cowork",
+      web: "Under Customize > Plugins, choose Add marketplace, enter this repository, and add XSS Playground. In claude.ai chat, only the skill works.",
+      webLabel: "Repository",
+      codex:
+        "Run this in your terminal to install the same plugin, then ask “Check this project for XSS” in a new session. In Codex, only the skill works.",
+      chatgpt:
+        "In ChatGPT, accounts with skill upload can add the SKILL.md file below.",
+      chatgptLink: "ChatGPT skills help",
+      otherTitle: "Cursor and other tools",
       other:
-        "For other tools, put SKILL.md in the tool’s skills folder, or keep it in your project and ask the tool to “read SKILL.md and follow it”.",
+        "For tools that support Agent Skills, the public skills CLI can install the skill. That CLI sends anonymous install statistics to skills.sh.",
     },
     prompts: {
       title: "Example prompts",
@@ -177,14 +217,14 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
   },
   ja: {
-    seoTitle: "XSS チェック用スキルとエージェント",
+    seoTitle: "Claude Code と Codex 用 XSS チェックスキル",
     seoDescription:
-      "AI コーディングツールが自分のコードの XSS をチェックし、見つけた箇所ごとに XSS Playground のテストコードと防ぎ方を示すスキルと Claude Code エージェントです。2 つのファイルを入れて使います。",
+      "Claude Code、Codex、Cursor などの AI コーディングツールで、自分のコードの XSS 脆弱性をチェックする無料のオープンソーススキルです。プラグインはコマンド 1 行で入り、見つけた箇所ごとにテストコードと防ぎ方を示します。",
     title: "XSS チェックスキル",
     summary:
-      "AI コーディングツールが XSS を探し、箇所ごとにテストコードと防ぎ方を示します。ファイルは 2 つです。",
+      "AI コーディングツールが XSS を探し、箇所ごとにテストコードと防ぎ方を示します。Claude Code ではコマンド 1 行で入ります。",
     files: {
-      title: "ファイル",
+      title: "ファイルを直接入れる",
       descriptions: {
         skill:
           "チェック方法をまとめたスキルです。このファイル 1 つで動きます。",
@@ -193,14 +233,29 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "コピー",
       download: "ダウンロード",
+      manual:
+        "プラグインを使わない場合は、2 つのファイルを自分で入れます。Claude Code では、プロジェクトのフォルダで次のコマンドを実行します。すべてのプロジェクトで使うには .claude を ~/.claude に変えます。",
+      manualOther:
+        "スキルに対応していないツールでは、SKILL.md をプロジェクトに置いて「SKILL.md を読んで従って」と頼みます。",
     },
     install: {
       title: "インストール",
-      lead: "Claude Code では、プロジェクトのフォルダで次のコマンドを実行します。すべてのプロジェクトで使うには .claude を ~/.claude に変えます。",
+      lead: "スキルと読み取り専用エージェントを 1 つのプラグインで入れます。Claude Code で次のコマンドを入力します。",
+      after:
+        "入れたあとは「XSS をチェックして」と頼むか、/xss-playground:xss-check を入力します。Claude Code が 2.1.275 より古い場合は、先に更新してください。",
       commandLabel: "ターミナル",
       copy: "コピー",
+      webTitle: "claude.ai と Cowork",
+      web: "カスタマイズ > プラグインのマーケットプレイス追加に次のリポジトリ名を入れ、XSS Playground を追加します。claude.ai のチャットではスキルだけが動きます。",
+      webLabel: "リポジトリ",
+      codex:
+        "ターミナルで次のコマンドを実行して同じプラグインを入れ、新しいセッションで「XSS をチェックして」と頼みます。Codex ではスキルだけが動きます。",
+      chatgpt:
+        "ChatGPT では、スキルのアップロードが使えるアカウントなら、下の SKILL.md を追加できます。",
+      chatgptLink: "ChatGPT スキルの案内",
+      otherTitle: "Cursor などのツール",
       other:
-        "ほかのツールでは、SKILL.md をそのツールのスキルフォルダに入れるか、プロジェクトに置いて「SKILL.md を読んで従って」と頼みます。",
+        "Agent Skills に対応したツールには、公開ツールの skills CLI でスキルを入れられます。この CLI は匿名のインストール統計を skills.sh に送ります。",
     },
     prompts: {
       title: "依頼の例",
@@ -248,14 +303,14 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
   },
   zh: {
-    seoTitle: "XSS 检查技能与代理",
+    seoTitle: "适用于 Claude Code 和 Codex 的 XSS 检查技能",
     seoDescription:
-      "让 AI 编程工具检查你代码中的 XSS，并为每处发现给出 XSS Playground 测试代码和防护方法的技能与 Claude Code 代理。下载两个文件即可使用。",
+      "免费开源的技能，让 Claude Code、Codex、Cursor 等 AI 编程工具检查你代码中的 XSS 漏洞。插件用一条命令即可安装，并为每处发现给出测试代码和防护方法。",
     title: "XSS 检查技能",
     summary:
-      "AI 编程工具查找代码里的 XSS，并为每处发现给出测试代码和防护方法。只需要两个文件。",
+      "AI 编程工具查找代码里的 XSS，并为每处发现给出测试代码和防护方法。在 Claude Code 中用一条命令即可安装。",
     files: {
-      title: "文件",
+      title: "手动安装文件",
       descriptions: {
         skill: "写有检查方法的技能。只要这一个文件就能用。",
         agent:
@@ -263,14 +318,28 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "复制",
       download: "下载",
+      manual:
+        "不使用插件时，可以自己放入两个文件。使用 Claude Code 时，在项目文件夹里运行下面的命令。想在所有项目中使用，把 .claude 换成 ~/.claude。",
+      manualOther:
+        "对于不支持技能的工具，把 SKILL.md 放在项目里，然后让它“阅读 SKILL.md 并照做”。",
     },
     install: {
       title: "安装",
-      lead: "使用 Claude Code 时，在项目文件夹里运行下面的命令。想在所有项目中使用，把 .claude 换成 ~/.claude。",
+      lead: "一个插件即可安装技能和只读代理。在 Claude Code 中输入下面的命令。",
+      after:
+        "安装后，让它“检查这个项目的 XSS”，或输入 /xss-playground:xss-check。如果 Claude Code 版本低于 2.1.275，请先更新。",
       commandLabel: "终端",
       copy: "复制",
+      webTitle: "claude.ai 和 Cowork",
+      web: "在“自定义 > 插件”中选择添加市场，填入下面的仓库名，然后添加 XSS Playground。在 claude.ai 聊天中只有技能可用。",
+      webLabel: "仓库",
+      codex:
+        "在终端运行下面的命令安装同一个插件，然后在新会话中让它“检查这个项目的 XSS”。在 Codex 中只有技能可用。",
+      chatgpt: "在 ChatGPT 中，可以上传技能的账号能够添加下面的 SKILL.md。",
+      chatgptLink: "ChatGPT 技能说明",
+      otherTitle: "Cursor 和其他工具",
       other:
-        "其他工具可以把 SKILL.md 放进该工具的技能文件夹，或者放在项目里，然后让它“阅读 SKILL.md 并照做”。",
+        "对于支持 Agent Skills 的工具，可以用公开的 skills CLI 安装技能。该 CLI 会向 skills.sh 发送匿名安装统计。",
     },
     prompts: {
       title: "提问示例",

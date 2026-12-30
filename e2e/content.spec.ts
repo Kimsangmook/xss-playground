@@ -135,7 +135,7 @@ test("홈의 예전 앵커가 남아 있고 막는 법 링크가 학습 노트�
   const defense = page.locator("#defense-scenarios");
   await expect(defense.getByRole("heading")).toHaveText("막는 법");
   const links = defense.getByRole("link");
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(4);
   const hrefs = await links.evaluateAll(items =>
     items.map(item => item.getAttribute("href"))
   );
@@ -143,6 +143,7 @@ test("홈의 예전 앵커가 남아 있고 막는 법 링크가 학습 노트�
     "/ko/learn#by-output",
     "/ko/learn#threats",
     "/ko/learn#sanitize",
+    "/ko/skills",
   ]);
   await links.first().click();
   await expect(page).toHaveURL(/\/ko\/learn#by-output$/);

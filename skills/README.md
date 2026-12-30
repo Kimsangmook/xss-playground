@@ -14,6 +14,7 @@ On the site: <https://xss-playground.com/en/skills>
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `xss-check/SKILL.md`     | [Agent Skills](https://agentskills.io) 규격의 스킬. 이 파일 하나로 동작합니다. / The skill. This one file is all it needs.          |
 | `agents/xss-reviewer.md` | Claude Code용 읽기 전용 하위 에이전트. 스킬을 불러와 씁니다. / Read-only subagent for Claude Code. It loads the skill.              |
+| `.claude-plugin/`        | 위 두 파일을 Claude 플러그인으로 묶는 정보. / Packages the two files as a Claude plugin.                                            |
 | `evals/xss-check/`       | 스킬을 평가할 때 쓰는 예제와 채점 기준. 설치할 필요는 없습니다. / Cases and scoring for evaluating the skill. Not needed to use it. |
 | `LICENSE`                | 이 폴더에만 적용되는 MIT 라이선스. / MIT, for this folder only.                                                                     |
 
@@ -43,9 +44,48 @@ the fix is explained. It fixes code only when asked.
 
 ## 설치 / Install
 
-파일 두 개를 받으면 끝입니다. / Two files are all you need.
+**Claude Code 플러그인 / plugin**
 
-**Claude Code**
+```text
+/plugin install xss-playground --marketplace kimsangmook/xss-playground
+```
+
+스킬과 에이전트가 함께 설치됩니다. "XSS 점검해 줘"라고 요청하거나
+`/xss-playground:xss-check`를 입력합니다. Claude Code 2.1.275 이상이 필요합니다.
+새 버전은 터미널에서 `claude plugin update xss-playground@xss-playground`로
+받습니다.
+
+This installs the skill and the agent. Ask for an XSS check, or enter
+`/xss-playground:xss-check`. It needs Claude Code 2.1.275 or later. To update, run
+`claude plugin update xss-playground@xss-playground` in your shell.
+
+**claude.ai, Cowork**
+
+Customize > Plugins > Add marketplace에 `kimsangmook/xss-playground`를 넣고 XSS
+Playground를 추가합니다. claude.ai 채팅에서는 스킬만 동작합니다.
+
+Under Customize > Plugins, choose Add marketplace, enter
+`kimsangmook/xss-playground`, and add XSS Playground. In claude.ai chat, only the
+skill works.
+
+**OpenAI Codex, ChatGPT**
+
+```bash
+codex plugin marketplace add kimsangmook/xss-playground
+codex plugin add xss-playground@xss-playground
+```
+
+Codex CLI가 같은 플러그인을 그대로 읽습니다. 새 세션에서 "XSS 점검해 줘"라고
+요청하세요. 에이전트는 Claude 전용이라 Codex에서는 스킬만 동작합니다. ChatGPT는
+스킬 업로드가 열린 계정에서 `SKILL.md`를 추가할 수 있습니다
+([OpenAI 안내](https://help.openai.com/en/articles/20001066)).
+
+Codex CLI reads the same plugin as is. Ask for an XSS check in a new session. The
+agent is for Claude only, so Codex gets the skill alone. In ChatGPT, accounts with
+skill upload can add `SKILL.md`
+([OpenAI help](https://help.openai.com/en/articles/20001066)).
+
+**파일 두 개만 받기 / Just the two files**
 
 ```bash
 # 이 프로젝트에서만 / this project only
@@ -62,6 +102,18 @@ For all your projects, use `~/.claude` in place of `.claude`. Copying the same
 two files from this repository works too.
 
 **다른 도구 / Other tools**
+
+```bash
+npx skills add kimsangmook/xss-playground
+```
+
+공개 도구인 [skills CLI](https://github.com/vercel-labs/skills)가 스킬을 도구의
+폴더에 넣어 줍니다. 이 CLI는 익명 설치 통계를 skills.sh로 보냅니다. 직접 넣어도
+됩니다.
+
+The public [skills CLI](https://github.com/vercel-labs/skills) puts the skill in
+your tool's folder. It sends anonymous install statistics to skills.sh. You can
+also place the file yourself.
 
 Agent Skills를 지원하는 도구는 `SKILL.md`를 그 도구의 스킬 폴더 아래
 `xss-check/SKILL.md`로 둡니다. 폴더 위치는 도구마다 다르므로 각 도구의 문서를
