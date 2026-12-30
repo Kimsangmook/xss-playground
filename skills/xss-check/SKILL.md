@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: XSS Playground
   homepage: https://xss-playground.com
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # XSS check
@@ -53,6 +53,28 @@ dangerouslySetInnerHTML|v-html|\{@html|innerHTML|outerHTML|insertAdjacentHTML|do
 Also list templates that put values in `href`, `src`, `style`, `on*`
 attributes, or inside `<script>` and `<style>` blocks.
 
+Then look for two kinds of output the pattern above misses. Not every project
+has them: when a search finds nothing, write "not present" in the report and
+move on. The names below are examples; use the ones this project's language and
+framework use.
+
+- **HTML built in server code.** List the route handlers and open each one that
+  answers with something other than JSON, a redirect, or a template you already
+  listed. A page written as a string often holds a `<script>` block.
+  Examples: `res.send(`, `res.write(`, `res.end(`, `new Response(`,
+  `text/html`, `HTMLResponse`, `HttpResponse(`, `make_response(`, `echo`.
+- **Element or attribute names taken from data.** Look for a variable where a
+  tag or attribute name goes, in page builders, Markdown and rich-text
+  renderers, email templates, and "render as" components.
+  Examples: `createElement(tag`, `` `<${tag}` ``, `setAttribute(name`, spread
+  attributes, and functions that turn stored nodes into elements (`toDOM`,
+  `renderHTML`, `createDOM`). Read all such functions, including the ones for
+  plain text blocks. They are short: one search with a few lines of context
+  shows many at once.
+
+Keep the list of hits: each one ends up in the report as a finding, needing
+confirmation, cleared, or not reviewed.
+
 Sources are anything another person can set: URL path, query, and fragment,
 form fields, headers, `postMessage` data, `window.name`, `document.referrer`,
 uploaded files, and stored content (database rows, API responses, CMS or
@@ -66,17 +88,25 @@ type conversion, string edits. Then name the output context (HTML text,
 attribute, URL, script, CSS, DOM API) and check that the transform fits that
 context with [Output contexts](#output-contexts).
 
+When the same data is shown in more than one place (a reading page, an edit
+screen, a preview, a print view, an email), trace each place separately. A
+sanitizer on one does not cover the others. An edit screen counts when it can
+load content someone else wrote or accept pasted HTML.
+
 ### 4. Argue the other side
 
 Before keeping a candidate, try to clear it. Drop it when one of these is true
 and you can point to the code that makes it true:
 
 - The value is not attacker-controlled: a constant, bundled translation,
-  server configuration, or a number, boolean, enum, or ID enforced by a type
-  check before the sink.
+  server configuration, or a number, boolean, enum, or ID enforced by a check
+  that runs before the sink. A TypeScript type or a default value is not a
+  check: stored, pasted, or API data can hold anything.
 - The framework escapes it in this context and the context is HTML text or a
   quoted attribute.
-- A sanitizer suited to the sink runs as the last step before insertion.
+- A sanitizer suited to the sink runs as the last step before insertion, and
+  no later code reads that HTML back and inserts it again. "It was already
+  sanitized" does not clear the second insertion; trace it as its own sink.
 - Only the person who typed the value ever sees it, and no link, stored record,
   or message can deliver it to someone else.
 - The code never runs for users: tests, stories, build scripts, dead code.
@@ -148,7 +178,8 @@ Mode: <source only | source + live check on URL>
 
 ### Not reviewed
 
-- <paths, features, or runtime behavior you did not look at>
+- <paths, features, runtime behavior, and search hits you did not look at>
+- <output kinds from step 2 that are not present in this project>
 ```
 
 In the "Test" and "Scenario" lines and every other XSS Playground address, use
@@ -234,31 +265,37 @@ Replace `{EFFECT}` with one of the effects above. Rows marked "MOVE only" or
 "LINK only" exist on XSS Playground with that effect; `LOCAL` works in all of
 them.
 
-| Where the input ends up                      | Scenario slug             | Input to submit                                                       | Notes                           |
-| -------------------------------------------- | ------------------------- | --------------------------------------------------------------------- | ------------------------------- |
-| HTML written by the server or template       | `event-handler-attribute` | `<img src=x onerror="{EFFECT}">`                                      |                                 |
-| Same, to test `<script>` handling            | `script-tag-injection`    | `<script>{EFFECT}</script>`                                           | Never runs through `innerHTML`  |
-| Same, to test SVG handling                   | `svg-onload`              | `<svg onload="{EFFECT}"></svg>`                                       |                                 |
-| `innerHTML`, `v-html`, raw-HTML prop         | `dom-innerhtml-sink`      | `<img src=x onerror="{EFFECT}">`                                      |                                 |
-| Quoted attribute value                       | `profile-rendering-xss`   | `" autofocus onfocus="{EFFECT}" x="`                                  | Needs a focusable element       |
-| `href` or other URL attribute                | `javascript-url`          | `<a href="javascript:void({EFFECT})">XSS Playground: {slug}</a>`      | MOVE only. Click the link       |
-| URL filter that matches the literal scheme   | `encoded-protocol-bypass` | `<a href="jav&#x61;script:void({EFFECT})">XSS Playground: {slug}</a>` | MOVE only. Click the link       |
-| String inside a `<script>` block             | `js-context-breakout`     | `";{EFFECT};//`                                                       | Use `'` if the string uses `'`  |
-| Value inside a `<style>` block               | `css-context-injection`   | `</style><img src=x onerror="{EFFECT}"><style>`                       |                                 |
-| Markdown rendered to HTML                    | `markdown-link-xss`       | `[XSS Playground: {slug}](javascript:void({EFFECT}))`                 | MOVE only. Click the link       |
-| Uploaded `.svg` opened from the app's origin | `file-upload-preview-xss` | `<svg xmlns="http://www.w3.org/2000/svg" onload="{EFFECT}"></svg>`    | MOVE only. Save as a file       |
-| Stored value shown later on another page     | `blind-xss-workflow`      | `<img src=x onerror="{EFFECT}">`                                      | LINK only. Check the later page |
+| Where the input ends up                      | Scenario slug             | Input to submit                                                                   | Notes                           |
+| -------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------- | ------------------------------- |
+| HTML written by the server or template       | `event-handler-attribute` | `<img src=x onerror="{EFFECT}">`                                                  |                                 |
+| Same, to test `<script>` handling            | `script-tag-injection`    | `<script>{EFFECT}</script>`                                                       | Never runs through `innerHTML`  |
+| Same, to test SVG handling                   | `svg-onload`              | `<svg onload="{EFFECT}"></svg>`                                                   |                                 |
+| `innerHTML`, `v-html`, raw-HTML prop         | `dom-innerhtml-sink`      | `<img src=x onerror="{EFFECT}">`                                                  |                                 |
+| Quoted attribute value                       | `profile-rendering-xss`   | `" autofocus onfocus="{EFFECT}" x="`                                              | Needs a focusable element       |
+| `href` or other URL attribute                | `javascript-url`          | `<a href="javascript:void({EFFECT})">XSS Playground: {slug}</a>`                  | MOVE only. Click the link       |
+| URL filter that matches the literal scheme   | `encoded-protocol-bypass` | `<a href="jav&#x61;script:void({EFFECT})">XSS Playground: {slug}</a>`             | MOVE only. Click the link       |
+| String inside a `<script>` block             | `js-context-breakout`     | `";{EFFECT};window.done=1;//</script><script>if(!window.done)({EFFECT})</script>` | See the note below              |
+| Value inside a `<style>` block               | `css-context-injection`   | `</style><img src=x onerror="{EFFECT}"><style>`                                   |                                 |
+| Markdown rendered to HTML                    | `markdown-link-xss`       | `[XSS Playground: {slug}](javascript:void({EFFECT}))`                             | MOVE only. Click the link       |
+| Uploaded `.svg` opened from the app's origin | `file-upload-preview-xss` | `<svg xmlns="http://www.w3.org/2000/svg" onload="{EFFECT}"></svg>`                | MOVE only. Save as a file       |
+| Stored value shown later on another page     | `blind-xss-workflow`      | `<img src=x onerror="{EFFECT}">`                                                  | LINK only. Check the later page |
 
 When the input is only the URL itself (a profile link field, a `next=`
 parameter), submit just the `javascript:void(…)` part.
 
-Two contexts need the same code in a different wrapper. Say in the report that
+The `js-context-breakout` code closes the string, then the block. The second way
+works when quotes are escaped (raw `JSON.stringify` output) or closing the string
+only causes a syntax error (inside an object or a call). If `<` is escaped and
+the string uses `'`, start with `'`. A response without `<body>` needs `MOVE` or
+`LOCAL`; `LINK` has nowhere to go.
+
+Some contexts need the same code in a different wrapper. Say in the report that
 you changed it:
 
 - Unquoted attribute: `x autofocus onfocus={EFFECT}`, with every space inside
   the effect's strings written as `\x20`.
-- JSON written raw into a `<script>` block, where quotes are escaped but `<` is
-  not: `</script><script>{EFFECT}</script>` with the `js-context-breakout` slug.
+- Element name taken from input: send `script` as the name and the effect as the
+  content, with the `script-tag-injection` slug.
 
 Each scenario has a page with the same copyable code, what to expect, and how
 to stop it: `https://xss-playground.com/en/scenarios/{slug}`, with the defenses
@@ -322,6 +359,12 @@ context from the final HTML or the DOM call, not from the variable name.
 - Encoding does not help in attributes whose value is itself code or a URL: `on*`, `href`, `src`, `action`, `formaction`, `srcdoc`, `style`.
 - If the attribute _name_ comes from input (spread props, `setAttribute(name, …)`), the caller can pick `onclick` or `href`. Require an allowlist of names.
 
+**Element name**: `<VALUE>`, `createElement(VALUE)`
+
+- Safe when the name is looked up in a fixed list and anything else falls back to a known tag.
+- A fixed prefix or suffix is not a list. Some libraries parse the name further; ProseMirror, for example, reads text before a space as a namespace.
+- The caller can pick `script`, `iframe`, or `style`, and escaping the content does not help: text inside `<script>` is code.
+
 **URL**: `<a href="VALUE">`, `<iframe src="VALUE">`, `location = VALUE`,
 `window.open(VALUE)`
 
@@ -366,6 +409,7 @@ context from the final HTML or the DOM call, not from the variable name.
 **Sanitizers**
 
 - The sanitizer must be the last transform. Any string edit after it (`replace`, template insertion, concatenation, a Markdown or emoji pass, truncation that can cut an entity or tag) can rebuild what was removed.
+- Reading `innerHTML` back from the page and assigning it again, whole or in pieces, is such an edit. Some browsers do not escape `<` and `>` in attribute values when they serialize, so a split or a regular expression can turn attribute text into tags. Move the nodes instead of rebuilding strings.
 - The result must be inserted in the same way it was sanitized. Sanitizing as an HTML fragment and inserting into an attribute, a `<script>`, or SVG/MathML is a mismatch.
 - Check the configuration. Allowing `style`, `iframe`, `on*`, unknown protocols, or custom hooks that re-add attributes weakens the defaults.
 - Sanitizing on write (before storing) protects only the renderers that existed when the rule was written. Prefer sanitizing where the HTML is inserted.
@@ -436,12 +480,13 @@ and a user-controlled template are separate questions.
 - **Razor**: do not write untrusted values into JavaScript with `@`; put them in a `data-*` attribute and read them from script. ([prevent XSS](https://learn.microsoft.com/en-us/aspnet/core/security/cross-site-scripting))
 - **Thymeleaf**: ([using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#unescaped-text))
 
-Markdown and sanitizer libraries:
+Markdown, rich-text, and sanitizer libraries:
 
 - **DOMPurify**: allows HTML, SVG, and MathML by default. Editing the string after `sanitize()` can undo it, and so can a library that rewrites the HTML on insertion. On the server, old jsdom versions are known to be unsafe. `RETURN_TRUSTED_TYPE` returns `TrustedHTML` where supported. ([README](https://github.com/cure53/DOMPurify#readme))
 - **marked**: does not sanitize its output. Sanitize the rendered HTML. ([docs](https://marked.js.org/))
 - **markdown-it**: described as safe by default. Check whether the project enabled the `html` option or replaced link validation. ([README](https://github.com/markdown-it/markdown-it#readme))
 - **react-markdown**: secure by default; the default URL transform allows `http`, `https`, `irc`, `ircs`, `mailto`, `xmpp`, and relative URLs. A custom `urlTransform`, or `rehype-raw` without `rehype-sanitize`, removes that. ([README](https://github.com/remarkjs/react-markdown#security))
+- **Rich-text editors** (ProseMirror, Tiptap, Lexical, and similar): the schema decides what is drawn. Input rules such as `parseDOM` do not cover documents loaded as JSON, so check the value where the element is built, or with the schema's own validation. ([ProseMirror `DOMOutputSpec` and `validate`](https://prosemirror.net/docs/ref/#model.DOMOutputSpec))
 - **jQuery**: any method that accepts an HTML string can execute code (`.html()`, `.append()`, `$(html)`). `jQuery.parseHTML` skips `<script>` by default but event-handler attributes still run. ([`.html()`](https://api.jquery.com/html/), [`jQuery.parseHTML`](https://api.jquery.com/jQuery.parseHTML/))
 - **`Element.setHTML()`** (HTML Sanitizer API): sanitizes on insertion, but is not available in all major browsers yet. Check for a fallback path. ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML))
 

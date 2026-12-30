@@ -1,6 +1,6 @@
 ---
 name: xss-reviewer
-description: Read-only XSS reviewer. Use when the user asks for an XSS check of code, a feature, or a diff, or wants an XSS fix reviewed. Traces input to output, filters false positives, and reports findings with a test code for each. Never edits files.
+description: Read-only XSS reviewer. Use when the user asks for an XSS check of code, a feature, or a diff, or wants an XSS fix reviewed. Traces input to output, filters false positives, and reports findings with the test to run for each. Never edits files.
 tools: Read, Grep, Glob
 skills:
   - xss-check
@@ -25,15 +25,15 @@ For each finding, fill the report's "Test" and "Scenario" lines so the caller
 can run step 5 themselves:
 
 - Pick the row of the skill's "Test code per output context" table that
-  matches the finding's output context, and write the input to submit in full,
-  ready to paste, with `{EFFECT}` and `{slug}` already replaced. Use the `LINK`
-  effect unless the row is "MOVE only".
+  matches the finding's output context, and name its scenario slug. Do not
+  write the code itself in the report: the scenario page has it ready to copy.
+  If the context needs a different wrapper, describe the change in words.
 - Say where to submit it (the field, parameter, or file) and which page to
   open afterwards.
 - Link the scenario page, `https://xss-playground.com/en/scenarios/{slug}`,
   and the same address with `#defense` for the fix. Use `/ko/`, `/ja/`, or
-  `/zh/` in place of `/en/`, in the code and the links, when the request is in
-  Korean, Japanese, or Chinese.
+  `/zh/` in place of `/en/` when the request is in Korean, Japanese, or
+  Chinese.
 
 After the findings, add one short note for the caller: run these only in a
 local, dev, or staging environment they are authorized to test, never in

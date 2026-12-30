@@ -131,27 +131,27 @@ export const TEST_GUIDE: Record<string, Record<Locale, ITestGuide>> = {
   "js-context-breakout": {
     ko: {
       expected:
-        "문자열이 닫히고 뒤의 코드가 실행되어 이동합니다. script 안의 문자열에 들어갈 때만 동작합니다.",
+        "문자열이나 script 블록이 닫히고 뒤의 코드가 실행되어 이동합니다. script 안의 문자열에 들어갈 때만 동작합니다.",
       blocked:
-        '페이지 소스에서 큰따옴표가 \\"나 \\u0022로 바뀌었는지 보세요. HTML 이스케이프만으로는 이 위치를 지킬 수 없습니다.',
+        '페이지 소스에서 큰따옴표가 \\"나 \\u0022로, <가 \\u003c로 바뀌었는지 모두 보세요. 따옴표만 바꾸면 script 블록을 닫을 수 있습니다.',
     },
     en: {
       expected:
-        "The string closes, the code after it runs, and the page navigates. It only works inside a string in a script block.",
+        "The string or the script block closes, the code after it runs, and the page navigates. It only works inside a string in a script block.",
       blocked:
-        'View the page source and check that the quote became \\" or \\u0022. HTML escaping alone does not protect this position.',
+        'View the page source and check both that the quote became \\" or \\u0022 and that < became \\u003c. Escaping only the quote still lets input close the script block.',
     },
     ja: {
       expected:
-        "文字列が閉じ、続くコードが実行されて移動します。script 内の文字列に入る場合だけ動作します。",
+        "文字列または script ブロックが閉じ、続くコードが実行されて移動します。script 内の文字列に入る場合だけ動作します。",
       blocked:
-        'ページのソースで引用符が \\" や \\u0022 に変わっているか確認してください。HTML エスケープだけではこの位置を守れません。',
+        'ページのソースで引用符が \\" や \\u0022 に、< が \\u003c に変わっているか、両方を確認してください。引用符だけの対策では script ブロックを閉じられます。',
     },
     zh: {
       expected:
-        "字符串被提前闭合，后面的代码运行并跳转。仅在 script 内的字符串位置有效。",
+        "字符串或 script 块被提前闭合，后面的代码运行并跳转。仅在 script 内的字符串位置有效。",
       blocked:
-        '查看页面源代码，确认引号是否变成了 \\" 或 \\u0022。仅做 HTML 转义无法保护这个位置。',
+        '查看页面源代码，确认引号变成了 \\" 或 \\u0022，并且 < 变成了 \\u003c。只转义引号时，输入仍能闭合 script 块。',
     },
   },
   "css-context-injection": {

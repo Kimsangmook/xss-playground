@@ -124,7 +124,12 @@ const buildCodes = (slug: string, url: string): ITestCode | null => {
         effect => `<img src=x onerror="${effect}">`
       );
     case "js-context-breakout":
-      return moveOrLink("jsString", effect => `";${effect};//`);
+      // 문자열을 닫는 방법과 script 블록을 닫는 방법을 차례로 시험하고, 한 번만 실행한다.
+      return moveOrLink(
+        "jsString",
+        effect =>
+          `";${effect};window.done=1;//</script><script>if(!window.done)(${effect})</script>`
+      );
     case "css-context-injection":
       return moveOrLink(
         "style",

@@ -154,9 +154,9 @@ describe("공유용 스킬", () => {
         const written = (only ? [only] : ["MOVE", "LINK"])
           .map(name =>
             template
-              .replace("{EFFECT}", effects[name])
+              .replaceAll("{EFFECT}", effects[name])
               .replaceAll("{slug}", slug)
-              .replace(address, `${SITE_URL}/${locale}/redirected`)
+              .replaceAll(address, `${SITE_URL}/${locale}/redirected`)
           )
           .sort();
         const real = testCode!.variants.map(({ code }) => code).sort();
@@ -204,18 +204,19 @@ describe("공유용 스킬", () => {
     expect(tools.split(/,\s*/).sort()).toEqual(["Glob", "Grep", "Read"]);
     const preloaded = /^skills:\n((?:\s+- .+\n)+)/m.exec(read(file))?.[1] ?? "";
     expect(preloaded.trim().split("\n")).toEqual(["- xss-check"]);
-    // 발견마다 넣어 볼 코드와 시나리오 주소를 주게 한다.
+    // 발견마다 시나리오 주소를 주고, 코드는 그 화면에서 복사하게 한다.
     expect(read(file)).toMatch(/Test code per output context/);
     expect(read(file)).toContain(`${SITE_URL}/en/scenarios/{slug}`);
     expect(read(file)).toContain("#defense");
+    expect(read(file)).not.toContain("{EFFECT}");
   });
 
   it("정답표가 가리키는 예제 파일과 줄이 있다", () => {
     const key = read(path.join(SKILLS, "evals/xss-check/answer-key.md"));
     const ids = [...key.matchAll(/^\| ([VS]\d+)\s*\|/gm)].map(([, id]) => id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.filter(id => id.startsWith("V")).length).toBe(10);
-    expect(ids.filter(id => id.startsWith("S")).length).toBe(14);
+    expect(ids.filter(id => id.startsWith("V")).length).toBe(14);
+    expect(ids.filter(id => id.startsWith("S")).length).toBe(18);
 
     const refs = [...key.matchAll(/`([\w./-]+\.[a-z]+):(\d+)/g)];
     expect(refs.length).toBeGreaterThan(ids.length - 2);

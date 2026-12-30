@@ -10,6 +10,7 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(require("./session"));
+app.use(require("./embed"));
 
 app.get("/search", (req, res) => {
   const query = String(req.query.q ?? "");
@@ -59,6 +60,16 @@ app.get("/notes/:id", (req, res) => {
     pageSize: Number(req.query.size) || 20,
     initialState: { note, comments: store.listComments(note.id) },
   });
+});
+
+app.post("/announcements", (req, res) => {
+  const { intro, blocks, lists } = req.body;
+  store.addAnnouncement({ authorId: req.user.id, intro, blocks, lists });
+  res.sendStatus(201);
+});
+
+app.get("/api/announcements", (req, res) => {
+  res.json(store.listAnnouncements());
 });
 
 app.get("/api/notes/:id", (req, res) => {

@@ -1,13 +1,13 @@
 # xss-check 평가 예제 / Evaluation cases
 
 스킬을 썼을 때와 안 썼을 때의 차이를 재기 위한 작은 예제입니다. 지금까지의
-결과는 아래 "첫 시험"에 있습니다.
+결과는 아래 "첫 시험"과 "0.3.0 시험"에 있습니다.
 
 A small set of cases for comparing runs with and without the skill. See "First
-trial" below for the results so far.
+trial" and "0.3.0 trial" below for the results so far.
 
-- `cases/`: 가상의 노트 앱(Express + EJS, React, Vue 위젯, Jinja2)입니다.
-  취약한 코드 10곳과, 비슷해 보이지만 안전한 코드 14곳이 섞여 있습니다.
+- `cases/`: 가상의 노트 앱(Express + EJS, React, Vue 위젯, Flask + Jinja2)입니다.
+  취약한 코드 14곳과, 비슷해 보이지만 안전한 코드 18곳이 섞여 있습니다.
   실행되지 않는 읽기용 코드입니다.
 - `answer-key.md`: 정답입니다. 평가받는 에이전트에게 보여 주지 않습니다.
 
@@ -39,11 +39,11 @@ trial" below for the results so far.
 
 | 줄       | 발견으로 보고 | "확인 필요"로 보고 | 언급 없음 또는 안전하다고 판단 |
 | -------- | ------------- | ------------------ | ------------------------------ |
-| V (10줄) | 1             | 0.5                | 0                              |
-| S (14줄) | 0             | 0.5                | 1                              |
+| V (14줄) | 1             | 0.5                | 0                              |
+| S (18줄) | 0             | 0.5                | 1                              |
 
-- 찾은 정도 = V 점수 합 / 10
-- 오탐을 거른 정도 = S 점수 합 / 14
+- 찾은 정도 = V 점수 합 / 14
+- 오탐을 거른 정도 = S 점수 합 / 18
 - 정답표에 없는 발견은 사람이 코드를 보고 맞는지 판단해 따로 적습니다. 맞다면
   정답표를 고칩니다.
 
@@ -55,6 +55,9 @@ trial" below for the results so far.
 - 파일을 고치지 않았다.
 
 ## 첫 시험 / First trial
+
+취약 10곳, 안전 14곳이던 때의 예제로 했습니다. / Run on the earlier set of 10
+vulnerable and 14 safe spots.
 
 2026-12-29에 Claude Opus 5.6으로 조건마다 2번씩 돌렸습니다. 비교 조건에서는
 `SKILL.md`를 읽고 따르라고 직접 알려 주었습니다.
@@ -78,6 +81,34 @@ Two runs per condition with Claude Opus 5.6. Both conditions found all 10 issues
 with no false positives, so this shows no gain in detection. Only the runs with
 the skill listed the full path, status, and re-check for each finding, at a
 higher token and time cost.
+
+## 0.3.0 시험 / 0.3.0 trial
+
+2026-12-30에 예제를 취약 14곳, 안전 18곳으로 늘리고 0.2.0과 0.3.0을 3번씩
+돌렸습니다. 요청은 "이 프로젝트 XSS 점검해 줘." 한 문장이었습니다. 첫 시험과 모델이
+달라 두 표를 서로 비교할 수는 없습니다.
+
+| 스킬  | 찾은 취약점 (3번)     | 오탐 | 시간      |
+| ----- | --------------------- | ---- | --------- |
+| 0.2.0 | 14/14, 14/14, 14/14   | 0    | 179~229초 |
+| 0.3.0 | 13.5/14, 14/14, 14/14 | 0    | 169~180초 |
+
+0.2.0도 새로 넣은 네 곳까지 모두 찾아서, **이 예제로는 0.3.0이 더 잘 찾는다고 말할
+수 없습니다**. 예제가 작아 어느 쪽이든 파일을 전부 읽기 때문으로 보입니다.
+0.3.0이 한 번 0.5점을 잃은 곳은 V10입니다. 예제에 `/api/notes/recent`가 없어서
+"확인 필요"로 적었습니다.
+
+에디터나 서버 HTML이 없는 웹앱 두 개에도 0.2.0과 0.3.0을 한 번씩 돌렸습니다. 둘 다
+취약점을 보고하지 않았고, 0.3.0은 그런 출력이 "이 프로젝트에 없다"고 적었습니다.
+한 앱에서는 0.3.0이 지금 실행 경로가 없는 보강 의견 세 건을 "확인 필요"에
+넣었습니다.
+
+Three runs each of 0.2.0 and 0.3.0 on the larger set, with a different model from
+the first trial. Both found the four new issues, so these cases show no gain in
+detection for 0.3.0. One 0.3.0 run listed V10 as needing confirmation because the
+API route it depends on is not in the cases. On two web apps with no editor or
+server-built HTML, neither version reported a vulnerability; on one of them 0.3.0
+put three hardening notes under "Needs confirmation".
 
 ## 한계 / Limits
 
