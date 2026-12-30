@@ -25,6 +25,7 @@ export const ko: IDictionary = {
     primary: "주 메뉴",
     languages: "언어",
     home: "홈",
+    check: "점검",
     simulator: "시뮬레이터",
     examples: "시나리오",
     learn: "학습 노트",

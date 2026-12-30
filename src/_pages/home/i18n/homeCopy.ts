@@ -3,7 +3,8 @@ import type { Locale } from "@/shared/config";
 interface IHomeCopy {
   title: string;
   intro: string;
-  pick: string;
+  /** 점검 화면으로 가는 단추 */
+  check: string;
   stepsTitle: string;
   steps: { title: string; body: string }[];
   catalogIntro: string;
@@ -29,27 +30,27 @@ interface IHomeCopy {
 
 export const homeCopy: Record<Locale, IHomeCopy> = {
   ko: {
-    title: "XSS 테스트 코드를 복사해 내 프로젝트에서 실행해 봅니다",
+    title: "내 서비스가 XSS를 막고 있는지 확인해 보세요",
     intro:
-      "시나리오를 골라 코드를 복사하고, 권한이 있는 개발 환경에 넣습니다. 코드가 실행되면 안전한 확인 화면으로 이동해 어디서 실행됐는지 알려 줍니다.",
-    pick: "시나리오 고르기",
+      "댓글, 검색, 프로필처럼 내 서비스에 있는 기능을 고르면 넣어 볼 XSS 테스트 코드를 드립니다. 권한이 있는 개발 환경에 넣고, 실행되면 막는 법까지 이어서 확인합니다.",
+    check: "내 서비스 점검하기",
     stepsTitle: "확인하는 순서",
     steps: [
       {
-        title: "시나리오 고르기",
-        body: "입력이 출력되는 자리에 맞는 시나리오를 찾습니다.",
+        title: "기능 고르기",
+        body: "내 서비스에 있는 기능을 고릅니다.",
       },
       {
         title: "코드 복사",
-        body: "테스트 코드를 복사해 내 프로젝트의 입력 자리에 넣습니다.",
+        body: "기능에 맞는 테스트 코드를 복사해 입력 자리에 넣습니다.",
       },
       {
         title: "실행 확인",
-        body: "코드가 실행되면 확인 화면에 도착합니다.",
+        body: "코드가 실행되면 안전한 확인 화면이나 그곳으로 가는 링크가 나타납니다.",
       },
       {
         title: "방어 적용",
-        body: "시나리오의 방어 방법을 적용하고 다시 확인합니다.",
+        body: "막는 법대로 고치고 같은 코드로 다시 확인합니다.",
       },
     ],
     catalogIntro:
@@ -78,27 +79,27 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     skillLink: "AI 코딩 도구로 내 코드 점검하기",
   },
   en: {
-    title: "Copy an XSS test code and run it in your own project",
+    title: "Find out whether your site blocks XSS",
     intro:
-      "Pick a scenario, copy its code, and place it in a development environment you are authorized to test. If the code runs, you land on a safe confirmation page that shows where it ran.",
-    pick: "Choose a scenario",
+      "Pick the features your site has, such as comments, search, or profiles, and get the XSS test code to try. Use it in a development environment you are authorized to test. If it runs, go straight to the fix.",
+    check: "Check your site",
     stepsTitle: "How it works",
     steps: [
       {
-        title: "Choose a scenario",
-        body: "Find the scenario that matches where your page outputs input.",
+        title: "Pick features",
+        body: "Select the features your site has.",
       },
       {
         title: "Copy the code",
-        body: "Copy the test code and put it where your project takes input.",
+        body: "Copy the test code for each feature and enter it there.",
       },
       {
         title: "Confirm it ran",
-        body: "If the code runs, you arrive at the confirmation page.",
+        body: "If the code runs, you see a safe confirmation page or a link to it.",
       },
       {
         title: "Apply the defense",
-        body: "Apply the scenario’s defense and test again.",
+        body: "Apply the fix, then try the same code again.",
       },
     ],
     catalogIntro:
@@ -127,27 +128,27 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     skillLink: "Check your code with an AI coding tool",
   },
   ja: {
-    title: "XSS テストコードをコピーして、自分のプロジェクトで実行します",
+    title: "自分のサービスが XSS を防げているか確認しましょう",
     intro:
-      "シナリオを選んでコードをコピーし、テストの権限がある開発環境に入れます。コードが実行されると安全な確認ページに移動し、どこで実行されたかを表示します。",
-    pick: "シナリオを選ぶ",
+      "コメント、検索、プロフィールなど、サービスにある機能を選ぶと、試す XSS テストコードを表示します。テストの権限がある開発環境に入れ、実行されたら防ぎ方まで続けて確認できます。",
+    check: "自分のサービスをチェック",
     stepsTitle: "確認の流れ",
     steps: [
       {
-        title: "シナリオを選ぶ",
-        body: "入力が出力される場所に合うシナリオを探します。",
+        title: "機能を選ぶ",
+        body: "サービスにある機能を選びます。",
       },
       {
         title: "コードをコピー",
-        body: "テストコードをコピーし、プロジェクトの入力欄に入れます。",
+        body: "機能に合うテストコードをコピーし、入力欄に入れます。",
       },
       {
         title: "実行を確認",
-        body: "コードが実行されると確認ページに到着します。",
+        body: "コードが実行されると、安全な確認ページか、そこへのリンクが現れます。",
       },
       {
         title: "防御を適用",
-        body: "シナリオの防御方法を適用し、もう一度確認します。",
+        body: "防ぎ方に沿って直し、同じコードでもう一度確認します。",
       },
     ],
     catalogIntro:
@@ -176,16 +177,19 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     skillLink: "AI コーディングツールで自分のコードをチェックする",
   },
   zh: {
-    title: "复制 XSS 测试代码，在您自己的项目中运行",
+    title: "看看您的网站能否防住 XSS",
     intro:
-      "选择场景并复制代码，放入您有权测试的开发环境。代码运行后会跳转到安全的确认页面，并显示运行位置。",
-    pick: "选择场景",
+      "选择网站中已有的功能，例如评论、搜索、个人资料，即可获得要尝试的 XSS 测试代码。请放入您有权测试的开发环境；如果代码运行，可继续查看防护方法。",
+    check: "检查我的网站",
     stepsTitle: "确认流程",
     steps: [
-      { title: "选择场景", body: "找到与输入输出位置相符的场景。" },
-      { title: "复制代码", body: "复制测试代码，放入项目的输入位置。" },
-      { title: "确认运行", body: "代码运行后会到达确认页面。" },
-      { title: "应用防护", body: "应用该场景的防护方法并再次确认。" },
+      { title: "选择功能", body: "选择网站中已有的功能。" },
+      { title: "复制代码", body: "复制与功能对应的测试代码，放入输入位置。" },
+      {
+        title: "确认运行",
+        body: "代码运行后，会出现安全的确认页面或通往该页面的链接。",
+      },
+      { title: "应用防护", body: "按防护方法修复，再用相同的代码确认。" },
     ],
     catalogIntro: "可直接从卡片复制代码，或打开场景查看放置位置和防护方法。",
     search: "搜索场景",

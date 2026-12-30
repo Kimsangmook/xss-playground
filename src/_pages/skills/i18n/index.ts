@@ -63,6 +63,7 @@ export interface ISkillsI18n {
   flow: {
     title: string;
     steps: IStep[];
+    check: string;
     scenarios: string;
     simulator: string;
   };
@@ -119,6 +120,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "이 프로젝트 XSS 점검해 줘.",
         "댓글 기능 XSS 점검하고, http://localhost:3000 에서 실제로 실행되는지도 확인해 줘.",
+        "방금 넣은 XSS 테스트 코드가 댓글에서 실행됐어. 원인을 찾아 고치고, 같은 코드로 다시 확인해 줘.",
       ],
     },
     report: {
@@ -177,6 +179,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
           body: "보고서에 있는 시나리오 링크의 막는 법대로 고치고, 같은 코드로 다시 확인합니다.",
         },
       ],
+      check: "기능을 골라 직접 확인하기",
       scenarios: "시나리오 보기",
       simulator: "시뮬레이터에서 먼저 실행해 보기",
     },
@@ -244,6 +247,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "Check this project for XSS.",
         "Check the comment feature for XSS, and confirm on http://localhost:3000 whether it really runs.",
+        "The XSS test code I just entered ran in the comments. Find the cause, fix it, and check again with the same code.",
       ],
     },
     report: {
@@ -302,6 +306,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
           body: "Apply the defense from the scenario link in the report, then try the same code again.",
         },
       ],
+      check: "Pick features and check by hand",
       scenarios: "Browse scenarios",
       simulator: "Try it in the simulator first",
     },
@@ -369,6 +374,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "このプロジェクトの XSS をチェックして。",
         "コメント機能の XSS をチェックして、http://localhost:3000 で実際に実行されるかも確認して。",
+        "いま入れた XSS テストコードがコメントで実行された。原因を探して直し、同じコードでもう一度確認して。",
       ],
     },
     report: {
@@ -427,6 +433,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
           body: "レポートにあるシナリオのリンクの防ぎ方どおりに直し、同じコードでもう一度確認します。",
         },
       ],
+      check: "機能を選んで自分で確認する",
       scenarios: "シナリオを見る",
       simulator: "先にシミュレーターで実行してみる",
     },
@@ -492,6 +499,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       items: [
         "检查这个项目的 XSS。",
         "检查评论功能的 XSS，并在 http://localhost:3000 上确认是否真的会执行。",
+        "我刚输入的 XSS 测试代码在评论中运行了。请找出原因并修复，再用相同的代码确认。",
       ],
     },
     report: {
@@ -549,6 +557,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
           body: "按报告中场景链接里的防护方法修改，再用同一段代码确认一次。",
         },
       ],
+      check: "选择功能，自行检查",
       scenarios: "查看场景",
       simulator: "先在模拟器里运行看看",
     },

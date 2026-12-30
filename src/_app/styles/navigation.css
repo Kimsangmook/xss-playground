@@ -341,9 +341,10 @@
   }
 }
 
-/* 메뉴가 검색 칸과 겹치지 않게 좁은 PC 화면에서는 부제를 숨기고 간격을 줄인다.
+/* 메뉴가 검색 칸과 겹치지 않게 좁은 PC 화면에서는 부제와 홈 링크, 검색 칸의 글자를 숨기고
+   간격을 줄인다.
    가장 긴 일본어 메뉴가 1040px에서도 한 줄에 들어간다. */
-@media (max-width: 1199px) {
+@media (max-width: 1399px) {
   .site-nav-desktop .site-brand-subtitle {
     display: none;
   }
@@ -357,8 +358,20 @@
     right: var(--sp-2);
     left: var(--sp-2);
   }
+  /* 홈은 왼쪽 이름을 눌러 간다. 검색은 아이콘과 단축키만 남기고 이름은 그대로 읽힌다. */
+  .site-nav-desktop .site-nav-home {
+    display: none;
+  }
   .site-nav-desktop .site-search-button {
-    min-width: 150px;
+    position: relative;
+    min-width: 0;
+  }
+  .site-nav-desktop .site-search-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

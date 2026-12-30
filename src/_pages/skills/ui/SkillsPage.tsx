@@ -184,6 +184,7 @@ export const SkillsPage = ({ params }: IProps) => {
             ))}
           </ol>
           <p className={styles.links}>
+            <Link href={`/${locale}/check`}>{t.flow.check}</Link>
             <Link href={`/${locale}#scenarios`}>{t.flow.scenarios}</Link>
             <SimulatorLink locale={locale} place="skills_flow">
               {t.flow.simulator}

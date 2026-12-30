@@ -32,6 +32,7 @@ export const sitemap = (): MetadataRoute.Sitemap => {
     });
 
     for (const page of [
+      { path: "/check", priority: 0.9 },
       { path: "/learn", priority: 0.8 },
       { path: "/skills", priority: 0.7 },
       { path: "/forum", priority: 0.5 },

@@ -8,7 +8,12 @@ import {
   TEST_GUIDE,
 } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
-import { copyHandlers, trackEvent, useSiteOrigin } from "@/shared/lib";
+import {
+  copyHandlers,
+  downloadFile,
+  trackEvent,
+  useSiteOrigin,
+} from "@/shared/lib";
 import {
   Button,
   Callout,
@@ -53,15 +58,7 @@ export const TestCodePanel = ({ slug }: Props) => {
   );
 
   const handleDownload = () => {
-    const file = createTestFile(placement, code);
-    const url = URL.createObjectURL(
-      new Blob([file.content], { type: file.type })
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = file.name;
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadFile(createTestFile(placement, code));
     trackEvent("test_code_download", { scenario: slug, mode });
   };
 

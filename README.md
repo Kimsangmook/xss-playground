@@ -5,6 +5,7 @@
 [XSS Playground](https://xss-playground.com/en) is a safe XSS test site with copyable test codes and a sandboxed simulator, plus an XSS check skill and plugin for Claude Code, Codex, and other AI coding tools.
 
 - [XSS 테스트 시나리오](https://xss-playground.com/ko#scenarios) / [Scenarios](https://xss-playground.com/en#scenarios)
+- [내 서비스 XSS 점검](https://xss-playground.com/ko/check) / [Check your site](https://xss-playground.com/en/check)
 - [XSS 시뮬레이터](https://xss-playground.com/ko/simulator) / [Simulator](https://xss-playground.com/en/simulator)
 - [XSS 점검 스킬과 플러그인](https://xss-playground.com/ko/skills) / [XSS check skill and plugin](https://xss-playground.com/en/skills)
 
