@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: XSS Playground
   homepage: https://xss-playground.com
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # XSS check
