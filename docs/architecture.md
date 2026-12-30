@@ -104,6 +104,7 @@
 - Claude 플러그인도 같은 원본을 쓰고, OpenAI Codex CLI도 이 `.claude-plugin/`을 그대로 읽습니다. Codex용 파일을 따로 두지 않습니다. 플러그인 폴더가 `skills/`라서 복사본이 없습니다. `SKILL.md`의 버전을 올리면 `plugin.json`의 `version`도 같이 올려야 설치한 사람이 새 버전을 받습니다. 플러그인 이름 `xss-playground`는 바꾸면 이미 설치한 사람에게서 사라지므로 바꾸지 않습니다. 고친 뒤 `claude plugin validate .`와 `claude plugin validate ./skills --profile directory --strict`로 확인합니다.
 - 공식 디렉터리는 플러그인 폴더의 코드 파일과 에이전트의 `skills:` 항목을 받지 않습니다. 그래서 평가 예제는 `evals/`에 두고, 에이전트는 시작할 때 Skill 도구로 스킬을 직접 불러옵니다.
 - 스킬 화면에서 받아 간 방법은 GA 이벤트로 남깁니다. 다운로드는 `skill_download`, 복사는 `skill_copy`이고, `file_name`(`SKILL.md`, `xss-reviewer.md`, `install-command`, `plugin-command`, `plugin-repo`, `codex-command`, `skills-cli-command`, `prompt-1`…)과 `method`(`button`은 단추, `selection`은 직접 선택한 복사)를 붙입니다. 복사한 글은 보내지 않습니다. `curl`로 받은 것은 브라우저를 거치지 않아 남지 않습니다.
+- 스킬 화면은 도구별 설치 방법, 요청, 보고서 예시, 테스트 흐름 순서로 놓고 두 파일의 원문은 접어 둡니다. 보고서 예시의 항목은 `SKILL.md`의 보고서 형식을 따르고, 만든 예시라고 밝힙니다.
 - 스킬 화면에는 광고를 두지 않고, 스킬이 없을 때보다 잘 찾는다고 적지 않습니다. 첫 시험에서 찾는 능력은 차이가 없었습니다(`evals/xss-check/README.md`).
 - 스킬의 실제 확인은 XSS Playground 테스트 코드가 기본입니다. 발견마다 테스트 코드와 시나리오 주소(`/{locale}/scenarios/{slug}`, 막는 법은 `#defense`)를 보고서에 넣게 합니다. 주소에 추적용 값을 붙이지 않고, 소스 코드와 발견 내용은 우리 사이트를 포함해 어디로도 보내지 않게 합니다.
 - `SKILL.md`의 연결표에 있는 테스트 코드는 `testCodes.ts`가 만드는 코드와 네 언어 모두 같아야 합니다. 시나리오나 코드를 바꾸면 `tests/skills.test.ts`가 어긋난 곳을 알려 줍니다.

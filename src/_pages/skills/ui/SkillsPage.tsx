@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, SOCIAL } from "@/shared/config";
-import { Callout, JsonLdScript, Page } from "@/shared/ui";
+import { Badge, Callout, Disclosure, JsonLdScript, Page } from "@/shared/ui";
 import { readSharedFile } from "../api/sharedFile";
 import { I18N } from "../i18n";
 import {
@@ -15,6 +15,7 @@ import {
   SKILLS_CLI_COMMAND,
 } from "../model/files";
 import { createSkillsJsonLd, createSkillsSeoMetadata } from "../seo";
+import { InstallPicker } from "./InstallPicker";
 import styles from "./Skills.module.css";
 import { TrackedCodeBlock } from "./TrackedCodeBlock";
 
@@ -24,6 +25,9 @@ interface IProps {
 
 /** 접어 둔 원문에서 먼저 보이는 줄 수. frontmatter가 다 들어온다. */
 const PREVIEW_LINES = 9;
+
+/** 보고서 예시가 가리키는 시나리오 */
+const REPORT_SCENARIO = "dom-innerhtml-sink";
 
 export const generateMetadata = ({ params }: IProps): Metadata => {
   if (!isLocale(params.locale)) return {};
@@ -48,101 +52,91 @@ export const SkillsPage = ({ params }: IProps) => {
 
         <section id="install" aria-labelledby="install-title">
           <h2 id="install-title">{t.install.title}</h2>
-          <h3>Claude Code</h3>
-          <p>{t.install.lead}</p>
-          <TrackedCodeBlock
-            label="Claude Code"
-            copyLabel={t.install.copy}
-            wrap={false}
-            trackingName="plugin-command"
-            data-testid="plugin-command"
-          >
-            {PLUGIN_COMMAND}
-          </TrackedCodeBlock>
-          <p>{t.install.after}</p>
-          <h3>{t.install.webTitle}</h3>
-          <p>{t.install.web}</p>
-          <TrackedCodeBlock
-            label={t.install.webLabel}
-            copyLabel={t.install.copy}
-            trackingName="plugin-repo"
-          >
-            {PLUGIN_REPO}
-          </TrackedCodeBlock>
-          <h3>OpenAI Codex, ChatGPT</h3>
-          <p>{t.install.codex}</p>
-          <TrackedCodeBlock
-            label={t.install.commandLabel}
-            copyLabel={t.install.copy}
-            wrap={false}
-            trackingName="codex-command"
-            data-testid="codex-command"
-          >
-            {CODEX_COMMAND}
-          </TrackedCodeBlock>
-          <p>
-            {t.install.chatgpt}{" "}
-            <a
-              href="https://help.openai.com/en/articles/20001066"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.install.chatgptLink}
-            </a>
-          </p>
-          <h3>{t.install.otherTitle}</h3>
-          <p>{t.install.other}</p>
-          <TrackedCodeBlock
-            label={t.install.commandLabel}
-            copyLabel={t.install.copy}
-            wrap={false}
-            trackingName="skills-cli-command"
-            data-testid="skills-cli-command"
-          >
-            {SKILLS_CLI_COMMAND}
-          </TrackedCodeBlock>
-        </section>
-
-        <section aria-labelledby="files-title">
-          <h2 id="files-title">{t.files.title}</h2>
-          <p>{t.files.manual}</p>
-          <TrackedCodeBlock
-            label={t.install.commandLabel}
-            copyLabel={t.install.copy}
-            wrap={false}
-            trackingName="install-command"
-            data-testid="install-command"
-          >
-            {INSTALL_COMMAND}
-          </TrackedCodeBlock>
-          <p>{t.files.manualOther}</p>
-          {SHARED_FILE_IDS.map(id => {
-            const file = SHARED_FILES[id];
-            return (
-              <div key={id} className={styles.file} data-testid={`file-${id}`}>
-                <h3>{file.name}</h3>
-                <p>{t.files.descriptions[id]}</p>
-                <TrackedCodeBlock
-                  label={file.installPath}
-                  copyLabel={t.files.copy}
-                  maxLines={PREVIEW_LINES}
-                  scroll
-                  trackingName={file.name}
-                  download={{
-                    href: file.url,
-                    name: file.name,
-                    label: t.files.download,
-                  }}
-                >
-                  {readSharedFile(id)}
-                </TrackedCodeBlock>
-              </div>
-            );
-          })}
+          <InstallPicker
+            label={t.install.toolLabel}
+            names={{
+              claude: "Claude Code",
+              web: "claude.ai",
+              codex: "Codex",
+              other: t.install.otherTool,
+            }}
+            panels={{
+              claude: (
+                <>
+                  <p>{t.install.lead}</p>
+                  <TrackedCodeBlock
+                    label={"Claude Code"}
+                    copyLabel={t.install.copy}
+                    wrap={false}
+                    trackingName="plugin-command"
+                    data-testid="plugin-command"
+                  >
+                    {PLUGIN_COMMAND}
+                  </TrackedCodeBlock>
+                  <p>{t.install.after}</p>
+                </>
+              ),
+              web: (
+                <>
+                  <p>{t.install.web}</p>
+                  <TrackedCodeBlock
+                    label={t.install.webLabel}
+                    copyLabel={t.install.copy}
+                    trackingName="plugin-repo"
+                    data-testid="plugin-repo"
+                  >
+                    {PLUGIN_REPO}
+                  </TrackedCodeBlock>
+                </>
+              ),
+              codex: (
+                <>
+                  <p>{t.install.codex}</p>
+                  <TrackedCodeBlock
+                    label={t.install.commandLabel}
+                    copyLabel={t.install.copy}
+                    wrap={false}
+                    trackingName="codex-command"
+                    data-testid="codex-command"
+                  >
+                    {CODEX_COMMAND}
+                  </TrackedCodeBlock>
+                  <p>{t.install.codexAfter}</p>
+                </>
+              ),
+              other: (
+                <>
+                  <p>{t.install.other}</p>
+                  <TrackedCodeBlock
+                    label={t.install.commandLabel}
+                    copyLabel={t.install.copy}
+                    wrap={false}
+                    trackingName="skills-cli-command"
+                    data-testid="skills-cli-command"
+                  >
+                    {SKILLS_CLI_COMMAND}
+                  </TrackedCodeBlock>
+                  <p>
+                    {t.install.chatgpt}{" "}
+                    <a href="#files">{t.install.chatgptFile}</a>
+                    {" · "}
+                    <a
+                      href="https://help.openai.com/en/articles/20001066"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t.install.chatgptLink}
+                    </a>
+                  </p>
+                </>
+              ),
+            }}
+          />
         </section>
 
         <section aria-labelledby="prompts-title">
           <h2 id="prompts-title">{t.prompts.title}</h2>
+          <p>{t.prompts.lead}</p>
           {t.prompts.items.map((prompt, index) => (
             <TrackedCodeBlock
               key={prompt}
@@ -153,6 +147,29 @@ export const SkillsPage = ({ params }: IProps) => {
               {prompt}
             </TrackedCodeBlock>
           ))}
+        </section>
+
+        <section aria-labelledby="report-title">
+          <h2 id="report-title">{t.report.title}</h2>
+          <p>{t.report.lead}</p>
+          <div className={styles.report} data-testid="report-example">
+            <Badge>{t.report.badge}</Badge>
+            <h3>{t.report.claim}</h3>
+            <dl>
+              {t.report.rows.map(({ term, body, code, tone }) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd data-tone={tone}>
+                    {code && <code>{code}</code>}
+                    {body && <span>{body}</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <Link href={`/${locale}/scenarios/${REPORT_SCENARIO}#defense`}>
+              {t.report.defense}
+            </Link>
+          </div>
         </section>
 
         <section aria-labelledby="flow-title">
@@ -190,6 +207,48 @@ export const SkillsPage = ({ params }: IProps) => {
               {t.notes.github}
             </a>
           </p>
+        </section>
+        <section className={styles.files}>
+          <Disclosure id="files" title={t.files.title} hint={t.files.hint}>
+            <p>{t.files.manual}</p>
+            <TrackedCodeBlock
+              label={t.install.commandLabel}
+              copyLabel={t.install.copy}
+              wrap={false}
+              trackingName="install-command"
+              data-testid="install-command"
+            >
+              {INSTALL_COMMAND}
+            </TrackedCodeBlock>
+            <p>{t.files.manualOther}</p>
+            {SHARED_FILE_IDS.map(id => {
+              const file = SHARED_FILES[id];
+              return (
+                <div
+                  key={id}
+                  className={styles.file}
+                  data-testid={`file-${id}`}
+                >
+                  <h3>{file.name}</h3>
+                  <p>{t.files.descriptions[id]}</p>
+                  <TrackedCodeBlock
+                    label={file.installPath}
+                    copyLabel={t.files.copy}
+                    maxLines={PREVIEW_LINES}
+                    scroll
+                    trackingName={file.name}
+                    download={{
+                      href: file.url,
+                      name: file.name,
+                      label: t.files.download,
+                    }}
+                  >
+                    {readSharedFile(id)}
+                  </TrackedCodeBlock>
+                </div>
+              );
+            })}
+          </Disclosure>
         </section>
       </article>
     </Page>

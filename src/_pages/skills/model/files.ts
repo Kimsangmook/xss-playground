@@ -2,6 +2,10 @@ import { SITE_URL } from "@/shared/config";
 
 export type TSharedFileId = "skill" | "agent";
 
+/** 설치 방법을 고르는 도구. 화면에 놓는 순서다. */
+export const INSTALL_TOOLS = ["claude", "web", "codex", "other"] as const;
+export type TInstallTool = (typeof INSTALL_TOOLS)[number];
+
 export interface ISharedFile {
   name: string;
   /** 사이트가 원문을 내주는 주소. 언어 없이 고정이다. */

@@ -78,8 +78,9 @@ for (const [locale, title] of Object.entries(TITLES)) {
         file.url
       );
     }
-    const command = await page.getByTestId("install-command").innerText();
-    expect(command.split("\n")).toEqual([
+    // 접어 둔 칸에 있어 보이는 글자가 아니라 담긴 글자를 읽는다.
+    const command = await page.getByTestId("install-command").textContent();
+    expect(command!.split("\n")).toEqual([
       "mkdir -p .claude/skills/xss-check .claude/agents",
       "curl -fsSL https://xss-playground.com/skills/xss-check/SKILL.md -o .claude/skills/xss-check/SKILL.md",
       "curl -fsSL https://xss-playground.com/skills/agents/xss-reviewer.md -o .claude/agents/xss-reviewer.md",
@@ -128,12 +129,44 @@ test("정해 둔 두 파일 말고는 내주지 않는다", async ({ request }) 
   }
 });
 
+test("쓰는 도구를 고르면 그 설치 방법만 보이고 아래 내용은 움직이지 않는다", async ({
+  page,
+}) => {
+  await page.goto("/ko/skills");
+  const picker = page.getByRole("group", { name: "사용하는 도구" });
+  const top = () =>
+    page
+      .locator("#prompts-title")
+      .evaluate(element => element.getBoundingClientRect().top + scrollY);
+  await expect(page.getByTestId("plugin-command")).toBeVisible();
+  await expect(page.getByTestId("codex-command")).toBeHidden();
+  const before = await top();
+
+  await picker.getByRole("button", { name: "Codex" }).click();
+  await expect(page.getByTestId("codex-command")).toBeVisible();
+  await expect(page.getByTestId("plugin-command")).toBeHidden();
+  expect(await top()).toBe(before);
+
+  // ChatGPT 안내의 링크는 접어 둔 파일을 펼친다.
+  await picker.getByRole("button", { name: "다른 도구" }).click();
+  await expect(page.getByTestId("file-skill")).toBeHidden();
+  await page.getByRole("link", { name: "SKILL.md 받기" }).click();
+  await expect(page.getByTestId("file-skill")).toBeVisible();
+});
+
+test("보고서 예시가 실제 시나리오의 막는 법으로 이어진다", async ({ page }) => {
+  await page.goto("/ko/skills");
+  await page.getByTestId("report-example").getByRole("link").click();
+  await expect(page).toHaveURL(/scenarios\/dom-innerhtml-sink#defense$/);
+  await expect(page.locator("#defense")).toBeVisible();
+});
+
 test("원문을 복사하고 내려받아도 화면이 움직이지 않는다", async ({
   page,
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/ko/skills");
+  await page.goto("/ko/skills#files");
 
   for (const file of FILES) {
     const card = page.getByTestId(`file-${file.id}`);
@@ -156,7 +189,7 @@ test("원문을 복사하고 내려받아도 화면이 움직이지 않는다", 
     ]);
     expect(download.suggestedFilename()).toBe(file.name);
     expect(readFileSync(await download.path(), "utf8")).toBe(sourceOf(file));
-    await expect(page).toHaveURL(/\/ko\/skills$/);
+    await expect(page).toHaveURL(/\/ko\/skills#files$/);
   }
 
   // 접어 둔 원문은 펼치면 상자 안에서 스크롤한다.
@@ -178,7 +211,7 @@ test("다운로드와 복사를 방법별로 GA에 남기고 복사한 글은 �
       gtag: (...args: unknown[]) => calls.push(args),
     });
   });
-  await page.goto("/ko/skills");
+  await page.goto("/ko/skills#files");
   const calls = () =>
     page.evaluate(
       () => (window as unknown as { gaCalls: unknown[][] }).gaCalls

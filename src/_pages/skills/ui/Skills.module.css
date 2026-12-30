@@ -11,17 +11,84 @@
 
 .article section > p,
 .article li,
-.file > p {
+.panel > p,
+.files p {
   color: var(--text-dim);
 }
 
-.article section > h3 {
-  margin: var(--sp-6) 0 var(--sp-2);
+/* 고르지 않은 방법도 자리를 차지해, 도구를 바꿔도 아래가 움직이지 않는다. */
+.panels {
+  display: grid;
+  margin-top: var(--sp-4);
+}
+
+.panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+
+.panel[data-active="true"] {
+  visibility: visible;
+}
+
+.panel > :first-child {
+  margin-top: 0;
+}
+
+.report {
+  margin-top: var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+}
+
+.report h3 {
+  margin: var(--sp-3) 0 var(--sp-4);
   font-size: var(--fs-md);
 }
 
-.article section > h2 + h3 {
-  margin-top: 0;
+.report dl {
+  margin: 0 0 var(--sp-4);
+}
+
+.report dl > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-top: 1px solid var(--border);
+}
+
+.report dt {
+  color: var(--text-dim);
+}
+
+.report dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  min-width: 0;
+  margin: 0;
+}
+
+.report code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.report dd[data-tone="danger"] {
+  color: var(--danger);
+}
+
+.report dd[data-tone="ok"] {
+  color: var(--ok);
+}
+
+.article .files {
+  margin-top: var(--sp-10);
 }
 
 .file {
@@ -106,6 +173,14 @@
 }
 
 @media (max-width: 640px) {
+  .report {
+    padding: var(--sp-4);
+  }
+
+  .report dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .steps li {
     grid-template-columns: 24px minmax(0, 1fr);
   }
