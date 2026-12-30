@@ -10,6 +10,7 @@ trial" and "0.3.0 trial" below for the results so far.
   취약한 코드 14곳과, 비슷해 보이지만 안전한 코드 18곳이 섞여 있습니다.
   실행되지 않는 읽기용 코드입니다.
 - `answer-key.md`: 정답입니다. 평가받는 에이전트에게 보여 주지 않습니다.
+- `backend/`: 백엔드 코드만 있는 예제(GraphQL, Go)와 정답, 0.4.0의 결과입니다.
 
 ## 실행 방법 / How to run
 
