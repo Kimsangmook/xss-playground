@@ -6,6 +6,14 @@ interface IStep {
   body: string;
 }
 
+interface IReportRow {
+  term: string;
+  body?: string;
+  /** 코드 글꼴로 보여 줄 값 */
+  code?: string;
+  tone?: "danger" | "ok";
+}
+
 export interface ISkillsI18n {
   seoTitle: string;
   seoDescription: string;
@@ -16,25 +24,42 @@ export interface ISkillsI18n {
     descriptions: Record<TSharedFileId, string>;
     copy: string;
     download: string;
+    hint: string;
     manual: string;
     manualOther: string;
   };
   install: {
     title: string;
+    toolLabel: string;
+    otherTool: string;
     lead: string;
     after: string;
     copy: string;
-    webTitle: string;
     web: string;
     webLabel: string;
     codex: string;
-    chatgpt: string;
-    chatgptLink: string;
-    otherTitle: string;
+    codexAfter: string;
     other: string;
+    chatgpt: string;
+    chatgptFile: string;
+    chatgptLink: string;
     commandLabel: string;
   };
-  prompts: { title: string; label: string; copy: string; items: string[] };
+  prompts: {
+    title: string;
+    lead: string;
+    label: string;
+    copy: string;
+    items: string[];
+  };
+  report: {
+    title: string;
+    lead: string;
+    badge: string;
+    claim: string;
+    rows: IReportRow[];
+    defense: string;
+  };
   flow: {
     title: string;
     steps: IStep[];
@@ -51,7 +76,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       "Claude Code, Codex, Cursor 같은 AI 코딩 도구로 내 코드의 XSS 취약점을 점검하는 무료 오픈소스 스킬입니다. 플러그인 명령 한 줄로 설치하고, 찾은 곳마다 테스트 코드와 막는 법을 받습니다.",
     title: "XSS 점검 스킬",
     summary:
-      "AI 코딩 도구가 내 코드에서 XSS를 찾고, 찾은 곳마다 넣어 볼 테스트 코드와 막는 법을 알려 줍니다. Claude Code에서는 명령 한 줄로 설치합니다.",
+      "내 코드에서 XSS를 찾고, 개발 환경에서 정말 실행되는지 무해한 테스트 코드로 확인한 뒤, 막는 법까지 보고서로 정리합니다. Claude Code, Codex, Cursor 같은 AI 코딩 도구에 설치해 씁니다.",
     files: {
       title: "파일로 직접 설치",
       descriptions: {
@@ -61,6 +86,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "복사",
       download: "다운로드",
+      hint: "플러그인을 쓰지 않을 때",
       manual:
         "플러그인을 쓰지 않으려면 파일 두 개를 직접 넣습니다. Claude Code는 프로젝트 폴더에서 아래 명령을 실행합니다. 모든 프로젝트에서 쓰려면 .claude를 ~/.claude로 바꾸세요.",
       manualOther:
@@ -68,31 +94,68 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
     install: {
       title: "설치",
-      lead: "스킬과 읽기 전용 에이전트를 플러그인 하나로 설치합니다. Claude Code에서 아래 명령을 입력하세요.",
-      after:
-        "설치한 뒤 “XSS 점검해 줘”라고 요청하거나 /xss-playground:xss-check를 입력합니다. Claude Code 2.1.275보다 낮은 버전은 먼저 업데이트하세요.",
+      toolLabel: "사용하는 도구",
+      otherTool: "다른 도구",
+      lead: "Claude Code에 아래 명령을 입력합니다. 스킬과 읽기 전용 에이전트가 함께 설치됩니다.",
+      after: "Claude Code 2.1.275보다 낮은 버전은 먼저 업데이트하세요.",
       commandLabel: "터미널",
       copy: "복사",
-      webTitle: "claude.ai와 Cowork",
-      web: "사용자 지정 > 플러그인의 마켓플레이스 추가에 아래 저장소 이름을 넣고 XSS Playground를 추가합니다. claude.ai 채팅에서는 스킬만 동작합니다.",
+      web: "claude.ai와 Cowork에서는 사용자 지정 > 플러그인의 마켓플레이스 추가에 아래 저장소 이름을 넣고 XSS Playground를 추가합니다. claude.ai 채팅에서는 스킬만 동작합니다.",
       webLabel: "저장소",
-      codex:
-        "터미널에서 아래 명령으로 같은 플러그인을 설치하고, 새 세션에서 “XSS 점검해 줘”라고 요청합니다. Codex에서는 스킬만 동작합니다.",
-      chatgpt:
-        "ChatGPT는 스킬 업로드가 열린 계정에서 아래 SKILL.md를 받아 추가할 수 있습니다.",
-      chatgptLink: "ChatGPT 스킬 안내",
-      otherTitle: "Cursor와 다른 도구",
+      codex: "OpenAI Codex는 터미널에서 아래 명령을 실행합니다.",
+      codexAfter: "설치한 뒤 새 세션을 여세요. Codex에서는 스킬만 동작합니다.",
       other:
-        "Agent Skills를 지원하는 도구에는 공개 도구인 skills CLI로 스킬을 넣을 수 있습니다. 이 도구는 익명 설치 통계를 skills.sh로 보냅니다.",
+        "Cursor처럼 Agent Skills를 지원하는 도구에는 공개 도구인 skills CLI로 설치합니다. 이 도구는 익명 설치 통계를 skills.sh로 보냅니다.",
+      chatgpt:
+        "ChatGPT는 스킬 업로드가 열린 계정에서 SKILL.md를 받아 추가합니다.",
+      chatgptFile: "SKILL.md 받기",
+      chatgptLink: "ChatGPT 스킬 안내",
     },
     prompts: {
-      title: "요청 예시",
+      title: "요청",
+      lead: "설치한 도구에 이렇게 요청합니다. 두 번째처럼 개발 서버 주소를 주면 실제로 실행되는지도 확인합니다.",
       label: "프롬프트",
       copy: "복사",
       items: [
         "이 프로젝트 XSS 점검해 줘.",
         "댓글 기능 XSS 점검하고, http://localhost:3000 에서 실제로 실행되는지도 확인해 줘.",
       ],
+    },
+    report: {
+      title: "받는 보고서",
+      lead: "찾은 곳마다 아래 항목을 채워 줍니다. 이해를 돕기 위해 만든 예시입니다. 코드는 고쳐 달라고 요청할 때만 고칩니다.",
+      badge: "예시",
+      claim:
+        "댓글 작성자가 넣은 HTML이 댓글을 보는 다른 사용자의 브라우저에서 실행됩니다.",
+      rows: [
+        { term: "위치", code: "src/comments/CommentBody.tsx:18" },
+        {
+          term: "경로",
+          code: "POST /api/comments → DB → dangerouslySetInnerHTML",
+        },
+        {
+          term: "테스트 코드",
+          body: "댓글 입력란에 등록",
+          code: '<img src=x onerror="…">',
+        },
+        {
+          term: "상태",
+          body: "실행됨. 테스트 코드가 만든 링크가 화면에 나타났습니다.",
+          tone: "danger",
+        },
+        { term: "심각도", body: "높음. 댓글을 보기만 해도 실행됩니다." },
+        {
+          term: "최소 수정",
+          body: "HTML 대신 글자로 출력합니다.",
+          code: "{comment.text}",
+        },
+        {
+          term: "고친 뒤",
+          body: "글자로 표시됨. 같은 테스트 코드가 실행되지 않습니다.",
+          tone: "ok",
+        },
+      ],
+      defense: "이 시나리오의 막는 법 보기",
     },
     flow: {
       title: "테스트 흐름",
@@ -136,7 +199,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       "A free, open-source skill that checks your code for XSS with Claude Code, Codex, Cursor, and other AI coding tools. Install the plugin with one command and get a test code and a fix for each finding.",
     title: "XSS check skill",
     summary:
-      "Your AI coding tool finds XSS in your code and gives a test code and a fix for each finding. In Claude Code, it installs with one command.",
+      "It finds XSS in your code, confirms with harmless test codes in your dev environment whether each one really runs, and reports how to fix it. Install it in an AI coding tool such as Claude Code, Codex, or Cursor.",
     files: {
       title: "Install the files yourself",
       descriptions: {
@@ -147,6 +210,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "Copy",
       download: "Download",
+      hint: "Without the plugin",
       manual:
         "To skip the plugin, add the two files yourself. For Claude Code, run this in your project folder. To use it in every project, replace .claude with ~/.claude.",
       manualOther:
@@ -154,31 +218,69 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
     install: {
       title: "Install",
-      lead: "One plugin installs the skill and the read-only agent. Enter this in Claude Code.",
-      after:
-        "Then ask “Check this project for XSS”, or enter /xss-playground:xss-check. If your Claude Code is older than 2.1.275, update it first.",
+      toolLabel: "Your tool",
+      otherTool: "Other tools",
+      lead: "Enter this in Claude Code. It installs the skill and a read-only agent together.",
+      after: "If your Claude Code is older than 2.1.275, update it first.",
       commandLabel: "Terminal",
       copy: "Copy",
-      webTitle: "claude.ai and Cowork",
-      web: "Under Customize > Plugins, choose Add marketplace, enter this repository, and add XSS Playground. In claude.ai chat, only the skill works.",
+      web: "In claude.ai and Cowork, go to Customize > Plugins, choose Add marketplace, enter this repository, and add XSS Playground. In claude.ai chat, only the skill works.",
       webLabel: "Repository",
-      codex:
-        "Run this in your terminal to install the same plugin, then ask “Check this project for XSS” in a new session. In Codex, only the skill works.",
-      chatgpt:
-        "In ChatGPT, accounts with skill upload can add the SKILL.md file below.",
-      chatgptLink: "ChatGPT skills help",
-      otherTitle: "Cursor and other tools",
+      codex: "For OpenAI Codex, run this in your terminal.",
+      codexAfter:
+        "Open a new session after installing. In Codex, only the skill works.",
       other:
-        "For tools that support Agent Skills, the public skills CLI can install the skill. That CLI sends anonymous install statistics to skills.sh.",
+        "For Cursor and other tools that support Agent Skills, install with the public skills CLI. That CLI sends anonymous install statistics to skills.sh.",
+      chatgpt:
+        "In ChatGPT, accounts with skill upload can add the SKILL.md file.",
+      chatgptFile: "Get SKILL.md",
+      chatgptLink: "ChatGPT skills help",
     },
     prompts: {
-      title: "Example prompts",
+      title: "Ask",
+      lead: "Ask the tool you installed it in. Give it your dev server address, as in the second prompt, and it also checks whether the code really runs.",
       label: "Prompt",
       copy: "Copy",
       items: [
         "Check this project for XSS.",
         "Check the comment feature for XSS, and confirm on http://localhost:3000 whether it really runs.",
       ],
+    },
+    report: {
+      title: "The report you get",
+      lead: "Each finding comes with these items. This one is a made-up example. The skill edits code only when you ask for a fix.",
+      badge: "Example",
+      claim:
+        "HTML entered by a comment’s author runs in the browser of anyone who views the comment.",
+      rows: [
+        { term: "Location", code: "src/comments/CommentBody.tsx:18" },
+        {
+          term: "Path",
+          code: "POST /api/comments → DB → dangerouslySetInnerHTML",
+        },
+        {
+          term: "Test code",
+          body: "Submit it in the comment field",
+          code: '<img src=x onerror="…">',
+        },
+        {
+          term: "Status",
+          body: "Executed. The link created by the test code appeared on the page.",
+          tone: "danger",
+        },
+        { term: "Severity", body: "High. Viewing the comment is enough." },
+        {
+          term: "Minimal fix",
+          body: "Render it as text instead of HTML.",
+          code: "{comment.text}",
+        },
+        {
+          term: "After the fix",
+          body: "Rendered as text. The same test code no longer runs.",
+          tone: "ok",
+        },
+      ],
+      defense: "See the defense for this scenario",
     },
     flow: {
       title: "How testing works",
@@ -222,7 +324,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       "Claude Code、Codex、Cursor などの AI コーディングツールで、自分のコードの XSS 脆弱性をチェックする無料のオープンソーススキルです。プラグインはコマンド 1 行で入り、見つけた箇所ごとにテストコードと防ぎ方を示します。",
     title: "XSS チェックスキル",
     summary:
-      "AI コーディングツールが XSS を探し、箇所ごとにテストコードと防ぎ方を示します。Claude Code ではコマンド 1 行で入ります。",
+      "自分のコードから XSS を探し、開発環境で本当に実行されるかを無害なテストコードで確かめ、防ぎ方までレポートにまとめます。Claude Code、Codex、Cursor などの AI コーディングツールに入れて使います。",
     files: {
       title: "ファイルを直接入れる",
       descriptions: {
@@ -233,6 +335,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "コピー",
       download: "ダウンロード",
+      hint: "プラグインを使わない場合",
       manual:
         "プラグインを使わない場合は、2 つのファイルを自分で入れます。Claude Code では、プロジェクトのフォルダで次のコマンドを実行します。すべてのプロジェクトで使うには .claude を ~/.claude に変えます。",
       manualOther:
@@ -240,31 +343,69 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
     install: {
       title: "インストール",
-      lead: "スキルと読み取り専用エージェントを 1 つのプラグインで入れます。Claude Code で次のコマンドを入力します。",
-      after:
-        "入れたあとは「XSS をチェックして」と頼むか、/xss-playground:xss-check を入力します。Claude Code が 2.1.275 より古い場合は、先に更新してください。",
+      toolLabel: "使うツール",
+      otherTool: "ほかのツール",
+      lead: "Claude Code で次のコマンドを入力します。スキルと読み取り専用エージェントが一緒に入ります。",
+      after: "Claude Code が 2.1.275 より古い場合は、先に更新してください。",
       commandLabel: "ターミナル",
       copy: "コピー",
-      webTitle: "claude.ai と Cowork",
-      web: "カスタマイズ > プラグインのマーケットプレイス追加に次のリポジトリ名を入れ、XSS Playground を追加します。claude.ai のチャットではスキルだけが動きます。",
+      web: "claude.ai と Cowork では、カスタマイズ > プラグインのマーケットプレイス追加に次のリポジトリ名を入れ、XSS Playground を追加します。claude.ai のチャットではスキルだけが動きます。",
       webLabel: "リポジトリ",
-      codex:
-        "ターミナルで次のコマンドを実行して同じプラグインを入れ、新しいセッションで「XSS をチェックして」と頼みます。Codex ではスキルだけが動きます。",
-      chatgpt:
-        "ChatGPT では、スキルのアップロードが使えるアカウントなら、下の SKILL.md を追加できます。",
-      chatgptLink: "ChatGPT スキルの案内",
-      otherTitle: "Cursor などのツール",
+      codex: "OpenAI Codex では、ターミナルで次のコマンドを実行します。",
+      codexAfter:
+        "入れたあとは新しいセッションを開いてください。Codex ではスキルだけが動きます。",
       other:
-        "Agent Skills に対応したツールには、公開ツールの skills CLI でスキルを入れられます。この CLI は匿名のインストール統計を skills.sh に送ります。",
+        "Cursor など Agent Skills に対応したツールには、公開ツールの skills CLI で入れます。この CLI は匿名のインストール統計を skills.sh に送ります。",
+      chatgpt:
+        "ChatGPT では、スキルのアップロードが使えるアカウントなら SKILL.md を追加できます。",
+      chatgptFile: "SKILL.md を入手",
+      chatgptLink: "ChatGPT スキルの案内",
     },
     prompts: {
-      title: "依頼の例",
+      title: "依頼",
+      lead: "入れたツールにこう頼みます。2 つ目のように開発サーバーのアドレスを渡すと、実際に実行されるかも確認します。",
       label: "プロンプト",
       copy: "コピー",
       items: [
         "このプロジェクトの XSS をチェックして。",
         "コメント機能の XSS をチェックして、http://localhost:3000 で実際に実行されるかも確認して。",
       ],
+    },
+    report: {
+      title: "受け取るレポート",
+      lead: "見つけた箇所ごとに次の項目を示します。これは説明用に作った例です。コードを直すのは、修正を頼んだときだけです。",
+      badge: "例",
+      claim:
+        "コメントの投稿者が入れた HTML が、コメントを見るほかのユーザーのブラウザーで実行されます。",
+      rows: [
+        { term: "場所", code: "src/comments/CommentBody.tsx:18" },
+        {
+          term: "経路",
+          code: "POST /api/comments → DB → dangerouslySetInnerHTML",
+        },
+        {
+          term: "テストコード",
+          body: "コメント欄に投稿",
+          code: '<img src=x onerror="…">',
+        },
+        {
+          term: "状態",
+          body: "実行された。テストコードが作ったリンクが画面に現れました。",
+          tone: "danger",
+        },
+        { term: "深刻度", body: "高。コメントを見るだけで実行されます。" },
+        {
+          term: "最小の修正",
+          body: "HTML ではなく文字として出力します。",
+          code: "{comment.text}",
+        },
+        {
+          term: "修正後",
+          body: "文字として表示。同じテストコードは実行されません。",
+          tone: "ok",
+        },
+      ],
+      defense: "このシナリオの防ぎ方を見る",
     },
     flow: {
       title: "テストの流れ",
@@ -308,7 +449,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       "免费开源的技能，让 Claude Code、Codex、Cursor 等 AI 编程工具检查你代码中的 XSS 漏洞。插件用一条命令即可安装，并为每处发现给出测试代码和防护方法。",
     title: "XSS 检查技能",
     summary:
-      "AI 编程工具查找代码里的 XSS，并为每处发现给出测试代码和防护方法。在 Claude Code 中用一条命令即可安装。",
+      "在你的代码中查找 XSS，在开发环境里用无害的测试代码确认是否真的会执行，并把防护方法一并写进报告。可安装到 Claude Code、Codex、Cursor 等 AI 编程工具中使用。",
     files: {
       title: "手动安装文件",
       descriptions: {
@@ -318,6 +459,7 @@ export const I18N: Record<Locale, ISkillsI18n> = {
       },
       copy: "复制",
       download: "下载",
+      hint: "不使用插件时",
       manual:
         "不使用插件时，可以自己放入两个文件。使用 Claude Code 时，在项目文件夹里运行下面的命令。想在所有项目中使用，把 .claude 换成 ~/.claude。",
       manualOther:
@@ -325,30 +467,66 @@ export const I18N: Record<Locale, ISkillsI18n> = {
     },
     install: {
       title: "安装",
-      lead: "一个插件即可安装技能和只读代理。在 Claude Code 中输入下面的命令。",
-      after:
-        "安装后，让它“检查这个项目的 XSS”，或输入 /xss-playground:xss-check。如果 Claude Code 版本低于 2.1.275，请先更新。",
+      toolLabel: "使用的工具",
+      otherTool: "其他工具",
+      lead: "在 Claude Code 中输入下面的命令，会同时安装技能和只读代理。",
+      after: "如果 Claude Code 版本低于 2.1.275，请先更新。",
       commandLabel: "终端",
       copy: "复制",
-      webTitle: "claude.ai 和 Cowork",
-      web: "在“自定义 > 插件”中选择添加市场，填入下面的仓库名，然后添加 XSS Playground。在 claude.ai 聊天中只有技能可用。",
+      web: "在 claude.ai 和 Cowork 中，打开“自定义 > 插件”，选择添加市场，填入下面的仓库名，然后添加 XSS Playground。在 claude.ai 聊天中只有技能可用。",
       webLabel: "仓库",
-      codex:
-        "在终端运行下面的命令安装同一个插件，然后在新会话中让它“检查这个项目的 XSS”。在 Codex 中只有技能可用。",
-      chatgpt: "在 ChatGPT 中，可以上传技能的账号能够添加下面的 SKILL.md。",
-      chatgptLink: "ChatGPT 技能说明",
-      otherTitle: "Cursor 和其他工具",
+      codex: "使用 OpenAI Codex 时，在终端运行下面的命令。",
+      codexAfter: "安装后请打开新会话。在 Codex 中只有技能可用。",
       other:
-        "对于支持 Agent Skills 的工具，可以用公开的 skills CLI 安装技能。该 CLI 会向 skills.sh 发送匿名安装统计。",
+        "对于 Cursor 等支持 Agent Skills 的工具，用公开的 skills CLI 安装。该 CLI 会向 skills.sh 发送匿名安装统计。",
+      chatgpt: "在 ChatGPT 中，可以上传技能的账号能够添加 SKILL.md。",
+      chatgptFile: "获取 SKILL.md",
+      chatgptLink: "ChatGPT 技能说明",
     },
     prompts: {
-      title: "提问示例",
+      title: "提问",
+      lead: "在已安装的工具中这样提问。像第二条那样给出开发服务器地址，它还会确认代码是否真的会执行。",
       label: "提示词",
       copy: "复制",
       items: [
         "检查这个项目的 XSS。",
         "检查评论功能的 XSS，并在 http://localhost:3000 上确认是否真的会执行。",
       ],
+    },
+    report: {
+      title: "你会得到的报告",
+      lead: "每处发现都会给出以下各项。这是为说明而编写的示例。只有在你要求修复时才会修改代码。",
+      badge: "示例",
+      claim: "评论作者输入的 HTML 会在查看该评论的其他用户的浏览器中执行。",
+      rows: [
+        { term: "位置", code: "src/comments/CommentBody.tsx:18" },
+        {
+          term: "路径",
+          code: "POST /api/comments → DB → dangerouslySetInnerHTML",
+        },
+        {
+          term: "测试代码",
+          body: "提交到评论输入框",
+          code: '<img src=x onerror="…">',
+        },
+        {
+          term: "状态",
+          body: "已执行。页面上出现了测试代码创建的链接。",
+          tone: "danger",
+        },
+        { term: "严重程度", body: "高。只要查看评论就会执行。" },
+        {
+          term: "最小修改",
+          body: "以文本而不是 HTML 输出。",
+          code: "{comment.text}",
+        },
+        {
+          term: "修改后",
+          body: "显示为文本。同一段测试代码不再执行。",
+          tone: "ok",
+        },
+      ],
+      defense: "查看此场景的防护方法",
     },
     flow: {
       title: "测试流程",
