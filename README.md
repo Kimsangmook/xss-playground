@@ -1,39 +1,35 @@
 # XSS Playground
 
-> **Source-available**, not open-source. The code is public for review and
-> contributions, but forking to operate a separate deployment, mirror, or
-> commercial service is **not permitted** — see [LICENSE](./LICENSE).
-> Issues and PRs are welcome; please read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
+[XSS Playground](https://xss-playground.com/ko)는 XSS를 안전하게 테스트하는 사이트와, AI 코딩 도구로 내 코드의 XSS를 점검하는 스킬을 함께 제공합니다.
 
-## Branch / PR policy
+[XSS Playground](https://xss-playground.com/en) is a safe XSS test site with copyable test codes and a sandboxed simulator, plus an XSS check skill and plugin for Claude Code, Codex, and other AI coding tools.
 
-- `main` 브랜치는 **보호** 되어 있습니다. 직접 push 는 차단되어 있으며 모든 변경은 PR 을 통해 들어옵니다.
-- **PR 머지는 레포 오너(@Kimsangmook) 만 수행** 합니다. 코드 리뷰 결과를 반영한 뒤 오너가 squash merge 합니다.
-- PR 본문은 다음 형식을 따릅니다.
-  - 섹션: `What is this PR? 🔎` / `Changes 🖊️` / `Screenshot 📷` / `Test CheckList ☑`
-  - 위 형식은 `.github/pull_request_template.md` 에 그대로 들어 있어서 PR 작성 시 자동 채워집니다.
-- 커밋 스타일: 짧은 imperative title (`feat: ...`, `fix: ...`, `docs: ...`).
-- 브랜치 이름: `feat/<slug>` / `fix/<slug>` / `docs/<slug>` / `chore/<slug>`.
+- [XSS 테스트 시나리오](https://xss-playground.com/ko#scenarios) / [Scenarios](https://xss-playground.com/en#scenarios)
+- [XSS 시뮬레이터](https://xss-playground.com/ko/simulator) / [Simulator](https://xss-playground.com/en/simulator)
+- [XSS 점검 스킬과 플러그인](https://xss-playground.com/ko/skills) / [XSS check skill and plugin](https://xss-playground.com/en/skills)
 
-자세한 흐름과 PR 전 체크리스트는 [CONTRIBUTING.md](./CONTRIBUTING.md) 를 참고하세요.
+## XSS 점검 스킬과 플러그인 / XSS check skill and plugin
 
-## Environment variables
+AI 코딩 도구가 내 코드의 XSS를 점검하고, 찾은 곳마다 테스트 코드와 막는 법을 보고하게 합니다. 점검에서 나온 테스트 코드는 이 사이트의 도착 화면으로 이어집니다. 원본은 [skills/](skills/README.md)에 있고, 이 폴더만 MIT 라이선스입니다.
 
-Local dev 에서는 프로젝트 루트에 `.env.local` 을 만들어 채우고, Vercel 배포 시에는 Project Settings → Environment Variables 에 같은 키/값을 등록하세요.
+It has your AI coding tool check your code for XSS and report a test code and a fix for each finding. The source is in [skills/](skills/README.md); only that folder is MIT-licensed.
 
-| Key                            | 용도                                                                                        |
-| ------------------------------ | ------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`         | 배포 도메인. 기본값은 `https://xss-playground.com`, 끝에 / 없이.                            |
-| `NEXT_PUBLIC_AUTHOR_NAME`      | 홈페이지 about 섹션 + JSON-LD 의 author 이름                                                |
-| `NEXT_PUBLIC_AUTHOR_EMAIL`     | (옵션) about 섹션의 contact 링크                                                            |
-| `NEXT_PUBLIC_AUTHOR_GITHUB`    | GitHub username (about 섹션 + JSON-LD)                                                      |
-| `NEXT_PUBLIC_GA_ID`            | (옵션) Google Analytics 4 Measurement ID (예: `G-XXXXXXXXXX`)                               |
-| `NEXT_PUBLIC_ADSENSE_ID`       | (옵션) AdSense Publisher ID. 비워 두면 심사 승인 뒤 Vercel 운영 배포에서만 기본값을 씁니다. |
-| `NEXT_PUBLIC_GSC_VERIFICATION` | (옵션) Search Console HTML 태그 인증 값                                                     |
+Claude Code:
 
-값이 비어 있으면 해당 기능(GA, AdSense, GSC 메타)은 자동으로 비활성화됩니다.
+```text
+/plugin install xss-playground --marketplace kimsangmook/xss-playground
+```
 
----
+Codex:
+
+```bash
+codex plugin marketplace add kimsangmook/xss-playground
+codex plugin add xss-playground@xss-playground
+```
+
+claude.ai와 다른 도구의 설치 방법은 [스킬 화면](https://xss-playground.com/ko/skills)에 있습니다. For claude.ai and other tools, see the [skills page](https://xss-playground.com/en/skills).
+
+## 사이트 사용법
 
 웹 개발자가 XSS를 배우고, 자기 프로젝트에서 직접 확인해 보는 공개 플레이그라운드입니다.
 
@@ -46,9 +42,12 @@ Local dev 에서는 프로젝트 루트에 `.env.local` 을 만들어 채우고,
 
 시뮬레이터에서는 script 태그, onerror, 속성 탈출, `javascript:` 링크, innerHTML, postMessage 같은 공격 코드를 저장형, 반사형, DOM 경로로 넣어 실제로 실행해 볼 수 있습니다. 실행은 origin이 없는 두 겹의 sandbox iframe 안에서만 하고, 쿠키와 토큰은 가짜 값이며, 외부 요청과 이동은 CSP로 막습니다. 상세 화면의 모의 실습은 입력을 텍스트로만 표시하며 코드를 실행하지 않습니다.
 
-AI 코딩 도구에게 같은 방식으로 점검을 맡기려면 [XSS 점검 스킬](https://xss-playground.com/ko/skills)을 쓰세요. Claude Code에서는 `/plugin install xss-playground --marketplace kimsangmook/xss-playground` 한 줄로 설치하고(Codex와 다른 도구는 [스킬 화면](https://xss-playground.com/ko/skills) 참고), 점검에서 나온 테스트 코드는 이 사이트의 도착 화면으로 이어집니다. 원본은 [skills/](skills/README.md)에 있습니다(이 폴더만 MIT).
-
 > 본인이 권한을 가진 서비스에 대해서만 사용하세요. 타인의 서비스를 대상으로 시도하면 부정접근 / 정보통신망법 위반에 해당할 수 있습니다.
+
+> **Source-available**, not open-source. The code is public for review and
+> contributions, but forking to operate a separate deployment, mirror, or
+> commercial service is **not permitted** — see [LICENSE](./LICENSE).
+> Issues and PRs are welcome; please read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
 
 ## XSS 위협 요약
 
@@ -130,6 +129,34 @@ yarn test:e2e # 빌드 결과를 실제 브라우저로 확인. 처음에는 npx
 ```
 
 폴더 구조와 시나리오 추가 방법은 [docs/architecture.md](docs/architecture.md)에 있습니다.
+
+## Branch / PR policy
+
+- `main` 브랜치는 **보호** 되어 있습니다. 직접 push 는 차단되어 있으며 모든 변경은 PR 을 통해 들어옵니다.
+- **PR 머지는 레포 오너(@Kimsangmook) 만 수행** 합니다. 코드 리뷰 결과를 반영한 뒤 오너가 squash merge 합니다.
+- PR 본문은 다음 형식을 따릅니다.
+  - 섹션: `What is this PR? 🔎` / `Changes 🖊️` / `Screenshot 📷` / `Test CheckList ☑`
+  - 위 형식은 `.github/pull_request_template.md` 에 그대로 들어 있어서 PR 작성 시 자동 채워집니다.
+- 커밋 스타일: 짧은 imperative title (`feat: ...`, `fix: ...`, `docs: ...`).
+- 브랜치 이름: `feat/<slug>` / `fix/<slug>` / `docs/<slug>` / `chore/<slug>`.
+
+자세한 흐름과 PR 전 체크리스트는 [CONTRIBUTING.md](./CONTRIBUTING.md) 를 참고하세요.
+
+## Environment variables
+
+Local dev 에서는 프로젝트 루트에 `.env.local` 을 만들어 채우고, Vercel 배포 시에는 Project Settings → Environment Variables 에 같은 키/값을 등록하세요.
+
+| Key                            | 용도                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`         | 배포 도메인. 기본값은 `https://xss-playground.com`, 끝에 / 없이.                            |
+| `NEXT_PUBLIC_AUTHOR_NAME`      | 홈페이지 about 섹션 + JSON-LD 의 author 이름                                                |
+| `NEXT_PUBLIC_AUTHOR_EMAIL`     | (옵션) about 섹션의 contact 링크                                                            |
+| `NEXT_PUBLIC_AUTHOR_GITHUB`    | GitHub username (about 섹션 + JSON-LD)                                                      |
+| `NEXT_PUBLIC_GA_ID`            | (옵션) Google Analytics 4 Measurement ID (예: `G-XXXXXXXXXX`)                               |
+| `NEXT_PUBLIC_ADSENSE_ID`       | (옵션) AdSense Publisher ID. 비워 두면 심사 승인 뒤 Vercel 운영 배포에서만 기본값을 씁니다. |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | (옵션) Search Console HTML 태그 인증 값                                                     |
+
+값이 비어 있으면 해당 기능(GA, AdSense, GSC 메타)은 자동으로 비활성화됩니다.
 
 ## Vercel 배포
 
