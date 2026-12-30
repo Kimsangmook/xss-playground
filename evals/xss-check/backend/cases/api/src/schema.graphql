@@ -1,0 +1,43 @@
+scalar HTML
+scalar HttpUrl
+
+type User {
+  id: ID!
+  displayName: String!
+  website: String
+}
+
+type Comment {
+  id: ID!
+  author: User!
+  body: String!
+}
+
+type Article {
+  id: ID!
+  title: String!
+  bodyHtml: String!
+  summary: HTML
+  sourceUrl: HttpUrl
+  views: Int!
+  comments: [Comment!]!
+}
+
+input ArticleInput {
+  title: String!
+  bodyHtml: String!
+  summary: HTML
+  sourceUrl: HttpUrl
+}
+
+type Query {
+  article(id: ID!): Article
+  me: User!
+}
+
+type Mutation {
+  createArticle(input: ArticleInput!): Article!
+  importArticle(input: ArticleInput!): Article!
+  addComment(articleId: ID!, body: String!): Comment!
+  updateProfile(displayName: String!, website: String): User!
+}
