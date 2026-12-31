@@ -21,12 +21,12 @@ const ko: IScenarioPageI18n = {
   checks: [
     "svg/math 태그를 허용할 필요가 있는지 확인",
     "네임스페이스 안의 이벤트 속성과 중첩 HTML이 제거되는지 확인",
-    "태그 이름만 보는 차단 목록가 아닌 구조적 HTML 필터를 쓰는지 확인",
+    "태그 이름만 보는 블랙리스트가 아닌 구조적 HTML 필터를 쓰는지 확인",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "script 태그 없이 onload 이벤트만으로 실행되는 대표적인 SVG 코드입니다.",
+      note: "script 태그 없이 onload 이벤트만으로 실행되는 대표적인 SVG 페이로드입니다.",
     },
     {
       ...payloads[1],
@@ -40,27 +40,27 @@ const ko: IScenarioPageI18n = {
   defense: [
     "실제 서비스에서 SVG가 꼭 필요하지 않다면 제거하는 편이 단순하고 안전합니다.",
     "허용해야 한다면 태그, 속성, URL 속성을 모두 구조적으로 검증하세요.",
-    "사용자가 올린 SVG를 보여 줘야 한다면 문서에 인라인으로 넣지 말고 <code>&lt;img src&gt;</code>로 불러오세요. 이미지로 불러온 SVG 안의 스크립트는 실행되지 않습니다.",
+    "사용자가 업로드한 SVG를 보여 줘야 한다면 문서에 인라인으로 넣지 말고 <code>&lt;img src&gt;</code>로 불러오세요. 이미지로 불러온 SVG 안의 스크립트는 실행되지 않습니다.",
   ],
 };
 
 const en: IScenarioPageI18n = {
   title: "SVG / MathML onload payload",
   summary:
-    "Check whether SVG, MathML namespaces, event attributes, and nested HTML bypass weak filters.",
+    "Check whether event attributes and nested HTML in non-HTML namespaces such as SVG and MathML slip past weak filters.",
   checks: [
-    "Verify whether your service actually needs to allow svg/math tags",
-    "Verify that event attributes and nested HTML inside namespaces are removed",
-    "Use structural HTML filtering instead of a tag-name blacklist",
+    "Check whether you actually need to allow svg/math tags",
+    "Check that event attributes and nested HTML inside namespaces are removed",
+    "Use structural HTML filtering instead of a tag-name blocklist",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "A representative SVG payload that executes through onload without a script tag.",
+      note: "The classic SVG payload: it runs through onload, no script tag needed.",
     },
     {
       ...payloads[1],
-      note: "Useful for checking weak parser-boundary and namespace handling.",
+      note: "Useful for finding filters that are sloppy about parser boundaries and namespaces.",
     },
   ],
   explanationHeading: "Explanation",
@@ -81,12 +81,12 @@ const ja: IScenarioPageI18n = {
   checks: [
     "svg/math タグを本当に許可する必要があるか確認",
     "名前空間内のイベント属性と入れ子の HTML が取り除かれるか確認",
-    "タグ名だけを見る拒否リストではなく、構造を解析する HTML フィルターを使っているか確認",
+    "タグ名だけを見るブラックリストではなく、構造を解析する HTML フィルターを使っているか確認",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "script タグなしで、onload イベントだけで実行される代表的な SVG コードです。",
+      note: "script タグなしで、onload イベントだけで実行される代表的な SVG ペイロードです。",
     },
     {
       ...payloads[1],
@@ -100,14 +100,14 @@ const ja: IScenarioPageI18n = {
   defense: [
     "実サービスで SVG が不要なら、除去するのが単純で安全です。",
     "許可する必要がある場合は、タグ、属性、URL 属性をすべて構造的に検証してください。",
-    "ユーザーがアップロードした SVG を表示する必要があるなら、文書にインラインで入れず <code>&lt;img src&gt;</code> で読み込んでください。画像として読み込んだ SVG の中のスクリプトは実行されません。",
+    "ユーザーがアップロードした SVG を表示する必要があるなら、ドキュメントにインラインで埋め込まず <code>&lt;img src&gt;</code> で読み込んでください。画像として読み込んだ SVG の中のスクリプトは実行されません。",
   ],
 };
 
 const zh: IScenarioPageI18n = {
   title: "SVG / MathML 事件属性",
   summary:
-    "检查 SVG、MathML 等非 HTML 命名空间的事件属性和嵌套 HTML 是否绕过弱过滤。",
+    "检查 SVG、MathML 等非 HTML 命名空间的事件属性和嵌套 HTML 能否绕过不严格的过滤。",
   checks: [
     "确认是否真的需要允许 svg/math 标签",
     "确认命名空间中的事件属性和嵌套 HTML 是否被移除",
@@ -116,7 +116,7 @@ const zh: IScenarioPageI18n = {
   payloads: [
     {
       ...payloads[0],
-      note: "无需 script 标签，仅靠 onload 事件即可运行的典型 SVG 代码。",
+      note: "无需 script 标签，仅靠 onload 事件即可运行的典型 SVG payload。",
     },
     {
       ...payloads[1],
@@ -128,8 +128,8 @@ const zh: IScenarioPageI18n = {
     "SVG / MathML 使用与 HTML 不同的命名空间，弱过滤器可能遗漏其结构和事件属性。",
   ],
   defense: [
-    "如果服务实际上不需要 SVG，最简单安全的做法是移除它。",
-    "如果必须允许，请对标签、属性和 URL 属性进行结构化校验。",
+    "如果业务上并不需要 SVG，最简单也最安全的做法是直接移除。",
+    "如果必须允许，要对标签、属性和 URL 属性逐一做结构化校验。",
     "如果必须显示用户上传的 SVG，不要内联到文档中，而是用 <code>&lt;img src&gt;</code> 加载。作为图片加载的 SVG 中的脚本不会执行。",
   ],
 };

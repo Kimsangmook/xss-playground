@@ -3,10 +3,10 @@ import type { IDictionary } from "./types";
 export const zh: IDictionary = {
   site: {
     name: "XSS Playground",
-    tagline: "XSS 数据流与防护场景",
+    tagline: "XSS 数据流与防御场景",
     title: "XSS 测试网站 - 安全的测试代码与模拟器",
     description:
-      "免费、安全的 XSS 测试网站。复制各场景的 XSS 测试代码，确认它在您的开发环境中是否会运行，并在模拟器中比较存储型、反射型和 DOM 型 XSS 及其防护方法。",
+      "免费、安全的 XSS 测试网站。复制各场景的 XSS 测试代码，确认它在你的开发环境中是否会运行，并在模拟器中比较存储型、反射型和 DOM 型 XSS 及其防御方法。",
     keywords: [
       "XSS 测试",
       "XSS 测试网站",
@@ -25,7 +25,7 @@ export const zh: IDictionary = {
     primary: "主导航",
     languages: "语言",
     home: "首页",
-    check: "检查",
+    check: "检测",
     simulator: "模拟器",
     examples: "场景",
     learn: "学习笔记",
@@ -39,20 +39,20 @@ export const zh: IDictionary = {
   home: {
     aboutHeading: "关于作者",
     aboutBody: [
-      "我是前端开发者 Sangmook Kim。我创建这个平台是为了帮助开发者理解 XSS 数据流和渲染防护。",
-      "在模拟器中，攻击代码会在隔离的 iframe 中真实执行，您可以更换输出位置和防御方式来比较结果。",
+      "我是前端开发者 Sangmook Kim。我开发这个 Playground，是为了帮助开发者理解 XSS 的数据流和渲染时的防御。",
+      "在模拟器中，攻击代码会在隔离的 iframe 中真实执行，你可以切换输出位置和防御方式来对比结果。",
     ],
-    contact: "联系",
-    intentHeading: "项目意图",
+    contact: "联系方式",
+    intentHeading: "项目初衷",
     intentBody: [
       "在嵌入式场景中选择操作后，预期行为会显示在模拟日志中。部分场景可打开站内目标页面的预览。",
-      "复制的 iframe 默认启用沙盒，并允许执行脚本以运行模拟界面。",
+      "复制的 iframe 默认带沙箱，并允许执行脚本，以便模拟界面正常运行。",
     ],
     scenariosHeading: "场景",
     contributingHeading: "参与贡献",
     contributingBody: [
       "本项目公开源代码（source-available），但不允许将 fork 后的代码另行部署、再分发或用于商业用途。",
-      "欢迎提交想法、缺陷报告、翻译改进和新场景建议。请先在 Issue 中讨论；获得认可后，您会被添加为协作者，可在本仓库中创建分支并提交 PR。",
+      "欢迎提交想法、Bug 反馈、翻译改进和新场景建议。请先在 Issue 中讨论；获得认可后，你会被添加为协作者，可在本仓库中创建分支并提交 PR。",
       "许可证与贡献政策全文请参阅 LICENSE 和 CONTRIBUTING.md。",
     ],
     contributingLinks: [
@@ -106,7 +106,7 @@ export const zh: IDictionary = {
     communication: "通信",
     exfil: "数据窃取",
     phishing: "钓鱼",
-    delayed: "延迟 / 连续",
+    delayed: "延迟 / 链式",
     annoyance: "干扰",
     probe: "探测",
   },

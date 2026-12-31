@@ -9,8 +9,8 @@ const ko: IScenarioPageI18n = {
     presetString: "단순 문자열",
     presetAuth: "인증 형식 객체",
     presetRouter: "라우터 형식 객체",
-    presetResize: "크기 조절 형식 객체",
-    presetScript: "스크립트 모양 문자열",
+    presetResize: "리사이즈 형식 객체",
+    presetScript: "스크립트처럼 보이는 문자열",
     clearLog: "로그 초기화",
   },
   logMessages: {
@@ -19,16 +19,16 @@ const ko: IScenarioPageI18n = {
     sendFailed: "전송 실패: {message}",
   },
   text: {
-    targetOriginLabel: "받을 origin",
+    targetOriginLabel: "대상 origin",
     targetPlaceholder: '"*" 또는 정확한 origin',
   },
   explanation: [
-    "postMessage는 원래 다른 origin과 통신하려고 만든 API입니다. SOP가 막아 주지 않으므로 받는 쪽에서 <strong>event.origin을 검증</strong>해야 합니다.",
+    "postMessage는 원래 다른 origin과 통신하려고 만든 API입니다. SOP가 막아 주지 않으므로 수신 측에서 <strong>event.origin을 검증</strong>해야 합니다.",
     "부모 페이지가 결제 위젯, iframe-resizer, YouTube IFrame API용 메시지 리스너를 쓰고 있다면, 그 형식을 흉내 낸 메시지로 공격할 수 있습니다.",
   ],
   defense: [
     '<code>event.origin</code>과 메시지의 type, 구조를 검증해 막습니다. sandbox로 postMessage까지 막으려면 <code>sandbox=""</code>이어야 합니다.',
-    '허용할 origin은 <code>indexOf</code>나 <code>endsWith</code> 같은 부분 일치가 아니라 전체가 정확히 같은지로 비교하세요. 보낼 때도 <code>targetOrigin</code>에 <code>"*"</code> 대신 받을 origin을 적습니다.',
+    '허용할 origin은 <code>indexOf</code>나 <code>endsWith</code> 같은 부분 일치가 아니라 전체가 정확히 같은지로 비교하세요. 보낼 때도 <code>targetOrigin</code>에 <code>"*"</code> 대신 수신 측 origin을 지정합니다.',
   ],
 };
 
@@ -54,11 +54,11 @@ const en: IScenarioPageI18n = {
     targetPlaceholder: '"*" or a specific origin',
   },
   explanation: [
-    "postMessage is the intended cross-origin channel. SOP does not block it, so the parent must validate <strong>event.origin</strong>.",
-    "If the parent uses message listeners for a payment widget, iframe-resizer, the YouTube IFrame API, and similar integrations, mimicking that format becomes an attack surface.",
+    "postMessage exists for cross-origin communication. SOP doesn't block it, so the receiver must validate <strong>event.origin</strong>.",
+    "If the parent listens for messages from a payment widget, iframe-resizer, the YouTube IFrame API, or a similar integration, an attacker can forge messages in the same format.",
   ],
   defense: [
-    'Defense is <code>event.origin</code> validation plus message type/schema validation. In sandbox, only <code>sandbox=""</code> blocks postMessage itself.',
+    'Validate <code>event.origin</code> along with the message type and shape. On the sandbox side, only <code>sandbox=""</code> blocks postMessage itself.',
     'Compare the allowed origin for an exact match, not a partial match such as <code>indexOf</code> or <code>endsWith</code>. When sending, pass the receiving origin as <code>targetOrigin</code> instead of <code>"*"</code>.',
   ],
 };
@@ -66,7 +66,7 @@ const en: IScenarioPageI18n = {
 const ja: IScenarioPageI18n = {
   title: "postMessage のなりすまし",
   summary:
-    "parent.postMessage で親ページへ偽メッセージを送り、オリジン検証漏れを確認します。",
+    "parent.postMessage で親ページへ偽メッセージを送り、オリジン検証の漏れを確認します。",
   actionLabels: {
     presetString: "単純な文字列",
     presetAuth: "認証形式のオブジェクト",
@@ -82,7 +82,7 @@ const ja: IScenarioPageI18n = {
   },
   text: {
     targetOriginLabel: "送信先オリジン",
-    targetPlaceholder: '"*" または正確なオリジン',
+    targetPlaceholder: '"*" または具体的なオリジン',
   },
   explanation: [
     "postMessage は異なるオリジンと通信するための API です。SOP では止まらないため、受信側で <strong>event.origin を検証</strong>する必要があります。",
@@ -97,7 +97,7 @@ const ja: IScenarioPageI18n = {
 const zh: IScenarioPageI18n = {
   title: "伪造 postMessage",
   summary:
-    "通过 parent.postMessage 向父页面发送伪造消息，检查是否遗漏来源校验。",
+    "通过 parent.postMessage 向父页面发送伪造消息，检查是否缺少 origin 校验。",
   actionLabels: {
     presetString: "普通字符串",
     presetAuth: "认证格式的对象",
@@ -113,7 +113,7 @@ const zh: IScenarioPageI18n = {
   },
   text: {
     targetOriginLabel: "目标源",
-    targetPlaceholder: '"*" 或准确的源',
+    targetPlaceholder: '"*" 或具体的源',
   },
   explanation: [
     "postMessage 本来就是用于跨源通信的 API。SOP 不会阻止它，因此接收方必须<strong>校验 event.origin</strong>。",
@@ -121,7 +121,7 @@ const zh: IScenarioPageI18n = {
   ],
   defense: [
     '应校验 <code>event.origin</code> 以及消息的 type 和结构。要用 sandbox 阻止 postMessage，必须设为 <code>sandbox=""</code>。',
-    '比较允许的来源时要完全一致，不要用 <code>indexOf</code>、<code>endsWith</code> 这类部分匹配。发送时也要在 <code>targetOrigin</code> 中写明接收方的源，而不是 <code>"*"</code>。',
+    '校验白名单中的源时要做全等比较，不要用 <code>indexOf</code>、<code>endsWith</code> 这类部分匹配。发送时也要在 <code>targetOrigin</code> 中写明接收方的源，而不是 <code>"*"</code>。',
   ],
 };
 

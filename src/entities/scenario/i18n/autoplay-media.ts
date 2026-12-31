@@ -4,7 +4,7 @@ import type { IScenarioPageI18n } from "../model/types";
 const ko: IScenarioPageI18n = {
   title: "미디어 자동 재생 / 자동 전체 화면",
   summary:
-    "소리 있는 영상을 자동 재생하거나 requestFullscreen으로 화면 전체를 차지할 수 있는지 확인합니다.",
+    "소리가 나는 영상을 자동 재생하거나 requestFullscreen으로 전체 화면을 점유할 수 있는지 확인합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
@@ -19,36 +19,36 @@ const ko: IScenarioPageI18n = {
     mutedStarted: "재생 시작 (음소거 상태에서는 보통 허용됩니다)",
     failed: "실패: {message}",
     trySound: "video.play() 시도 (소리 있음)",
-    soundStarted: "재생 시작 (사용자 동작이 없으면 보통 NotAllowedError)",
+    soundStarted: "재생 시작 (사용자 제스처가 없으면 보통 NotAllowedError)",
     blocked: "차단됨: {message}",
     tryAudio: "audio.play() 시도",
     audioStarted: "재생 시작",
     tryFullscreen: "document.documentElement.requestFullscreen() 시도",
     fullscreenStarted: "전체 화면으로 전환했습니다",
-    fullscreenBlocked: "차단됨: {message} (사용자 동작 필요)",
+    fullscreenBlocked: "차단됨: {message} (사용자 제스처 필요)",
   },
   explanation: [
-    "최신 브라우저는 음소거된 자동 재생만 기본으로 허용합니다. 소리 있는 자동 재생에는 클릭이나 탭 같은 사용자 동작이 필요합니다.",
-    '전체 화면에도 사용자 동작이 필요합니다. iframe이라면 <code>allow="fullscreen"</code>과 sandbox 정책도 맞아야 동작합니다.',
-    "이것만으로는 위험이 크지 않지만, 전체 화면에 가짜 로그인 폼을 띄우면 사용자를 속이기 쉽습니다.",
+    "최신 브라우저는 음소거된 자동 재생만 기본으로 허용합니다. 소리가 나는 자동 재생에는 클릭이나 탭 같은 사용자 제스처가 필요합니다.",
+    '전체 화면 전환에도 사용자 제스처가 필요합니다. iframe이라면 <code>allow="fullscreen"</code>과 sandbox 정책도 맞아야 동작합니다.',
+    "이것만으로는 위험도가 높지 않지만, 전체 화면에 가짜 로그인 폼을 띄우면 사용자를 속이기 쉽습니다.",
   ],
   defense: [
-    "iframe의 <code>allow</code> 속성에 <code>autoplay</code>와 <code>fullscreen</code>을 적지 않으면, 다른 origin의 iframe은 전체 화면을 쓸 수 없고 소리 있는 자동 재생도 부모의 허용을 이어받지 못합니다. <code>allowfullscreen</code> 속성도 필요한 호스트에만 붙이세요.",
-    "응답의 <code>Permissions-Policy</code> 헤더에 <code>autoplay=(self), fullscreen=(self)</code>를 두면 페이지 전체의 기본값을 정할 수 있습니다.",
+    "iframe의 <code>allow</code> 속성에 <code>autoplay</code>와 <code>fullscreen</code>을 지정하지 않으면, cross-origin iframe은 전체 화면을 쓸 수 없고 소리가 나는 자동 재생 권한도 부모에게서 상속받지 못합니다. <code>allowfullscreen</code> 속성도 필요한 호스트에만 지정하세요.",
+    "응답의 <code>Permissions-Policy</code> 헤더에 <code>autoplay=(self), fullscreen=(self)</code>를 설정하면 페이지 전체의 기본값을 정할 수 있습니다.",
   ],
 };
 
 const en: IScenarioPageI18n = {
   title: "Autoplay media / automatic fullscreen",
   summary:
-    "Try autoplaying media with sound or taking fullscreen with requestFullscreen.",
+    "Check whether media can autoplay with sound or take over the screen with requestFullscreen.",
   actionsHeading: "Run",
   explanationHeading: "Explanation",
   buttons: {
     mutedVideo: "Autoplay video (muted)",
     soundVideo: "Autoplay video (sound)",
     audio: "Autoplay audio",
-    fullscreen: "Force fullscreen",
+    fullscreen: "Request fullscreen",
     clearLog: "Clear log",
   },
   log: {
@@ -66,8 +66,8 @@ const en: IScenarioPageI18n = {
   },
   explanation: [
     "Modern browsers generally allow only muted autoplay. Autoplay with sound requires a user gesture such as a click or tap.",
-    'Fullscreen also requires a user gesture. Inside an iframe it may additionally require <code>allow="fullscreen"</code> and compatible sandbox policy.',
-    "The standalone risk is low, but fullscreen combined with a fake login form can become a convincing deception flow.",
+    'Fullscreen also requires a user gesture. Inside an iframe, it also needs <code>allow="fullscreen"</code> and a sandbox policy that permits it.',
+    "On its own the risk is low, but a fake login form shown in fullscreen makes for convincing phishing.",
   ],
   defense: [
     "Unless the iframe's <code>allow</code> attribute lists <code>autoplay</code> and <code>fullscreen</code>, a cross-origin iframe cannot go fullscreen and does not inherit the parent's permission to autoplay with sound. Add the <code>allowfullscreen</code> attribute only for hosts that need it.",
@@ -103,13 +103,13 @@ const ja: IScenarioPageI18n = {
     fullscreenBlocked: "ブロックされました: {message}（ユーザー操作が必要）",
   },
   explanation: [
-    "最近のブラウザーが既定で許可するのは、ミュートした自動再生だけです。音声付きの自動再生には、クリックやタップなどのユーザー操作が必要です。",
+    "モダンブラウザが既定で許可するのは、ミュートした自動再生だけです。音声付きの自動再生には、クリックやタップなどのユーザー操作が必要です。",
     'フルスクリーンにもユーザー操作が必要です。iframe 内ではさらに <code>allow="fullscreen"</code> や sandbox ポリシーが関係します。',
     "単体の危険度は高くありませんが、フルスクリーンに偽のログインフォームを表示すると、ユーザーをだましやすくなります。",
   ],
   defense: [
-    "iframe の <code>allow</code> 属性に <code>autoplay</code> と <code>fullscreen</code> を書かなければ、異なるオリジンの iframe はフルスクリーンを使えず、音声付きの自動再生も親の許可を引き継げません。<code>allowfullscreen</code> 属性も、必要なホストにだけ付けてください。",
-    "応答の <code>Permissions-Policy</code> ヘッダーに <code>autoplay=(self), fullscreen=(self)</code> を指定すると、ページ全体の既定値を決められます。",
+    "iframe の <code>allow</code> 属性に <code>autoplay</code> と <code>fullscreen</code> を書かなければ、クロスオリジンの iframe はフルスクリーンを使えず、音声付きの自動再生も親の許可を引き継げません。<code>allowfullscreen</code> 属性も、必要なホストにだけ付けてください。",
+    "レスポンスの <code>Permissions-Policy</code> ヘッダーに <code>autoplay=(self), fullscreen=(self)</code> を指定すると、ページ全体の既定値を決められます。",
   ],
 };
 
@@ -130,22 +130,22 @@ const zh: IScenarioPageI18n = {
     mutedStarted: "已开始播放（静音时通常会被允许）",
     failed: "失败: {message}",
     trySound: "尝试 video.play()（有声）",
-    soundStarted: "已开始播放（没有用户操作时通常是 NotAllowedError）",
+    soundStarted: "已开始播放（没有用户手势时通常是 NotAllowedError）",
     blocked: "已拦截: {message}",
     tryAudio: "尝试 audio.play()",
     audioStarted: "已开始播放",
     tryFullscreen: "尝试 document.documentElement.requestFullscreen()",
     fullscreenStarted: "已进入全屏",
-    fullscreenBlocked: "已拦截: {message}（需要用户操作）",
+    fullscreenBlocked: "已拦截: {message}（需要用户手势）",
   },
   explanation: [
-    "现代浏览器默认只允许静音自动播放。有声自动播放需要点击或触摸等用户操作。",
-    '全屏同样需要用户操作。在 iframe 中还需要 <code>allow="fullscreen"</code> 以及相应的 sandbox 策略。',
-    "单独看风险不高，但在全屏中显示假登录表单，就很容易骗过用户。",
+    "现代浏览器默认只允许静音自动播放。有声自动播放需要点击、轻触等用户手势。",
+    '全屏同样需要用户手势。在 iframe 中还需要 <code>allow="fullscreen"</code> 以及相应的 sandbox 策略。',
+    "单看风险不高，但全屏展示一个假登录表单，就很容易骗过用户。",
   ],
   defense: [
-    "只要 iframe 的 <code>allow</code> 属性中不写 <code>autoplay</code> 和 <code>fullscreen</code>，跨源 iframe 就无法使用全屏，也不能继承父页面的有声自动播放许可。<code>allowfullscreen</code> 属性也只应加给确实需要的主机。",
-    "在响应的 <code>Permissions-Policy</code> 头中设置 <code>autoplay=(self), fullscreen=(self)</code>，可以确定整个页面的默认值。",
+    "只要 iframe 的 <code>allow</code> 属性中不写 <code>autoplay</code> 和 <code>fullscreen</code>，跨源 iframe 就无法使用全屏，也不能继承父页面的有声自动播放许可。<code>allowfullscreen</code> 属性也只给确实需要的站点加。",
+    "在响应的 <code>Permissions-Policy</code> 头中设置 <code>autoplay=(self), fullscreen=(self)</code>，即可为整个页面设定默认值。",
   ],
 };
 

@@ -15,7 +15,7 @@ const payloads = [
 const ko: IScenarioPageI18n = {
   title: "JavaScript 문자열 컨텍스트 탈출",
   summary:
-    "script 블록 안의 문자열, JSON 초기 상태, 인라인 이벤트 코드에 들어간 입력이 따옴표나 script 종료 태그로 그 자리를 벗어나는지 확인합니다.",
+    "script 블록 안의 문자열, JSON 초기 상태, 인라인 이벤트 코드에 들어간 입력이 따옴표나 script 종료 태그로 해당 컨텍스트를 탈출하는지 확인합니다.",
   checks: [
     "사용자 입력을 script 블록에 직접 넣지 않는지 확인",
     "JSON.stringify / 안전한 JSON 직렬화가 </script> 같은 종료 토큰까지 처리하는지 확인",
@@ -35,11 +35,11 @@ const ko: IScenarioPageI18n = {
   ],
   explanationHeading: "해설",
   explanation: [
-    'XSS 방어는 HTML 컨텍스트만 보면 부족합니다. 사용자 값이 <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> 같은 위치에 들어가면 JavaScript 문자열 규칙으로 인코딩되어야 합니다.',
+    'XSS 방어는 HTML 컨텍스트만 고려해서는 부족합니다. 사용자 값이 <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> 같은 위치에 들어가면 JavaScript 문자열 규칙으로 인코딩되어야 합니다.',
     "<code>&lt;/script&gt;</code>는 JavaScript 문자열 안에 있어도 HTML 파서 입장에서는 script 종료 토큰이 될 수 있습니다. 초기 상태 주입에는 안전한 JSON 직렬화와 종료 토큰 이스케이프가 필요합니다.",
   ],
   defense: [
-    "가장 좋은 구조는 사용자 입력을 script 블록에 직접 넣지 않고, 서버에서 JSON 응답으로 내려받거나 DOM의 text/attribute API로 분리해 렌더링하는 것입니다.",
+    "가장 안전한 구조는 사용자 입력을 script 블록에 직접 넣지 않고, 별도 JSON 응답으로 받아 오거나 DOM의 text/attribute API로 분리해 렌더링하는 것입니다.",
     "script 블록에 값을 넣어야 한다면 JSON으로 직렬화한 뒤 <code>&lt;</code>를 <code>\\u003c</code>로 바꾸세요. <code>&lt;/script&gt;</code>와 <code>&lt;!--</code>가 만들어지지 않습니다.",
   ],
 };
@@ -47,29 +47,29 @@ const ko: IScenarioPageI18n = {
 const en: IScenarioPageI18n = {
   title: "JavaScript string context breakout",
   summary:
-    "Check whether user input can break out of script-block strings, JSON boot state, or inline event code.",
+    "Check whether user input can break out of strings in script blocks, initial-state JSON, or inline event handlers.",
   checks: [
     "Verify that user input is not written directly into script blocks",
-    "Verify that safe JSON serialization handles closing </script> tokens",
+    "Verify that your JSON serialization also escapes the closing </script> tag",
     "Do not rely on HTML encoding to protect JavaScript string contexts",
   ],
   payloads: [
     {
       ...payloads[0],
-      note: "Use this when a value is inserted inside a JavaScript string literal.",
+      note: "For values that land inside a JavaScript string literal.",
     },
     {
       ...payloads[1],
-      note: "Checks whether a closing script token breaks JSON or boot-state markup.",
+      note: "Check whether a closing script tag breaks out of JSON or an initial-state script block.",
     },
   ],
   explanationHeading: "Explanation",
   explanation: [
     'XSS defense must account for the output context. A value placed inside <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> needs JavaScript-string encoding, not ordinary HTML escaping.',
-    "<code>&lt;/script&gt;</code> can terminate the HTML script element even when it appears inside a JavaScript string. Boot-state JSON needs safe serialization and closing-token escaping.",
+    "<code>&lt;/script&gt;</code> can terminate the HTML script element even when it appears inside a JavaScript string. Initial-state JSON needs safe serialization with the closing tag escaped.",
   ],
   defense: [
-    "Prefer keeping untrusted values out of script blocks entirely: fetch JSON separately, or render via text/attribute DOM APIs.",
+    "Ideally, keep untrusted values out of script blocks entirely: fetch them as JSON, or render them through DOM text/attribute APIs.",
     "If a value must go into a script block, serialize it as JSON and then replace <code>&lt;</code> with <code>\\u003c</code>. That way <code>&lt;/script&gt;</code> and <code>&lt;!--</code> can never appear.",
   ],
 };
@@ -77,7 +77,7 @@ const en: IScenarioPageI18n = {
 const ja: IScenarioPageI18n = {
   title: "JavaScript 文字列からの脱出",
   summary:
-    "script ブロック内の文字列、JSON の初期状態、インラインのイベントコードに入った入力が、引用符や script の終了タグでその位置を抜け出せるか確認します。",
+    "script ブロック内の文字列、JSON の初期状態、インラインのイベントコードに入った入力が、引用符や script の終了タグでそのコンテキストを抜け出せるか確認します。",
   checks: [
     "ユーザー入力を script ブロックへ直接書き込んでいないか確認",
     "安全な JSON シリアライズが </script> のような終了タグまで処理するか確認",
@@ -97,11 +97,11 @@ const ja: IScenarioPageI18n = {
   ],
   explanationHeading: "解説",
   explanation: [
-    'XSS の防御は HTML の位置だけを見ても不十分です。値が <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> のような位置に入るなら、JavaScript 文字列の規則でエンコードする必要があります。',
+    'XSS 対策は、HTML コンテキストだけを考えても不十分です。値が <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> のような位置に入るなら、JavaScript 文字列の規則でエンコードする必要があります。',
     "<code>&lt;/script&gt;</code> は JavaScript の文字列内にあっても、HTML パーサーからは script の終わりに見えます。初期状態を埋め込むときは、安全な JSON シリアライズと終了タグのエスケープが必要です。",
   ],
   defense: [
-    "ユーザー入力を script ブロックに直接入れず、JSON の応答として受け取るか、DOM のテキスト・属性 API で表示するのが最も安全です。",
+    "ユーザー入力を script ブロックに直接入れず、JSON レスポンスとして受け取るか、DOM のテキスト・属性 API で表示するのが最も安全です。",
     "script ブロックに値を入れる必要があるなら、JSON にシリアライズしたうえで <code>&lt;</code> を <code>\\u003c</code> に置き換えてください。<code>&lt;/script&gt;</code> や <code>&lt;!--</code> が作られなくなります。",
   ],
 };
@@ -109,7 +109,7 @@ const ja: IScenarioPageI18n = {
 const zh: IScenarioPageI18n = {
   title: "从 JavaScript 字符串中逃逸",
   summary:
-    "检查进入 script 字符串、JSON 初始状态或内联事件代码的输入，能否用引号或 script 结束标签跳出该位置。",
+    "检查进入 script 字符串、JSON 初始状态或内联事件代码的输入，能否用引号或 script 结束标签跳出当前上下文。",
   checks: [
     "确认用户输入不会直接写入 script 块",
     "确认安全 JSON 序列化会处理 </script> 结束标记",
@@ -119,7 +119,7 @@ const zh: IScenarioPageI18n = {
     {
       ...payloads[0],
       label: "逃逸字符串引号",
-      note: "用于测试值被插入 JavaScript 字符串字面量的场景。",
+      note: "用于测试值被插入 JavaScript 字符串字面量的情况。",
     },
     {
       ...payloads[1],
@@ -129,7 +129,7 @@ const zh: IScenarioPageI18n = {
   ],
   explanationHeading: "说明",
   explanation: [
-    '防护 XSS 不能只考虑 HTML 位置。放入 <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> 这类位置的值，需要按 JavaScript 字符串规则编码。',
+    'XSS 防御不能只考虑 HTML 上下文。放入 <code>&lt;script&gt;window.__DATA__ = "..."&lt;/script&gt;</code> 这类位置的值，需要按 JavaScript 字符串规则编码。',
     "<code>&lt;/script&gt;</code> 即使位于 JavaScript 字符串中，HTML 解析器也会把它当作 script 的结尾。注入初始状态时，需要安全的 JSON 序列化并转义结束标签。",
   ],
   defense: [

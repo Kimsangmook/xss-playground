@@ -20,25 +20,25 @@ const TEXT = {
     clear: "로그 지우기",
     empty: "// 로그 없음",
     simulation: "시뮬레이션",
-    awaitingClick: "시뮬레이션을 시작하려면 아래 버튼을 누르세요.",
+    awaitingClick: "시뮬레이션을 시작하려면 아래 버튼을 클릭하세요.",
   },
   en: {
     clear: "Clear log",
     empty: "// no logs",
     simulation: "Simulation",
-    awaitingClick: "Select an action below to start the simulation.",
+    awaitingClick: "Click a button below to start the simulation.",
   },
   ja: {
-    clear: "ログを消去",
+    clear: "ログをクリア",
     empty: "// ログなし",
     simulation: "シミュレーション",
-    awaitingClick: "下のボタンでシミュレーションを開始できます。",
+    awaitingClick: "下のボタンをクリックするとシミュレーションを開始します。",
   },
   zh: {
-    clear: "清除日志",
+    clear: "清空日志",
     empty: "// 无日志",
     simulation: "模拟",
-    awaitingClick: "请选择下方的操作以开始模拟。",
+    awaitingClick: "点击下方按钮开始模拟。",
   },
 } as const;
 

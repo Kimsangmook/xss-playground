@@ -48,19 +48,19 @@ export const I18N: Record<Locale, ILearnI18n> = {
       items: [
         {
           title: "반사형 XSS",
-          body: "URL, 검색어, 오류 메시지처럼 현재 요청의 입력값이 즉시 응답 HTML 안에 안전하지 않게 반영될 때 발생합니다.",
+          body: "URL, 검색어, 오류 메시지처럼 요청에 담긴 입력값이 이스케이프 없이 응답 HTML에 그대로 반영될 때 발생합니다.",
         },
         {
           title: "저장형 XSS",
-          body: "댓글, 프로필, 문서 본문 등 저장된 사용자 입력이 나중에 다른 사용자에게 실행 가능한 콘텐츠로 렌더링될 때 발생합니다.",
+          body: "댓글, 프로필, 문서 본문 등 저장된 사용자 입력이 나중에 다른 사용자의 화면에서 스크립트로 실행될 때 발생합니다.",
         },
         {
           title: "DOM 기반 XSS",
-          body: "클라이언트 코드가 location, hash, postMessage처럼 신뢰할 수 없는 값을 innerHTML, eval 같은 위험한 위치에 넣을 때 발생합니다.",
+          body: "클라이언트 코드가 location, hash, postMessage처럼 신뢰할 수 없는 값을 innerHTML, eval 같은 위험한 싱크(sink)에 넘길 때 발생합니다.",
         },
         {
           title: "필터 / CSP 우회",
-          body: "이벤트 핸들러, SVG/MathML, javascript: URL, 인코딩, 템플릿 문법이 허술한 차단 목록이나 불완전한 CSP를 우회하는지 확인해야 합니다.",
+          body: "이벤트 핸들러, SVG/MathML, javascript: URL, 인코딩, 템플릿 문법이 허술한 블랙리스트 필터나 불완전한 CSP를 우회하는지 확인해야 합니다.",
         },
         {
           title: "계정 권한 악용",
@@ -68,22 +68,22 @@ export const I18N: Record<Locale, ILearnI18n> = {
         },
         {
           title: "피싱 / 정보 유출",
-          body: "iframe, 오버레이, 알림, 클립보드, postMessage를 이용해 로그인 정보를 입력하도록 속이거나, 볼 수 있는 정보를 외부로 보낼 수 있습니다.",
+          body: "iframe, 오버레이, 알림, 클립보드, postMessage를 이용해 로그인 정보 입력을 유도하거나, 화면에서 읽을 수 있는 정보를 외부로 유출할 수 있습니다.",
         },
       ],
     },
     method: {
       title: "테스트 방법",
       steps: [
-        "먼저 입력이 어디에 출력되는지 확인합니다. HTML 텍스트, 속성, URL, JavaScript 문자열, CSS, DOM 조작, iframe 중 어디인지에 따라 방법이 달라집니다.",
-        "출력 위치에 맞는 테스트 코드를 하나씩 넣고, 실행됐는지와 함께 어떤 정책이 막았는지 기록합니다.",
-        "사용자 화면만 보지 말고 관리자 콘솔, 알림, 메일, 로그 뷰어, 미리보기처럼 나중에 열리는 화면도 같은 코드로 확인합니다.",
+        "먼저 입력값이 어느 컨텍스트에 출력되는지 확인합니다. HTML 텍스트, 속성, URL, JavaScript 문자열, CSS, DOM 조작, iframe 중 어디인지에 따라 테스트 방법이 달라집니다.",
+        "출력 위치에 맞는 테스트 코드를 하나씩 입력하고, 실행 여부와 함께 어떤 정책이 차단했는지 기록합니다.",
+        "사용자 화면뿐 아니라 관리자 콘솔, 알림, 메일, 로그 뷰어, 미리보기처럼 나중에 열리는 화면도 같은 코드로 확인합니다.",
       ],
       skillLink: "AI 코딩 도구에 이 점검을 맡기는 XSS 점검 스킬",
     },
     byOutput: {
-      title: "출력 자리별 방어 점검",
-      intro: "입력이 출력되는 자리마다 확인할 동작입니다.",
+      title: "출력 위치별 방어 점검",
+      intro: "입력값이 출력되는 위치별로 확인할 항목입니다.",
       categories: {
         encoding: "출력 처리",
         validation: "입력 검증",
@@ -93,19 +93,19 @@ export const I18N: Record<Locale, ILearnI18n> = {
         {
           surface: "html",
           label: "HTML",
-          rule: "출력 위치에 맞게 인코딩하고, HTML이 필요한 곳에만 검증된 sanitizer를 사용합니다.",
+          rule: "출력 컨텍스트에 맞게 인코딩하고, HTML이 꼭 필요한 곳에만 검증된 sanitizer를 사용합니다.",
           examples: [
             {
               category: "encoding",
               title: "저장된 댓글",
               check:
-                "댓글 본문을 자동 이스케이프하는 텍스트 슬롯에 출력합니다. 태그처럼 보이는 입력도 문자로 표시되는지 확인하세요.",
+                "댓글 본문은 자동 이스케이프되는 텍스트 바인딩으로 출력합니다. 태그 형태의 입력도 문자 그대로 표시되는지 확인하세요.",
             },
             {
               category: "encoding",
-              title: "서식 있는 글",
+              title: "리치 텍스트",
               check:
-                "편집기에서 생성한 최종 HTML에 검증된 sanitizer를 적용하고, 허용한 서식만 남는지 확인하세요.",
+                "에디터가 생성한 최종 HTML에 검증된 sanitizer를 적용하고, 허용한 서식만 남는지 확인하세요.",
             },
           ],
         },
@@ -124,7 +124,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
               category: "validation",
               title: "프레임 메시지 수신",
               check:
-                "메시지의 출처와 데이터 구조를 검증한 뒤, 승인된 데이터만 텍스트로 표시하세요.",
+                "메시지의 origin과 데이터 형식을 검증한 뒤, 검증을 통과한 데이터만 텍스트로 표시하세요.",
             },
           ],
         },
@@ -137,7 +137,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
               category: "validation",
               title: "사용자가 등록한 링크",
               check:
-                "URL을 파싱한 뒤 정책에서 허용한 프로토콜과 필요한 경우 호스트를 확인하세요.",
+                "URL을 파싱한 뒤 프로토콜이 허용 목록에 있는지 확인하고, 필요하면 호스트도 검증하세요.",
             },
           ],
         },
@@ -150,7 +150,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
               category: "isolation",
               title: "외부 콘텐츠 임베드",
               check:
-                "허용된 출처를 사용하고, 콘텐츠에 필요한 권한만 sandbox로 부여하세요.",
+                "허용한 origin만 임베드하고, sandbox에는 콘텐츠에 필요한 권한만 부여하세요.",
             },
           ],
         },
@@ -158,7 +158,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       commonLabel: "공통",
       common: [
         "DOMPurify를 쓴다면 허용할 태그, 속성, URL 정책을 기능별로 문서화하고 테스트합니다.",
-        "CSP는 보조 안전망입니다. HTML sanitize를 대신하는 유일한 방어선으로 쓰지 않습니다.",
+        "CSP는 보조 안전망입니다. sanitize를 대신하는 유일한 방어 수단으로 쓰지 마세요.",
       ],
     },
     surfaces: {
@@ -167,7 +167,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       items: [
         {
           title: "HTML / 속성",
-          body: "script 태그를 지워도 onerror, autofocus/onfocus, SVG onload, 속성 따옴표 탈출이 남을 수 있습니다.",
+          body: "script 태그를 지워도 onerror, autofocus/onfocus, SVG onload, 속성 따옴표 탈출 같은 우회 경로가 남을 수 있습니다.",
         },
         {
           title: "URL / 프로토콜",
@@ -175,38 +175,38 @@ export const I18N: Record<Locale, ILearnI18n> = {
         },
         {
           title: "DOM 조작",
-          body: "location, hash, postMessage, 저장소의 값을 innerHTML, insertAdjacentHTML, eval 같은 API로 넘기면 서버 로그도 남지 않고 실행됩니다.",
+          body: "location, hash, postMessage, 스토리지의 값을 innerHTML, insertAdjacentHTML, eval 같은 API로 넘기면 서버 로그에 흔적도 없이 실행됩니다.",
         },
         {
-          title: "서식 있는 글 / Markdown",
-          body: "ProseMirror, Markdown, MDX 렌더러는 저장 형식과 최종 HTML이 다릅니다. 마지막에 출력되는 HTML을 기준으로 sanitize해야 합니다.",
+          title: "리치 텍스트 / Markdown",
+          body: "ProseMirror, Markdown, MDX 렌더러는 저장 형식과 최종 HTML이 다릅니다. 최종 렌더링되는 HTML을 기준으로 sanitize해야 합니다.",
         },
         {
           title: "iframe 임베드",
-          body: "태그를 허용하는 것으로 끝나지 않습니다. URL의 호스트와 프로토콜, sandbox, allow 속성, referrer 정책을 함께 확인하세요.",
+          body: "태그만 허용한다고 끝이 아닙니다. URL의 호스트와 프로토콜, sandbox, allow 속성, referrer 정책을 함께 확인하세요.",
         },
         {
           title: "파일 / Blind XSS",
-          body: "SVG/HTML 업로드와 관리자 검수 화면은 나중에 실행되는 저장형 XSS의 대표적인 지점입니다.",
+          body: "SVG/HTML 업로드와 관리자 검수 화면은 저장형 XSS가 뒤늦게 실행되는 대표적인 지점입니다.",
         },
       ],
     },
     sanitize: {
       title: "HTML sanitize 실무 가이드",
       intro:
-        "사용자가 HTML을 쓸 수 있어야 한다면 문자열 치환이나 차단 목록에 기대지 마세요. 출력 위치에 맞는 인코딩과 검증된 sanitizer를 함께 써야 합니다.",
+        "사용자가 HTML을 쓸 수 있어야 한다면 문자열 치환이나 블랙리스트 필터에 의존하지 마세요. 출력 컨텍스트에 맞는 인코딩과 검증된 sanitizer를 함께 써야 합니다.",
       items: [
         {
           title: "DOMPurify",
-          body: "HTML, SVG, MathML에서 실행될 수 있는 위험 요소를 제거하는 대표적인 sanitizer입니다. dangerouslySetInnerHTML, Markdown/MDX 렌더러, 서식 있는 글처럼 HTML을 의도적으로 넣는 곳에만 사용하세요.",
+          body: "HTML, SVG, MathML에서 실행 가능한 위험 요소를 제거하는 대표적인 sanitizer입니다. dangerouslySetInnerHTML, Markdown/MDX 렌더러, 리치 텍스트처럼 HTML을 의도적으로 렌더링하는 곳에만 사용하세요.",
         },
         {
           title: "Node.js / SSR",
-          body: "서버에서 쓰려면 DOM 구현이 필요합니다. Node.js에서는 최신 jsdom과 함께 쓰고, 클라이언트와 서버의 허용 목록이 달라지지 않도록 정책을 공유해 테스트하세요.",
+          body: "서버에서 쓰려면 DOM 구현이 필요합니다. Node.js에서는 최신 jsdom과 함께 쓰고, 클라이언트와 서버의 허용 목록이 어긋나지 않도록 설정을 공유하고 테스트하세요.",
         },
         {
           title: "정책 문서화",
-          body: "허용할 태그, 속성, URL 프로토콜과 호스트, iframe sandbox, CSP를 기능별로 기록하세요. sanitize한 HTML을 다른 렌더러가 다시 바꾸면 방어가 깨질 수 있습니다.",
+          body: "허용할 태그, 속성, URL 프로토콜과 호스트, iframe sandbox, CSP를 기능별로 기록하세요. sanitize한 HTML을 다른 렌더러가 다시 가공하면 방어가 무력화될 수 있습니다.",
         },
       ],
     },
@@ -215,11 +215,11 @@ export const I18N: Record<Locale, ILearnI18n> = {
       items: [
         {
           title: "커뮤니티 에디터와 iframe 임베드",
-          body: "ProseMirror로 저장한 글을 별도 렌더러로 보여 주면서 XSS 위험이 생겨 DOMPurify를 적용했습니다. 남은 문제는 임베드입니다. 영상, 코드, 문서, 지도처럼 사용자가 넣고 싶은 링크가 다양할 때, iframe을 호스트 허용 목록만으로 관리하는 것이 현실적인지 함께 이야기하고 싶습니다.",
+          body: "ProseMirror로 저장한 글을 별도 렌더러로 보여 주다 보니 XSS 위험이 생겨 DOMPurify를 적용했습니다. 남은 문제는 임베드입니다. 영상, 코드, 문서, 지도처럼 사용자가 넣고 싶어 하는 링크가 다양할 때, iframe을 호스트 허용 목록만으로 운영하는 게 현실적인지 함께 이야기하고 싶습니다.",
         },
         {
           title: "닉네임과 아이콘 렌더링",
-          body: "프로필 항목은 작아서 놓치기 쉽습니다. 닉네임이 속성으로 들어가거나 아이콘 URL이 별도 렌더러를 거치면 댓글, 알림, 관리자 목록까지 저장형 XSS가 퍼질 수 있습니다.",
+          body: "프로필 필드는 사소해 보여서 놓치기 쉽습니다. 닉네임이 속성 값으로 들어가거나 아이콘 URL이 별도 렌더러를 거치면 댓글, 알림, 관리자 목록까지 저장형 XSS가 퍼질 수 있습니다.",
         },
       ],
       forumLink: "포럼에서 이야기하기",
@@ -282,47 +282,47 @@ export const I18N: Record<Locale, ILearnI18n> = {
     threats: {
       title: "XSS threat map",
       intro:
-        "Based on the Hacker101 CTF XSS Playground categories and PortSwigger Web Security Academy guidance, this project groups the risks you should test into these areas.",
+        "Based on the Hacker101 CTF XSS Playground categories and PortSwigger Web Security Academy guidance, this project groups the risks worth testing into these areas.",
       items: [
         {
           title: "Reflected XSS",
-          body: "Request data such as query strings, search terms, or error messages is immediately reflected into HTML without the right output encoding.",
+          body: "Request data such as a query string, search term, or error message is echoed straight into the response HTML without proper output encoding.",
         },
         {
           title: "Stored XSS",
-          body: "Saved input such as comments, profiles, or document bodies is later rendered for other users as active content.",
+          body: "Saved input such as comments, profiles, or document bodies is later rendered to other users as active content.",
         },
         {
           title: "DOM-based XSS",
-          body: "Client-side code reads untrusted values from location, hash, postMessage, or storage and writes them into unsafe sinks like innerHTML or string-based timers.",
+          body: "Client-side code reads untrusted values from location, hash, postMessage, or storage and passes them to dangerous sinks such as innerHTML or string-based timers.",
         },
         {
           title: "Filter / CSP bypass",
-          body: "Event handlers, SVG/MathML, javascript: URLs, encodings, and template syntax can bypass weak blacklists or incomplete CSP rules.",
+          body: "Event handlers, SVG/MathML, javascript: URLs, encodings, and template syntax can slip past weak blocklists or an incomplete CSP.",
         },
         {
           title: "Account abuse",
-          body: "Once script runs, it can act with the user's privileges, perform requests, manipulate the page, and access data the user can access.",
+          body: "Once a script runs, it acts with the user's privileges: it can send requests, manipulate the page, and read anything the user can.",
         },
         {
           title: "Phishing / exfiltration",
-          body: "iframes, overlays, notifications, clipboard hooks, and postMessage can trick users into entering secrets or leak observable data out of the page.",
+          body: "iframes, overlays, notifications, clipboard hooks, and postMessage can trick users into entering credentials or exfiltrate whatever the page can read.",
         },
       ],
     },
     method: {
-      title: "Testing Method",
+      title: "How to test",
       steps: [
-        "Identify the output context first: HTML text, attribute, URL, JavaScript string, CSS, DOM sink, or iframe wrapper.",
-        "Paste context-specific payloads one by one, and record not only whether they execute but which policy blocks them.",
-        "Test delayed surfaces too: admin consoles, notifications, mail, log viewers, previews, and search indexers.",
+        "Identify the output context first: HTML text, attribute, URL, JavaScript string, CSS, DOM sink, or iframe.",
+        "Try the test codes for that context one at a time, and record not just whether each one executes but which policy blocked it.",
+        "Test the places where input shows up later too: admin consoles, notifications, email, log viewers, and previews.",
       ],
       skillLink:
         "Let your AI coding tool run this check with the XSS check skill",
     },
     byOutput: {
-      title: "Defense checks by output position",
-      intro: "What to verify at each place where input is output.",
+      title: "Defense checks by output context",
+      intro: "What to verify in each context where input is rendered.",
       categories: {
         encoding: "Output handling",
         validation: "Input validation",
@@ -332,32 +332,32 @@ export const I18N: Record<Locale, ILearnI18n> = {
         {
           surface: "html",
           label: "HTML",
-          rule: "Apply output encoding per context, and use a trusted sanitizer only where HTML is truly needed.",
+          rule: "Encode output for its context, and use a trusted sanitizer only where you really need HTML.",
           examples: [
             {
               category: "encoding",
               title: "Stored comments",
               check:
-                "Render comment bodies in an auto-escaped text slot. Verify that tag-like text appears literally.",
+                "Render comment bodies through an auto-escaping text binding. Verify that tag-like input shows up as literal text.",
             },
             {
               category: "encoding",
               title: "Rich-text posts",
               check:
-                "Apply a maintained sanitizer to the final HTML from the editor and verify that it preserves only the formatting you allow.",
+                "Run the editor's final HTML through a maintained sanitizer and verify that only the formatting you allow survives.",
             },
           ],
         },
         {
           surface: "dom",
           label: "DOM",
-          rule: "Replace DOM sinks with structured APIs such as textContent, setAttribute, and createElement.",
+          rule: "Replace dangerous DOM sinks with safe APIs such as textContent, setAttribute, and createElement.",
           examples: [
             {
               category: "encoding",
               title: "Live search previews",
               check:
-                "Display search terms using textContent and verify that input leaves the preview’s element structure intact.",
+                "Render the search term with textContent and verify that input can’t change the preview’s DOM structure.",
             },
             {
               category: "validation",
@@ -370,95 +370,95 @@ export const I18N: Record<Locale, ILearnI18n> = {
         {
           surface: "url",
           label: "URL",
-          rule: "Normalize URLs, then validate protocol and host allowlists.",
+          rule: "Decode and normalize URLs, then validate them against protocol and host allowlists.",
           examples: [
             {
               category: "validation",
               title: "User-submitted links",
               check:
-                "Parse each link, then validate its protocol and any required host against your policy.",
+                "Parse each URL, then check its protocol, and its host where needed, against your allowlist.",
             },
           ],
         },
         {
           surface: "iframe",
           label: "iframe",
-          rule: "Allow only necessary iframe hosts and start with a conservative sandbox.",
+          rule: "Allow only the iframe hosts you need, and start from the strictest sandbox.",
           examples: [
             {
               category: "isolation",
               title: "Third-party embeds",
               check:
-                "Use approved origins and grant only the sandbox permissions the embedded content needs.",
+                "Embed only allowed origins, and grant only the sandbox permissions the content needs.",
             },
           ],
         },
       ],
       commonLabel: "Everywhere",
       common: [
-        "If you use DOMPurify, document and test allowed tags, attributes, and URL policy per product feature.",
-        "Use CSP as a safety net, not as the only layer that stands in for sanitization.",
+        "If you use DOMPurify, document and test the allowed tags, attributes, and URL policy for each feature.",
+        "Treat CSP as a safety net, not as a substitute for sanitization.",
       ],
     },
     surfaces: {
-      title: "Commonly Missed Surfaces",
+      title: "Commonly missed attack surfaces",
       relatedLabel: "Related scenarios",
       items: [
         {
           title: "HTML / attribute",
-          body: "Removing script tags is not enough if event handlers, SVG onload, autofocus/onfocus, or quote breakouts survive.",
+          body: "Stripping script tags isn’t enough if onerror, autofocus/onfocus, SVG onload, or attribute quote breakouts survive.",
         },
         {
           title: "URL / protocol",
-          body: "href, src, action, and data need protocol allowlists after decoding and normalization.",
+          body: "For href, src, action, and data attributes, normalize javascript:, data:text/html, and encoded protocols first, then validate against an allowlist.",
         },
         {
           title: "DOM sink",
-          body: "location, hash, postMessage, or storage values become DOM XSS when they reach innerHTML or string-eval APIs.",
+          body: "When values from location, hash, postMessage, or storage reach innerHTML, insertAdjacentHTML, or eval, they execute without leaving a trace in server logs.",
         },
         {
           title: "Rich text / Markdown",
-          body: "ProseMirror, Markdown, and MDX often store one format and render another. Sanitize the final HTML.",
+          body: "ProseMirror, Markdown, and MDX store one format and render another. Sanitize the final HTML that actually gets rendered.",
         },
         {
           title: "iframe embed",
-          body: "Embed safety needs host/protocol allowlists, sandbox, allow attributes, and referrer policy, not just tag filtering.",
+          body: "Allowing the tag is only the start. Check the URL’s host and protocol, sandbox, the allow attribute, and referrer policy together.",
         },
         {
           title: "Files / Blind XSS",
-          body: "SVG/HTML uploads and admin review screens are classic delayed stored-XSS surfaces.",
+          body: "SVG/HTML uploads and admin review screens are classic spots where stored XSS fires later.",
         },
       ],
     },
     sanitize: {
-      title: "Practical Sanitization",
+      title: "Practical HTML sanitization",
       intro:
-        "If a product feature must accept HTML, do not rely on string replacement or blacklists. Pair context-aware output encoding with a tested sanitizer policy.",
+        "If users must be able to write HTML, don’t rely on string replacement or blocklists. Pair context-aware output encoding with a well-tested sanitizer.",
       items: [
         {
           title: "DOMPurify",
-          body: "DOMPurify is a widely used sanitizer for stripping executable risk from HTML, SVG, and MathML. Use it only where HTML is intentionally rendered, such as dangerouslySetInnerHTML, Markdown/MDX output, or rich text rendering.",
+          body: "DOMPurify is a widely used sanitizer that strips anything executable from HTML, SVG, and MathML. Use it only where HTML is intentionally rendered, such as dangerouslySetInnerHTML, Markdown/MDX output, or rich text rendering.",
         },
         {
           title: "Node.js / SSR",
-          body: "Server-side sanitization needs a DOM implementation. In Node.js, use DOMPurify with an up-to-date jsdom setup, and test that client and server allowlists do not drift apart.",
+          body: "Server-side sanitization needs a DOM implementation. In Node.js, pair DOMPurify with an up-to-date jsdom, and share one config so the client and server allowlists don’t drift apart.",
         },
         {
-          title: "Policy documentation",
-          body: "Record allowed tags, attributes, URL protocols/hosts, iframe sandbox, and CSP per feature. If another renderer mutates HTML after sanitization, the protection can be undone.",
+          title: "Document the policy",
+          body: "Record allowed tags, attributes, URL protocols/hosts, iframe sandbox, and CSP per feature. If another renderer rewrites the HTML after sanitization, the protection can be undone.",
         },
       ],
     },
     stories: {
-      title: "Real Product Questions To Discuss",
+      title: "Real-world questions to discuss",
       items: [
         {
           title: "Community editor and iframe embeds",
-          body: "A ProseMirror editor saved content to a database, then a separate renderer displayed it. Sanitization with DOMPurify helped, but iframe embeds raised a hard question: when users want many providers, is host allowlisting still the right operational model?",
+          body: "Posts saved from a ProseMirror editor were displayed by a separate renderer, which opened an XSS hole, so we added DOMPurify. Embeds are the open problem: when users want to embed video, code, docs, maps, and more, is managing iframes with a host allowlist alone realistic?",
         },
         {
           title: "Nickname and icon rendering",
-          body: "Profile fields look small, but they are reused everywhere. A nickname in an attribute or an icon URL through a custom renderer can spread stored XSS into comments, notifications, and admin lists.",
+          body: "Profile fields look minor and are easy to overlook. A nickname rendered into an attribute, or an icon URL passed through a custom renderer, can spread stored XSS into comments, notifications, and admin lists.",
         },
       ],
       forumLink: "Discuss in the forum",
@@ -516,7 +516,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
   ja: {
     title: "XSS 学習ノート",
     summary:
-      "PayloadsAllTheThings、OWASP、MDN の資料をもとに、XSS の攻撃面と防御のチェック項目を実務向けに整理しました。",
+      "PayloadsAllTheThings、OWASP、MDN の資料をもとに、XSS の攻撃面と対策のチェック項目を実務向けに整理しました。",
     tocLabel: "このページの内容",
     threats: {
       title: "XSS の主な脅威",
@@ -525,43 +525,43 @@ export const I18N: Record<Locale, ILearnI18n> = {
       items: [
         {
           title: "反射型 XSS",
-          body: "クエリ、検索語、エラーメッセージなど現在のリクエスト由来の値が、安全でない形で HTML に反映されるケースです。",
+          body: "クエリ文字列、検索キーワード、エラーメッセージなど、リクエストに含まれる値がエスケープされないままレスポンスの HTML に出力されるケースです。",
         },
         {
           title: "蓄積型 XSS",
-          body: "コメント、プロフィール、文書本文などの保存された入力が、後からほかのユーザーに実行可能なコンテンツとして表示されるケースです。",
+          body: "コメント、プロフィール、文書本文などの保存された入力が、後からほかのユーザーの画面でスクリプトとして実行されるケースです。",
         },
         {
           title: "DOM ベースの XSS",
-          body: "クライアントのコードが location、hash、postMessage などの信頼できない値を、innerHTML や eval のような危険な場所に渡すケースです。",
+          body: "クライアントのコードが location、hash、postMessage などの信頼できない値を、innerHTML や eval のような危険なシンクに渡すケースです。",
         },
         {
-          title: "フィルター / CSP のすり抜け",
-          body: "イベントハンドラー、SVG/MathML、javascript: URL、エンコーディング、テンプレート構文が、弱い拒否リストや不完全な CSP をすり抜けないか確認します。",
+          title: "フィルター / CSP のバイパス",
+          body: "イベントハンドラー、SVG/MathML、javascript: URL、エンコーディング、テンプレート構文で、甘いブラックリストや不完全な CSP をバイパスできないか確認します。",
         },
         {
           title: "アカウント権限の悪用",
-          body: "スクリプトが実行されると、ユーザー権限でリクエストを送信し、画面を操作し、ユーザーがアクセスできるデータを悪用できます。",
+          body: "スクリプトが実行されると、ユーザーの権限でリクエストを送信したり画面を書き換えたりでき、ユーザーがアクセスできるデータも悪用されます。",
         },
         {
-          title: "フィッシング / 情報の外部送信",
-          body: "iframe、オーバーレイ、通知、クリップボード、postMessage により、秘密情報の入力誘導や観測可能な情報の外部送信が起こります。",
+          title: "フィッシング / 情報漏えい",
+          body: "iframe、オーバーレイ、通知、クリップボード、postMessage を悪用して、ログイン情報の入力へ誘導したり、画面から読み取れる情報を外部へ送信したりできます。",
         },
       ],
     },
     method: {
       title: "テスト方法",
       steps: [
-        "まず、入力がどこに出力されるかを確認します。HTML のテキスト、属性、URL、JavaScript の文字列、CSS、DOM 操作、iframe のどこかによって方法が変わります。",
-        "出力位置に合ったテストコードを一つずつ入れ、実行されたかどうかと、どのポリシーが止めたかを記録します。",
-        "ユーザー画面だけでなく、管理画面、通知、メール、ログ、プレビューなど後から開く画面も同じコードで確認します。",
+        "まず、入力値がどのコンテキストに出力されるかを確認します。HTML のテキスト、属性、URL、JavaScript の文字列、CSS、DOM 操作、iframe のどれかによってテスト方法が変わります。",
+        "出力箇所に合ったテストコードを 1 つずつ入力し、実行されたかどうかと、どのポリシーでブロックされたかを記録します。",
+        "ユーザー向けの画面だけでなく、管理画面、通知、メール、ログビューア、プレビューなど、後から開かれる画面も同じコードで確認します。",
       ],
       skillLink:
-        "AI コーディングツールにこのチェックを任せる XSS チェックスキル",
+        "このチェックを AI コーディングツールに任せる XSS チェックスキル",
     },
     byOutput: {
-      title: "出力場所ごとの防御チェック",
-      intro: "入力が出力される場所ごとに確認する動作です。",
+      title: "出力箇所ごとの対策チェック",
+      intro: "入力値の出力箇所ごとに確認する項目です。",
       categories: {
         encoding: "出力処理",
         validation: "入力検証",
@@ -571,19 +571,19 @@ export const I18N: Record<Locale, ILearnI18n> = {
         {
           surface: "html",
           label: "HTML",
-          rule: "出力位置に合わせてエンコードし、HTML が必要な場所だけで信頼できるサニタイザーを使います。",
+          rule: "出力コンテキストに合わせてエンコードし、HTML が本当に必要な箇所でのみ、信頼できるサニタイザーを使います。",
           examples: [
             {
               category: "encoding",
               title: "保存されたコメント",
               check:
-                "本文を自動エスケープが有効なテキスト欄に表示し、タグに見える文字列がそのまま表示されることを確認します。",
+                "本文は自動エスケープされるテキストとして出力し、タグのような入力も文字列のまま表示されることを確認します。",
             },
             {
               category: "encoding",
               title: "リッチテキストの投稿",
               check:
-                "エディターの最終 HTML を保守されているサニタイザーで処理し、許可した書式だけが残ることを確認します。",
+                "エディタが生成した最終的な HTML をメンテナンスされているサニタイザーに通し、許可した書式だけが残ることを確認します。",
             },
           ],
         },
@@ -594,15 +594,15 @@ export const I18N: Record<Locale, ILearnI18n> = {
           examples: [
             {
               category: "encoding",
-              title: "検索語のライブプレビュー",
+              title: "検索のリアルタイムプレビュー",
               check:
-                "検索語を textContent で表示し、入力によってプレビュー内の要素構造が変わらないことを確認します。",
+                "検索キーワードを textContent で表示し、入力によってプレビューの DOM 構造が変わらないことを確認します。",
             },
             {
               category: "validation",
               title: "別フレームからのメッセージ",
               check:
-                "メッセージのオリジンとデータ構造を検証し、受け入れたデータをテキストとして表示します。",
+                "メッセージのオリジンとデータ形式を検証し、検証を通ったデータだけをテキストとして表示します。",
             },
           ],
         },
@@ -615,7 +615,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
               category: "validation",
               title: "ユーザーが入力したリンク",
               check:
-                "URL を解析し、プロトコルと必要に応じてホストがポリシーで許可されていることを確認します。",
+                "URL をパースし、プロトコルが許可リストにあることを確認します。必要に応じてホストも検証します。",
             },
           ],
         },
@@ -628,7 +628,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
               category: "isolation",
               title: "外部コンテンツの埋め込み",
               check:
-                "許可済みのオリジンを使い、埋め込み先に必要な sandbox 権限だけを付与します。",
+                "許可したオリジンだけを埋め込み、sandbox にはコンテンツに必要な権限だけを付与します。",
             },
           ],
         },
@@ -636,7 +636,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       commonLabel: "共通",
       common: [
         "DOMPurify を使うなら、許可するタグ、属性、URL ポリシーを機能ごとに文書化してテストします。",
-        "CSP は補助の安全網です。サニタイズに代わる唯一の防御にはしません。",
+        "CSP はあくまで保険です。サニタイズの代わりとなる唯一の対策にはしないでください。",
       ],
     },
     surfaces: {
@@ -645,7 +645,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       items: [
         {
           title: "HTML / 属性",
-          body: "script タグを取り除いても、onerror、autofocus/onfocus、SVG の onload、属性の引用符からの脱出が残ることがあります。",
+          body: "script タグを取り除いても、onerror、autofocus/onfocus、SVG の onload、属性の引用符のエスケープ漏れといった抜け道が残ることがあります。",
         },
         {
           title: "URL / プロトコル",
@@ -653,30 +653,30 @@ export const I18N: Record<Locale, ILearnI18n> = {
         },
         {
           title: "DOM 操作",
-          body: "location、hash、postMessage、ストレージの値を innerHTML や eval などの API に渡すと、サーバーのログに残らずに実行されます。",
+          body: "location、hash、postMessage、ストレージの値を innerHTML や eval などの API に渡すと、サーバーのログに痕跡を残さずに実行されます。",
         },
         {
           title: "リッチテキスト / Markdown",
-          body: "ProseMirror、Markdown、MDX では、保存形式と最終的な HTML が異なります。最後に出力される HTML をサニタイズしてください。",
+          body: "ProseMirror、Markdown、MDX では、保存形式と最終的な HTML が異なります。最終的にレンダリングされる HTML を基準にサニタイズしてください。",
         },
         {
           title: "iframe の埋め込み",
-          body: "タグを許可するだけでは不十分です。URL のホストとプロトコル、sandbox、allow 属性、リファラーポリシーも合わせて確認します。",
+          body: "タグを許可するだけでは不十分です。URL のホストとプロトコル、sandbox、allow 属性、リファラーポリシーもあわせて確認します。",
         },
         {
           title: "ファイル / Blind XSS",
-          body: "SVG や HTML のアップロードと管理者の確認画面は、後から実行される蓄積型 XSS の代表的な場所です。",
+          body: "SVG や HTML のアップロードと管理者のレビュー画面は、蓄積型 XSS が後から発火する典型的な箇所です。",
         },
       ],
     },
     sanitize: {
       title: "HTML サニタイズの実務ガイド",
       intro:
-        "ユーザーに HTML を許可する必要がある場合、文字列の置換や拒否リストに頼らないでください。出力位置に合ったエンコードと、検証済みのサニタイザーを組み合わせます。",
+        "ユーザーに HTML の入力を許可する必要があるなら、文字列置換やブラックリストに頼らないでください。出力コンテキストに合ったエンコードと、実績のあるサニタイザーを組み合わせます。",
       items: [
         {
           title: "DOMPurify",
-          body: "HTML、SVG、MathML から実行される恐れのある要素を取り除く、代表的なサニタイザーです。dangerouslySetInnerHTML、Markdown/MDX の出力、リッチテキストなど、意図して HTML を入れる場所だけで使います。",
+          body: "HTML、SVG、MathML から実行可能な危険要素を取り除く、代表的なサニタイザーです。dangerouslySetInnerHTML、Markdown/MDX の出力、リッチテキストなど、意図的に HTML をレンダリングする箇所でのみ使います。",
         },
         {
           title: "Node.js / SSR",
@@ -684,23 +684,23 @@ export const I18N: Record<Locale, ILearnI18n> = {
         },
         {
           title: "ポリシーの文書化",
-          body: "許可するタグ、属性、URL のプロトコルとホスト、iframe の sandbox、CSP を機能ごとに記録します。サニタイズ後に別のレンダラーが HTML を変えると、防御が崩れることがあります。",
+          body: "許可するタグ、属性、URL のプロトコルとホスト、iframe の sandbox、CSP を機能ごとに記録します。サニタイズ後の HTML を別のレンダラーが加工すると、対策が無効になることがあります。",
         },
       ],
     },
     stories: {
-      title: "一緒に議論したい実際の悩み",
+      title: "一緒に議論したい現場の悩み",
       items: [
         {
-          title: "コミュニティのエディターと iframe の埋め込み",
-          body: "ProseMirror で保存した記事を別のレンダラーで表示したことで XSS の危険が生まれ、DOMPurify を適用しました。残る課題は埋め込みです。動画、コード、文書、地図など、ユーザーが使いたいリンクが多様なとき、ホストの許可リストだけで iframe を管理し続けられるのかを議論したいと考えています。",
+          title: "コミュニティのエディタと iframe の埋め込み",
+          body: "ProseMirror で保存した記事を別のレンダラーで表示したことで XSS の危険が生まれ、DOMPurify を適用しました。残る課題は埋め込みです。動画、コード、文書、地図など、ユーザーが埋め込みたいリンクが多岐にわたるとき、ホストの許可リストだけで iframe を運用するのが現実的かどうか、一緒に議論したいと考えています。",
         },
         {
           title: "ニックネームとアイコンの表示",
-          body: "プロフィールの項目は小さく、見落としがちです。ニックネームが属性に入ったり、アイコンの URL が独自のレンダラーを通ったりすると、コメント、通知、管理者用の一覧まで蓄積型 XSS が広がることがあります。",
+          body: "プロフィールの項目は些細に見えるため、見落としがちです。ニックネームが属性値に入ったり、アイコンの URL が独自のレンダラーを通ったりすると、コメント、通知、管理者用の一覧まで蓄積型 XSS が広がることがあります。",
         },
       ],
-      forumLink: "フォーラムで話す",
+      forumLink: "フォーラムで議論する",
     },
     references: {
       title: "参考資料",
@@ -755,51 +755,51 @@ export const I18N: Record<Locale, ILearnI18n> = {
   zh: {
     title: "XSS 学习笔记",
     summary:
-      "根据 PayloadsAllTheThings、OWASP 和 MDN 的资料，从实践角度整理 XSS 攻击面与防护检查项。",
+      "根据 PayloadsAllTheThings、OWASP 和 MDN 的资料，从实战角度梳理 XSS 攻击面与防御检查项。",
     tocLabel: "本页内容",
     threats: {
       title: "XSS 主要威胁",
       intro:
-        "参考 Hacker101 CTF 和 PortSwigger Web Security Academy 的 XSS 资料，整理了本项目要测试的风险。",
+        "参考 Hacker101 CTF 和 PortSwigger Web Security Academy 的 XSS 资料，梳理了本项目要测试的风险。",
       items: [
         {
           title: "反射型 XSS",
-          body: "查询参数、搜索词、错误消息等当前请求中的数据未经正确输出编码就被立即反射到 HTML 中。",
+          body: "查询参数、搜索关键词、错误信息等请求中的数据未经转义，就被原样输出到响应的 HTML 中。",
         },
         {
           title: "存储型 XSS",
-          body: "评论、个人资料、文档正文等已保存的输入，之后以可执行内容的形式显示给其他用户。",
+          body: "评论、个人资料、文档正文等已保存的输入，之后在其他用户的页面上被当作脚本执行。",
         },
         {
           title: "DOM 型 XSS",
-          body: "客户端代码把 location、hash、postMessage 等不可信的值写入 innerHTML、eval 等危险位置。",
+          body: "客户端代码把 location、hash、postMessage 等不可信的值传给 innerHTML、eval 等危险的 sink。",
         },
         {
-          title: "绕过过滤器 / CSP",
-          body: "事件处理器、SVG/MathML、javascript: URL、编码与模板语法可能绕过薄弱黑名单或不完整 CSP。",
+          title: "绕过过滤 / CSP",
+          body: "要确认事件处理器、SVG/MathML、javascript: URL、编码和模板语法能否绕过不严谨的黑名单或不完整的 CSP。",
         },
         {
           title: "滥用账号权限",
-          body: "脚本一旦执行，就可以以用户权限发起请求、操纵页面，并利用该用户可访问的数据。",
+          body: "脚本一旦执行，就能以用户的权限发起请求、篡改页面，并滥用该用户有权访问的数据。",
         },
         {
           title: "钓鱼 / 信息泄露",
-          body: "攻击者可能利用 iframe、覆盖层、通知、剪贴板和 postMessage 诱骗用户输入登录信息，或把可见信息发送到外部。",
+          body: "攻击者可以利用 iframe、遮罩层、通知、剪贴板和 postMessage 诱导用户输入登录信息，或把页面上能读到的信息外传。",
         },
       ],
     },
     method: {
       title: "测试方法",
       steps: [
-        "先确认输入输出到哪里。位于 HTML 文本、属性、URL、JavaScript 字符串、CSS、DOM 操作还是 iframe，测试方法各不相同。",
-        "逐个放入与输出位置相符的测试代码，记录是否运行，以及由哪条策略拦截。",
-        "不要只看用户页面，还要用同样的代码检查管理后台、通知、邮件、日志、预览等稍后打开的页面。",
+        "先确认输入被输出到哪种上下文：HTML 文本、属性、URL、JavaScript 字符串、CSS、DOM 操作还是 iframe，不同上下文的测试方法不同。",
+        "逐个输入与输出位置对应的测试代码，记录是否执行，以及被哪条策略拦截。",
+        "不要只看用户侧页面，管理后台、通知、邮件、日志查看器、预览等之后才会打开的页面，也要用同样的代码检查。",
       ],
-      skillLink: "让 AI 编程工具做这项检查的 XSS 检查技能",
+      skillLink: "把这项检测交给 AI 编程工具的 XSS 检测技能",
     },
     byOutput: {
-      title: "按输出位置检查防护",
-      intro: "在每个输出输入内容的位置应确认的行为。",
+      title: "按输出位置检查防御",
+      intro: "输入被输出到各个位置时需要确认的事项。",
       categories: {
         encoding: "输出处理",
         validation: "输入验证",
@@ -809,19 +809,19 @@ export const I18N: Record<Locale, ILearnI18n> = {
         {
           surface: "html",
           label: "HTML",
-          rule: "按输出位置编码，只在确实需要 HTML 的地方使用可信的净化器。",
+          rule: "按输出上下文编码，只在确实需要 HTML 的地方使用可靠的净化库。",
           examples: [
             {
               category: "encoding",
               title: "已存储的评论",
               check:
-                "在自动转义的文本位置渲染评论正文，确认类似标签的文本会原样显示。",
+                "用自动转义的文本绑定渲染评论正文，确认形似标签的输入会原样显示为文本。",
             },
             {
               category: "encoding",
               title: "富文本帖子",
               check:
-                "用持续维护的净化器处理编辑器生成的最终 HTML，确认仅保留允许的格式。",
+                "用仍在维护的净化库处理编辑器生成的最终 HTML，确认只保留允许的格式。",
             },
           ],
         },
@@ -834,36 +834,37 @@ export const I18N: Record<Locale, ILearnI18n> = {
               category: "encoding",
               title: "实时搜索预览",
               check:
-                "通过 textContent 显示搜索词，确认用户输入不会改变预览中的元素结构。",
+                "用 textContent 显示搜索关键词，确认输入不会改变预览的 DOM 结构。",
             },
             {
               category: "validation",
-              title: "来自其他框架的消息",
-              check: "验证消息来源和数据结构，再将通过验证的数据渲染为文本。",
+              title: "来自其他 frame 的消息",
+              check:
+                "校验消息的 origin 和数据格式，只把通过校验的数据渲染为文本。",
             },
           ],
         },
         {
           surface: "url",
           label: "URL",
-          rule: "URL 先解码并规范化，再用协议和主机允许列表校验。",
+          rule: "URL 先解码并规范化，再用协议和域名白名单校验。",
           examples: [
             {
               category: "validation",
               title: "用户提交的链接",
-              check: "先解析链接，再按策略校验协议和需要限制的主机名。",
+              check: "先解析 URL，再校验协议是否在白名单内，必要时也校验域名。",
             },
           ],
         },
         {
           surface: "iframe",
           label: "iframe",
-          rule: "iframe 只允许必要的主机，sandbox 从最严格的设置开始。",
+          rule: "iframe 只放行必要的域名，sandbox 从最严格的配置开始。",
           examples: [
             {
               category: "isolation",
               title: "第三方嵌入内容",
-              check: "使用已批准的来源，仅授予嵌入内容所需的 sandbox 权限。",
+              check: "只嵌入白名单内的源，sandbox 只授予内容所需的权限。",
             },
           ],
         },
@@ -871,7 +872,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       commonLabel: "通用",
       common: [
         "使用 DOMPurify 时，按功能记录并测试允许的标签、属性和 URL 策略。",
-        "CSP 是辅助的安全网，不应成为代替净化的唯一防线。",
+        "CSP 只是兜底手段，不要把它当成代替净化的唯一防线。",
       ],
     },
     surfaces: {
@@ -880,46 +881,46 @@ export const I18N: Record<Locale, ILearnI18n> = {
       items: [
         {
           title: "HTML / 属性",
-          body: "即使移除了 script 标签，onerror、autofocus/onfocus、SVG onload 或属性引号逃逸仍可能存在。",
+          body: "即使过滤掉 script 标签，onerror、autofocus/onfocus、SVG onload 或属性引号逃逸等绕过方式仍可能存在。",
         },
         {
           title: "URL / 协议",
-          body: "对 href、src、action、data 属性，应先规范化 javascript:、data:text/html 和经过编码的协议，再用允许列表校验。",
+          body: "对 href、src、action、data 属性，应先规范化 javascript:、data:text/html 和经过编码的协议，再用白名单校验。",
         },
         {
           title: "DOM 操作",
-          body: "把 location、hash、postMessage 或存储中的值传给 innerHTML、eval 等 API 时，代码会直接运行，且不会留下服务器日志。",
+          body: "把 location、hash、postMessage 或本地存储中的值传给 innerHTML、insertAdjacentHTML、eval 等 API 时，代码会直接执行，服务器日志里不会留下任何痕迹。",
         },
         {
           title: "富文本 / Markdown",
-          body: "ProseMirror、Markdown、MDX 的存储格式与最终 HTML 不同。应净化最后输出的 HTML。",
+          body: "ProseMirror、Markdown、MDX 的存储格式与最终 HTML 不同。应以最终渲染的 HTML 为准做净化。",
         },
         {
           title: "iframe 嵌入",
-          body: "只允许标签是不够的，还要检查 URL 的主机和协议、sandbox、allow 属性以及 referrer 策略。",
+          body: "只放行标签还不够，还要一并检查 URL 的域名和协议、sandbox、allow 属性以及 referrer 策略。",
         },
         {
           title: "文件 / Blind XSS",
-          body: "SVG、HTML 上传和管理员审核页面，是存储型 XSS 稍后运行的典型位置。",
+          body: "SVG、HTML 上传和管理员审核页面，是存储型 XSS 延后触发的典型位置。",
         },
       ],
     },
     sanitize: {
       title: "HTML 净化实践指南",
       intro:
-        "如果必须允许用户使用 HTML，不要依赖字符串替换或黑名单。应同时使用适合输出位置的编码和经过验证的净化器。",
+        "如果必须允许用户使用 HTML，不要依赖字符串替换或黑名单。应把符合输出上下文的编码和经过充分验证的净化库结合起来使用。",
       items: [
         {
           title: "DOMPurify",
-          body: "常用的净化器，可移除 HTML、SVG、MathML 中可能被执行的危险内容。只在有意插入 HTML 的位置使用，例如 dangerouslySetInnerHTML、Markdown/MDX 输出或富文本。",
+          body: "最常用的净化库，可移除 HTML、SVG、MathML 中可执行的危险内容。只在有意渲染 HTML 的地方使用，例如 dangerouslySetInnerHTML、Markdown/MDX 输出或富文本。",
         },
         {
           title: "Node.js / SSR",
-          body: "在服务端使用时需要 DOM 实现。在 Node.js 中请与最新的 jsdom 搭配，并共享配置进行测试，避免客户端与服务端的允许列表不一致。",
+          body: "在服务端使用时需要 DOM 实现。在 Node.js 中请搭配最新版 jsdom，并共用同一份配置做测试，避免客户端与服务端的白名单不一致。",
         },
         {
           title: "记录策略",
-          body: "按功能记录允许的标签、属性、URL 协议和主机、iframe sandbox 以及 CSP。如果净化后的 HTML 又被其他渲染器改写，防护可能失效。",
+          body: "按功能记录允许的标签、属性、URL 协议和域名、iframe sandbox 以及 CSP。如果净化后的 HTML 又被其他渲染器改写，防御可能失效。",
         },
       ],
     },
@@ -928,11 +929,11 @@ export const I18N: Record<Locale, ILearnI18n> = {
       items: [
         {
           title: "社区编辑器与 iframe 嵌入",
-          body: "用 ProseMirror 保存的文章由另一个渲染器显示后，出现了 XSS 风险，因此使用了 DOMPurify。剩下的问题是嵌入功能。当用户想嵌入视频、代码、文档、地图等各种链接时，只靠主机允许列表管理 iframe 是否可行，希望与大家讨论。",
+          body: "用 ProseMirror 保存的文章交给另一个渲染器显示后，出现了 XSS 风险，于是接入了 DOMPurify。剩下的问题是嵌入功能：用户想嵌入视频、代码、文档、地图等各种链接时，只靠域名白名单管理 iframe 是否现实？想和大家聊聊。",
         },
         {
           title: "昵称与图标渲染",
-          body: "个人资料字段很小，容易被忽略。如果昵称进入属性，或图标 URL 经过自定义渲染器，存储型 XSS 就可能扩散到评论、通知和管理员列表。",
+          body: "个人资料字段不起眼，很容易被忽略。如果昵称被写进属性值，或图标 URL 经过自定义渲染器，存储型 XSS 就可能扩散到评论、通知和管理员列表。",
         },
       ],
       forumLink: "在论坛讨论",

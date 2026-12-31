@@ -44,7 +44,7 @@ describe("점검 화면", () => {
       upload: "ran",
     });
     expect(prompt).toMatch(
-      /실행된 곳:\n- 댓글, 게시글: \S+\/ko\/scenarios\/event-handler-attribute#defense\n\n실행되지 않은 곳:\n- 검색어, 주소의 값\n\n아직 확인하지 않은 곳:\n- 링크 입력칸\n/
+      /실행된 곳:\n- 댓글, 게시글: \S+\/ko\/scenarios\/event-handler-attribute#defense\n\n실행되지 않은 곳:\n- 검색어, URL 파라미터\n\n아직 확인하지 않은 곳:\n- 링크 입력란\n/
     );
     expect(prompt).not.toContain("파일 업로드");
   });
