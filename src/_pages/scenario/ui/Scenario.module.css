@@ -287,7 +287,7 @@
   gap: var(--sp-3);
 }
 
-.defenseGuide {
+.defense .defenseGuide {
   margin: var(--sp-4) 0 0;
   font-size: var(--fs-sm);
 }
