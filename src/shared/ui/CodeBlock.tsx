@@ -14,6 +14,7 @@ import { CodeLines } from "./CodeLines";
 import { CopyButton } from "./CopyButton";
 import editorStyles from "./Editor.module.css";
 import { EditorBar, ReadOnlyStatus } from "./EditorChrome";
+import type { TSyntax } from "./highlight";
 import { Icon } from "./Icon";
 
 const TEXT: Record<Locale, { showAll: string; collapse: string }> = {
@@ -41,6 +42,8 @@ interface Props extends HTMLAttributes<HTMLPreElement> {
   editor?: boolean;
   /** 편집기 모양일 때 아래 상태 줄에 적는 언어. 없으면 상태 줄도 없다. */
   language?: string;
+  /** 편집기 모양일 때 색을 나눌 문법. 기본은 HTML이다. */
+  syntax?: TSyntax;
   /** 이 줄 수보다 길면 접고 “모두 보기”를 둔다. */
   maxLines?: number;
 }
@@ -56,6 +59,7 @@ export const CodeBlock = ({
   maxLines,
   editor = false,
   language,
+  syntax,
   className,
   ...rest
 }: Props) => {
@@ -87,7 +91,7 @@ export const CodeBlock = ({
       tabIndex={wrap && !scroll ? undefined : 0}
       {...rest}
     >
-      {editor ? <CodeLines>{children}</CodeLines> : children}
+      {editor ? <CodeLines syntax={syntax}>{children}</CodeLines> : children}
     </pre>
   );
 

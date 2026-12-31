@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getScenarioI18n } from "@/entities/scenario";
+import { ScenarioLinks } from "@/entities/scenario";
 import { isLocale } from "@/shared/config";
-import { Badge, JsonLdScript, Page } from "@/shared/ui";
+import { Article, Badge, JsonLdScript, Page, TermList, Toc } from "@/shared/ui";
 import { I18N } from "../i18n";
 import { SURFACE_SCENARIOS } from "../model/surfaceScenarios";
 import { createLearnJsonLd, createLearnSeoMetadata } from "../seo";
@@ -37,32 +37,22 @@ export const LearnPage = ({ params }: IProps) => {
   return (
     <Page width="prose">
       <JsonLdScript data={createLearnJsonLd(locale)} />
-      <article className={styles.article}>
+      <Article className={styles.article}>
         <h1>{t.title}</h1>
         <p className="summary">{t.summary}</p>
 
-        <nav className={styles.toc} aria-labelledby="learn-toc">
-          <strong id="learn-toc">{t.tocLabel}</strong>
-          <ol>
-            {sections.map(section => (
-              <li key={section.id}>
-                <a href={`#${section.id}`}>{section.title}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <Toc id="learn-toc" label={t.tocLabel} sections={sections} />
 
         <section id="threats" aria-labelledby="threats-title">
           <h2 id="threats-title">{t.threats.title}</h2>
           <p>{t.threats.intro}</p>
-          <dl className={styles.terms}>
-            {t.threats.items.map(item => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>{item.body}</dd>
-              </div>
-            ))}
-          </dl>
+          <TermList
+            items={t.threats.items.map(item => ({
+              key: item.title,
+              term: item.title,
+              body: item.body,
+            }))}
+          />
         </section>
 
         <section id="method" aria-labelledby="method-title">
@@ -84,17 +74,18 @@ export const LearnPage = ({ params }: IProps) => {
             <div key={group.surface} className={styles.group}>
               <h3>{group.label}</h3>
               <p className={styles.rule}>{group.rule}</p>
-              <dl className={styles.terms}>
-                {group.examples.map(example => (
-                  <div key={example.title}>
-                    <dt>
+              <TermList
+                items={group.examples.map(example => ({
+                  key: example.title,
+                  term: (
+                    <>
                       {example.title}
                       <Badge>{t.byOutput.categories[example.category]}</Badge>
-                    </dt>
-                    <dd>{example.check}</dd>
-                  </div>
-                ))}
-              </dl>
+                    </>
+                  ),
+                  body: example.check,
+                }))}
+              />
             </div>
           ))}
           <div className={styles.group}>
@@ -116,14 +107,11 @@ export const LearnPage = ({ params }: IProps) => {
             <div key={surface.title} className={styles.group}>
               <h3>{surface.title}</h3>
               <p>{surface.body}</p>
-              <p className={styles.related}>
-                <span>{t.surfaces.relatedLabel}</span>
-                {(SURFACE_SCENARIOS[index] ?? []).map(slug => (
-                  <Link key={slug} href={`/${locale}/scenarios/${slug}`}>
-                    {getScenarioI18n(locale, slug)?.title ?? slug}
-                  </Link>
-                ))}
-              </p>
+              <ScenarioLinks
+                locale={locale}
+                label={t.surfaces.relatedLabel}
+                slugs={SURFACE_SCENARIOS[index] ?? []}
+              />
             </div>
           ))}
         </section>
@@ -131,14 +119,13 @@ export const LearnPage = ({ params }: IProps) => {
         <section id="sanitize" aria-labelledby="sanitize-title">
           <h2 id="sanitize-title">{t.sanitize.title}</h2>
           <p>{t.sanitize.intro}</p>
-          <dl className={styles.terms}>
-            {t.sanitize.items.map(item => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>{item.body}</dd>
-              </div>
-            ))}
-          </dl>
+          <TermList
+            items={t.sanitize.items.map(item => ({
+              key: item.title,
+              term: item.title,
+              body: item.body,
+            }))}
+          />
           <p>
             <Link href={`/${locale}/defense#sanitize`}>{t.defenseLink}</Link>
           </p>
@@ -169,7 +156,7 @@ export const LearnPage = ({ params }: IProps) => {
             ))}
           </ul>
         </section>
-      </article>
+      </Article>
     </Page>
   );
 };

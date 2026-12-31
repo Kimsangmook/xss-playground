@@ -1,4 +1,5 @@
 export { AdSlot } from "./AdSlot";
+export { Article, Toc } from "./Article";
 export { Badge } from "./Badge";
 export { Button, ButtonLink } from "./Button";
 export { Callout } from "./Callout";
@@ -19,4 +20,5 @@ export { Log, useLog } from "./Log";
 export { Page } from "./Page";
 export { SearchField } from "./SearchField";
 export { SegmentedControl } from "./SegmentedControl";
+export { TermList } from "./TermList";
 export { moveFocus } from "./moveFocus";

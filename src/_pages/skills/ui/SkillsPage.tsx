@@ -3,7 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SimulatorLink } from "@/features/open-simulator";
 import { isLocale, SOCIAL } from "@/shared/config";
-import { Badge, Callout, Disclosure, JsonLdScript, Page } from "@/shared/ui";
+import {
+  Article,
+  Badge,
+  Callout,
+  Disclosure,
+  JsonLdScript,
+  Page,
+} from "@/shared/ui";
 import { readSharedFile } from "../api/sharedFile";
 import { I18N } from "../i18n";
 import {
@@ -47,7 +54,7 @@ export const SkillsPage = ({ params }: IProps) => {
   return (
     <Page width="prose">
       <JsonLdScript data={createSkillsJsonLd(locale)} />
-      <article className={styles.article}>
+      <Article className={styles.article}>
         <h1>{t.title}</h1>
         <p className="summary">{t.summary}</p>
 
@@ -254,7 +261,7 @@ export const SkillsPage = ({ params }: IProps) => {
             })}
           </Disclosure>
         </section>
-      </article>
+      </Article>
     </Page>
   );
 };

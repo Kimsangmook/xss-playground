@@ -1,0 +1,41 @@
+/* 읽는 글이다. 박스는 목차와 코드만 두고, 나머지는 제목과 줄로 나눈다. */
+.article section {
+  scroll-margin-top: calc(var(--nav-height) + var(--sp-4));
+}
+
+.article section > h2 {
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+.article section > p,
+.article li {
+  color: var(--text-dim);
+}
+
+.toc {
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+}
+
+.toc strong {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+.toc .tocList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--sp-1) var(--sp-6);
+  margin: 0;
+}
+
+.toc li {
+  margin: 0;
+}
