@@ -57,6 +57,7 @@ export const RootLayout = async ({
   const requestHeaders = await headers();
   const headerLocale = requestHeaders.get("x-locale") as Locale | null;
   const pathname = requestHeaders.get("x-pathname") ?? "";
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
   const lang =
     headerLocale && LOCALES.includes(headerLocale)
       ? headerLocale
@@ -65,11 +66,15 @@ export const RootLayout = async ({
   return (
     <html lang={lang}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: EMBED_DETECTION }} />
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: EMBED_DETECTION }}
+        />
       </head>
       <body>
         {children}
-        {isTracked(pathname) && <Analytics />}
+        {isTracked(pathname) && <Analytics nonce={nonce} />}
       </body>
     </html>
   );

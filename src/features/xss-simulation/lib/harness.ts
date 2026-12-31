@@ -297,66 +297,92 @@ export const buildHarnessScript = (config: IHarnessConfig, nonce?: string) =>
     config
   )});</script>`;
 
+/** 바깥 문서의 주소. 우리 화면의 CSP를 물려받지 않도록 srcdoc 대신 주소로 연다. */
+export const SHELL_PATH = "/simulator/frame.html";
+
+/**
+ * 바깥 문서의 응답 헤더. 주소를 직접 열어도 origin이 없는 채로 열리고,
+ * 다른 사이트는 이 문서를 iframe에 넣을 수 없다.
+ */
+export const SHELL_HEADERS = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Content-Security-Policy": `${RUNNER_CSP}; sandbox ${RUNNER_SANDBOX}; frame-ancestors 'self'`,
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+
+/** 바깥 문서가 열린 뒤 우리 화면이 메시지로 한 번 보내는 값 */
 export interface IShellConfig {
   key: string;
   /** 안쪽 iframe에서 실행할 문서 */
   html: string;
   message: string | null;
-  /** 결과를 받을 우리 화면의 origin */
-  origin: string;
   title: string;
 }
 
-const SHELL_SOURCE = String.raw`(function (cfg) {
+const SHELL_SOURCE = String.raw`(function () {
   "use strict";
+  /* origin이 없는 문서라도 location.origin은 문서를 받아 온 우리 사이트의 주소다. */
+  var home = location.origin;
+  var cfg = null;
+  var frame = null;
+  var relayed = 0;
   var up = function (message) {
     message.sim = cfg.key;
-    window.parent.postMessage(message, cfg.origin);
+    window.parent.postMessage(message, home);
   };
   var clip = function (value) {
     try { return String(value).slice(0, ${"__MAX_DETAIL__"}); } catch (error) { return ""; }
   };
-  var frame = document.createElement("iframe");
-  frame.setAttribute("sandbox", "__SANDBOX__");
-  frame.setAttribute("title", cfg.title);
-  frame.srcdoc = cfg.html;
-  var loads = 0;
-  var relayed = 0;
-  frame.addEventListener("load", function () {
-    loads += 1;
-    if (loads !== 1) return;
-    up({ kind: "loaded" });
-    if (cfg.message !== null && frame.contentWindow) frame.contentWindow.postMessage(cfg.message, "*");
-  });
+  var start = function () {
+    var loads = 0;
+    frame = document.createElement("iframe");
+    frame.setAttribute("sandbox", "__SANDBOX__");
+    frame.setAttribute("title", cfg.title);
+    frame.srcdoc = cfg.html;
+    frame.addEventListener("load", function () {
+      loads += 1;
+      if (loads !== 1) return;
+      up({ kind: "loaded" });
+      if (cfg.message !== null && frame.contentWindow) frame.contentWindow.postMessage(cfg.message, "*");
+    });
+    document.body.appendChild(frame);
+  };
   /* 안쪽 iframe이 다른 주소로 가려 하면 frame-src가 막고 여기로 알린다. */
   document.addEventListener("securitypolicyviolation", function (event) {
-    up({ kind: "navigate", detail: clip(event.blockedURI) });
+    if (cfg) up({ kind: "navigate", detail: clip(event.blockedURI) });
   });
   window.addEventListener("message", function (event) {
+    var data = event.data;
+    /* 실행할 문서는 이 문서를 품은 우리 화면에서만, 한 번만 받는다. */
     if (event.source === window.parent) {
-      if (event.data === "ping") up({ kind: "pong" });
+      if (event.origin !== home) return;
+      if (cfg) {
+        if (data === "ping") up({ kind: "pong" });
+      } else if (data && data.type === "run") {
+        cfg = data.config;
+        start();
+      }
       return;
     }
-    var data = event.data;
-    if (event.source !== frame.contentWindow || !data || data.sim !== cfg.key) return;
+    if (!frame || event.source !== frame.contentWindow || !data || data.sim !== cfg.key) return;
     if (relayed >= ${"__MAX_RELAY__"}) return;
     relayed += 1;
     up({ kind: clip(data.kind), detail: clip(data.detail), asText: data.asText === true, armed: data.armed === true });
   });
-  document.body.appendChild(frame);
 })`
   .replace("__MAX_DETAIL__", String(MAX_DETAIL))
   .replace("__MAX_RELAY__", String(MAX_EVENTS + 100))
   .replace("__SANDBOX__", RUNNER_SANDBOX);
 
-/** 우리 화면의 iframe에 넣는 바깥 문서. 입력은 JSON 값으로만 들어간다. */
-export const buildShell = (config: IShellConfig) =>
-  [
-    "<!doctype html>",
-    '<html><head><meta charset="utf-8">',
-    `<meta http-equiv="Content-Security-Policy" content="${RUNNER_CSP}">`,
-    "<style>html,body{height:100%;margin:0;background:#fff}iframe{display:block;width:100%;height:100%;border:0}</style>",
-    "</head><body>",
-    `<script>${SHELL_SOURCE}(${toInlineJson(config)});</script>`,
-    "</body></html>",
-  ].join("");
+/** 바깥 문서. 언제나 같은 내용이고, 입력은 메시지로만 받는다. */
+export const SHELL_DOCUMENT = [
+  "<!doctype html>",
+  '<html><head><meta charset="utf-8"><title>XSS Playground</title>',
+  `<meta http-equiv="Content-Security-Policy" content="${RUNNER_CSP}">`,
+  "<style>html,body{height:100%;margin:0;background:#fff}iframe{display:block;width:100%;height:100%;border:0}</style>",
+  "</head><body>",
+  `<script>${SHELL_SOURCE}();</script>`,
+  "</body></html>",
+].join("");

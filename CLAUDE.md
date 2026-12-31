@@ -58,6 +58,9 @@ Project-specific agents and commands:
   `RUNNER_CSP`, never run code from the URL or on page load, and show values
   reported by the iframe as text only. See "시뮬레이터" in
   `docs/architecture.md`.
+- Every `/{locale}` page gets a nonce-based CSP from `proxy.ts`. Pass the nonce to
+  any inline script or `next/script`, and never add `unsafe-inline`. See "CSP" in
+  `docs/architecture.md`.
 - When adding or changing scenarios, update all locale dictionaries.
 - Code samples on the defense guide are shown as text only and never run on
   the page. Verify sanitizer and framework behavior before stating it.

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  createContentSecurityPolicy,
   DEFAULT_LOCALE,
   isLocale,
   type Locale,
@@ -75,7 +76,20 @@ export function proxy(req: NextRequest) {
     const reqHeaders = new Headers(req.headers);
     reqHeaders.set("x-pathname", pathname);
     reqHeaders.set("x-locale", locale);
-    const pass = () => NextResponse.next({ request: { headers: reqHeaders } });
+
+    // Next는 요청에 실린 정책에서 nonce를 찾아 자기 스크립트에 붙인다.
+    const nonce = btoa(crypto.randomUUID());
+    const policy = createContentSecurityPolicy(
+      nonce,
+      process.env.NODE_ENV === "development"
+    );
+    reqHeaders.set("x-nonce", nonce);
+    reqHeaders.set("Content-Security-Policy", policy);
+    const pass = () => {
+      const res = NextResponse.next({ request: { headers: reqHeaders } });
+      res.headers.set("Content-Security-Policy", policy);
+      return res;
+    };
 
     if (!savedLocale || savedLocale === locale) return pass();
 
