@@ -203,3 +203,5 @@
 | `yarn test:e2e` | 복사한 코드를 별도 로컬 페이지에서 실행해 도착 화면까지 가는 흐름, 주요 주소, 시뮬레이터의 실행 결과와 격리, 스킬 화면과 원문 주소 |
 
 e2e는 `yarn build` 결과를 띄웁니다. 처음에는 `npx playwright install chromium`이 필요합니다.
+
+PR을 올리거나 main에 병합하면 `.github/workflows/ci.yml`이 lint, 형식, 타입, `yarn test`, 빌드, e2e를 모두 돌립니다.
