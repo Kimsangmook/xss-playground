@@ -63,7 +63,7 @@
 /* 접힌 코드는 아래가 흐려져 더 있다는 것을 알린다. */
 .frame .folded {
   box-sizing: content-box;
-  max-height: calc(var(--lines) * 1.55em);
+  max-height: calc(var(--lines) * 1lh);
   overflow: hidden;
   mask-image: linear-gradient(#000 calc(100% - 3em), transparent);
 }

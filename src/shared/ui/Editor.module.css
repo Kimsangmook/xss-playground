@@ -1,0 +1,197 @@
+/* 코드 편집기 모양: 탭 줄, 줄 번호가 있는 코드, 상태 줄. 읽기 전용 코드도 함께 쓴다. */
+.bar {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: 38px;
+  background: var(--editor-bar);
+  box-shadow: inset 0 -1px var(--border);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: 0 var(--sp-4);
+  border-top: 2px solid var(--accent);
+  border-right: 1px solid var(--border);
+  background: var(--editor-bg);
+  color: var(--text);
+  font-size: var(--fs-xs);
+}
+
+.glyph {
+  flex: none;
+  color: var(--editor-icon);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 3px var(--sp-1);
+}
+
+.status {
+  display: flex;
+  flex: none;
+  gap: var(--sp-4);
+  padding: 0 var(--sp-3);
+  background: var(--editor-status);
+  color: var(--editor-status-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 24px;
+}
+
+.status span {
+  flex: none;
+  white-space: nowrap;
+}
+
+.status span:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 읽기 전용 코드. pre에 붙인다. */
+.code.code {
+  padding: 10px 0;
+  background: var(--editor-bg);
+  color: var(--editor-text);
+  counter-reset: line;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+
+.view {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 알릴 범위: 색과 밑줄로 함께 보여 준다. */
+.code mark {
+  border-bottom: 2px solid var(--warn);
+  background: var(--warn-soft);
+  color: inherit;
+}
+
+.line {
+  position: relative;
+  display: block;
+  min-height: 1.65em;
+  padding: 0 14px 0 50px;
+  counter-increment: line;
+}
+
+.line::before {
+  position: absolute;
+  left: 0;
+  width: 30px;
+  color: var(--editor-gutter);
+  content: counter(line);
+  text-align: right;
+}
+
+.editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--editor-bg);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.input {
+  flex: 1;
+  min-height: 0;
+}
+
+.input > div {
+  height: 100%;
+}
+
+.input .fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 10px 14px 10px 50px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--editor-text);
+  font-family: var(--font-mono);
+  font-size: inherit;
+  line-height: 1.65;
+  resize: none;
+}
+
+/* 포커스는 칸 전체의 테두리로 알린다. */
+.editor:focus-within::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid var(--accent);
+  content: "";
+  pointer-events: none;
+}
+
+.input .fallback:focus-visible {
+  outline: 0;
+}
+
+/* 색 구분. 클래스 이름은 highlight.ts가 붙인다. */
+:is(.code, .editor) :global(.tok-tag) {
+  color: var(--editor-tag);
+}
+
+:is(.code, .editor) :global(.tok-attr) {
+  color: var(--editor-attr);
+}
+
+:is(.code, .editor) :global(.tok-string) {
+  color: var(--editor-string);
+}
+
+:is(.code, .editor) :global(.tok-keyword) {
+  color: var(--editor-keyword);
+}
+
+:is(.code, .editor) :global(.tok-number) {
+  color: var(--editor-number);
+}
+
+:is(.code, .editor) :global(.tok-function) {
+  color: var(--editor-function);
+}
+
+:is(.code, .editor) :global(.tok-comment) {
+  color: var(--editor-comment);
+}
+
+:is(.code, .editor) :global(.tok-punctuation) {
+  color: var(--editor-punctuation);
+}

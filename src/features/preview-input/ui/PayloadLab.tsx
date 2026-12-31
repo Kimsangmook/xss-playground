@@ -4,7 +4,13 @@ import { useState } from "react";
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import { escapeHtml } from "@/shared/lib";
-import { Button, CodeBlock, SegmentedControl } from "@/shared/ui";
+import {
+  Button,
+  CodeBlock,
+  CodeEditor,
+  EditorBar,
+  SegmentedControl,
+} from "@/shared/ui";
 import styles from "./PayloadLab.module.css";
 
 /** 완성된 문서가 아니라 innerHTML로 넣은 조각으로 설명하는 시나리오 */
@@ -96,7 +102,7 @@ const TEXT = {
     scope:
       "この画面は入力をテキストで表示します。入力の実行や外部へのリクエストは行いません。",
     documentParsing:
-      "HTML 文書の解析時、文書内のスクリプト要素はブラウザーのポリシーに応じて実行されることがあります。",
+      "HTML 文書の解析時、文書内のスクリプト要素はブラウザのポリシーに応じて実行されることがあります。",
     fragmentParsing:
       "innerHTML は入力を HTML の断片として解析します。この方法で挿入されたスクリプト要素は実行されませんが、他の HTML 機能によって危険が生じる場合があります。",
     guidance:
@@ -153,18 +159,19 @@ export const PayloadLab = ({ slug }: Props) => {
         ]}
       />
       <p className={styles.note}>{t.sampleNote}</p>
-      <label className={styles.field}>
-        {t.input}
-        <textarea
-          className="payload-editor"
+      <div className={styles.field}>
+        <EditorBar title={t.input} />
+        <CodeEditor
+          className={styles.editor}
+          label={t.input}
+          language={input.trimStart().startsWith("<") ? "HTML" : undefined}
           value={input}
-          onChange={event => {
-            setInput(event.target.value);
+          onChange={next => {
+            setInput(next);
             setPreview(null);
           }}
-          spellCheck={false}
         />
-      </label>
+      </div>
       <div className="actions">
         <Button variant="primary" onClick={() => setPreview(input)}>
           {t.preview}
@@ -181,8 +188,12 @@ export const PayloadLab = ({ slug }: Props) => {
       </div>
       {preview !== null && (
         <div className={styles.result}>
-          <CodeBlock label={t.observed}>{preview}</CodeBlock>
-          <CodeBlock label={t.defense}>{escapeHtml(preview)}</CodeBlock>
+          <CodeBlock editor label={t.observed}>
+            {preview}
+          </CodeBlock>
+          <CodeBlock editor label={t.defense}>
+            {escapeHtml(preview)}
+          </CodeBlock>
         </div>
       )}
       <p className={styles.note}>{t.guidance}</p>

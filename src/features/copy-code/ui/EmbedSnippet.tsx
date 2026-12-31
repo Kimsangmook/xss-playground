@@ -40,7 +40,7 @@ const TEXT = {
     description: "使用以下 iframe 代码嵌入模拟场景。",
     scripts: "仅允许脚本",
     locked: "应用所有限制",
-    lockedNote: "沙盒会阻止脚本，模拟按钮将无法使用。",
+    lockedNote: "沙箱会阻止脚本，模拟按钮将无法使用。",
   },
 } as const;
 
@@ -74,6 +74,7 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
       </div>
       {sandbox === "" && <Callout>{t.lockedNote}</Callout>}
       <CodeBlock
+        editor
         label="HTML"
         copyLabel={sp.copySnippet}
         {...copyHandlers(method =>

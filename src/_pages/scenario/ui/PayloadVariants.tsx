@@ -62,6 +62,7 @@ export const PayloadVariants = ({ slug, payloads }: Props) => {
         {payloads.map(payload => (
           <li key={payload.value}>
             <CodeBlock
+              editor
               label={payload.label}
               copyLabel={t.copy}
               {...copyHandlers(method =>

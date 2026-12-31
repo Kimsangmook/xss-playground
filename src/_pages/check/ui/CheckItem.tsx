@@ -41,6 +41,7 @@ export const CheckItem = ({ id, locale, origin, result, onMark }: Props) => {
       <h3>{name}</h3>
       <p>{how}</p>
       <CodeBlock
+        editor
         label={t.code}
         copyLabel={t.copy}
         {...copyHandlers(method =>

@@ -377,8 +377,12 @@ test("키보드로 예시를 고르고 Ctrl+Enter로 실행한다", async ({ pag
   await expect(examples.nth(1)).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".cm-content")).toHaveText(PRESETS[1].payload);
 
-  // 편집기 안에서도 Tab으로 빠져나올 수 있다.
+  // 편집기 안의 Tab은 들여쓰고, Esc 다음의 Tab으로 빠져나온다.
   await page.locator(".cm-content").click();
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".cm-content")).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+Z");
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Tab");
   await expect(page.locator(".cm-content")).not.toBeFocused();
 
