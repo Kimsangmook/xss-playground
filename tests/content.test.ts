@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { BYPASSES, OUTPUTS } from "@/_pages/defense/model/samples";
 import { I18N as LEARN } from "@/_pages/learn/i18n";
 import { SURFACE_SCENARIOS } from "@/_pages/learn/model/surfaceScenarios";
-import { findScenario, getScenarioI18n, SCENARIOS } from "@/entities/scenario";
+import {
+  DEFENSE_TOPICS,
+  findScenario,
+  getDefenseScenarios,
+  getDefenseTopic,
+  getScenarioI18n,
+  SCENARIOS,
+} from "@/entities/scenario";
 import { LOCALES } from "@/shared/config";
 
 describe("막는 법", () => {
@@ -50,5 +58,26 @@ describe("학습 노트", () => {
       const hrefs = LEARN[locale].references.links.map(({ href }) => href);
       expect(new Set(hrefs).size).toBe(hrefs.length);
     });
+  });
+});
+
+describe("방어 방법 화면", () => {
+  it("모든 시나리오가 구역 하나로 이어지고, 없는 시나리오를 잇지 않는다", () => {
+    const missing = SCENARIOS.filter(({ slug }) => !getDefenseTopic(slug));
+    expect(missing.map(({ slug }) => slug)).toEqual([]);
+    const linked = DEFENSE_TOPICS.flatMap(getDefenseScenarios);
+    expect(linked.sort()).toEqual(SCENARIOS.map(({ slug }) => slug).sort());
+  });
+
+  it("출력 위치마다 다시 확인할 시나리오가 있다", () => {
+    OUTPUTS.forEach(output =>
+      expect(getDefenseScenarios(output).length).toBeGreaterThan(0)
+    );
+  });
+
+  it("sanitize 주의점이 실제로 있는 시나리오를 잇는다", () => {
+    BYPASSES.flatMap(({ scenarios }) => [...scenarios]).forEach(slug =>
+      expect(findScenario(slug)?.slug).toBe(slug)
+    );
   });
 });

@@ -23,6 +23,8 @@ interface IHomeCopy {
   defenseTitle: string;
   defenseIntro: string;
   /** 학습 노트의 해당 구역으로 가는 링크. hash는 학습 노트의 id와 같다. */
+  /** 방어 방법 화면으로 가는 첫 링크 */
+  defenseGuideLink: string;
   defenseLinks: { hash: string; label: string }[];
   /** 스킬 화면으로 가는 링크 */
   skillLink: string;
@@ -71,6 +73,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     defenseTitle: "방어 방법",
     defenseIntro:
       "시나리오마다 방어 방법을 함께 정리했습니다. 전체 내용은 학습 노트에서 볼 수 있습니다.",
+    defenseGuideLink: "수정 전후 코드로 보는 XSS 방어 방법",
     defenseLinks: [
       { hash: "by-output", label: "출력 위치별 방어 점검" },
       { hash: "threats", label: "XSS 위협 요약" },
@@ -120,6 +123,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     defenseTitle: "Defenses",
     defenseIntro:
       "Every scenario comes with its defenses. The learning notes cover the full picture.",
+    defenseGuideLink: "XSS defenses with before/after code",
     defenseLinks: [
       { hash: "by-output", label: "Defense checks by output context" },
       { hash: "threats", label: "XSS threat map" },
@@ -169,6 +173,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
     defenseTitle: "対策",
     defenseIntro:
       "どのシナリオにも対策を載せています。全体のまとめは学習ノートで読めます。",
+    defenseGuideLink: "修正前後のコードで見る XSS 対策",
     defenseLinks: [
       { hash: "by-output", label: "出力箇所ごとの対策チェック" },
       { hash: "threats", label: "XSS の主な脅威" },
@@ -208,6 +213,7 @@ export const homeCopy: Record<Locale, IHomeCopy> = {
       "只测试你自己管理或已获得明确授权的系统。请在隔离的开发环境中使用测试账号和假数据。",
     defenseTitle: "防御方法",
     defenseIntro: "每个场景都附有防御方法。完整内容见学习笔记。",
+    defenseGuideLink: "用修复前后代码看 XSS 防御方法",
     defenseLinks: [
       { hash: "by-output", label: "按输出位置检查防御" },
       { hash: "threats", label: "XSS 主要威胁" },

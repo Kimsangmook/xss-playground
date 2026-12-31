@@ -21,6 +21,9 @@ simulator that really runs attack code inside an isolated sandbox iframe.
   rest in each slice's `i18n/`
 - Scenario data, texts, and test codes: `src/entities/scenario/`
 - Confirmation page: `src/_pages/redirected/`
+- Defense guide (before/after code, sanitizer pitfalls): `src/_pages/defense/`.
+  Scenario-to-section links come from
+  `src/entities/scenario/model/defenseTopics.ts`
 - Embeddable scenario runtime: `src/_pages/embed/`
 - Simulator: `src/features/xss-simulation/`
 - Forum integration: GitHub Issues via `src/entities/repository-issue/`
@@ -56,6 +59,8 @@ Project-specific agents and commands:
   reported by the iframe as text only. See "시뮬레이터" in
   `docs/architecture.md`.
 - When adding or changing scenarios, update all locale dictionaries.
+- Code samples on the defense guide are shown as text only and never run on
+  the page. Verify sanitizer and framework behavior before stating it.
 - Keep `/embed/*` pages lightweight, embeddable, and noindex-oriented.
 - Serve only the two fixed skill files, never a path built from the request, and
   commit no copies of them. The skill sends nothing but the test-code navigation

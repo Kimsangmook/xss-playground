@@ -33,6 +33,8 @@ export interface ILearnI18n {
   sanitize: { title: string; intro: string; items: IItem[] };
   stories: { title: string; items: IItem[]; forumLink: string };
   references: { title: string; links: { label: string; href: string }[] };
+  /** 수정 전후 코드가 있는 방어 방법 화면으로 가는 링크 */
+  defenseLink: string;
 }
 
 export const I18N: Record<Locale, ILearnI18n> = {
@@ -224,6 +226,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       ],
       forumLink: "포럼에서 이야기하기",
     },
+    defenseLink: "수정 전후 코드와 sanitize 실무 주의점은 방어 방법에서 보기",
     references: {
       title: "참고 자료",
       links: [
@@ -463,6 +466,8 @@ export const I18N: Record<Locale, ILearnI18n> = {
       ],
       forumLink: "Discuss in the forum",
     },
+    defenseLink:
+      "See before/after code and sanitizer pitfalls in the defense guide",
     references: {
       title: "References",
       links: [
@@ -702,6 +707,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       ],
       forumLink: "フォーラムで議論する",
     },
+    defenseLink: "修正前後のコードとサニタイズ運用の注意点は対策ガイドで見る",
     references: {
       title: "参考資料",
       links: [
@@ -938,6 +944,7 @@ export const I18N: Record<Locale, ILearnI18n> = {
       ],
       forumLink: "在论坛讨论",
     },
+    defenseLink: "在防御指南中查看修复前后代码和净化库注意事项",
     references: {
       title: "参考资料",
       links: [

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sitemap } from "@/_app/metadata";
 import { createCheckSeoMetadata } from "@/_pages/check/seo";
+import { createDefenseSeoMetadata } from "@/_pages/defense/seo";
 import { createHomeSeoMetadata } from "@/_pages/home/seo";
 import { createRedirectedSeoMetadata } from "@/_pages/redirected/seo";
 import { createScenarioSeoMetadata } from "@/_pages/scenario/seo";
@@ -45,6 +46,16 @@ describe("검색 노출", () => {
       expect(page.robots).toMatchObject({ index: true, follow: true });
       expect(titleOf(page)).toMatch(/XSS/);
       expect(urls).toContain(`${SITE_URL}/${locale}/check`);
+    });
+  });
+
+  it("방어 방법 화면은 색인하고 사이트맵에 있다", () => {
+    const urls = sitemap().map(({ url }) => url);
+    LOCALES.forEach(locale => {
+      const page = createDefenseSeoMetadata(locale);
+      expect(page.robots).toMatchObject({ index: true, follow: true });
+      expect(titleOf(page)).toMatch(/XSS/);
+      expect(urls).toContain(`${SITE_URL}/${locale}/defense`);
     });
   });
 

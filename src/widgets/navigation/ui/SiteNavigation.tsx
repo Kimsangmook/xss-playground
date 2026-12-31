@@ -149,6 +149,11 @@ export const SiteNavigation = ({ locale, dict }: IProps) => {
       active: isSectionActive(`${linkBase}/check`),
     },
     {
+      href: `${linkBase}/defense`,
+      label: dict.nav.defense,
+      active: isSectionActive(`${linkBase}/defense`),
+    },
+    {
       href: `${linkBase}/learn`,
       label: dict.nav.learn,
       active: isSectionActive(`${linkBase}/learn`),

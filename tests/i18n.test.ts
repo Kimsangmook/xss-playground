@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { I18N as DEFENSE } from "@/_pages/defense/i18n";
 import { SCENARIO_I18N, SCENARIOS } from "@/entities/scenario";
 import { LOCALES } from "@/shared/config";
 import { DICTIONARIES } from "@/shared/i18n";
@@ -110,6 +111,7 @@ type TTable = [string, Record<string, unknown>];
 
 /** 함수나 변수로 조립해 파일만 읽어서는 볼 수 없는 표. 값을 직접 가져와 검사한다. */
 const ASSEMBLED: Record<string, TTable[]> = {
+  "_pages/defense/i18n/index.ts": [["defense", { ...DEFENSE }]],
   "shared/i18n/getDictionary.ts": [["dictionary", { ...DICTIONARIES }]],
 };
 const isAssembled = ([, table]: TTable) =>

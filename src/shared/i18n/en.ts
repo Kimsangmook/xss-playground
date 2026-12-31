@@ -29,6 +29,7 @@ export const en: IDictionary = {
     simulator: "Simulator",
     examples: "Scenarios",
     learn: "Learn",
+    defense: "Defenses",
     skills: "Skill",
     forum: "Forum",
     github: "GitHub",

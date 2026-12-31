@@ -1,6 +1,11 @@
 "use client";
 
-import { getScenarioI18n, type IScenario } from "@/entities/scenario";
+import Link from "next/link";
+import {
+  getDefenseTopic,
+  getScenarioI18n,
+  type IScenario,
+} from "@/entities/scenario";
 import { getDictionary, useLocale } from "@/shared/i18n";
 import { Badge, Callout, CodeText, Icon } from "@/shared/ui";
 import { SCENARIO_TEXT } from "../i18n";
@@ -22,6 +27,7 @@ export const ScenarioDefense = ({ scenario }: Props) => {
   const sp = getDictionary(locale).scenarioPage;
   const t = getScenarioI18n(locale, scenario.slug);
   const surface = scenario.surface ?? "iframe";
+  const topic = getDefenseTopic(scenario.slug);
 
   const rows = [
     { policy: sp.noSandbox, isCode: false, result: scenario.noSandbox },
@@ -47,6 +53,13 @@ export const ScenarioDefense = ({ scenario }: Props) => {
           </li>
         ))}
       </ul>
+      {topic && (
+        <p className={styles.defenseGuide}>
+          <Link href={`/${locale}/defense#${topic}`}>
+            {SCENARIO_TEXT[locale].defenseGuide}
+          </Link>
+        </p>
+      )}
 
       {surface === "iframe" ? (
         <>
