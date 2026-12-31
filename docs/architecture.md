@@ -6,14 +6,14 @@
 
 위층만 아래층을 가져올 수 있습니다.
 
-| 층         | 두는 것                                       | 현재 조각                                                                                              |
-| ---------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                                           |
-| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `check`, `learn`, `skills`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
-| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                                        |
-| `features` | 사용자가 하는 동작                            | `copy-code`, `open-simulator`, `preview-input`, `xss-simulation`                                       |
-| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                                         |
-| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                                   |
+| 층         | 두는 것                                       | 현재 조각                                                                                                         |
+| ---------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `_app`     | 루트 레이아웃, 전역 스타일, 분석, 사이트맵    | `layouts`, `styles`, `metadata`, `analytics`                                                                      |
+| `_pages`   | 주소 하나에 해당하는 화면, 그 화면의 SEO 문구 | `home`, `check`, `defense`, `learn`, `skills`, `scenario`, `simulator`, `redirected`, `forum`, `privacy`, `embed` |
+| `widgets`  | 여러 화면에 놓이는 큰 묶음                    | `navigation` (메뉴, 시나리오 검색 창), `footer`                                                                   |
+| `features` | 사용자가 하는 동작                            | `copy-code`, `open-simulator`, `preview-input`, `xss-simulation`                                                  |
+| `entities` | 이 서비스가 다루는 대상과 그 데이터           | `scenario`, `repository-issue`                                                                                    |
+| `shared`   | 어디서나 쓰는 부품과 도구                     | `ui`, `i18n`, `config`, `seo`, `lib`                                                                              |
 
 `_app`과 `_pages`에 밑줄이 붙은 이유는 Next.js가 `src/app`, `src/pages`를 라우터 폴더로 읽기 때문입니다.
 
@@ -56,6 +56,16 @@
 - 표시한 결과는 화면의 상태로만 둡니다. 저장하거나 GA로 보내지 않습니다.
 - 실행되지 않았다고 안전하다고 적지 않습니다. 넣어 본 자리에서만 확인한 결과라고 알립니다.
 
+## 방어 방법 화면
+
+`/{locale}/defense`는 출력 위치별 수정 전후 코드와 sanitize 실무 주의점을 담은 한 편의 글입니다.
+
+- 구역의 id는 `entities/scenario/model/defenseTopics.ts`의 `TDefenseTopic`과 같습니다. 시나리오 상세의 방어 방법은 `/defense#{구역}`으로 보내고, 방어 방법 화면은 구역마다 "이 테스트 코드로 다시 확인"으로 시나리오를 잇습니다. 두 방향 모두 이 표 하나에서 나옵니다.
+- 시나리오를 추가하면 이 표에 구역을 하나 정합니다. 빠지면 `yarn test`가 알려 줍니다.
+- 코드 예시는 `_pages/defense/model/samples.ts`에 두고 글자로만 보여 줍니다. 이 화면에서 실행하지 않습니다. 네 언어가 같은 코드를 쓰므로 주석을 넣지 않습니다.
+- sanitizer나 프레임워크의 동작을 적을 때는 실제로 돌려 보거나 공식 문서로 확인하고, 확인한 버전을 문구에 적습니다(지금은 DOMPurify 3.5, React 19).
+- 문구는 언어마다 파일을 나눠 `tests/i18n.test.ts`의 `ASSEMBLED`로 검사합니다.
+
 ## 시나리오 추가
 
 1. `entities/scenario/model/scenarios.ts`: slug, 분류, sandbox별 동작
@@ -63,6 +73,7 @@
 3. `entities/scenario/model/testCodes.ts`: 복사할 코드와 넣을 자리
 4. `entities/scenario/i18n/testGuide.ts`: 실행됐을 때와 막혔을 때의 모습
 5. iframe 시나리오면 `_pages/embed/ui/scenarioEmbeds.tsx`에 임베드 화면, 필요하면 `_pages/scenario/ui/labs/`에 상세 화면의 모의 실습
+6. `entities/scenario/model/defenseTopics.ts`: 방어 방법 화면에서 이어질 구역
 
 상세 주소, 홈 목록, 사이트맵은 1번 목록에서 자동으로 만들어집니다. 빠진 문구나 코드는 `yarn test`가 알려 줍니다.
 

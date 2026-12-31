@@ -344,7 +344,7 @@
 /* 메뉴가 검색 칸과 겹치지 않게 좁은 PC 화면에서는 부제와 홈 링크, 검색 칸의 글자를 숨기고
    간격을 줄인다.
    가장 긴 일본어 메뉴가 1040px에서도 한 줄에 들어간다. */
-@media (max-width: 1399px) {
+@media (max-width: 1439px) {
   .site-nav-desktop .site-brand-subtitle {
     display: none;
   }
@@ -372,6 +372,17 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+/* 메뉴가 일곱 개라 가장 좁은 PC 화면에서는 항목 사이를 한 단계 더 줄인다. */
+@media (max-width: 1099px) {
+  .site-nav-desktop .site-nav-link {
+    padding: 0 var(--sp-1);
+  }
+  .site-nav-desktop .site-nav-link.active::after {
+    right: var(--sp-1);
+    left: var(--sp-1);
   }
 }
 

@@ -286,3 +286,8 @@
 :global(html.embed) .content {
   gap: var(--sp-3);
 }
+
+.defense .defenseGuide {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+}

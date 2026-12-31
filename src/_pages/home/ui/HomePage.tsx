@@ -138,6 +138,12 @@ export const HomePage = ({ params }: Props) => {
         <h2 id="defense-title">{copy.defenseTitle}</h2>
         <p className={styles.sectionIntro}>{copy.defenseIntro}</p>
         <ul className={styles.defenseLinks}>
+          <li>
+            <Link href={`/${locale}/defense`}>
+              {copy.defenseGuideLink}
+              <Icon name="chevron" />
+            </Link>
+          </li>
           {copy.defenseLinks.map(link => (
             <li key={link.hash}>
               <Link href={`/${locale}/learn#${link.hash}`}>

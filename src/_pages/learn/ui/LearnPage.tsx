@@ -105,6 +105,9 @@ export const LearnPage = ({ params }: IProps) => {
               ))}
             </ul>
           </div>
+          <p>
+            <Link href={`/${locale}/defense#by-output`}>{t.defenseLink}</Link>
+          </p>
         </section>
 
         <section id="surfaces" aria-labelledby="surfaces-title">
@@ -136,6 +139,9 @@ export const LearnPage = ({ params }: IProps) => {
               </div>
             ))}
           </dl>
+          <p>
+            <Link href={`/${locale}/defense#sanitize`}>{t.defenseLink}</Link>
+          </p>
         </section>
 
         <section id="stories" aria-labelledby="stories-title">

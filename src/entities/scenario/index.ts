@@ -10,6 +10,12 @@ export { getRedirectedContext } from "./lib/redirectedContext";
 export { buildRedirectTarget } from "./lib/redirectTarget";
 export { createTestFile, getPlacementSample } from "./lib/testPage";
 export {
+  DEFENSE_TOPICS,
+  getDefenseScenarios,
+  getDefenseTopic,
+  type TDefenseTopic,
+} from "./model/defenseTopics";
+export {
   ALL_CATEGORIES,
   findScenario,
   type IPayloadExample,

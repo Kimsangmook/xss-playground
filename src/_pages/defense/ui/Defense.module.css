@@ -1,0 +1,143 @@
+/* 읽는 글이다. 박스는 목차와 코드만 두고, 나머지는 제목과 줄로 나눈다. */
+.article section,
+.group {
+  scroll-margin-top: calc(var(--nav-height) + var(--sp-4));
+}
+
+.article section > h2 {
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+.article section > p,
+.article li,
+.article dd,
+.article td,
+.group > p {
+  color: var(--text-dim);
+}
+
+.toc {
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elev);
+}
+
+.toc strong {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+.article .toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--sp-1) var(--sp-6);
+  margin: 0;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.group h3 {
+  margin-top: var(--sp-8);
+  font-size: var(--fs-lg);
+}
+
+/* 수정 전과 후를 위아래로 둔다. 코드가 길어 나란히 두면 가로로 넘친다. */
+.samples {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-3) 0;
+}
+
+.tableWrap {
+  margin: var(--sp-3) 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--sp-3);
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-top: 0;
+  color: var(--text-dim);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  min-width: 140px;
+  font-weight: 650;
+}
+
+/* 낱말과 설명을 한 줄씩. 넓으면 낱말을 왼쪽 단에 둔다. */
+.terms {
+  margin: var(--sp-3) 0 0;
+}
+
+.terms > div {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-5);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+.terms dt {
+  font-weight: 650;
+}
+
+.terms dd {
+  margin: 0;
+}
+
+.article .recheck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
+}
+
+.recheck span {
+  color: var(--text-dim);
+}
+
+.article .next {
+  display: grid;
+  gap: var(--sp-1);
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .table th,
+  .table td {
+    padding: var(--sp-2);
+  }
+
+  .table tbody th {
+    min-width: 96px;
+  }
+
+  .terms > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
