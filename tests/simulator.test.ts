@@ -4,11 +4,12 @@ import { describe, expect, it } from "vitest";
 import { SIM_TEXT } from "@/features/xss-simulation/i18n";
 import { buildPage } from "@/features/xss-simulation/lib/buildPage";
 import {
-  buildShell,
   MAX_DETAIL,
   MAX_EVENTS,
   RUNNER_CSP,
   RUNNER_SANDBOX,
+  SHELL_DOCUMENT,
+  SHELL_HEADERS,
   strictCsp,
 } from "@/features/xss-simulation/lib/harness";
 import {
@@ -69,25 +70,23 @@ describe("시뮬레이터 격리", () => {
     expect(strictCsp("abc")).toContain("script-src 'nonce-abc'");
   });
 
-  it("바깥 문서에는 입력이 JSON 값으로만 들어간다", () => {
-    const hostile = `</script><script>alert(1)</script><!--\u2028`;
-    const shell = buildShell({
-      key: "sim_test",
-      html: hostile,
-      message: hostile,
-      origin: "https://xss-playground.test",
-      title: hostile,
-    });
-    expect(shell.match(/<\/script>/g)).toHaveLength(1);
-    expect(shell).not.toContain("<script>alert(1)");
-    expect(shell).not.toContain("<!--");
-    expect(shell).not.toContain("\u2028");
-    expect(shell.indexOf("Content-Security-Policy")).toBeLessThan(
-      shell.indexOf("<script>")
+  it("바깥 문서는 고정된 내용이고, 우리 화면과만 주고받는다", () => {
+    expect(SHELL_DOCUMENT.match(/<\/script>/g)).toHaveLength(1);
+    expect(SHELL_DOCUMENT.indexOf("Content-Security-Policy")).toBeLessThan(
+      SHELL_DOCUMENT.indexOf("<script>")
     );
-    expect(shell).toContain(RUNNER_CSP);
-    // 결과는 우리 화면의 origin으로만 보낸다.
-    expect(shell).toContain("postMessage(message, cfg.origin)");
+    expect(SHELL_DOCUMENT).toContain(RUNNER_CSP);
+    // 실행할 문서는 우리 origin에서만 받고, 결과도 우리 origin으로만 보낸다.
+    expect(SHELL_DOCUMENT).toContain("if (event.origin !== home) return;");
+    expect(SHELL_DOCUMENT).toContain("postMessage(message, home)");
+  });
+
+  it("바깥 문서를 직접 열거나 다른 사이트에 넣어도 권한이 없다", () => {
+    expect(SHELL_HEADERS["Content-Security-Policy"].split("; ")).toEqual([
+      ...RUNNER_CSP.split("; "),
+      "sandbox allow-scripts",
+      "frame-ancestors 'self'",
+    ]);
   });
 
   it("가짜 페이지는 CSP와 하네스가 입력보다 먼저 온다", () => {

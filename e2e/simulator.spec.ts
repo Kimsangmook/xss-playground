@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 import { expect, type Page, test } from "@playwright/test";
 import { SIM_TEXT } from "../src/features/xss-simulation/i18n";
 import { PRESETS } from "../src/features/xss-simulation/model/presets";
+import { startLocalSite } from "./localSite";
 
 const KO = SIM_TEXT.ko;
 /** 코드가 돌아야만 남는 로그 */
@@ -273,24 +274,39 @@ test("위조한 메시지는 결과를 바꾸지 못하고, 받은 값은 글자
   page,
 }) => {
   await open(page);
+  await page.evaluate(() =>
+    window.addEventListener("message", event =>
+      Object.assign(window, { simKey: event.data.sim })
+    )
+  );
   await pickDefense(page, KO.defenses.escape);
   await run(page);
   await expect(verdict(page)).toHaveAttribute("data-verdict", "text");
 
   // 우리 화면이나 다른 iframe이 같은 모양의 메시지를 보내도 source가 달라 버린다.
-  await page.evaluate(() => {
-    const key = /sim_[a-z0-9]+/.exec(
-      document.querySelector("iframe")!.srcdoc
-    )![0];
-    const forged = { sim: key, kind: "exec", detail: "forged" };
-    window.postMessage(forged, "*");
-    const rogue = document.createElement("iframe");
-    rogue.setAttribute("sandbox", "allow-scripts");
-    rogue.srcdoc = `<script>parent.postMessage(${JSON.stringify(
+  const key = await page.evaluate(
+    () => (window as unknown as { simKey: string }).simKey
+  );
+  expect(key).toMatch(/^sim_/);
+  const forged = { sim: key, kind: "exec", detail: "forged" };
+  const site = await startLocalSite();
+  const rogue = site.publish(
+    `<script>parent.postMessage(${JSON.stringify(
       forged
-    )}, "*")</script>`;
-    document.body.appendChild(rogue);
-  });
+    )}, "*");document.title="sent"</script>`
+  );
+  await page.evaluate(
+    ([message, src]) => {
+      window.postMessage(message, "*");
+      const frame = document.createElement("iframe");
+      frame.setAttribute("sandbox", "allow-scripts");
+      frame.src = src;
+      document.body.appendChild(frame);
+    },
+    [forged, rogue] as const
+  );
+  await expect.poll(() => page.frame({ url: rogue })?.title()).toBe("sent");
+  site.close();
   await page.waitForTimeout(500);
   await expect(verdict(page)).toHaveAttribute("data-verdict", "text");
   expect(await logText(page)).not.toContain("forged");

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/shared/ui";
-import { buildShell, RUNNER_SANDBOX } from "../lib/harness";
+import { type IShellConfig, RUNNER_SANDBOX, SHELL_PATH } from "../lib/harness";
 import { appendEvent, deriveVerdict, parseFrameMessage } from "../lib/protocol";
 import type {
   IPageFacts,
@@ -69,6 +69,7 @@ const Session = ({ text, run, url }: ISessionProps) => {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const logRef = useRef<HTMLOListElement>(null);
   const lastSeen = useRef(0);
+  const started = useRef(false);
   const [events, setEvents] = useState<ISimEvent[]>([]);
   const [facts, setFacts] = useState<IPageFacts | null>(null);
   const [status, setStatus] = useState<"running" | "stopped" | "hung">(
@@ -76,19 +77,6 @@ const Session = ({ text, run, url }: ISessionProps) => {
   );
   const [dismissed, setDismissed] = useState(0);
 
-  const shell = useMemo(
-    () =>
-      run
-        ? buildShell({
-            key: run.key,
-            html: run.plan.html,
-            message: run.plan.message,
-            origin: window.location.origin,
-            title: text.frameTitle,
-          })
-        : null,
-    [run, text.frameTitle]
-  );
   const live = run !== null && status === "running";
   const [released, setReleased] = useState(() => Date.now() >= releasedAt);
   const mounted = live && released;
@@ -105,7 +93,7 @@ const Session = ({ text, run, url }: ISessionProps) => {
 
   useEffect(() => {
     if (!key || !mounted) return;
-    lastSeen.current = Date.now();
+    started.current = false;
 
     const onMessage = (event: MessageEvent) => {
       const frame = frameRef.current;
@@ -128,7 +116,8 @@ const Session = ({ text, run, url }: ISessionProps) => {
     };
     const timer = window.setInterval(() => {
       // 가려진 탭은 타이머가 느려져 멈춘 것처럼 보일 수 있다.
-      if (document.hidden) return;
+      // 바깥 문서를 아직 받는 중이면 멈춘 것이 아니다.
+      if (document.hidden || !started.current) return;
       if (Date.now() - lastSeen.current > HANG_MS) {
         releasedAt = Date.now() + RELEASE_MS;
         setStatus("hung");
@@ -145,6 +134,20 @@ const Session = ({ text, run, url }: ISessionProps) => {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [key, mounted]);
+
+  /** 바깥 문서가 열리면 실행할 문서를 한 번 보낸다. origin이 없어 받는 쪽은 "*"로 적는다. */
+  const start = () => {
+    if (!run || started.current) return;
+    started.current = true;
+    lastSeen.current = Date.now();
+    const config: IShellConfig = {
+      key: run.key,
+      html: run.plan.html,
+      message: run.plan.message,
+      title: text.frameTitle,
+    };
+    frameRef.current?.contentWindow?.postMessage({ type: "run", config }, "*");
+  };
 
   useEffect(() => {
     const log = logRef.current;
@@ -195,14 +198,15 @@ const Session = ({ text, run, url }: ISessionProps) => {
       </div>
 
       <div className={styles.viewport}>
-        {mounted && shell ? (
+        {mounted ? (
           <iframe
             ref={frameRef}
             className={styles.frame}
             title={text.frameTitle}
             sandbox={RUNNER_SANDBOX}
             referrerPolicy="no-referrer"
-            srcDoc={shell}
+            src={SHELL_PATH}
+            onLoad={start}
           />
         ) : (
           <p className={styles.placeholder}>
