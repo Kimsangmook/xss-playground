@@ -1,13 +1,28 @@
-import { chromium, expect, type Page, test } from "@playwright/test";
+import {
+  chromium,
+  expect,
+  type Locator,
+  type Page,
+  test,
+} from "@playwright/test";
 import { getScenarioI18n, SCENARIOS } from "../src/entities/scenario";
 
 const titleOf = (slug: string) => getScenarioI18n("ko", slug)!.title;
 
+/**
+ * 화면이 떠도 React가 이벤트를 연결하기 전이면 입력이 사라진다.
+ * 대상이 보일 때까지 입력을 다시 보낸다.
+ */
+const actUntilVisible = (act: () => Promise<void>, target: Locator) =>
+  expect(async () => {
+    if (!(await target.isVisible())) await act();
+    await expect(target).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
+
 test("/ 키로 검색 창을 열고 키보드만으로 시나리오로 간다", async ({ page }) => {
   await page.goto("/ko/learn");
-  await page.keyboard.press("/");
   const dialog = page.getByRole("dialog", { name: "시나리오 검색" });
-  await expect(dialog).toBeVisible();
+  await actUntilVisible(() => page.keyboard.press("/"), dialog);
   const input = dialog.getByRole("combobox");
   await expect(input).toBeFocused();
   // 열린 동안 뒤 화면은 움직이지 않는다.
@@ -37,8 +52,9 @@ test("검색 창의 Esc는 검색어를 먼저 지우고, 다시 누르면 닫�
   page,
 }) => {
   await page.goto("/ko");
-  await page.getByRole("button", { name: "시나리오 검색" }).first().click();
+  const search = page.getByRole("button", { name: "시나리오 검색" }).first();
   const dialog = page.getByRole("dialog", { name: "시나리오 검색" });
+  await actUntilVisible(() => search.click({ timeout: 1_000 }), dialog);
   const input = dialog.getByRole("combobox");
   await input.fill("없는시나리오");
   await expect(dialog.getByRole("status")).toHaveText(
@@ -96,8 +112,8 @@ test("긴 테스트 코드는 접혀 있고 모두 보기로 편다", async ({ p
   const toggle = page.getByRole("button", { name: /모두 보기/ });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   const folded = (await code.boundingBox())!.height;
-  await toggle.click();
   const collapse = page.getByRole("button", { name: "접기" });
+  await actUntilVisible(() => toggle.click({ timeout: 1_000 }), collapse);
   await expect(collapse).toHaveAttribute("aria-expanded", "true");
   expect((await code.boundingBox())!.height).toBeGreaterThan(folded);
 
@@ -142,8 +158,10 @@ test("확인 방법은 화살표 키로 바꾼다", async ({ page }) => {
 test("좁은 화면에서도 검색 창이 화면 안에 들어온다", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ko/scenarios/post-message");
-  await page.getByRole("button", { name: "시나리오 검색" }).click();
-  const box = (await page.getByRole("dialog").boundingBox())!;
+  const search = page.getByRole("button", { name: "시나리오 검색" });
+  const dialog = page.getByRole("dialog", { name: "시나리오 검색" });
+  await actUntilVisible(() => search.click({ timeout: 1_000 }), dialog);
+  const box = (await dialog.boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(390);
   expect(
