@@ -17,7 +17,7 @@ const TEXT: Record<Locale, { position: string; keys: string }> = {
   },
   ja: {
     position: "行 {line}、列 {column}",
-    keys: "Tab: スペース 2 つ · Esc の後に Tab: エディターから出る",
+    keys: "Tab: スペース 2 つ · Esc の後に Tab: エディタから出る",
   },
   zh: {
     position: "行 {line}，列 {column}",
