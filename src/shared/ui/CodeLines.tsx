@@ -2,14 +2,14 @@
 
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import styles from "./Editor.module.css";
-import type { IToken } from "./highlight";
+import type { IToken, TSyntax } from "./highlight";
 
 export interface ICodeRange {
   from: number;
   to: number;
 }
 
-type TTokenize = (code: string) => IToken[];
+type TTokenize = (code: string, syntax: TSyntax) => IToken[];
 
 const NO_TOKENS: IToken[] = [];
 const NO_MARKS: ICodeRange[] = [];
@@ -38,6 +38,8 @@ interface Props {
   children: string;
   /** 밑줄로 알릴 범위. 겹치지 않고 앞에서부터 놓인다. */
   marks?: ICodeRange[];
+  /** 색을 나눌 문법. 기본은 HTML이다. */
+  syntax?: TSyntax;
 }
 
 /**
@@ -45,7 +47,11 @@ interface Props {
  * 줄 번호는 CSS로 그려 복사한 글자에 섞이지 않는다.
  * 색을 나누는 코드는 나중에 불러온다. 색만 더해져 자리는 움직이지 않는다.
  */
-export const CodeLines = ({ children: code, marks = NO_MARKS }: Props) => {
+export const CodeLines = ({
+  children: code,
+  marks = NO_MARKS,
+  syntax = "html",
+}: Props) => {
   const [tokenize, setTokenize] = useState<TTokenize | null>(null);
 
   useEffect(() => {
@@ -59,7 +65,10 @@ export const CodeLines = ({ children: code, marks = NO_MARKS }: Props) => {
     };
   }, []);
 
-  const tokens = useMemo(() => tokenize?.(code) ?? NO_TOKENS, [tokenize, code]);
+  const tokens = useMemo(
+    () => tokenize?.(code, syntax) ?? NO_TOKENS,
+    [tokenize, code, syntax]
+  );
 
   let offset = 0;
   return (

@@ -1,0 +1,10 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
+.links span {
+  color: var(--text-dim);
+}

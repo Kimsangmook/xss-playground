@@ -1,0 +1,32 @@
+/* 용어와 설명을 한 줄씩. 넓으면 용어를 왼쪽 단에 둔다. */
+.terms {
+  margin: var(--sp-3) 0 0;
+}
+
+.terms > div {
+  display: grid;
+  grid-template-columns: var(--term-width, 200px) minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-5);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+.terms dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: start;
+  gap: var(--sp-1) var(--sp-2);
+  font-weight: 650;
+}
+
+.terms dd {
+  margin: 0;
+  color: var(--text-dim);
+}
+
+@media (max-width: 640px) {
+  .terms > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

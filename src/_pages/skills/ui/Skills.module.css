@@ -1,16 +1,4 @@
 /* 받아 가는 화면이다. 박스는 코드와 안내 하나만 두고, 나머지는 제목과 줄로 나눈다. */
-.article section {
-  scroll-margin-top: calc(var(--nav-height) + var(--sp-4));
-}
-
-.article section > h2 {
-  margin-top: var(--sp-10);
-  padding-top: var(--sp-6);
-  border-top: 1px solid var(--border);
-}
-
-.article section > p,
-.article li,
 .panel > p,
 .files p {
   color: var(--text-dim);

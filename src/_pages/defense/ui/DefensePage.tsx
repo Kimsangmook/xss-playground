@@ -3,11 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getDefenseScenarios,
-  getScenarioI18n,
+  ScenarioLinks,
   type TDefenseTopic,
 } from "@/entities/scenario";
-import { isLocale, type Locale } from "@/shared/config";
-import { Callout, CodeBlock, CodeText, JsonLdScript, Page } from "@/shared/ui";
+import { isLocale } from "@/shared/config";
+import {
+  Article,
+  Callout,
+  CodeText,
+  JsonLdScript,
+  Page,
+  TermList,
+  Toc,
+} from "@/shared/ui";
 import { I18N } from "../i18n";
 import {
   BYPASSES,
@@ -19,6 +27,8 @@ import {
   REACT_SAMPLE,
 } from "../model/samples";
 import { createDefenseJsonLd, createDefenseSeoMetadata } from "../seo";
+import { BeforeAfter, CodeSample } from "./CodeSample";
+import { DefenseTable } from "./DefenseTable";
 import styles from "./Defense.module.css";
 
 interface IProps {
@@ -30,43 +40,8 @@ export const generateMetadata = ({ params }: IProps): Metadata => {
   return createDefenseSeoMetadata(params.locale);
 };
 
-interface IRecheckProps {
-  locale: Locale;
-  label: string;
-  slugs: readonly string[];
-}
-
-/** 고친 뒤 같은 테스트 코드로 다시 확인하도록 시나리오로 보낸다. */
-const Recheck = ({ locale, label, slugs }: IRecheckProps) => {
-  if (slugs.length === 0) return null;
-  return (
-    <p className={styles.recheck}>
-      <span>{label}</span>
-      {slugs.map(slug => (
-        <Link key={slug} href={`/${locale}/scenarios/${slug}`}>
-          {getScenarioI18n(locale, slug)?.title ?? slug}
-        </Link>
-      ))}
-    </p>
-  );
-};
-
-interface ISampleProps {
-  before: string;
-  after: string;
-  labels: { before: string; after: string };
-}
-
-const BeforeAfter = ({ before, after, labels }: ISampleProps) => (
-  <div className={styles.samples}>
-    <CodeBlock label={labels.before} wrap={false}>
-      {before}
-    </CodeBlock>
-    <CodeBlock label={labels.after} wrap={false}>
-      {after}
-    </CodeBlock>
-  </div>
-);
+/** 용어 단의 폭. 제목이 길어 학습 노트보다 넓게 둔다. */
+const TERM_WIDTH = 220;
 
 /**
  * 목차가 있는 한 편의 글. 구역의 id는 `entities/scenario`의 TDefenseTopic과 같고,
@@ -77,11 +52,28 @@ export const DefensePage = ({ params }: IProps) => {
   const locale = params.locale;
   const t = I18N[locale];
 
-  const recheck = (topic: TDefenseTopic, shown: readonly string[] = []) => (
-    <Recheck
-      locale={locale}
-      label={t.labels.recheck}
-      slugs={getDefenseScenarios(topic).filter(slug => !shown.includes(slug))}
+  /** 고친 뒤 같은 테스트 코드로 다시 확인하도록 시나리오로 보낸다. */
+  const recheckLinks = (slugs: readonly string[]) =>
+    slugs.length > 0 && (
+      <ScenarioLinks
+        locale={locale}
+        label={t.labels.recheck}
+        slugs={slugs}
+        className={styles.recheck}
+      />
+    );
+  const recheck = (topic: TDefenseTopic, shown: readonly string[] = []) =>
+    recheckLinks(
+      getDefenseScenarios(topic).filter(slug => !shown.includes(slug))
+    );
+  const terms = (items: readonly { title: string; body: string }[]) => (
+    <TermList
+      termWidth={TERM_WIDTH}
+      items={items.map(item => ({
+        key: item.title,
+        term: item.title,
+        body: <CodeText>{item.body}</CodeText>,
+      }))}
     />
   );
   const bypassScenarios = BYPASSES.flatMap(({ scenarios }) => [...scenarios]);
@@ -100,48 +92,27 @@ export const DefensePage = ({ params }: IProps) => {
   return (
     <Page width="prose">
       <JsonLdScript data={createDefenseJsonLd(locale)} />
-      <article className={styles.article}>
+      <Article className={styles.article}>
         <h1>{t.title}</h1>
         <p className="summary">{t.summary}</p>
 
-        <nav className={styles.toc} aria-labelledby="defense-toc">
-          <strong id="defense-toc">{t.tocLabel}</strong>
-          <ol>
-            {sections.map(section => (
-              <li key={section.id}>
-                <a href={`#${section.id}`}>{section.title}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <Toc id="defense-toc" label={t.tocLabel} sections={sections} />
 
         <section id="principles" aria-labelledby="principles-title">
           <h2 id="principles-title">{t.principles.title}</h2>
           <p>{t.principles.intro}</p>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">{t.principles.headers.method}</th>
-                  <th scope="col">{t.principles.headers.does}</th>
-                  <th scope="col">{t.principles.headers.where}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {t.principles.rows.map(row => (
-                  <tr key={row.method}>
-                    <th scope="row">{row.method}</th>
-                    <td>
-                      <CodeText>{row.does}</CodeText>
-                    </td>
-                    <td>
-                      <CodeText>{row.where}</CodeText>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DefenseTable
+            headers={[
+              t.principles.headers.method,
+              t.principles.headers.does,
+              t.principles.headers.where,
+            ]}
+            rows={t.principles.rows.map(row => [
+              row.method,
+              row.does,
+              row.where,
+            ])}
+          />
           <ul>
             {t.principles.notes.map(note => (
               <li key={note}>
@@ -172,33 +143,15 @@ export const DefensePage = ({ params }: IProps) => {
           <p>
             <CodeText>{t.framework.intro}</CodeText>
           </p>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">{t.framework.headers.place}</th>
-                  <th scope="col">{t.framework.headers.why}</th>
-                  <th scope="col">{t.framework.headers.fix}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {t.framework.rows.map(row => (
-                  <tr key={row.place}>
-                    <th scope="row">
-                      <CodeText>{row.place}</CodeText>
-                    </th>
-                    <td>
-                      <CodeText>{row.why}</CodeText>
-                    </td>
-                    <td>
-                      <CodeText>{row.fix}</CodeText>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <BeforeAfter {...REACT_SAMPLE} labels={t.labels} />
+          <DefenseTable
+            headers={[
+              t.framework.headers.place,
+              t.framework.headers.why,
+              t.framework.headers.fix,
+            ]}
+            rows={t.framework.rows.map(row => [row.place, row.why, row.fix])}
+          />
+          <BeforeAfter {...REACT_SAMPLE} labels={t.labels} syntax="jsx" />
           <ul>
             {t.framework.notes.map(note => (
               <li key={note}>
@@ -223,9 +176,9 @@ export const DefensePage = ({ params }: IProps) => {
                 <li key={step}>{step}</li>
               ))}
             </ol>
-            <CodeBlock label={t.sanitize.log.codeLabel} wrap={false}>
+            <CodeSample label={t.sanitize.log.codeLabel}>
               {LOG_SAMPLE}
-            </CodeBlock>
+            </CodeSample>
             <ul>
               {t.sanitize.log.notes.map(note => (
                 <li key={note}>
@@ -237,38 +190,27 @@ export const DefensePage = ({ params }: IProps) => {
 
           <div id="sanitize-bypass" className={styles.group}>
             <h3>{t.sanitize.bypass.title}</h3>
-            <dl className={styles.terms}>
-              {BYPASSES.map(({ id, scenarios }) => (
-                <div key={id}>
-                  <dt>{t.sanitize.bypass.items[id].title}</dt>
-                  <dd>
+            <TermList
+              termWidth={TERM_WIDTH}
+              items={BYPASSES.map(({ id, scenarios }) => ({
+                key: id,
+                term: t.sanitize.bypass.items[id].title,
+                body: (
+                  <>
                     <CodeText>{t.sanitize.bypass.items[id].body}</CodeText>
-                    <Recheck
-                      locale={locale}
-                      label={t.labels.recheck}
-                      slugs={scenarios}
-                    />
-                  </dd>
-                </div>
-              ))}
-            </dl>
+                    {recheckLinks(scenarios)}
+                  </>
+                ),
+              }))}
+            />
           </div>
 
           <div id="sanitize-ops" className={styles.group}>
             <h3>{t.sanitize.ops.title}</h3>
-            <dl className={styles.terms}>
-              {t.sanitize.ops.items.map(item => (
-                <div key={item.title}>
-                  <dt>{item.title}</dt>
-                  <dd>
-                    <CodeText>{item.body}</CodeText>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <CodeBlock label={t.sanitize.ops.linkCodeLabel} wrap={false}>
+            {terms(t.sanitize.ops.items)}
+            <CodeSample label={t.sanitize.ops.linkCodeLabel}>
               {LINK_SAMPLE}
-            </CodeBlock>
+            </CodeSample>
           </div>
           {recheck("sanitize", bypassScenarios)}
         </section>
@@ -276,16 +218,7 @@ export const DefensePage = ({ params }: IProps) => {
         <section id="isolation" aria-labelledby="isolation-title">
           <h2 id="isolation-title">{t.isolation.title}</h2>
           <p>{t.isolation.intro}</p>
-          <dl className={styles.terms}>
-            {t.isolation.items.map(item => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>
-                  <CodeText>{item.body}</CodeText>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          {terms(t.isolation.items)}
           {recheck("isolation")}
 
           <div id="message" className={styles.group}>
@@ -303,42 +236,19 @@ export const DefensePage = ({ params }: IProps) => {
 
         <section id="myths" aria-labelledby="myths-title">
           <h2 id="myths-title">{t.myths.title}</h2>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">{t.myths.headers.myth}</th>
-                  <th scope="col">{t.myths.headers.fact}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {t.myths.rows.map(row => (
-                  <tr key={row.myth}>
-                    <th scope="row">{row.myth}</th>
-                    <td>
-                      <CodeText>{row.fact}</CodeText>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DefenseTable
+            headers={[t.myths.headers.myth, t.myths.headers.fact]}
+            rows={t.myths.rows.map(row => [row.myth, row.fact])}
+          />
         </section>
 
         <section id="extra" aria-labelledby="extra-title">
           <h2 id="extra-title">{t.extra.title}</h2>
           <p>{t.extra.intro}</p>
-          <dl className={styles.terms}>
-            {t.extra.items.map(item => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>
-                  <CodeText>{item.body}</CodeText>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <CodeBlock label={t.extra.codeLabel}>{HEADER_SAMPLE}</CodeBlock>
+          {terms(t.extra.items)}
+          <CodeSample label={t.extra.codeLabel} syntax="text">
+            {HEADER_SAMPLE}
+          </CodeSample>
           {recheck("extra")}
         </section>
 
@@ -362,7 +272,7 @@ export const DefensePage = ({ params }: IProps) => {
             </li>
           </ul>
         </section>
-      </article>
+      </Article>
     </Page>
   );
 };

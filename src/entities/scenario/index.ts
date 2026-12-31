@@ -30,3 +30,4 @@ export {
 } from "./model/testCodes";
 export type { IScenarioPageI18n } from "./model/types";
 export { RedirectPreview } from "./ui/RedirectPreview";
+export { ScenarioLinks } from "./ui/ScenarioLinks";

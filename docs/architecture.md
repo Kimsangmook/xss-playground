@@ -85,6 +85,7 @@
 - 입력: `CodeEditor`와 `EditorBar`를 함께 씁니다. CodeMirror는 칸이 화면에 보일 때 불러오고, 그 전이나 못 불러왔을 때는 textarea로 동작합니다.
 - 적은 글자를 고치지 않습니다. 태그 자동 닫기와 괄호 자동 완성을 켜지 않습니다. Tab은 들여쓰기이고, 키보드 사용자는 Esc 다음 Tab으로 나갑니다.
 - 색 구분은 `highlight.ts` 하나로 하고 색은 `tokens.css`의 `--editor-*`를 씁니다.
+- 읽기 전용 코드는 `syntax`로 문법을 고릅니다. 기본은 `html`이고 `javascript`, `jsx`, 색을 넣지 않는 `text`가 있습니다. 방어 방법 화면의 예시는 `_pages/defense/ui/CodeSample.tsx`가 이 모양으로 보여 줍니다.
 
 ## 시뮬레이터
 
@@ -143,6 +144,7 @@
 
 - 색, 글자 크기, 간격, 모서리는 `_app/styles/tokens.css`의 변수를 씁니다. 가짜 브라우저나 피싱 화면처럼 일부러 다른 모습을 흉내 내는 곳만 예외입니다.
 - 버튼, 카드, 배지, 안내, 코드 상자, 화면 머리는 `shared/ui` 부품을 씁니다.
+- 목차가 있는 긴 글(학습 노트, 방어 방법, 스킬)은 `Article`로 감싸고 목차는 `Toc`, 용어와 설명 목록은 `TermList`를 씁니다. 글에서 시나리오로 보내는 링크 줄은 `entities/scenario`의 `ScenarioLinks`를 씁니다.
 - 고르는 부품은 쓰임에 맞춥니다. 2~5개 가운데 하나는 `SegmentedControl`, 목록을 거르는 분류는 `ChipGroup`, 바로 거르는 검색은 `SearchField`를 씁니다. 묶음은 Tab 한 번으로 들어와 화살표 키로 옮깁니다.
 - 코드는 `CodeBlock`으로 보여 줍니다. 머리줄에 이름과 복사 단추를 두고, 긴 코드는 `maxLines`로 접습니다. `CopyButton`은 세 상태의 폭을 미리 잡아 옆 요소를 밀지 않습니다.
 - 움직임은 `--motion-hover`(160ms)와 `--motion-panel`(240ms)만 쓰고, transform과 opacity만 움직입니다. 장식을 위한 움직임은 넣지 않습니다. hover는 `@media (hover: hover)` 안에 둡니다.
