@@ -10,23 +10,24 @@ import { ArrivalReport } from "./ArrivalReport";
 import styles from "./Redirected.module.css";
 
 interface Props {
-  params: { locale: string };
-  searchParams?: Record<string, string | string[] | undefined>;
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export const generateMetadata = ({ params }: Props): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createRedirectedSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createRedirectedSeoMetadata(locale);
 };
 
-export const RedirectedPage = ({ params, searchParams = {} }: Props) => {
-  if (!isLocale(params.locale)) notFound();
-  const { locale } = params;
+export const RedirectedPage = async ({ params, searchParams }: Props) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = I18N[locale];
-  const { scenario } = getRedirectedContext(
-    searchParams.from,
-    searchParams.surface
-  );
+  const { from, surface } = await searchParams;
+  const { scenario } = getRedirectedContext(from, surface);
 
   if (!scenario) {
     return (

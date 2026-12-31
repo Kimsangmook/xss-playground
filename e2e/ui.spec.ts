@@ -183,3 +183,9 @@ test("시뮬레이터에 들어가도 메뉴가 움직이지 않는다", async (
     await browser.close();
   }
 });
+
+test("화면의 스타일이 공통 스타일보다 우선한다", async ({ page }) => {
+  // CSS를 불러오는 순서가 바뀌면 base.css가 화면별 여백과 크기를 덮어쓴다.
+  await page.goto("/ko/check");
+  await expect(page.locator(".main h2").nth(1)).toHaveCSS("margin-top", "0px");
+});

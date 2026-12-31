@@ -6,21 +6,25 @@ import { JsonLdScript } from "@/shared/ui";
 import { createSimulatorJsonLd, createSimulatorSeoMetadata } from "../seo";
 
 interface Props {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
-export const generateMetadata = ({ params }: Props): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createSimulatorSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createSimulatorSeoMetadata(locale);
 };
 
-export const SimulatorPage = ({ params }: Props) => {
-  if (!isLocale(params.locale)) notFound();
+export const SimulatorPage = async ({ params }: Props) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
 
   return (
     <>
-      <JsonLdScript data={createSimulatorJsonLd(params.locale)} />
-      <XssSimulationBoard locale={params.locale} />
+      <JsonLdScript data={createSimulatorJsonLd(locale)} />
+      <XssSimulationBoard locale={locale} />
     </>
   );
 };

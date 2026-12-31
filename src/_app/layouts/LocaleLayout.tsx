@@ -10,21 +10,22 @@ export const generateLocaleParams = () => LOCALES.map(locale => ({ locale }));
 
 interface ILayoutProps {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
-export const generateLocaleMetadata = ({
+export const generateLocaleMetadata = async ({
   params,
 }: {
-  params: { locale: string };
-}): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createLocaleBaseMetadata(params.locale);
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createLocaleBaseMetadata(locale);
 };
 
-export const LocaleLayout = ({ children, params }: ILayoutProps) => {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export const LocaleLayout = async ({ children, params }: ILayoutProps) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
 
   return (

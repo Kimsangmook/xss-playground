@@ -6,17 +6,21 @@ import { I18N } from "../i18n";
 import { createPrivacySeoMetadata } from "../seo";
 
 interface Props {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
-export const generateMetadata = ({ params }: Props): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createPrivacySeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createPrivacySeoMetadata(locale);
 };
 
-export const PrivacyPage = ({ params }: Props) => {
-  if (!isLocale(params.locale)) notFound();
-  const t = I18N[params.locale];
+export const PrivacyPage = async ({ params }: Props) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = I18N[locale];
 
   return (
     <Page width="prose">

@@ -8,7 +8,7 @@ import { useScenarioBody } from "../../model/useScenarioBody";
 export const TopRedirectLab = () => {
   const { lines, push, clear } = useLog();
   const autoFireSec = 5;
-  const timer = useRef<number>();
+  const timer = useRef<number>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 

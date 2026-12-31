@@ -12,7 +12,7 @@ simulator that really runs attack code inside an isolated sandbox iframe.
 
 ## Architecture
 
-- Framework: Next.js 14 App Router / React 18 / TypeScript strict mode
+- Framework: Next.js 16 App Router / React 19 / TypeScript strict mode
 - Structure: Feature-Sliced Design under `src/`; `app/` only re-exports pages.
   Read `docs/architecture.md` before adding or moving files
 - Styling: CSS Modules, design tokens in `src/_app/styles/tokens.css`, shared

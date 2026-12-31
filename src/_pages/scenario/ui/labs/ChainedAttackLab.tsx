@@ -13,7 +13,7 @@ const REDIRECT_DELAY = 1500;
 export const ChainedAttackLab = () => {
   const { lines, push, clear } = useLog();
   const [step, setStep] = useState<Step>("idle");
-  const timer = useRef<number | undefined>();
+  const timer = useRef<number>(undefined);
   const { locale, actions, log, text, scenarioPage } =
     useScenarioBody("chained-attack");
   const target = buildRedirectTarget("", locale, "chained-attack");

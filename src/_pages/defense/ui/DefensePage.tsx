@@ -32,12 +32,15 @@ import { DefenseTable } from "./DefenseTable";
 import styles from "./Defense.module.css";
 
 interface IProps {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
-export const generateMetadata = ({ params }: IProps): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createDefenseSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: IProps): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createDefenseSeoMetadata(locale);
 };
 
 /** 용어 단의 폭. 제목이 길어 학습 노트보다 넓게 둔다. */
@@ -47,9 +50,9 @@ const TERM_WIDTH = 220;
  * 목차가 있는 한 편의 글. 구역의 id는 `entities/scenario`의 TDefenseTopic과 같고,
  * 시나리오 상세가 그 id로 이리 보낸다. 코드는 글자로만 보여 주고 실행하지 않는다.
  */
-export const DefensePage = ({ params }: IProps) => {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export const DefensePage = async ({ params }: IProps) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = I18N[locale];
 
   /** 고친 뒤 같은 테스트 코드로 다시 확인하도록 시나리오로 보낸다. */
