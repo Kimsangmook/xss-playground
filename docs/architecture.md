@@ -129,7 +129,7 @@
 | `skills/LICENSE`, `skills/README.md` | 이 폴더에만 적용되는 MIT와 안내                         |
 
 - 사이트는 두 파일을 `_pages/skills`에서 빌드할 때 읽어 `/{locale}/skills` 화면에 글자로 보여 주고, `/skills/xss-check/SKILL.md`, `/skills/agents/xss-reviewer.md` 주소로 원문(`text/plain`, `nosniff`)을 내줍니다. 원본은 `skills/`뿐이고 복사본을 두지 않습니다.
-- 내주는 파일은 `_pages/skills/model/files.ts`의 두 개로 고정합니다. 요청에서 온 값으로 경로를 만들지 않습니다. 주소에 점이 있어 `middleware.ts`가 언어 주소로 보내지 않습니다.
+- 내주는 파일은 `_pages/skills/model/files.ts`의 두 개로 고정합니다. 요청에서 온 값으로 경로를 만들지 않습니다. 주소에 점이 있어 `proxy.ts`가 언어 주소로 보내지 않습니다.
 - Claude 플러그인도 같은 원본을 쓰고, OpenAI Codex CLI도 이 `.claude-plugin/`을 그대로 읽습니다. Codex용 파일을 따로 두지 않습니다. 플러그인 폴더가 `skills/`라서 복사본이 없습니다. `SKILL.md`의 버전을 올리면 `plugin.json`의 `version`도 같이 올려야 설치한 사람이 새 버전을 받습니다. 플러그인 이름 `xss-playground`는 바꾸면 이미 설치한 사람에게서 사라지므로 바꾸지 않습니다. 고친 뒤 `claude plugin validate .`와 `claude plugin validate ./skills --profile directory --strict`로 확인합니다.
 - 공식 디렉터리는 플러그인 폴더의 코드 파일과 에이전트의 `skills:` 항목을 받지 않습니다. 그래서 평가 예제는 `evals/`에 두고, 에이전트는 시작할 때 Skill 도구로 스킬을 직접 불러옵니다.
 - 스킬 화면에서 받아 간 방법은 GA 이벤트로 남깁니다. 다운로드는 `skill_download`, 복사는 `skill_copy`이고, `file_name`(`SKILL.md`, `xss-reviewer.md`, `install-command`, `plugin-command`, `plugin-repo`, `codex-command`, `skills-cli-command`, `prompt-1`…)과 `method`(`button`은 단추, `selection`은 직접 선택한 복사)를 붙입니다. 복사한 글은 보내지 않습니다. `curl`로 받은 것은 브라우저를 거치지 않아 남지 않습니다.
@@ -186,7 +186,7 @@
 
 - 여러 화면이 쓰는 문구는 `shared/i18n/{ko,en,ja,zh}.ts`, 한 화면이나 기능만 쓰는 문구는 그 조각의 `i18n/`에 둡니다.
 - `tests/i18n.test.ts`가 네 언어의 키, 자리표시자, 번역되지 않은 문장을 검사합니다. 변수나 함수로 조립한 문구 표는 자동으로 읽지 못하므로, 새로 만들면 검사가 실패합니다. 그때 테스트의 목록에 직접 추가합니다.
-- 언어 전환 링크를 누르면 고른 언어를 `lang` 쿠키에 1년 동안 기억합니다. `middleware.ts`는 이 쿠키와 주소의 언어가 다르면 고른 언어의 같은 화면으로 보냅니다. 쿠키가 없으면 주소의 언어를 그대로 보여 주므로 검색 로봇은 영향을 받지 않습니다. 언어 전환 링크는 미리 받아 두지 않습니다(`prefetch={false}`). 미리 받으면 고르기 전의 언어로 보내진 결과가 남습니다.
+- 언어 전환 링크를 누르면 고른 언어를 `lang` 쿠키에 1년 동안 기억합니다. `proxy.ts`는 이 쿠키와 주소의 언어가 다르면 고른 언어의 같은 화면으로 보냅니다. 쿠키가 없으면 주소의 언어를 그대로 보여 주므로 검색 로봇은 영향을 받지 않습니다. 언어 전환 링크는 미리 받아 두지 않습니다(`prefetch={false}`). 미리 받으면 고르기 전의 언어로 보내진 결과가 남습니다.
 
 ## 검색 노출
 

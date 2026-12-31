@@ -7,19 +7,22 @@ import { createScenarioJsonLd, createScenarioSeoMetadata } from "../seo";
 import { ScenarioContent } from "./ScenarioContent";
 
 interface Props {
-  params: { locale: string; slug: string };
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export const generateStaticParams = () =>
   SCENARIOS.map(({ slug }) => ({ slug }));
 
-export const generateMetadata = ({ params }: Props): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createScenarioSeoMetadata(params.locale, params.slug);
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
+  return createScenarioSeoMetadata(locale, slug);
 };
 
-export const ScenarioPage = ({ params }: Props) => {
-  const { locale, slug } = params;
+export const ScenarioPage = async ({ params }: Props) => {
+  const { locale, slug } = await params;
   if (!isLocale(locale) || !findScenario(slug)) notFound();
 
   return (

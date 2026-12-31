@@ -10,18 +10,21 @@ import { createLearnJsonLd, createLearnSeoMetadata } from "../seo";
 import styles from "./Learn.module.css";
 
 interface IProps {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
-export const generateMetadata = ({ params }: IProps): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createLearnSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: IProps): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createLearnSeoMetadata(locale);
 };
 
 /** 목차가 있는 한 편의 글. 홈과 포럼이 #threats, #by-output, #sanitize로 이리 보낸다. */
-export const LearnPage = ({ params }: IProps) => {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export const LearnPage = async ({ params }: IProps) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = I18N[locale];
 
   const sections = [

@@ -23,7 +23,7 @@ import styles from "./Home.module.css";
 import { ScenarioCatalog } from "./ScenarioCatalog";
 
 interface Props {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
 interface ILinkListProps {
@@ -45,14 +45,17 @@ const LinkList = ({ links }: ILinkListProps) => (
   </p>
 );
 
-export const generateMetadata = ({ params }: Props): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createHomeSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createHomeSeoMetadata(locale);
 };
 
-export const HomePage = ({ params }: Props) => {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export const HomePage = async ({ params }: Props) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const copy = homeCopy[locale];
 

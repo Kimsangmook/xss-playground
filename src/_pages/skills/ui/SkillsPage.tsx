@@ -28,7 +28,7 @@ import styles from "./Skills.module.css";
 import { TrackedCodeBlock } from "./TrackedCodeBlock";
 
 interface IProps {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
 /** 접어 둔 원문에서 먼저 보이는 줄 수. frontmatter가 다 들어온다. */
@@ -37,18 +37,21 @@ const PREVIEW_LINES = 9;
 /** 보고서 예시가 가리키는 시나리오 */
 const REPORT_SCENARIO = "dom-innerhtml-sink";
 
-export const generateMetadata = ({ params }: IProps): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createSkillsSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: IProps): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createSkillsSeoMetadata(locale);
 };
 
 /**
  * 공유용 스킬과 에이전트를 받아 가는 화면. 원문은 `skills/`에서 읽어 글자로만
  * 보여 주고, 같은 내용을 `/skills/...` 주소로도 내준다. 광고는 두지 않는다.
  */
-export const SkillsPage = ({ params }: IProps) => {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export const SkillsPage = async ({ params }: IProps) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = I18N[locale];
 
   return (

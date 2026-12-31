@@ -254,8 +254,7 @@ describe("공유용 스킬", () => {
 
   it("화면이 읽는 두 파일을 배포 묶음에 넣는다", () => {
     // 로컬에는 skills/가 늘 있어 빠져도 티가 나지 않고, 배포에서만 500이 난다.
-    const included =
-      nextConfig.experimental?.outputFileTracingIncludes?.["/*/skills"];
+    const included = nextConfig.outputFileTracingIncludes?.["/*/skills"];
     expect(included).toEqual(
       Object.values(SHARED_FILES).map(({ source }) => `./${source}`)
     );

@@ -9,10 +9,6 @@ import {
 } from "@/shared/config";
 import { Analytics } from "../analytics/Analytics";
 import { isTracked } from "../analytics/isTracked";
-import "../styles/tokens.css";
-import "../styles/base.css";
-import "../styles/navigation.css";
-import "../styles/embed.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,9 +48,13 @@ try { if (window.self !== window.top) document.documentElement.classList.add('em
 catch (e) { document.documentElement.classList.add('embed'); }
 `;
 
-export const RootLayout = ({ children }: { children: React.ReactNode }) => {
-  // middleware 에서 주입한 x-locale 헤더로 SSR 시점부터 html lang 을 정확히 잡는다.
-  const requestHeaders = headers();
+export const RootLayout = async ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  // proxy 에서 주입한 x-locale 헤더로 SSR 시점부터 html lang 을 정확히 잡는다.
+  const requestHeaders = await headers();
   const headerLocale = requestHeaders.get("x-locale") as Locale | null;
   const pathname = requestHeaders.get("x-pathname") ?? "";
   const lang =

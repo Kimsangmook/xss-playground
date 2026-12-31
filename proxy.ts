@@ -51,7 +51,7 @@ const getRefererLocale = (req: NextRequest): Locale | null => {
   }
 };
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (pathname === "/embed" || pathname.startsWith("/embed/")) {

@@ -12,19 +12,20 @@ export const generateStaticParams = () =>
   }));
 
 interface IProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
-export const generateMetadata = ({ params }: IProps): Metadata =>
-  createEmbedSeoMetadata(params.slug);
+export const generateMetadata = async ({ params }: IProps): Promise<Metadata> =>
+  createEmbedSeoMetadata((await params).slug);
 
-export const EmbedPage = ({ params }: IProps) => {
-  if (!findScenario(params.slug)) notFound();
-  const requestedLocale = headers().get("x-locale") as Locale | null;
+export const EmbedPage = async ({ params }: IProps) => {
+  const { slug } = await params;
+  if (!findScenario(slug)) notFound();
+  const requestedLocale = (await headers()).get("x-locale") as Locale | null;
   const locale =
     requestedLocale && LOCALES.includes(requestedLocale)
       ? requestedLocale
       : DEFAULT_LOCALE;
 
-  return <EmbedScenarioRouter slug={params.slug} locale={locale} />;
+  return <EmbedScenarioRouter slug={slug} locale={locale} />;
 };

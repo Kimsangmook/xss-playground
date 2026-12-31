@@ -9,20 +9,23 @@ import { IssueList } from "./IssueList";
 import { I18N } from "../i18n";
 
 interface IProps {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
 /** 포럼으로 노출할 라벨. 이 라벨이 붙은 GitHub 이슈만 가져온다. */
 const FORUM_ISSUE_LABEL = "discussion";
 
-export const generateMetadata = ({ params }: IProps): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createForumSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: IProps): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createForumSeoMetadata(locale);
 };
 
-export const ForumPage = ({ params }: IProps) => {
-  if (!isLocale(params.locale)) notFound();
-  const locale = params.locale;
+export const ForumPage = async ({ params }: IProps) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = I18N[locale];
   const repoInfo = parseGithubRepoUrl(SOCIAL.githubRepo);
 

@@ -7,18 +7,21 @@ import { createCheckJsonLd, createCheckSeoMetadata } from "../seo";
 import { ServiceCheck } from "./ServiceCheck";
 
 interface Props {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }
 
-export const generateMetadata = ({ params }: Props): Metadata => {
-  if (!isLocale(params.locale)) return {};
-  return createCheckSeoMetadata(params.locale);
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return createCheckSeoMetadata(locale);
 };
 
 /** 서비스에 있는 기능을 골라 테스트 코드로 확인하고, 결과를 정리하는 화면 */
-export const CheckPage = ({ params }: Props) => {
-  if (!isLocale(params.locale)) notFound();
-  const { locale } = params;
+export const CheckPage = async ({ params }: Props) => {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = I18N[locale];
 
   return (

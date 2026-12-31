@@ -10,14 +10,17 @@ const nextConfig = {
   reactStrictMode: true,
   // 스킬 화면은 요청마다 그려지며 skills/의 원문을 읽는다. 경로를 실행 중에 만들어
   // Next가 스스로 찾지 못하므로, 배포 묶음에 두 파일을 직접 넣는다.
-  experimental: {
-    outputFileTracingIncludes: {
-      "/*/skills": [
-        "./skills/xss-check/SKILL.md",
-        "./skills/agents/xss-reviewer.md",
-      ],
-    },
+  outputFileTracingIncludes: {
+    "/*/skills": [
+      "./skills/xss-check/SKILL.md",
+      "./skills/agents/xss-reviewer.md",
+    ],
   },
+  // 로컬 도메인으로 연 개발 서버가 자기 자원을 막지 않게 한다.
+  allowedDevOrigins: ["local.xss-playground.com"],
+  // 개발 서버가 AGENTS.md를 만들지 않게 한다. 작업 안내는 CLAUDE.md 하나로 둔다.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   // 미리보기와 로컬에서는 광고를 띄우지 않아 잘못된 노출이 쌓이지 않게 한다.
   // 광고 계정 ID는 ads.txt에도 공개되는 값이다.
   env: {
@@ -64,7 +67,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        // locale prefix 없이 들어온 경우도 처리 (middleware 가 locale 붙이기 전에 가로채지지 않음)
+        // locale prefix 없이 들어온 경우도 처리 (proxy 가 locale 붙이기 전에 가로채지지 않음)
         source: "/embed-helper",
         destination: "/simulator",
         permanent: true,

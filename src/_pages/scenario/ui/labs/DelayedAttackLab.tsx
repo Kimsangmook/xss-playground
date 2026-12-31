@@ -23,7 +23,7 @@ export const DelayedAttackLab = () => {
   const [origin, setOrigin] = useState(SITE_URL);
   const t = SCENARIO_I18N["delayed-attack"][locale];
   const [showTarget, setShowTarget] = useState(false);
-  const timer = useRef<number | undefined>();
+  const timer = useRef<number>(undefined);
   const target = buildRedirectTarget("", locale, "delayed-attack");
   const actions: { key: Action; label: string }[] = [
     { key: "top-redirect", label: t.text?.actionTopRedirect ?? "top-redirect" },
