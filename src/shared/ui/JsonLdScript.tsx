@@ -1,3 +1,5 @@
+import { toScriptJson } from "@/shared/lib";
+
 export type TJsonLd = Record<string, unknown> | Record<string, unknown>[];
 
 interface IJsonLdScriptProps {
@@ -7,6 +9,6 @@ interface IJsonLdScriptProps {
 export const JsonLdScript = ({ data }: IJsonLdScriptProps) => (
   <script
     type="application/ld+json"
-    dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    dangerouslySetInnerHTML={{ __html: toScriptJson(data) }}
   />
 );
