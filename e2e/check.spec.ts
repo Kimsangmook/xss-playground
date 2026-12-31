@@ -95,12 +95,12 @@ test("표시한 결과로 막는 법과 AI 요청을 정리하고 결과는 보�
   await mark("post", "실행됨");
   await expect(summary).toContainText("3곳 중 1곳에서 실행됐습니다");
   await expect(
-    page.getByRole("link", { name: "댓글, 게시글: 막는 법 보기" })
+    page.getByRole("link", { name: "댓글, 게시글: 방어 방법 보기" })
   ).toHaveAttribute("href", "/ko/scenarios/event-handler-attribute#defense");
 
   const prompt = page.getByTestId("check-prompt");
   await expect(prompt).toContainText("실행된 곳:\n- 댓글, 게시글");
-  await page.getByRole("button", { name: "요청 복사" }).click();
+  await page.getByRole("button", { name: "프롬프트 복사" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     await prompt.textContent()
   );
@@ -114,7 +114,7 @@ test("표시한 결과로 막는 법과 AI 요청을 정리하고 결과는 보�
   // 기능을 모두 빼면 결과 대신 안내를 보여 준다.
   for (const box of await page.getByRole("checkbox").all()) await box.uncheck();
   await expect(summary).toHaveCount(0);
-  await expect(page.getByText("하나 이상 골라 주세요")).toBeVisible();
+  await expect(page.getByText("하나 이상 선택해 주세요")).toBeVisible();
 });
 
 test("업로드 점검은 SVG 파일을 내려받는다", async ({ page }) => {
@@ -122,7 +122,7 @@ test("업로드 점검은 SVG 파일을 내려받는다", async ({ page }) => {
   await page.getByRole("checkbox", { name: /파일 업로드/ }).check();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "SVG 파일 받기" }).click(),
+    page.getByRole("button", { name: "SVG 파일 다운로드" }).click(),
   ]);
   expect(download.suggestedFilename()).toBe("xss-playground-test.svg");
 });

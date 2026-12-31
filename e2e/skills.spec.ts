@@ -24,7 +24,7 @@ const TITLES = {
   ko: "XSS 점검 스킬",
   en: "XSS check skill",
   ja: "XSS チェックスキル",
-  zh: "XSS 检查技能",
+  zh: "XSS 检测技能",
 };
 
 for (const [locale, title] of Object.entries(TITLES)) {
@@ -150,7 +150,7 @@ test("쓰는 도구를 고르면 그 설치 방법만 보이고 아래 내용은
   // ChatGPT 안내의 링크는 접어 둔 파일을 펼친다.
   await picker.getByRole("button", { name: "다른 도구" }).click();
   await expect(page.getByTestId("file-skill")).toBeHidden();
-  await page.getByRole("link", { name: "SKILL.md 받기" }).click();
+  await page.getByRole("link", { name: "SKILL.md 다운로드" }).click();
   await expect(page.getByTestId("file-skill")).toBeVisible();
 });
 

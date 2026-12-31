@@ -40,20 +40,20 @@ export const en: IDictionary = {
     aboutHeading: "About",
     aboutBody: [
       "I’m Sangmook Kim, a frontend developer. I built this playground to help developers trace XSS data flows and study rendering defenses.",
-      "In the simulator, attack code really runs inside an isolated iframe, and you can change the output position and defense to compare the results.",
+      "In the simulator, the attack code actually runs inside an isolated iframe, and you can switch the output context and the defense to compare results.",
     ],
     contact: "Contact",
-    intentHeading: "Project intent",
+    intentHeading: "About the project",
     intentBody: [
-      "Embed scenarios show simulated outcomes in a log when you select an action. Some scenarios let you open an internal destination preview.",
-      "The default iframe sandbox allows script execution so the simulation interface can run.",
+      "Embedded scenarios log the simulated outcome when you trigger an action. Some also let you preview the in-site destination page.",
+      "The copied iframe’s default sandbox allows scripts so the simulation UI can run.",
     ],
     scenariosHeading: "Scenarios",
-    contributingHeading: "Contributing (Issues / PRs)",
+    contributingHeading: "Contributing",
     contributingBody: [
       "This project is source-available, not open-source. The code is public for review and contributions, but forking the project to run a separate deployment, mirror, or commercial service is not permitted.",
       "Ideas, bug reports, translation fixes, and new scenarios are welcome. Open an Issue first; if the change is accepted in principle you can be added as a collaborator and push a branch directly to this repository instead of a long-lived fork.",
-      "Full policy lives in LICENSE and CONTRIBUTING.md.",
+      "See LICENSE and CONTRIBUTING.md for the full policy.",
     ],
     contributingLinks: [
       {
@@ -82,7 +82,7 @@ export const en: IDictionary = {
     scriptsOnly: 'sandbox="allow-scripts"',
     fullSandbox: 'sandbox="" (strictest)',
     sopBlocks:
-      "This scenario is blocked directly by Same-Origin Policy, independent of sandbox.",
+      "The same-origin policy blocks this scenario on its own, regardless of sandbox.",
     works: "works",
     blocked: "blocked",
     partial: "partial",
@@ -93,7 +93,7 @@ export const en: IDictionary = {
     htmlSurfaceTitle: "What to check in HTML output",
     domSurfaceTitle: "What to check in DOM updates",
     surfaceDescription:
-      "This scenario tests how user input is rendered into HTML / DOM, not iframe sandbox behavior.",
+      "This scenario tests how user input is rendered into HTML or the DOM, not iframe sandbox behavior.",
     copySnippet: "Copy snippet",
   },
   categories: {

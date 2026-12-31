@@ -58,7 +58,7 @@ test("상세 화면의 복사와 다운로드를 종류별로 남긴다", async 
   await page.keyboard.press("ControlOrMeta+C");
   await Promise.all([
     page.waitForEvent("download"),
-    panel.getByRole("button", { name: "테스트 파일 받기" }).click(),
+    panel.getByRole("button", { name: "테스트 파일 다운로드" }).click(),
   ]);
   await page.locator("#embed summary").click();
   await page

@@ -51,7 +51,7 @@ test("막는 법은 테스트 코드 옆에, 좁은 화면에서는 바로 아�
   await page.goto("/ko/scenarios/top-redirect");
   const defense = page.locator("#defense");
   await expect(defense.getByRole("heading", { level: 2 })).toHaveText(
-    "막는 법"
+    "방어 방법"
   );
   expect(await defense.getByRole("listitem").count()).toBeGreaterThanOrEqual(2);
   await expect(defense.getByRole("table")).toBeVisible();
@@ -133,7 +133,7 @@ test("홈의 예전 앵커가 남아 있고 막는 법 링크가 학습 노트�
   await page.goto("/ko");
   await expect(page.locator("#scenarios")).toBeVisible();
   const defense = page.locator("#defense-scenarios");
-  await expect(defense.getByRole("heading")).toHaveText("막는 법");
+  await expect(defense.getByRole("heading")).toHaveText("방어 방법");
   const links = defense.getByRole("link");
   await expect(links).toHaveCount(4);
   const hrefs = await links.evaluateAll(items =>
@@ -222,7 +222,7 @@ test("포럼은 외부 글의 기호를 걷어 내고 글자로만 보여 준다
 
   // 규칙은 토론 목록 아래에 하나로 모은다.
   const headings = await page.locator("main h2").allInnerTexts();
-  expect(headings).toEqual(["열린 토론", "글 쓰기 전에"]);
+  expect(headings).toEqual(["열린 토론", "글 작성 전에"]);
   await expect(
     page.locator("#before-writing + ul").getByRole("listitem")
   ).toHaveCount(7);

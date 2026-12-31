@@ -162,7 +162,7 @@ test("sandbox iframe 안에서 도착하면 바깥 이동이 막혔다고 알린
     { attribute: `src="${site.publish(code)}"`, place: site.origin },
     {
       attribute: `srcdoc="${srcdoc}"`,
-      place: "내 컴퓨터의 파일 또는 격리된 iframe",
+      place: "로컬 파일 또는 격리된 iframe",
     },
   ];
   for (const { attribute, place } of cases) {

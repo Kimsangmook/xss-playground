@@ -8,15 +8,15 @@ import { SCENARIO_EMBEDS } from "./scenarioEmbeds";
 /** iframe이 아니라 HTML/DOM 출력 위치를 다루는 시나리오의 안내 */
 const NO_EMBED = {
   ko: {
-    body: "이 시나리오는 iframe이 아니라 입력을 출력하는 자리에서 확인합니다.",
+    body: "이 시나리오는 iframe이 아니라 입력값이 출력되는 위치에서 확인합니다.",
     link: "테스트 코드 보기",
   },
   en: {
-    body: "Test this scenario where your page outputs user input, not in an iframe.",
+    body: "Test this scenario where your page renders user input, not in an iframe.",
     link: "See the test code",
   },
   ja: {
-    body: "このシナリオは iframe ではなく、入力を出力する場所で確認します。",
+    body: "このシナリオは iframe ではなく、入力値の出力箇所で確認します。",
     link: "テストコードを見る",
   },
   zh: {

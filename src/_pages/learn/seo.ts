@@ -11,14 +11,14 @@ export const createLearnSeoMetadata = (locale: Locale) => {
   const titleByLocale: Record<Locale, string> = {
     ko: "XSS 학습 노트와 방어 체크리스트",
     en: "XSS Learning Notes and Defense Checklist",
-    ja: "XSS 学習ノートと防御チェックリスト",
-    zh: "XSS 学习笔记与防护清单",
+    ja: "XSS 学習ノートと対策チェックリスト",
+    zh: "XSS 学习笔记与防御清单",
   };
   const descriptionByLocale: Record<Locale, string> = {
-    ko: "PayloadsAllTheThings, OWASP, MDN 자료를 바탕으로 XSS 공격 표면과 방어 정책을 실무 체크리스트로 정리한 학습 페이지입니다.",
-    en: "A practical XSS learning page that summarizes attack surfaces and defense policies from PayloadsAllTheThings, OWASP, and MDN.",
-    ja: "PayloadsAllTheThings、OWASP、MDN を参考に XSS の攻撃面と防御ポリシーを実務チェックリストとして整理した学習ページです。",
-    zh: "基于 PayloadsAllTheThings、OWASP 与 MDN 整理 XSS 攻击面和防护策略的实践学习页。",
+    ko: "PayloadsAllTheThings, OWASP, MDN 자료를 바탕으로 XSS 공격면과 방어 방법을 실무 체크리스트로 정리한 학습 페이지입니다.",
+    en: "A practical XSS guide that maps attack surfaces and defenses, based on PayloadsAllTheThings, OWASP, and MDN.",
+    ja: "PayloadsAllTheThings、OWASP、MDN を参考に XSS の攻撃面と対策を実務向けチェックリストとして整理した学習ページです。",
+    zh: "基于 PayloadsAllTheThings、OWASP 与 MDN 梳理 XSS 攻击面和防御方法的实战学习页。",
   };
 
   return createSeoMetadata({

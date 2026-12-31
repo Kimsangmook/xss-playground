@@ -45,7 +45,7 @@ export const ko: IDictionary = {
     contact: "문의",
     intentHeading: "프로젝트 의도",
     intentBody: [
-      "임베드 시나리오는 버튼을 누르면 예상 동작을 모의 로그로 표시합니다. 일부 시나리오에서는 내부 도착 화면을 직접 열어 예상 결과를 미리 볼 수 있습니다.",
+      "임베드 시나리오는 버튼을 누르면 예상 동작을 모의 로그로 표시합니다. 일부 시나리오에서는 사이트 내부의 도착 페이지를 직접 열어 예상 결과를 미리 볼 수 있습니다.",
       "복사한 iframe은 시뮬레이션 UI를 구동할 수 있도록 기본 샌드박스에서 스크립트 실행을 허용합니다.",
     ],
     scenariosHeading: "시나리오",
@@ -93,7 +93,7 @@ export const ko: IDictionary = {
     htmlSurfaceTitle: "HTML 출력에서 확인할 것",
     domSurfaceTitle: "DOM 조작에서 확인할 것",
     surfaceDescription:
-      "iframe이 아니라 사용자 입력이 HTML이나 DOM으로 출력되는 자리를 검증합니다.",
+      "iframe이 아니라 사용자 입력이 HTML이나 DOM으로 출력되는 위치를 검증합니다.",
     copySnippet: "임베드 코드 복사",
   },
   categories: {

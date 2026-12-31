@@ -30,14 +30,14 @@ interface IPageText extends IScenarioPageI18n {
 const ko: IPageText = {
   title: "팝업 남발 (window.open)",
   summary:
-    "window.open으로 새 창을 열어 팝업 차단, allow-popups, opener를 이용한 탭 바꿔치기를 확인합니다.",
+    "window.open으로 새 창을 열어 팝업 차단, allow-popups, opener를 이용한 탭내빙(tabnabbing)을 확인합니다.",
   actionsHeading: "실행",
   explanationHeading: "해설",
   buttons: {
     self: "이 페이지를 새 창으로 열기",
-    external: "확인 화면을 새 창으로 열기",
+    external: "확인 페이지를 새 창으로 열기",
     flood: "여러 개 동시 열기",
-    tabnab: "opener 탭 바꿔치기 설명",
+    tabnab: "opener 탭내빙 설명",
     clearLog: "로그 초기화",
   },
   log: {
@@ -58,7 +58,7 @@ const ko: IPageText = {
     blocked: "차단됨: {message}",
   },
   explanation: [
-    "브라우저는 사용자 동작 없는 window.open을 막지만, 사용자가 iframe 영역을 누른 직후에는 보통 허용합니다.",
+    "브라우저는 사용자 제스처 없는 window.open을 차단하지만, 사용자가 iframe 영역을 클릭한 직후에는 보통 허용합니다.",
     "새 창이 부모와 같은 origin이면 opener로 부모를 직접 조작할 수 있습니다. 다른 origin이어도 <code>opener.location</code> 변경은 허용된다는 점에 주의하세요.",
   ],
   defense: [
@@ -68,9 +68,9 @@ const ko: IPageText = {
 };
 
 const en: IPageText = {
-  title: "popup / window.open spam",
+  title: "Popup spam (window.open)",
   summary:
-    "Open new windows with window.open and inspect popup blocking, allow-popups, opener, and tabnabbing boundaries.",
+    "Open new windows with window.open and see how popup blocking, allow-popups, and opener-based tabnabbing behave.",
   actionsHeading: "Run",
   explanationHeading: "Explanation",
   buttons: {
@@ -91,18 +91,18 @@ const en: IPageText = {
       "Try three window.open calls (browsers usually block all but the first)",
     floodItem: "[{n}] {result}",
     tabnab1:
-      "Attack: open a new tab, then if it has no rel=noopener, opener.location can be replaced (tabnabbing)",
+      "Attack: a tab opened without rel=noopener can rewrite opener.location (tabnabbing)",
     tabnab2:
-      "(Real tabnabbing happens inside the new tab; cannot be demoed from this page.)",
+      "(Tabnabbing happens inside the new tab, so it isn't reproduced on this page.)",
     popupBlocked: "popup blocked",
     blocked: "blocked: {message}",
   },
   explanation: [
     "Browsers block window.open without a user gesture, but right after the user clicks anything in the iframe it typically goes through.",
-    "If the popup is same-origin with its opener, opener-based tabnabbing is possible. Cross-origin parents are largely safe — but <code>opener.location</code> writes are allowed even cross-origin.",
+    "If the popup is same-origin with its opener, it can script the opener directly. Even cross-origin, writes to <code>opener.location</code> are still allowed.",
   ],
   defense: [
-    "Without <code>allow-popups</code> in <code>sandbox</code>, popups are blocked. If you allow arbitrary-host iframes, drop this keyword.",
+    "Without <code>allow-popups</code> in <code>sandbox</code>, popups are blocked. If you allow iframes from arbitrary hosts, leave this keyword out.",
     "If you need <code>allow-popups</code>, do not also grant <code>allow-popups-to-escape-sandbox</code>. Without it, the new window inherits the same sandbox restrictions.",
   ],
 };
@@ -110,14 +110,14 @@ const en: IPageText = {
 const ja: IPageText = {
   title: "ポップアップの乱発（window.open）",
   summary:
-    "window.open で新しいウィンドウを開き、ポップアップブロック、allow-popups、opener を使ったタブのすり替えを確認します。",
+    "window.open で新しいウィンドウを開き、ポップアップブロック、allow-popups、opener を使ったタブナビング（tabnabbing）を確認します。",
   actionsHeading: "実行",
   explanationHeading: "解説",
   buttons: {
     self: "このページを新しいウィンドウで開く",
     external: "確認ページを新しいウィンドウで開く",
     flood: "複数を同時に開く",
-    tabnab: "opener によるタブのすり替えの説明",
+    tabnab: "opener によるタブナビングの説明",
     clearLog: "ログをクリア",
   },
   log: {
@@ -128,7 +128,7 @@ const ja: IPageText = {
     openerLinked:
       "新しいウィンドウと親は opener でつながっています。noopener がないと window.opener にアクセスできます。",
     floodIntro:
-      "window.open を 3 回連続で試行（通常ブラウザーは最初以外をブロック）",
+      "window.open を 3 回連続で試行（通常ブラウザは最初以外をブロック）",
     floodItem: "[{n}] {result}",
     tabnab1:
       "攻撃の流れ: noopener なしで新しいタブを開くと、そのタブが opener.location を変更できます（tabnabbing）。",
@@ -137,7 +137,7 @@ const ja: IPageText = {
     blocked: "ブロックされました: {message}",
   },
   explanation: [
-    "ブラウザーはユーザー操作のない window.open をブロックしますが、ユーザーが iframe をクリックした直後は許可されることがよくあります。",
+    "ブラウザはユーザー操作のない window.open をブロックしますが、ユーザーが iframe をクリックした直後は許可されることがよくあります。",
     "新しいウィンドウが親と同じオリジンなら、opener を通じて親を直接操作できます。異なるオリジンでも <code>opener.location</code> の変更は許可される点に注意してください。",
   ],
   defense: [
@@ -147,16 +147,16 @@ const ja: IPageText = {
 };
 
 const zh: IPageText = {
-  title: "滥开弹窗（window.open）",
+  title: "弹窗滥用（window.open）",
   summary:
-    "用 window.open 打开新窗口，检查弹窗拦截、allow-popups，以及通过 opener 替换标签页的问题。",
+    "用 window.open 打开新窗口，观察弹窗拦截、allow-popups，以及基于 opener 的标签页劫持（tabnabbing）。",
   actionsHeading: "执行",
   explanationHeading: "说明",
   buttons: {
     self: "在新窗口中打开本页面",
     external: "在新窗口中打开确认页面",
     flood: "同时打开多个",
-    tabnab: "说明如何通过 opener 替换标签页",
+    tabnab: "opener 标签页劫持说明",
     clearLog: "清空日志",
   },
   log: {
@@ -175,11 +175,11 @@ const zh: IPageText = {
     blocked: "已拦截: {message}",
   },
   explanation: [
-    "浏览器会阻止没有用户操作的 window.open，但用户刚点击过 iframe 区域时通常会允许。",
+    "浏览器会拦截没有用户手势的 window.open，但用户刚点击过 iframe 区域时通常会允许。",
     "如果新窗口与父页面同源，就能通过 opener 直接操作父页面。请注意，即使跨源，也允许修改 <code>opener.location</code>。",
   ],
   defense: [
-    "<code>sandbox</code> 中没有 <code>allow-popups</code> 时会被拦截。如果允许任意主机的 iframe，请去掉该关键字。",
+    "<code>sandbox</code> 中没有 <code>allow-popups</code> 时会被拦截。如果允许嵌入任意域名的 iframe，请去掉该关键字。",
     "如果需要 <code>allow-popups</code>，也不要授予 <code>allow-popups-to-escape-sandbox</code>。没有该值时，新窗口会继承相同的 sandbox 限制。",
   ],
 };

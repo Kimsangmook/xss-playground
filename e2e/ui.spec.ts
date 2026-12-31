@@ -42,7 +42,7 @@ test("검색 창의 Esc는 검색어를 먼저 지우고, 다시 누르면 닫�
   const input = dialog.getByRole("combobox");
   await input.fill("없는시나리오");
   await expect(dialog.getByRole("status")).toHaveText(
-    "맞는 시나리오가 없습니다."
+    "일치하는 시나리오가 없습니다."
   );
   await page.keyboard.press("Escape");
   await expect(dialog).toBeVisible();
