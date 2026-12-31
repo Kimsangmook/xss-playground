@@ -175,7 +175,6 @@
   min-height: 140px;
 }
 
-.panelHead,
 .resultHead {
   display: flex;
   flex: none;
@@ -185,11 +184,11 @@
   padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3);
 }
 
-.panelHead h2 {
-  margin-right: auto;
+.compose > .panel {
+  overflow: hidden;
 }
 
-.panelHead kbd {
+.compose kbd {
   border-color: transparent;
   background: rgba(7, 26, 48, 0.16);
   color: inherit;
@@ -211,33 +210,8 @@
   content: "●";
 }
 
-.editorWrap {
+.editor {
   flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-radius: 0 0 var(--r-lg) var(--r-lg);
-}
-
-.editor,
-.editorLoading {
-  height: 100%;
-  font-size: var(--fs-sm);
-}
-
-.editorLoading {
-  padding: var(--sp-3);
-  background: #282c34;
-  color: var(--text-dim);
-}
-
-.editor :global(.cm-editor) {
-  height: 100%;
-}
-
-.editor :global(.cm-scroller) {
-  font-family: var(--font-mono);
-  line-height: 1.55;
 }
 
 /* 설정: 세 묶음을 한 줄에 두고, 아래 줄에 고른 값이 하는 일을 적는다. */
@@ -304,27 +278,6 @@
 .source {
   flex: 3 1 0;
   min-height: 120px;
-}
-
-.source pre {
-  flex: 1;
-  min-height: 0;
-  margin: 0;
-  padding: var(--sp-3);
-  overflow: auto;
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0 0 var(--r-lg) var(--r-lg);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* 입력이 들어간 자리: 색과 밑줄로 함께 알린다. */
-.source mark {
-  border-bottom: 2px solid var(--warn);
-  border-radius: 2px;
-  background: var(--warn-soft);
-  color: var(--text);
 }
 
 /* 오른쪽: 실행 결과 */
@@ -753,6 +706,11 @@
 }
 
 @media (max-width: 760px) {
+  /* 탭 이름이 잘리지 않게 자판 안내는 뺀다. */
+  .compose kbd {
+    display: none;
+  }
+
   .panes {
     grid-auto-flow: row;
   }

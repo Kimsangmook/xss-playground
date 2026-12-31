@@ -10,7 +10,10 @@ import {
 import type { Locale } from "@/shared/config";
 import { useLocale } from "@/shared/i18n";
 import styles from "./CodeBlock.module.css";
+import { CodeLines } from "./CodeLines";
 import { CopyButton } from "./CopyButton";
+import editorStyles from "./Editor.module.css";
+import { EditorBar, ReadOnlyStatus } from "./EditorChrome";
 import { Icon } from "./Icon";
 
 const TEXT: Record<Locale, { showAll: string; collapse: string }> = {
@@ -34,6 +37,10 @@ interface Props extends HTMLAttributes<HTMLPreElement> {
   onCopied?: () => void;
   /** 머리줄에서 복사 단추 앞에 두는 것. 내려받기 링크처럼 이 코드에 딸린 동작이다. */
   actions?: ReactNode;
+  /** 코드 편집기처럼 탭, 줄 번호, 색을 붙인다. HTML과 그 안의 코드에 쓴다. */
+  editor?: boolean;
+  /** 편집기 모양일 때 아래 상태 줄에 적는 언어. 없으면 상태 줄도 없다. */
+  language?: string;
   /** 이 줄 수보다 길면 접고 “모두 보기”를 둔다. */
   maxLines?: number;
 }
@@ -47,6 +54,8 @@ export const CodeBlock = ({
   onCopied,
   actions,
   maxLines,
+  editor = false,
+  language,
   className,
   ...rest
 }: Props) => {
@@ -56,13 +65,14 @@ export const CodeBlock = ({
   const lineCount = children.replace(/\n$/, "").split("\n").length;
   const foldable = maxLines !== undefined && lineCount > maxLines;
   const folded = foldable && !expanded;
-  const framed = Boolean(label || copyLabel || foldable);
+  const framed = Boolean(label || copyLabel || foldable || editor);
 
   const pre = (
     <pre
       id={foldable ? id : undefined}
       className={[
         styles.code,
+        editor && editorStyles.code,
         wrap && styles.wrap,
         scroll && styles.scroll,
         framed && styles.inFrame,
@@ -77,32 +87,39 @@ export const CodeBlock = ({
       tabIndex={wrap && !scroll ? undefined : 0}
       {...rest}
     >
-      {children}
+      {editor ? <CodeLines>{children}</CodeLines> : children}
     </pre>
   );
 
   if (!framed) return pre;
 
+  const tools = (
+    <>
+      {actions}
+      {copyLabel && (
+        <CopyButton
+          value={children}
+          label={copyLabel}
+          variant="quiet"
+          size="sm"
+          compact
+          onCopied={onCopied}
+        />
+      )}
+    </>
+  );
+
   return (
     <div className={styles.frame}>
-      {(label || copyLabel) && (
-        <div className={styles.head}>
-          <span className={styles.label}>{label}</span>
-          <span className={styles.actions}>
-            {actions}
-            {copyLabel && (
-              <CopyButton
-                value={children}
-                label={copyLabel}
-                variant="quiet"
-                size="sm"
-                compact
-                onCopied={onCopied}
-              />
-            )}
-          </span>
-        </div>
-      )}
+      {(label || copyLabel) &&
+        (editor ? (
+          <EditorBar title={label}>{tools}</EditorBar>
+        ) : (
+          <div className={styles.head}>
+            <span className={styles.label}>{label}</span>
+            <span className={styles.actions}>{tools}</span>
+          </div>
+        ))}
       {pre}
       {foldable && (
         <button
@@ -118,6 +135,7 @@ export const CodeBlock = ({
           <Icon name="chevron" size={14} />
         </button>
       )}
+      {editor && language && <ReadOnlyStatus language={language} />}
     </div>
   );
 };

@@ -3,9 +3,18 @@
 import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/shared/config";
 import { trackEvent } from "@/shared/lib";
-import { Button, Kbd, moveFocus, SegmentedControl } from "@/shared/ui";
+import {
+  Button,
+  CodeEditor,
+  CodeView,
+  EditorBar,
+  Kbd,
+  moveFocus,
+  SegmentedControl,
+} from "@/shared/ui";
 import { SIM_TEXT } from "../i18n";
 import { buildPage } from "../lib/buildPage";
+import { joinSource } from "../lib/joinSource";
 import { FLOW_STEPS, PRESETS } from "../model/presets";
 import type {
   IPagePlan,
@@ -15,7 +24,6 @@ import type {
   TDefense,
   TFlow,
 } from "../model/types";
-import { CodeEditor } from "./CodeEditor";
 import { ResultPane } from "./ResultPane";
 import styles from "./Simulator.module.css";
 
@@ -72,6 +80,7 @@ export const XssSimulationBoard = ({ locale }: Props) => {
     [code, settings, locale, text.page]
   );
   const shown = run?.current ?? preview;
+  const source = useMemo(() => joinSource(shown.source), [shown.source]);
 
   const modified =
     code !== preset.payload ||
@@ -214,8 +223,7 @@ export const XssSimulationBoard = ({ locale }: Props) => {
 
         <div className={styles.compose}>
           <section className={styles.panel} aria-labelledby="sim-editor">
-            <div className={styles.panelHead}>
-              <h2 id="sim-editor">{text.editor}</h2>
+            <EditorBar title={<h2 id="sim-editor">{text.editor}</h2>}>
               <span
                 className={styles.modified}
                 data-on={modified}
@@ -240,35 +248,32 @@ export const XssSimulationBoard = ({ locale }: Props) => {
                 {text.run}
                 <Kbd>Ctrl/⌘ ↵</Kbd>
               </Button>
-            </div>
-            <div className={styles.editorWrap}>
-              <CodeEditor
-                value={code}
-                label={text.editor}
-                onChange={next => {
-                  setCode(next);
-                  setRun(null);
-                }}
-              />
-            </div>
+            </EditorBar>
+            <CodeEditor
+              className={styles.editor}
+              language="HTML"
+              value={code}
+              label={text.editor}
+              onChange={next => {
+                setCode(next);
+                setRun(null);
+              }}
+            />
           </section>
 
           <section
             className={`${styles.panel} ${styles.source}`}
             aria-labelledby="sim-source"
           >
-            <div className={styles.panelHead}>
-              <h2 id="sim-source">{text.source}</h2>
-            </div>
-            <pre tabIndex={0} aria-labelledby="sim-source" data-testid="source">
-              {shown.source.map((segment, index) =>
-                segment.mark ? (
-                  <mark key={index}>{segment.text}</mark>
-                ) : (
-                  <span key={index}>{segment.text}</span>
-                )
-              )}
-            </pre>
+            <EditorBar title={<h2 id="sim-source">{text.source}</h2>} />
+            <CodeView
+              marks={source.marks}
+              language="HTML"
+              aria-labelledby="sim-source"
+              data-testid="source"
+            >
+              {source.code}
+            </CodeView>
           </section>
         </div>
 

@@ -124,12 +124,6 @@ input[type="radio"] {
   width: auto;
   min-height: 0;
 }
-textarea.payload-editor {
-  min-height: 96px;
-  resize: vertical;
-  font-family: var(--font-mono);
-}
-
 .layout {
   min-height: 100vh;
 }

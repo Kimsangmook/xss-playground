@@ -29,6 +29,25 @@
   --focus: #cfe5ff;
   --scrim: rgba(0, 0, 0, 0.5);
 
+  /* 코드 편집기. VS Code의 어두운 테마를 따른다. */
+  --editor-bg: #1e1e1e;
+  --editor-bar: #11151b;
+  --editor-line: #2a2d2e;
+  --editor-gutter: #8b949e;
+  --editor-selection: #264f78;
+  --editor-status: #1b3a5c;
+  --editor-status-text: #d6e8fb;
+  --editor-icon: #e6976a;
+  --editor-text: #d4d4d4;
+  --editor-tag: #569cd6;
+  --editor-attr: #9cdcfe;
+  --editor-string: #ce9178;
+  --editor-keyword: #c586c0;
+  --editor-function: #dcdcaa;
+  --editor-number: #b5cea8;
+  --editor-comment: #7fae6b;
+  --editor-punctuation: #a0a0a0;
+
   /* 글꼴 */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro", "Segoe UI", Roboto,
     "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC",

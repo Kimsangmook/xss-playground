@@ -74,6 +74,7 @@ export const EmbedSnippet = ({ slug }: IEmbedSnippetProps) => {
       </div>
       {sandbox === "" && <Callout>{t.lockedNote}</Callout>}
       <CodeBlock
+        editor
         label="HTML"
         copyLabel={sp.copySnippet}
         {...copyHandlers(method =>

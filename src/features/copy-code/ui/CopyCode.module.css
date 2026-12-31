@@ -11,11 +11,6 @@
   color: var(--text);
 }
 
-.code {
-  padding: var(--sp-4);
-  font-size: var(--fs-md);
-}
-
 .actions {
   display: flex;
   margin-top: var(--sp-3);

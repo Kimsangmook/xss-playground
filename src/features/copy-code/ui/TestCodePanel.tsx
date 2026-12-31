@@ -6,6 +6,7 @@ import {
   createTestFile,
   getPlacementSample,
   TEST_GUIDE,
+  type TPlacement,
 } from "@/entities/scenario";
 import { useLocale } from "@/shared/i18n";
 import {
@@ -30,6 +31,12 @@ const MAX_LINES = 12;
 
 /** 취약한 코드 예시에서 입력값이 들어갈 자리 */
 const INPUT_MARK = "{{ input }}";
+
+/** 상태 줄에 적는 언어. 나머지 자리의 코드는 모두 HTML이다. */
+const LANGUAGES: Partial<Record<TPlacement, string>> = {
+  markdown: "Markdown",
+  svgFile: "SVG",
+};
 
 interface Props {
   slug: string;
@@ -87,7 +94,8 @@ export const TestCodePanel = ({ slug }: Props) => {
       </p>
 
       <CodeBlock
-        className={styles.code}
+        editor
+        language={LANGUAGES[placement] ?? "HTML"}
         data-testid="test-code"
         label={isFile ? createTestFile(placement, code).name : t.codeLabel}
         maxLines={MAX_LINES}

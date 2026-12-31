@@ -4,10 +4,17 @@
 }
 
 .field {
-  display: grid;
-  gap: var(--sp-1);
-  font-size: var(--fs-sm);
-  font-weight: 650;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+/* 아래로 끌어 칸을 키울 수 있다. */
+.editor {
+  height: 168px;
+  min-height: 120px;
+  overflow: hidden;
+  resize: vertical;
 }
 
 .result {
